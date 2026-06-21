@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo — Hero 3D Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1211; --accent:#d4af37; --primary:#de8f61; --muted:#a3b2af;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;}
+
+  /* ===== HERO con visor 3D integrado ===== */
+  .hero{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:radial-gradient(circle at 70% 50%, #1a201f 0%, #0e1211 70%);
+  }
+
+  /* Este es el contenedor que recibe el visor 3D.
+     hero-viewer.js lo detecta solo por el atributo data-hero-viewer */
+  #hero-3d{
+    position:absolute;
+    inset:0;
+    z-index:1;
+  }
+
+  .hero-overlay{
+    position:relative;
+    z-index:2;
+    max-width:560px;
+    padding:0 8%;
+    pointer-events:none; /* deja pasar el drag del mouse al visor 3D */
+  }
+  .hero-overlay .cta-row{ pointer-events:auto; } /* excepto los botones */
+
+  .badge{
+    display:inline-block;
+    background:rgba(222,143,97,.1);
+    border:1px solid rgba(222,143,97,.25);
+    color:var(--primary);
+    padding:.4rem 1rem;
+    border-radius:50px;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin-bottom:1.2rem;
+  }
+  h1{
+    font-family:'Outfit',sans-serif;
+    font-size:3rem;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:1.2rem;
+  }
+  .hero-overlay p{
+    color:var(--muted);
+    font-size:1.05rem;
+    margin-bottom:2rem;
+    max-width:460px;
+  }
+  .cta-row{ display:flex; gap:1rem; }
+  .btn{
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:.9rem;
+    padding:.9rem 1.8rem;
+    border-radius:4px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary{ background:var(--primary); color:#fff; }
+  .btn-secondary{ background:rgba(255,255,255,.05); color:#fff; border:1px solid rgba(255,255,255,.15); }
+
+  .hint{
+    position:absolute;
+    bottom:2rem;
+    right:3rem;
+    z-index:2;
+    font-size:.75rem;
+    color:var(--muted);
+    letter-spacing:.05em;
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+  }
+
+  section.note{
+    padding:4rem 8%;
+    max-width:760px;
+  }
+  section.note h2{ font-family:'Outfit',sans-serif; margin-bottom:1rem; }
+  section.note p{ color:var(--muted); line-height:1.7; }
+  code{ background:rgba(255,255,255,.06); padding:.15rem .4rem; border-radius:4px; }
+</style>
+</head>
+<body>
+
+  <!-- ============ HERO con el visor 3D de fondo ============ -->
+  <section class="hero">
+
+    <!-- Visor 3D: se auto-inicializa al detectar data-hero-viewer -->
+    <div id="hero-3d"
+         data-hero-viewer
+         data-model="models/Main 2.fbx"
+         data-model-fallback="models/Main.fbx"
+         data-autorotate="true"
+         data-zoom="true"></div>
+
+    <div class="hero-overlay">
+      <span class="badge">Efecto WOW · Visor Interactivo</span>
+      <h1>Tu Pérgola, en 3D, Antes de Construirla</h1>
+      <p>Arrastra para girar el modelo y descubre cada detalle de la estructura directamente en este hero — sin salir de la página.</p>
+      <div class="cta-row">
+        <a href="#" class="btn btn-primary">Cotizar Proyecto</a>
+        <a href="#" class="btn btn-secondary">Ver Especificaciones</a>
+      </div>
+    </div>
+
+    <div class="hint">🖱️ Arrastra para rotar · scroll para zoom</div>
+  </section>
+
+  <section class="note">
+    <h2>Cómo integrarlo en cualquier página</h2>
+    <p>
+      1. Copia la carpeta <code>hero-3d-viewer/</code> (incluye <code>hero-viewer.js</code> y <code>models/</code>) a tu proyecto.<br><br>
+      2. Agrega un contenedor con tamaño definido (alto en px o vh) y el atributo <code>data-hero-viewer</code>:<br><br>
+      <code>&lt;div data-hero-viewer data-model="models/Main 2.fbx" style="position:relative;height:100vh"&gt;&lt;/div&gt;</code><br><br>
+      3. Importa el script como módulo, una sola vez por página:<br><br>
+      <code>&lt;script type="module" src="hero-3d-viewer/hero-viewer.js"&gt;&lt;/script&gt;</code><br><br>
+      Eso es todo — el visor se monta solo, con auto-rotación, controles de órbita (drag/touch) y zoom limitado, y es responsive al tamaño del contenedor.
+    </p>
+  </section>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.162.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./hero-viewer.js"></script>
+</body>
+</html>
