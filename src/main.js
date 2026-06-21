@@ -259,12 +259,97 @@ setLanguage(currentLang);
   controls.addEventListener('start', resetIdleTimer);
   container.addEventListener('pointerdown', resetIdleTimer);
 
+  // ---- Procedural surface-detail maps (brushed metal, wood grain) ----
+  // Flat MeshStandardMaterial colors with no map/bumpMap read as plastic-y
+  // and flat under direct light. These give the aluminum a brushed-metal
+  // anisotropic streak and the teak a real grain, via grayscale bump maps
+  // (cheaper than true normal maps, plenty convincing at this scale).
+  function createBrushedMetalBumpMap() {
+    const size = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y++) {
+      const shade = 128 + Math.round((Math.random() - 0.5) * 22);
+      ctx.strokeStyle = `rgb(${shade},${shade},${shade})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, y + (Math.random() - 0.5) * 1.5);
+      ctx.lineTo(size, y + (Math.random() - 0.5) * 1.5);
+      ctx.stroke();
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(1, 6);
+    return texture;
+  }
+
+  function createWoodColorMap() {
+    const size = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#8B5E3C';
+    ctx.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 3) {
+      const offset = Math.sin(y * 0.04) * 8 + Math.sin(y * 0.11) * 3 + (Math.random() - 0.5) * 2;
+      ctx.strokeStyle = `rgba(74, 44, 24, ${0.12 + Math.random() * 0.18})`;
+      ctx.lineWidth = 1 + Math.random();
+      ctx.beginPath();
+      ctx.moveTo(-20, y);
+      ctx.quadraticCurveTo(size / 2 + offset * 4, y + offset, size + 20, y);
+      ctx.stroke();
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(1, 3);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }
+
+  function createWoodBumpMap() {
+    const size = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 3) {
+      const offset = Math.sin(y * 0.04) * 8 + Math.sin(y * 0.11) * 3;
+      const shade = 128 + Math.round((Math.random() - 0.5) * 40);
+      ctx.strokeStyle = `rgb(${shade},${shade},${shade})`;
+      ctx.lineWidth = 1 + Math.random();
+      ctx.beginPath();
+      ctx.moveTo(-20, y);
+      ctx.quadraticCurveTo(size / 2 + offset * 4, y + offset, size + 20, y);
+      ctx.stroke();
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(1, 3);
+    return texture;
+  }
+
+  const brushedMetalBump = createBrushedMetalBumpMap();
+  const woodColorMap = createWoodColorMap();
+  const woodBumpMap = createWoodBumpMap();
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  [brushedMetalBump, woodColorMap, woodBumpMap].forEach((tex) => { tex.anisotropy = maxAniso; });
+
   // ---- Materials ----
   const materials = {
-    charcoal: new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.3, metalness: 0.9 }),
-    bronze:   new THREE.MeshStandardMaterial({ color: 0x8B6914, roughness: 0.4, metalness: 0.85 }),
-    white:    new THREE.MeshStandardMaterial({ color: 0xe8e5e0, roughness: 0.5, metalness: 0.7 }),
-    teak:     new THREE.MeshStandardMaterial({ color: 0x8B5E3C, roughness: 0.7, metalness: 0.1 }),
+    charcoal: new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.3, metalness: 0.9, bumpMap: brushedMetalBump, bumpScale: 0.012 }),
+    bronze:   new THREE.MeshStandardMaterial({ color: 0x8B6914, roughness: 0.4, metalness: 0.85, bumpMap: brushedMetalBump, bumpScale: 0.012 }),
+    white:    new THREE.MeshStandardMaterial({ color: 0xe8e5e0, roughness: 0.5, metalness: 0.7, bumpMap: brushedMetalBump, bumpScale: 0.008 }),
+    teak:     new THREE.MeshStandardMaterial({ color: 0xffffff, map: woodColorMap, bumpMap: woodBumpMap, bumpScale: 0.02, roughness: 0.65, metalness: 0.05 }),
     floor:    new THREE.MeshStandardMaterial({ roughness: 0.1, metalness: 0.1 }),
     ledOff:   new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.5 }),
     ledOn:    new THREE.MeshStandardMaterial({ color: 0xffb74d, emissive: 0xffb74d, emissiveIntensity: 2.0 })
@@ -336,6 +421,7 @@ setLanguage(currentLang);
 
   // Apply tile texture to floor material
   materials.floor.map = createTileTexture();
+  materials.floor.map.anisotropy = maxAniso;
   materials.floor.needsUpdate = true;
 
   // ---- Build Procedural Pergola ----
