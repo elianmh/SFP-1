@@ -114,6 +114,40 @@ const translations = {
     'store.title': 'Patio Shopping',
     'store.subtitle': 'Exclusive High-Ticket Outdoor Appliances',
 
+    // Store Filters
+    'store.filter.btn': 'Filters',
+    'store.filter.sort': 'Sort by',
+    'store.filter.sort.default': 'Default',
+    'store.filter.sort.az': 'Name A → Z',
+    'store.filter.sort.za': 'Name Z → A',
+    'store.filter.sort.price_asc': 'Price: Low to High',
+    'store.filter.sort.price_desc': 'Price: High to Low',
+    'store.filter.type': 'Type / Subcategory',
+    'store.filter.all_types': 'All Types',
+    'store.filter.availability': 'Availability',
+    'store.filter.avail.all': 'All',
+    'store.filter.avail.in_stock': 'In Stock',
+    'store.filter.avail.new': 'New Arrivals',
+    'store.filter.avail.limited': 'Limited Stock',
+    'store.filter.avail.soon': 'Coming Soon',
+    'store.filter.price_range': 'Price Range (USD)',
+    'store.filter.reset': 'Reset all filters',
+    'store.search.placeholder': 'Search products…',
+    'store.results': 'products found',
+    'store.empty': 'No products match your filters. Try adjusting your search.',
+    'store.notify': 'Notify Me',
+    'store.add_cart': 'Add to Cart',
+    'store.cat.all': 'All',
+    'store.cat.grills': 'Grills & Griddles',
+    'store.cat.accessories': 'Accessories',
+    'store.cat.drawers': 'Drawers & Doors',
+    'store.cat.new': 'New Arrivals',
+    'store.detail.compat': 'Compatible With',
+    'store.detail.tags': 'Tags',
+    'store.detail.desc': 'Description',
+    'store.detail.msrp': 'MSRP Price',
+    'store.detail.fees': 'MSRP · Prices include applicable fees',
+
     // Packages Detail Page
     'pkg.ess.tagline': '"The clarity you need to get started"',
     'pkg.ess.delivery': 'Delivery: 5–7 business days',
@@ -265,6 +299,40 @@ const translations = {
     'store.title': 'Catálogo Exclusivo',
     'store.subtitle': 'Equipos Outdoor de Alta Gama',
 
+    // Store Filters
+    'store.filter.btn': 'Filtros',
+    'store.filter.sort': 'Ordenar por',
+    'store.filter.sort.default': 'Predeterminado',
+    'store.filter.sort.az': 'Nombre A → Z',
+    'store.filter.sort.za': 'Nombre Z → A',
+    'store.filter.sort.price_asc': 'Precio: Menor a Mayor',
+    'store.filter.sort.price_desc': 'Precio: Mayor a Menor',
+    'store.filter.type': 'Tipo / Subcategoría',
+    'store.filter.all_types': 'Todos los tipos',
+    'store.filter.availability': 'Disponibilidad',
+    'store.filter.avail.all': 'Todos',
+    'store.filter.avail.in_stock': 'En Stock',
+    'store.filter.avail.new': 'Novedades',
+    'store.filter.avail.limited': 'Stock Limitado',
+    'store.filter.avail.soon': 'Próximamente',
+    'store.filter.price_range': 'Rango de Precio (USD)',
+    'store.filter.reset': 'Restablecer filtros',
+    'store.search.placeholder': 'Buscar productos…',
+    'store.results': 'productos encontrados',
+    'store.empty': 'Ningún producto coincide. Intenta ajustar los filtros.',
+    'store.notify': 'Avisarme',
+    'store.add_cart': 'Agregar al Carrito',
+    'store.cat.all': 'Todos',
+    'store.cat.grills': 'Parrillas y Planchas',
+    'store.cat.accessories': 'Accesorios',
+    'store.cat.drawers': 'Cajones y Puertas',
+    'store.cat.new': 'Novedades',
+    'store.detail.compat': 'Compatible Con',
+    'store.detail.tags': 'Etiquetas',
+    'store.detail.desc': 'Descripción',
+    'store.detail.msrp': 'Precio MSRP',
+    'store.detail.fees': 'MSRP · Los precios incluyen tarifas aplicables',
+
     // Packages Detail Page
     'pkg.ess.tagline': '"La claridad que necesitas para arrancar"',
     'pkg.ess.delivery': 'Entrega: 5–7 días hábiles',
@@ -324,17 +392,23 @@ export function t(key) {
 }
 
 export function applyTranslations() {
-  const elements = document.querySelectorAll('[data-i18n]');
-  elements.forEach(el => {
+  // Translate elements with data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (translations[currentLang][key]) {
-      // Si es un input/textarea placeholder
-      if (el.tagName === 'INPUT' && el.type === 'text') {
-        el.placeholder = translations[currentLang][key];
-      } else {
-        el.innerHTML = translations[currentLang][key];
-      }
+    const val = translations[currentLang][key];
+    if (!val) return;
+    if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.type !== 'submit') {
+      el.placeholder = val;
+    } else {
+      el.innerHTML = val;
     }
+  });
+
+  // Translate <option> text with data-i18n-opt
+  document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-opt');
+    const val = translations[currentLang][key];
+    if (val) el.textContent = val;
   });
 }
 

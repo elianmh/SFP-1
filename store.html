@@ -152,15 +152,13 @@
     .detalles-btn.open svg { transform: rotate(180deg); }
 
     .detalles-panel {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 260px;
+      position: fixed;
+      width: 270px;
       background: #1a2320;
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: 20px;
-      z-index: 200;
+      z-index: 700;
       display: none;
       flex-direction: column;
       gap: 20px;
@@ -532,59 +530,60 @@
         <div class="search-row">
           <div class="search-wrap">
             <span class="search-icon">⌕</span>
-            <input id="store-search" type="text" placeholder="Search products…" autocomplete="off" />
+            <input id="store-search" type="text" placeholder="Search products…" data-i18n="store.search.placeholder" autocomplete="off" />
           </div>
 
           <div class="detalles-wrap">
             <button class="detalles-btn" id="detalles-btn">
-              Detalles
+              <span data-i18n="store.filter.btn">Filters</span>
               <svg width="11" height="7" viewBox="0 0 11 7" fill="none">
                 <path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
             </button>
+          </div>
 
-            <div class="detalles-panel" id="detalles-panel">
+          <!-- Filter panel — rendered at body level to avoid stacking context issues -->
+          <div class="detalles-panel" id="detalles-panel">
 
-              <div class="filter-group">
-                <label>Sort by</label>
-                <select id="sort-select">
-                  <option value="default">Default</option>
-                  <option value="az">Name A → Z</option>
-                  <option value="za">Name Z → A</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                </select>
-              </div>
-
-              <div class="filter-group">
-                <label>Type / Subcategory</label>
-                <select id="subcat-select">
-                  <option value="all">All Types</option>
-                </select>
-              </div>
-
-              <div class="filter-group">
-                <label>Availability</label>
-                <select id="status-select">
-                  <option value="all">All</option>
-                  <option value="active">In Stock</option>
-                  <option value="new">New Arrivals</option>
-                  <option value="limited_stock">Limited Stock</option>
-                  <option value="coming_soon">Coming Soon</option>
-                </select>
-              </div>
-
-              <div class="filter-group">
-                <label>Price Range (USD)</label>
-                <div class="price-range-row">
-                  <input class="price-input" id="price-min" type="number" placeholder="Min" min="0" />
-                  <span class="price-sep">–</span>
-                  <input class="price-input" id="price-max" type="number" placeholder="Max" min="0" />
-                </div>
-              </div>
-
-              <button class="reset-filters" id="reset-filters">Reset all filters</button>
+            <div class="filter-group">
+              <label data-i18n="store.filter.sort">Sort by</label>
+              <select id="sort-select">
+                <option value="default" data-i18n-opt="store.filter.sort.default">Default</option>
+                <option value="az" data-i18n-opt="store.filter.sort.az">Name A → Z</option>
+                <option value="za" data-i18n-opt="store.filter.sort.za">Name Z → A</option>
+                <option value="price-asc" data-i18n-opt="store.filter.sort.price_asc">Price: Low to High</option>
+                <option value="price-desc" data-i18n-opt="store.filter.sort.price_desc">Price: High to Low</option>
+              </select>
             </div>
+
+            <div class="filter-group">
+              <label data-i18n="store.filter.type">Type / Subcategory</label>
+              <select id="subcat-select">
+                <option value="all" data-i18n="store.filter.all_types">All Types</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label data-i18n="store.filter.availability">Availability</label>
+              <select id="status-select">
+                <option value="all" data-i18n-opt="store.filter.avail.all">All</option>
+                <option value="active" data-i18n-opt="store.filter.avail.in_stock">In Stock</option>
+                <option value="new" data-i18n-opt="store.filter.avail.new">New Arrivals</option>
+                <option value="limited_stock" data-i18n-opt="store.filter.avail.limited">Limited Stock</option>
+                <option value="coming_soon" data-i18n-opt="store.filter.avail.soon">Coming Soon</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label data-i18n="store.filter.price_range">Price Range (USD)</label>
+              <div class="price-range-row">
+                <input class="price-input" id="price-min" type="number" placeholder="Min" min="0" />
+                <span class="price-sep">–</span>
+                <input class="price-input" id="price-max" type="number" placeholder="Max" min="0" />
+              </div>
+            </div>
+
+            <button class="reset-filters" id="reset-filters" data-i18n="store.filter.reset">Reset all filters</button>
           </div>
         </div>
 
@@ -805,14 +804,35 @@
       render();
     });
 
-    // Detalles toggle
-    const detallesBtn = document.getElementById('detalles-btn');
+    // Detalles toggle — position: fixed, anchored to button via getBoundingClientRect
+    const detallesBtn   = document.getElementById('detalles-btn');
     const detallesPanel = document.getElementById('detalles-panel');
+
+    function positionPanel() {
+      const r = detallesBtn.getBoundingClientRect();
+      detallesPanel.style.top   = (r.bottom + 8) + 'px';
+      // align right edge of panel to right edge of button
+      const rightFromEdge = window.innerWidth - r.right;
+      detallesPanel.style.right = Math.max(8, rightFromEdge) + 'px';
+      detallesPanel.style.left  = 'auto';
+    }
+
     detallesBtn.addEventListener('click', e => {
       e.stopPropagation();
-      detallesBtn.classList.toggle('open');
-      detallesPanel.classList.toggle('open');
+      const isOpen = detallesBtn.classList.toggle('open');
+      if (isOpen) {
+        positionPanel();
+        detallesPanel.classList.add('open');
+      } else {
+        detallesPanel.classList.remove('open');
+      }
     });
+
+    // Reposition on scroll / resize while open
+    window.addEventListener('scroll',  () => { if (detallesPanel.classList.contains('open')) positionPanel(); }, { passive: true });
+    window.addEventListener('resize',  () => { if (detallesPanel.classList.contains('open')) positionPanel(); });
+
+    // Close when clicking outside (but NOT when interacting with selects inside)
     document.addEventListener('click', e => {
       if (!detallesPanel.contains(e.target) && !detallesBtn.contains(e.target)) {
         detallesBtn.classList.remove('open');
