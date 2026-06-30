@@ -273,6 +273,231 @@
     }
     .empty-state p { font-size: 2rem; margin-bottom: 12px; }
     .empty-state span { font-size: 0.9rem; }
+
+    /* ── Product Detail Drawer ── */
+    .pd-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .pd-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .pd-drawer {
+      position: fixed;
+      top: 0;
+      right: -560px;
+      width: 100%;
+      max-width: 540px;
+      height: 100vh;
+      background: #121916;
+      border-left: 1px solid var(--color-border);
+      z-index: 810;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.38s cubic-bezier(0.16,1,0.3,1);
+      overflow: hidden;
+    }
+    .pd-drawer.open {
+      right: 0;
+    }
+
+    /* Drawer top bar */
+    .pd-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+    .pd-breadcrumb {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .pd-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      background: none;
+      line-height: 1;
+    }
+    .pd-close:hover { border-color: var(--color-gold); color: var(--color-gold); }
+
+    /* Drawer body */
+    .pd-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .pd-body::-webkit-scrollbar { width: 4px; }
+    .pd-body::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 2px; }
+
+    /* Image placeholder */
+    .pd-img {
+      width: 100%;
+      height: 240px;
+      background: #0e1310;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      font-size: 0.75rem;
+      font-family: var(--font-ui);
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+    }
+
+    /* Badge row */
+    .pd-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pd-status-pill {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .pd-sku {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Name + price */
+    .pd-name {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .pd-price {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      color: var(--color-gold);
+      line-height: 1;
+    }
+    .pd-price-note {
+      font-size: 0.72rem;
+      font-family: var(--font-ui);
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+
+    /* Description */
+    .pd-section-label {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-text-muted);
+      margin-bottom: 8px;
+    }
+    .pd-description {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--color-text-secondary);
+    }
+
+    /* Tags */
+    .pd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pd-tag {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      color: var(--color-text-muted);
+    }
+
+    /* Compatible */
+    .pd-compat {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pd-compat-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border: 1px solid rgba(223,183,108,0.25);
+      border-radius: 6px;
+      color: var(--color-gold);
+      background: rgba(223,183,108,0.05);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pd-compat-chip:hover { background: rgba(223,183,108,0.12); }
+
+    /* Divider */
+    .pd-divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* Drawer footer / CTA */
+    .pd-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--color-border);
+      background: #0e1310;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pd-footer-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .pd-footer-label {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+    .pd-footer-amount {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      color: var(--color-gold);
+    }
+
+    /* Cursor hint on card */
+    .product-card { cursor: pointer; }
+    .product-card .btn { cursor: pointer; }
   </style>
 </head>
 <body class="page-store">
@@ -395,6 +620,28 @@
       <span class="footer-copy" data-i18n="footer.copy">&copy; 2026 South Florida Patio. All rights reserved.</span>
     </div>
   </footer>
+
+  <!-- ── Product Detail Drawer ── -->
+  <div class="pd-overlay" id="pd-overlay"></div>
+
+  <div class="pd-drawer" id="pd-drawer">
+    <div class="pd-topbar">
+      <span class="pd-breadcrumb" id="pd-breadcrumb">Product Details</span>
+      <button class="pd-close" id="pd-close">&times;</button>
+    </div>
+
+    <div class="pd-body" id="pd-body">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="pd-footer" id="pd-footer">
+      <div class="pd-footer-price">
+        <span class="pd-footer-label">MSRP Price</span>
+        <span class="pd-footer-amount" id="pd-footer-price">—</span>
+      </div>
+      <div id="pd-footer-action"></div>
+    </div>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/cart.js"></script>
@@ -626,6 +873,137 @@
 
     // Boot
     loadCatalog();
+
+    // ── Product Detail Drawer ──────────────────────────────
+    const pdOverlay = document.getElementById('pd-overlay');
+    const pdDrawer  = document.getElementById('pd-drawer');
+    const pdClose   = document.getElementById('pd-close');
+
+    function statusLabel(status) {
+      const map = {
+        active:       { text: 'In Stock',     cls: 'badge-stock',   bg: 'rgba(255,255,255,0.06)', color: '#a8b5ab' },
+        new:          { text: '✦ New',        cls: 'badge-new',     bg: '#2C4A3E',                color: '#fff'    },
+        limited_stock:{ text: '⚡ Limited',   cls: 'badge-limited', bg: '#B89860',                color: '#000'    },
+        coming_soon:  { text: 'Próximamente', cls: 'badge-soon',    bg: '#333',                   color: '#aaa'    },
+      };
+      return map[status] || map.active;
+    }
+
+    function openDrawer(productId) {
+      const p = allProducts.find(x => x.id === productId);
+      if (!p) return;
+
+      const lang = document.documentElement.lang || 'en';
+      const name  = lang === 'es' ? p.name_es : p.name_en;
+      const desc  = lang === 'es' ? p.description_es : p.description_en;
+      const price = `$${p.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      const st    = statusLabel(p.status);
+
+      // Breadcrumb
+      document.getElementById('pd-breadcrumb').textContent =
+        p.subcategory ? `${p.category} · ${p.subcategory}` : p.category;
+
+      // Footer price
+      document.getElementById('pd-footer-price').textContent = price;
+
+      // Footer CTA
+      const actionEl = document.getElementById('pd-footer-action');
+      if (p.status === 'coming_soon') {
+        actionEl.innerHTML = `<button class="btn btn-gold" style="width:100%;" onclick="alert('Notify me — próximamente')">Notify Me / Avisarme</button>`;
+      } else {
+        const safeName = name.replace(/'/g, "\\'");
+        actionEl.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="window.addToCart('${p.id}','${safeName}',${p.price}); closeDrawer();">Add to Cart — ${price}</button>`;
+      }
+
+      // Compatible chips
+      const compatSection = p.compatible_with && p.compatible_with.length
+        ? `<div>
+            <div class="pd-section-label">Compatible With</div>
+            <div class="pd-compat">
+              ${p.compatible_with.map(sku =>
+                `<span class="pd-compat-chip" title="Find ${sku}" onclick="window.searchBySku('${sku}')">${sku}</span>`
+              ).join('')}
+            </div>
+          </div>`
+        : '';
+
+      // Tags
+      const tagsSection = p.tags && p.tags.length
+        ? `<div>
+            <div class="pd-section-label">Tags</div>
+            <div class="pd-tags">
+              ${p.tags.map(t => `<span class="pd-tag">${t}</span>`).join('')}
+            </div>
+          </div>`
+        : '';
+
+      // Body content
+      document.getElementById('pd-body').innerHTML = `
+        <div class="pd-img">No image available yet</div>
+
+        <div>
+          <div class="pd-badge-row">
+            <span class="pd-status-pill" style="background:${st.bg};color:${st.color}">${st.text}</span>
+            <span class="pd-sku">SKU: ${p.id}</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="pd-name">${name}</h2>
+        </div>
+
+        <div>
+          <div class="pd-price">${price}</div>
+          <div class="pd-price-note">MSRP · Prices include applicable fees</div>
+        </div>
+
+        <hr class="pd-divider" />
+
+        <div>
+          <div class="pd-section-label">${lang === 'es' ? 'Descripción' : 'Description'}</div>
+          <p class="pd-description">${desc || '—'}</p>
+        </div>
+
+        ${compatSection}
+        ${tagsSection}
+      `;
+
+      pdOverlay.classList.add('open');
+      pdDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      pdOverlay.classList.remove('open');
+      pdDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    pdClose.addEventListener('click', closeDrawer);
+    pdOverlay.addEventListener('click', closeDrawer);
+
+    // Keyboard ESC
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // Grid click — open drawer on card click (but NOT on the Add to Cart button)
+    document.getElementById('store-grid').addEventListener('click', e => {
+      const btn = e.target.closest('.btn');
+      if (btn) return; // let the button handle itself
+      const card = e.target.closest('.product-card');
+      if (!card) return;
+      openDrawer(card.dataset.id);
+    });
+
+    // Expose to window for inline onclick handlers in drawer
+    window.closeDrawer = closeDrawer;
+    window.searchBySku = (sku) => {
+      document.getElementById('store-search').value = sku;
+      state.search = sku;
+      render();
+      closeDrawer();
+    };
   </script>
 </body>
 </html>
