@@ -12,11 +12,12 @@
   <link rel="stylesheet" href="/src/style.css">
   
   <style>
+    /* ── Store Grid ── */
     .store-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 30px;
-      margin-top: 40px;
+      margin-top: 32px;
     }
     .product-card {
       background: var(--color-bg-card);
@@ -25,11 +26,15 @@
       padding: 24px;
       position: relative;
       transition: transform 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
     }
     .product-card:hover {
       transform: translateY(-5px);
       border-color: var(--color-gold);
     }
+    .product-card[data-hidden="true"] { display: none; }
+
     .product-img {
       width: 100%;
       height: 200px;
@@ -38,56 +43,236 @@
       margin-bottom: 20px;
       background: #111;
     }
+    .product-meta {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
     .product-title {
       font-family: var(--font-heading);
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       margin-bottom: 8px;
+      flex: 1;
     }
     .product-price {
       font-family: var(--font-mono);
       color: var(--color-gold);
       font-size: 1.2rem;
       margin-bottom: 20px;
+      margin-top: 8px;
       display: block;
     }
     .badge {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: var(--color-gold);
-      color: #000;
       font-family: var(--font-ui);
-      font-size: 0.7rem;
-      padding: 4px 8px;
+      font-size: 0.68rem;
+      padding: 4px 9px;
       border-radius: 4px;
       font-weight: 600;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-    .badge-alert { background: #d9534f; color: white; }
-    .badge-new { background: #3A7D44; color: white; }
-    
-    .filters {
+    .badge-limited  { background: #B89860; color: #000; }
+    .badge-new      { background: #2C4A3E; color: #fff; }
+    .badge-soon     { background: #333; color: #aaa; }
+    .badge-stock    { background: rgba(255,255,255,0.06); color: var(--color-text-muted); }
+
+    /* ── Search + Filter Bar ── */
+    .store-controls {
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 30px;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 36px;
     }
-    .filter-btn {
-      padding: 8px 16px;
+
+    /* Search row */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      width: 340px;
+      max-width: 100%;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+    #store-search {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      background: rgba(255,255,255,0.05);
       border: 1px solid var(--color-border);
-      background: transparent;
+      border-radius: 24px;
       color: var(--color-text-primary);
-      border-radius: 20px;
       font-family: var(--font-ui);
       font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #store-search::placeholder { color: var(--color-text-muted); }
+    #store-search:focus { border-color: var(--color-gold); }
+
+    /* Detalles dropdown */
+    .detalles-wrap { position: relative; }
+    .detalles-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.04);
+      color: var(--color-text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .detalles-btn:hover, .detalles-btn.open {
+      border-color: var(--color-gold);
+      background: rgba(223,183,108,0.07);
+    }
+    .detalles-btn svg { transition: transform 0.2s; }
+    .detalles-btn.open svg { transform: rotate(180deg); }
+
+    .detalles-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 260px;
+      background: #1a2320;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+    }
+    .detalles-panel.open { display: flex; }
+
+    .filter-group label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+    }
+    .filter-group select {
+      width: 100%;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      color: var(--color-text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a5f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+    .filter-group select:focus { border-color: var(--color-gold); }
+    .filter-group select option { background: #1a2320; }
+
+    .price-range-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .price-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .price-input:focus { border-color: var(--color-gold); }
+    .price-sep { color: var(--color-text-muted); font-size: 0.8rem; flex-shrink: 0; }
+
+    .reset-filters {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .reset-filters:hover { color: var(--color-gold); }
+
+    /* ── Category pills ── */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-text-secondary);
+      border-radius: 20px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .filter-btn:hover, .filter-btn.active {
+    .filter-btn:hover { border-color: rgba(223,183,108,0.4); color: var(--color-text-primary); }
+    .filter-btn.active {
       border-color: var(--color-gold);
       color: var(--color-gold);
+      background: rgba(223,183,108,0.07);
     }
+
+    /* ── Results count + empty state ── */
+    .results-meta {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--color-text-muted);
+      font-family: var(--font-ui);
+      display: none;
+    }
+    .empty-state p { font-size: 2rem; margin-bottom: 12px; }
+    .empty-state span { font-size: 0.9rem; }
   </style>
 </head>
 <body class="page-store">
@@ -110,79 +295,95 @@
     </div>
   </header>
 
-  <!-- Store Header -->
-  <section class="section" style="padding-top: 150px; padding-bottom: 40px; text-align: center;">
+  <!-- Store Header + Controls -->
+  <section class="section" style="padding-top: 150px; padding-bottom: 32px; text-align: center;">
     <div class="container">
       <h1 class="scene-title" data-i18n="store.title" style="font-size: 3.5rem; margin-bottom: 10px;">Patio Shopping</h1>
-      <p style="color: var(--color-text-secondary); font-size: 1.2rem;" data-i18n="store.subtitle">Exclusive High-Ticket Outdoor Appliances</p>
-      
-      <!-- Filters -->
-      <div class="filters">
-        <button class="filter-btn active" data-i18n="store.filter.all">All</button>
-        <button class="filter-btn" data-i18n="store.filter.grills">Grills & Griddles</button>
-        <button class="filter-btn" data-i18n="store.filter.accessories">Accessories</button>
-        <button class="filter-btn" data-i18n="store.filter.drawers">Drawers & Doors</button>
-        <button class="filter-btn" data-i18n="store.filter.new">New Arrivals</button>
+      <p style="color: var(--color-text-secondary); font-size: 1.1rem;" data-i18n="store.subtitle">Exclusive High-Ticket Outdoor Appliances</p>
+
+      <div class="store-controls">
+
+        <!-- Search + Detalles -->
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="store-search" type="text" placeholder="Search products…" autocomplete="off" />
+          </div>
+
+          <div class="detalles-wrap">
+            <button class="detalles-btn" id="detalles-btn">
+              Detalles
+              <svg width="11" height="7" viewBox="0 0 11 7" fill="none">
+                <path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <div class="detalles-panel" id="detalles-panel">
+
+              <div class="filter-group">
+                <label>Sort by</label>
+                <select id="sort-select">
+                  <option value="default">Default</option>
+                  <option value="az">Name A → Z</option>
+                  <option value="za">Name Z → A</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label>Type / Subcategory</label>
+                <select id="subcat-select">
+                  <option value="all">All Types</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label>Availability</label>
+                <select id="status-select">
+                  <option value="all">All</option>
+                  <option value="active">In Stock</option>
+                  <option value="new">New Arrivals</option>
+                  <option value="limited_stock">Limited Stock</option>
+                  <option value="coming_soon">Coming Soon</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label>Price Range (USD)</label>
+                <div class="price-range-row">
+                  <input class="price-input" id="price-min" type="number" placeholder="Min" min="0" />
+                  <span class="price-sep">–</span>
+                  <input class="price-input" id="price-max" type="number" placeholder="Max" min="0" />
+                </div>
+              </div>
+
+              <button class="reset-filters" id="reset-filters">Reset all filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category pills -->
+        <div class="filters" id="category-filters">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="Grills &amp; Griddles">Grills &amp; Griddles</button>
+          <button class="filter-btn" data-cat="Accessories">Accessories</button>
+          <button class="filter-btn" data-cat="Drawers &amp; Doors">Drawers &amp; Doors</button>
+          <button class="filter-btn" data-status="new">New Arrivals</button>
+        </div>
+
+        <div class="results-meta" id="results-meta"></div>
       </div>
     </div>
   </section>
 
   <!-- Product Grid -->
-  <section class="section pt-0">
+  <section class="section pt-0" style="padding-bottom: 80px;">
     <div class="container">
-      <div class="store-grid">
-        
-        <!-- Product 1 -->
-        <div class="product-card">
-          <span class="badge badge-alert" data-i18n="label.limited">Limited Stock</span>
-          <div class="product-img"></div>
-          <h3 class="product-title">KoKoMo 3 Burner Classic Grill</h3>
-          <span class="product-price">$1,399.00</span>
-          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-BAK-3BG', 'KoKoMo 3 Burner Classic Grill', 1399.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
-        </div>
-
-        <!-- Product 2 -->
-        <div class="product-card">
-          <div class="product-img"></div>
-          <h3 class="product-title">KoKoMo 5 Burner Classic Built-In Grill</h3>
-          <span class="product-price">$1,699.00</span>
-          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-BAK5BG', 'KoKoMo 5 Burner Classic Built-In Grill', 1699.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
-        </div>
-
-        <!-- Product 3 -->
-        <div class="product-card">
-          <span class="badge badge-new" data-i18n="label.new">New</span>
-          <div class="product-img"></div>
-          <h3 class="product-title">KoKoMo 4 Burner Professional Grill</h3>
-          <span class="product-price">$2,499.00</span>
-          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-PRO-4BG', 'KoKoMo 4 Burner Professional Grill', 2499.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
-        </div>
-
-        <!-- Product 4 -->
-        <div class="product-card">
-          <div class="product-img"></div>
-          <h3 class="product-title">Professional 30" Griddle</h3>
-          <span class="product-price">$2,499.00</span>
-          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-GRDL30-PRO', 'Professional 30 inch Griddle', 2499.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
-        </div>
-        
-        <!-- Product 5 (Coming Soon) -->
-        <div class="product-card">
-          <span class="badge" style="background:#555;" data-i18n="label.coming_soon">Coming Soon</span>
-          <div class="product-img"></div>
-          <h3 class="product-title">KoKoMo 3 Burner Elite Grill</h3>
-          <span class="product-price">$1,749.00</span>
-          <button class="btn btn-gold" style="width: 100%;" onclick="alert('Notify me form opens here')" data-i18n="btn.notify_me">Notify Me</button>
-        </div>
-
-        <!-- Product 6 -->
-        <div class="product-card">
-          <div class="product-img"></div>
-          <h3 class="product-title">Luxury Kegerator</h3>
-          <span class="product-price">$2,995.00</span>
-          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-LUX-KEG', 'Luxury Kegerator', 2995.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
-        </div>
-
+      <div class="store-grid" id="store-grid"></div>
+      <div class="empty-state" id="empty-state">
+        <p>🔍</p>
+        <span>No products match your filters. Try adjusting your search.</span>
       </div>
     </div>
   </section>
@@ -197,5 +398,234 @@
 
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/cart.js"></script>
+
+  <script type="module">
+    // ── State ──────────────────────────────────────────────
+    let allProducts = [];
+    let state = {
+      search: '',
+      category: 'all',
+      statusFilter: null,   // set by pill "New Arrivals"
+      sort: 'default',
+      subcat: 'all',
+      status: 'all',
+      priceMin: null,
+      priceMax: null,
+    };
+
+    // ── Fetch Catalog ──────────────────────────────────────
+    async function loadCatalog() {
+      const res = await fetch('/api/catalog.json');
+      const data = await res.json();
+      allProducts = data.products;
+      populateSubcats();
+      render();
+    }
+
+    // ── Populate subcategory dropdown ──────────────────────
+    function populateSubcats() {
+      const subcats = [...new Set(allProducts.map(p => p.subcategory).filter(Boolean))].sort();
+      const sel = document.getElementById('subcat-select');
+      subcats.forEach(sc => {
+        const opt = document.createElement('option');
+        opt.value = sc;
+        opt.textContent = sc;
+        sel.appendChild(opt);
+      });
+    }
+
+    // ── Badge helper ──────────────────────────────────────
+    function badgeHTML(p) {
+      if (p.status === 'limited_stock') return `<span class="badge badge-limited">⚡ Limited</span>`;
+      if (p.status === 'new')           return `<span class="badge badge-new">✦ New</span>`;
+      if (p.status === 'coming_soon')   return `<span class="badge badge-soon">Próximamente</span>`;
+      return '';
+    }
+
+    // ── Card HTML ─────────────────────────────────────────
+    function cardHTML(p) {
+      const lang = document.documentElement.lang || 'en';
+      const name  = lang === 'es' ? p.name_es : p.name_en;
+      const price = `$${p.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      const subcat = p.subcategory ? `<div class="product-meta">${p.category} · ${p.subcategory}</div>` : `<div class="product-meta">${p.category}</div>`;
+
+      let actionBtn;
+      if (p.status === 'coming_soon') {
+        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="alert('Notify me — coming soon')">Notify Me</button>`;
+      } else {
+        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price})">Add to Cart</button>`;
+      }
+
+      return `
+        <div class="product-card"
+          data-id="${p.id}"
+          data-name="${name.toLowerCase()}"
+          data-category="${p.category}"
+          data-subcat="${p.subcategory || ''}"
+          data-status="${p.status}"
+          data-price="${p.price}">
+          ${badgeHTML(p)}
+          <div class="product-img"></div>
+          ${subcat}
+          <h3 class="product-title">${name}</h3>
+          <span class="product-price">${price}</span>
+          ${actionBtn}
+        </div>`;
+    }
+
+    // ── Filter + Sort ─────────────────────────────────────
+    function applyFilters() {
+      let list = [...allProducts];
+
+      // Category pill
+      if (state.category !== 'all') {
+        list = list.filter(p => p.category === state.category);
+      }
+      // Status pill override (New Arrivals pill)
+      if (state.statusFilter) {
+        list = list.filter(p => p.status === state.statusFilter);
+      }
+      // Search
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        list = list.filter(p =>
+          p.name_en.toLowerCase().includes(q) ||
+          p.name_es.toLowerCase().includes(q) ||
+          (p.subcategory || '').toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q) ||
+          (p.tags || []).some(t => t.includes(q))
+        );
+      }
+      // Subcat
+      if (state.subcat !== 'all') {
+        list = list.filter(p => p.subcategory === state.subcat);
+      }
+      // Status dropdown
+      if (state.status !== 'all') {
+        list = list.filter(p => p.status === state.status);
+      }
+      // Price
+      if (state.priceMin !== null) list = list.filter(p => p.price >= state.priceMin);
+      if (state.priceMax !== null) list = list.filter(p => p.price <= state.priceMax);
+
+      // Sort
+      if (state.sort === 'az')         list.sort((a,b) => a.name_en.localeCompare(b.name_en));
+      else if (state.sort === 'za')    list.sort((a,b) => b.name_en.localeCompare(a.name_en));
+      else if (state.sort === 'price-asc')  list.sort((a,b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+
+      return list;
+    }
+
+    // ── Render ────────────────────────────────────────────
+    function render() {
+      const grid = document.getElementById('store-grid');
+      const empty = document.getElementById('empty-state');
+      const meta = document.getElementById('results-meta');
+      const list = applyFilters();
+
+      grid.innerHTML = list.map(cardHTML).join('');
+
+      if (list.length === 0) {
+        empty.style.display = 'block';
+        meta.textContent = '';
+      } else {
+        empty.style.display = 'none';
+        meta.textContent = `${list.length} product${list.length !== 1 ? 's' : ''} found`;
+      }
+    }
+
+    // ── Event Wiring ──────────────────────────────────────
+    // Search
+    document.getElementById('store-search').addEventListener('input', e => {
+      state.search = e.target.value.trim();
+      render();
+    });
+
+    // Category pills
+    document.getElementById('category-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('#category-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.category = btn.dataset.cat || 'all';
+      state.statusFilter = btn.dataset.status || null;
+      // Sync status dropdown if pill sets statusFilter
+      if (state.statusFilter) {
+        state.status = 'all'; // don't double-filter via dropdown
+        document.getElementById('status-select').value = 'all';
+      }
+      render();
+    });
+
+    // Detalles toggle
+    const detallesBtn = document.getElementById('detalles-btn');
+    const detallesPanel = document.getElementById('detalles-panel');
+    detallesBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      detallesBtn.classList.toggle('open');
+      detallesPanel.classList.toggle('open');
+    });
+    document.addEventListener('click', e => {
+      if (!detallesPanel.contains(e.target) && !detallesBtn.contains(e.target)) {
+        detallesBtn.classList.remove('open');
+        detallesPanel.classList.remove('open');
+      }
+    });
+
+    // Sort
+    document.getElementById('sort-select').addEventListener('change', e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    // Subcat
+    document.getElementById('subcat-select').addEventListener('change', e => {
+      state.subcat = e.target.value;
+      render();
+    });
+
+    // Status dropdown
+    document.getElementById('status-select').addEventListener('change', e => {
+      state.status = e.target.value;
+      // clear pill status filter if using dropdown
+      state.statusFilter = null;
+      document.querySelectorAll('#category-filters .filter-btn[data-status]').forEach(b => {
+        if (state.statusFilter === null) b.classList.remove('active');
+      });
+      render();
+    });
+
+    // Price inputs (debounced)
+    let priceTimer;
+    function onPriceChange() {
+      clearTimeout(priceTimer);
+      priceTimer = setTimeout(() => {
+        const minVal = document.getElementById('price-min').value;
+        const maxVal = document.getElementById('price-max').value;
+        state.priceMin = minVal !== '' ? parseFloat(minVal) : null;
+        state.priceMax = maxVal !== '' ? parseFloat(maxVal) : null;
+        render();
+      }, 350);
+    }
+    document.getElementById('price-min').addEventListener('input', onPriceChange);
+    document.getElementById('price-max').addEventListener('input', onPriceChange);
+
+    // Reset
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      state = { search:'', category:'all', statusFilter:null, sort:'default', subcat:'all', status:'all', priceMin:null, priceMax:null };
+      document.getElementById('store-search').value = '';
+      document.getElementById('sort-select').value = 'default';
+      document.getElementById('subcat-select').value = 'all';
+      document.getElementById('status-select').value = 'all';
+      document.getElementById('price-min').value = '';
+      document.getElementById('price-max').value = '';
+      document.querySelectorAll('#category-filters .filter-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+      render();
+    });
+
+    // Boot
+    loadCatalog();
+  </script>
 </body>
 </html>
