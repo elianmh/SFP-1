@@ -59,15 +59,67 @@ function injectCartHTML() {
         </p>
         
         <div style="margin-bottom: 30px;">
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-            <input type="checkbox" id="tc-checkbox" />
-            <span style="font-size: 12px; color: var(--color-text-muted);" data-i18n="terms.must_accept">You must accept the Terms & Conditions to proceed.</span>
+          <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+            <input type="checkbox" id="tc-checkbox" style="margin-top: 3px;" />
+            <span style="font-size: 12px; color: var(--color-text-muted); line-height: 1.6;">
+              I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and authorize this charge.
+            </span>
           </label>
         </div>
 
         <button id="pay-stripe" class="btn btn-outline" style="width: 100%; margin-bottom: 10px;" data-i18n="btn.pay_online">Pay Online (Stripe)</button>
         <button id="pay-zelle" class="btn btn-gold" style="width: 100%;" data-i18n="btn.pay_zelle">Pay via Zelle / Cash</button>
         <button id="cancel-checkout" style="margin-top: 20px; width: 100%; text-align: center; color: var(--color-text-secondary); font-size: 12px; text-decoration: underline;">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="tc-modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10001; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+      <div style="background: var(--color-bg-card); padding: 40px; border-radius: var(--radius-md); max-width: 700px; width: 95%; max-height: 80vh; border: 1px solid var(--color-border); display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-shrink: 0;">
+          <h2 style="font-family: var(--font-display); font-size: 1.5rem;">Terms &amp; Conditions</h2>
+          <button id="close-tc-modal" style="background: none; border: none; color: var(--color-text-muted); font-size: 1.8rem; cursor: pointer;">&times;</button>
+        </div>
+        <div style="overflow-y: auto; flex: 1; padding-right: 10px; font-family: var(--font-body); font-size: 13px; color: var(--color-text-secondary); line-height: 1.8;">
+          <p style="color: var(--color-text-muted); font-size: 11px; margin-bottom: 20px;">The South Florida Patio — thesouthfloridapatio.com · Version 1.0 · Effective June 2026</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">1. Services &amp; Products</h3>
+          <p>The South Florida Patio offers conceptual outdoor design services and KoKoMo branded outdoor kitchen products. All design packages are conceptual in nature and do not include engineering plans, permitting drawings, or construction services unless explicitly stated. Products are sold as-is subject to manufacturer availability.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">2. Pricing &amp; Fees</h3>
+          <p>All prices displayed on this website include applicable payment processing fees. Prices are in US Dollars (USD) and are subject to change without notice. The price displayed at the time of purchase is the final price you will be charged.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">3. Payment</h3>
+          <p>We accept payment via major credit/debit cards processed securely through Stripe, as well as Zelle and cash. For Zelle and cash payments, your order will be held for 48 hours pending confirmation of receipt. Failure to complete payment within this window may result in cancellation of your order.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">4. No Storage of Payment Data</h3>
+          <p>We do not store your credit card information. All card payments are processed exclusively through Stripe's secure platform. By choosing to pay online, you agree to Stripe's Terms of Service (stripe.com/terms).</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">5. Refund &amp; Cancellation — Design Packages</h3>
+          <p>Design packages may be cancelled within 24 hours of purchase for a full refund, provided work has not yet commenced. Once the design process has begun, a 50% cancellation fee applies. No refunds are issued after delivery of the final dossier.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">6. Refund &amp; Cancellation — Products</h3>
+          <p>Product orders may be cancelled before shipment for a full refund. Once shipped, returns are subject to the manufacturer's return policy. Customers are responsible for return shipping costs unless the item is defective or incorrectly shipped.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">7. Shipping</h3>
+          <p>Shipping costs are calculated at checkout based on order total per our published shipping schedule. The South Florida Patio is not responsible for delays caused by carriers, customs, or circumstances outside our control.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">8. Design Deliverables</h3>
+          <p>All design files, renders, and mood boards delivered as part of a design package are for the client's personal use only. Redistribution, resale, or reproduction without written consent is prohibited.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">9. No Guarantee of Construction Costs</h3>
+          <p>Any cost estimates provided as part of a design package are referential only and do not constitute a binding quote.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">10. Limitation of Liability</h3>
+          <p>The South Florida Patio shall not be liable for any indirect, incidental, or consequential damages. Our total liability shall not exceed the amount paid for the specific service or product giving rise to the claim.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">11. Governing Law</h3>
+          <p>These terms are governed by the laws of the State of Florida, United States. Any disputes shall be resolved in the courts of Miami-Dade County, Florida.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">12. Contact</h3>
+          <p>For questions, cancellations, or disputes: thesouthfloridapatio.com</p>
+        </div>
+        <button id="accept-tc-btn" class="btn btn-gold" style="width: 100%; margin-top: 20px; flex-shrink: 0;">I Accept / Acepto</button>
       </div>
     </div>
   `;
@@ -97,6 +149,21 @@ function injectCartHTML() {
   // Secure Checkout Connector Stubs
   document.getElementById('pay-stripe').addEventListener('click', () => processCheckout('STRIPE'));
   document.getElementById('pay-zelle').addEventListener('click', () => processCheckout('ZELLE'));
+
+  // Terms & Conditions Modal
+  document.getElementById('open-tc-modal').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('tc-modal').style.display = 'flex';
+  });
+
+  document.getElementById('close-tc-modal').addEventListener('click', () => {
+    document.getElementById('tc-modal').style.display = 'none';
+  });
+
+  document.getElementById('accept-tc-btn').addEventListener('click', () => {
+    document.getElementById('tc-checkbox').checked = true;
+    document.getElementById('tc-modal').style.display = 'none';
+  });
 }
 
 export function openCart() {

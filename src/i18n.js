@@ -29,9 +29,9 @@ const translations = {
     'feat.teak.title': 'Teak Accents',
     'feat.teak.desc': 'Sustainably sourced, ages beautifully.',
 
-    // Quote
-    'quote.text': '“They turned a flat concrete slab into the best room in our house — we live out there now, rain or shine.”',
-    'quote.author': '— Ronald H., Pinecrest, FL',
+    // Brand Statement
+    'quote.text': '365 days of sun.<br>Most people enjoy it through a window.<br>Our clients live in it.',
+    'quote.author': '— The South Florida Patio',
 
     // Final CTA
     'fcta.label': 'Ready?',
@@ -113,11 +113,42 @@ const translations = {
     // Store Page
     'store.title': 'Patio Shopping',
     'store.subtitle': 'Exclusive High-Ticket Outdoor Appliances',
-    'store.filter.all': 'All',
-    'store.filter.grills': 'Grills & Griddles',
-    'store.filter.accessories': 'Accessories',
-    'store.filter.drawers': 'Drawers & Doors',
-    'store.filter.new': 'New Arrivals'
+
+    // Packages Detail Page
+    'pkg.ess.tagline': '"The clarity you need to get started"',
+    'pkg.ess.delivery': 'Delivery: 5–7 business days',
+    'pkg.ess.inc1': '✓ 2D Conceptual Floor Plan — 1 schematic layout option',
+    'pkg.ess.inc2': '✓ 3D Renders — 2 static views of the proposal',
+    'pkg.ess.inc3': '✓ Mood Board — materials and style palette',
+    'pkg.ess.inc4': '✓ Materials List — general finish references',
+    'pkg.ess.inc5': '✓ 1 Revision Round — adjustments included',
+    'pkg.ess.inc6': '✓ Engineering Referrals — local engineer & contractor network',
+    'pkg.sig.tagline': '"Your complete vision, ready to build"',
+    'pkg.sig.delivery': 'Delivery: 10–12 business days',
+    'pkg.sig.inc1': '✓ 30-min Video Call — with the design director',
+    'pkg.sig.inc2': '✓ 2 Floor Plan Options — choose your conceptual direction',
+    'pkg.sig.inc3': '✓ 4 Photorealistic Renders — multiple angles and lighting',
+    'pkg.sig.inc4': '✓ Curated Mood Board — materials, finishes, and textures',
+    'pkg.sig.inc5': '✓ Specifications List — type, dimension, finish per element',
+    'pkg.sig.inc6': '✓ 2 Revision Rounds + Construction Range estimate',
+    'pkg.mas.tagline': '"The full experience. Your outdoor, no compromises."',
+    'pkg.mas.delivery': 'Delivery: 18–22 business days',
+    'pkg.mas.inc1': '✓ 60-min Video Call + Site Walk — intake with virtual site walkthrough',
+    'pkg.mas.inc2': '✓ 2 Options + Comparative Analysis — advantage map for each proposal',
+    'pkg.mas.inc3': '✓ 6–8 Day/Night Renders — natural and evening light views',
+    'pkg.mas.inc4': '✓ Full FF&E with Sources — curated furniture, links, and pricing',
+    'pkg.mas.inc5': '✓ Detailed Cost Estimate by Line Item — itemized referential budget',
+    'pkg.mas.inc6': '✓ 3 Revision Rounds + Engineering Briefing',
+    'pkg.btn.add': 'Add',
+    'pkg.btn.variant': 'Variant',
+    'pkg.btn.quote': 'Get a Quote',
+    'process.title': 'How It Works',
+    'process.01': 'Digital brief: photos, measurements & references',
+    'process.02': 'Site review and basic restrictions',
+    'process.03': '2D floor plan + 3D renders per your package',
+    'process.04': 'Adjustments within included rounds',
+    'process.05': 'Dossier: plans, renders, and materials',
+    'process.06': 'Your dossier goes straight to engineers'
   },
   es: {
     // Nav
@@ -149,9 +180,9 @@ const translations = {
     'feat.teak.title': 'Acentos en Teca',
     'feat.teak.desc': 'Madera sostenible que envejece hermoso.',
 
-    // Quote
-    'quote.text': '“Convirtieron una losa de concreto en el mejor cuarto de la casa — vivimos ahí afuera ahora, llueva o truene.”',
-    'quote.author': '— Ronald H., Pinecrest, FL',
+    // Brand Statement
+    'quote.text': '365 días de sol.<br>La mayoría lo disfruta detrás de una ventana.<br>Nuestros clientes viven en él.',
+    'quote.author': '— The South Florida Patio',
 
     // Final CTA
     'fcta.label': '¿Listo?',
@@ -233,11 +264,42 @@ const translations = {
     // Store Page
     'store.title': 'Catálogo Exclusivo',
     'store.subtitle': 'Equipos Outdoor de Alta Gama',
-    'store.filter.all': 'Todos',
-    'store.filter.grills': 'Parrillas y Planchas',
-    'store.filter.accessories': 'Accesorios',
-    'store.filter.drawers': 'Cajones y Puertas',
-    'store.filter.new': 'Novedades'
+
+    // Packages Detail Page
+    'pkg.ess.tagline': '"La claridad que necesitas para arrancar"',
+    'pkg.ess.delivery': 'Entrega: 5–7 días hábiles',
+    'pkg.ess.inc1': '✓ Plano conceptual 2D — 1 opción de planta esquemática',
+    'pkg.ess.inc2': '✓ Renders 3D — 2 vistas estáticas de la propuesta',
+    'pkg.ess.inc3': '✓ Mood board — materiales y paleta de estilo',
+    'pkg.ess.inc4': '✓ Lista de materiales — referencias generales de acabados',
+    'pkg.ess.inc5': '✓ 1 ronda de revisiones — ajustes incluidos',
+    'pkg.ess.inc6': '✓ Referidos de ingeniería — network local de engineers y contractors',
+    'pkg.sig.tagline': '"Tu visión completa, lista para construir"',
+    'pkg.sig.delivery': 'Entrega: 10–12 días hábiles',
+    'pkg.sig.inc1': '✓ Video call 30 min — con el director de diseño',
+    'pkg.sig.inc2': '✓ 2 opciones de plano 2D — elige tu dirección conceptual',
+    'pkg.sig.inc3': '✓ 4 renders fotorrealistas — múltiples ángulos y condiciones de luz',
+    'pkg.sig.inc4': '✓ Mood board curado — materiales, acabados y texturas',
+    'pkg.sig.inc5': '✓ Lista con especificaciones — tipo, dimensión y acabado por elemento',
+    'pkg.sig.inc6': '✓ 2 rondas + rango de obra — estimado referencial incluido',
+    'pkg.mas.tagline': '"La experiencia completa. Tu outdoor, sin compromisos."',
+    'pkg.mas.delivery': 'Entrega: 18–22 días hábiles',
+    'pkg.mas.inc1': '✓ Video call 60 min + site walk — intake con walkthrough virtual del sitio',
+    'pkg.mas.inc2': '✓ 2 opciones + análisis comparativo — mapa de ventajas de cada propuesta',
+    'pkg.mas.inc3': '✓ 6–8 renders día / noche — vistas en luz natural y nocturna',
+    'pkg.mas.inc4': '✓ FF&E completo con fuentes — mobiliario curado, links y precios',
+    'pkg.mas.inc5': '✓ Estimado detallado por partida — presupuesto referencial itemizado',
+    'pkg.mas.inc6': '✓ 3 rondas + briefing de ingeniería — coordinación inicial con engineer',
+    'pkg.btn.add': 'Agregar',
+    'pkg.btn.variant': 'Variante',
+    'pkg.btn.quote': 'Solicitar Cotización',
+    'process.title': 'Así Funciona',
+    'process.01': 'Brief digital: fotos, medidas y referencias',
+    'process.02': 'Revisión del sitio y restricciones básicas',
+    'process.03': 'Plano 2D + renders 3D según tu paquete',
+    'process.04': 'Ajustes dentro de las rondas incluidas',
+    'process.05': 'Dossier: planos, renders y materiales',
+    'process.06': 'Tu dossier va directo a engineers / contractor'
   }
 };
 

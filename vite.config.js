@@ -9,7 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        v2: 'v2.html'
+        packages: 'packages.html',
+        store: 'store.html'
       }
     }
   }
