@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patio Shopping | South Florida Patio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css">
+  
+  <style>
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .product-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-gold);
+    }
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      background: #111;
+    }
+    .product-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .product-price {
+      font-family: var(--font-mono);
+      color: var(--color-gold);
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--color-gold);
+      color: #000;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge-alert { background: #d9534f; color: white; }
+    .badge-new { background: #3A7D44; color: white; }
+    
+    .filters {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-text-primary);
+      border-radius: 20px;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+  </style>
+</head>
+<body class="page-store">
+
+  <!-- Header -->
+  <header class="site-header header-scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="logo">South Florida Patio</a>
+      <nav class="main-nav">
+        <a href="/packages.html" class="nav-link" data-i18n="nav.packages">Packages</a>
+        <a href="/index.html#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="/index.html#engineering" class="nav-link" data-i18n="nav.engineering">Engineering</a>
+        <a href="/store.html" class="nav-link" data-i18n="nav.store" style="color:var(--color-gold)">Patio Shopping</a>
+        <a href="/index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-toggle" aria-label="Toggle language">ES</button>
+        <button class="cart-btn" aria-label="Cart" id="cart-btn">🛒 <span id="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Store Header -->
+  <section class="section" style="padding-top: 150px; padding-bottom: 40px; text-align: center;">
+    <div class="container">
+      <h1 class="scene-title" data-i18n="store.title" style="font-size: 3.5rem; margin-bottom: 10px;">Patio Shopping</h1>
+      <p style="color: var(--color-text-secondary); font-size: 1.2rem;" data-i18n="store.subtitle">Exclusive High-Ticket Outdoor Appliances</p>
+      
+      <!-- Filters -->
+      <div class="filters">
+        <button class="filter-btn active" data-i18n="store.filter.all">All</button>
+        <button class="filter-btn" data-i18n="store.filter.grills">Grills & Griddles</button>
+        <button class="filter-btn" data-i18n="store.filter.accessories">Accessories</button>
+        <button class="filter-btn" data-i18n="store.filter.drawers">Drawers & Doors</button>
+        <button class="filter-btn" data-i18n="store.filter.new">New Arrivals</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="store-grid">
+        
+        <!-- Product 1 -->
+        <div class="product-card">
+          <span class="badge badge-alert" data-i18n="label.limited">Limited Stock</span>
+          <div class="product-img"></div>
+          <h3 class="product-title">KoKoMo 3 Burner Classic Grill</h3>
+          <span class="product-price">$1,399.00</span>
+          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-BAK-3BG', 'KoKoMo 3 Burner Classic Grill', 1399.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img"></div>
+          <h3 class="product-title">KoKoMo 5 Burner Classic Built-In Grill</h3>
+          <span class="product-price">$1,699.00</span>
+          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-BAK5BG', 'KoKoMo 5 Burner Classic Built-In Grill', 1699.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <span class="badge badge-new" data-i18n="label.new">New</span>
+          <div class="product-img"></div>
+          <h3 class="product-title">KoKoMo 4 Burner Professional Grill</h3>
+          <span class="product-price">$2,499.00</span>
+          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-PRO-4BG', 'KoKoMo 4 Burner Professional Grill', 2499.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img"></div>
+          <h3 class="product-title">Professional 30" Griddle</h3>
+          <span class="product-price">$2,499.00</span>
+          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-GRDL30-PRO', 'Professional 30" Griddle', 2499.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
+        </div>
+        
+        <!-- Product 5 (Coming Soon) -->
+        <div class="product-card">
+          <span class="badge" style="background:#555;" data-i18n="label.coming_soon">Coming Soon</span>
+          <div class="product-img"></div>
+          <h3 class="product-title">KoKoMo 3 Burner Elite Grill</h3>
+          <span class="product-price">$1,749.00</span>
+          <button class="btn btn-gold" style="width: 100%;" onclick="alert('Notify me form opens here')" data-i18n="btn.notify_me">Notify Me</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+          <div class="product-img"></div>
+          <h3 class="product-title">Luxury Kegerator</h3>
+          <span class="product-price">$2,995.00</span>
+          <button class="btn btn-outline" style="width: 100%;" onclick="addToCart('KO-LUX-KEG', 'Luxury Kegerator', 2995.00)" data-i18n="btn.add_to_cart">Add to Cart</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">South Florida Patio</span>
+      <span class="footer-copy" data-i18n="footer.copy">&copy; 2026 South Florida Patio. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/cart.js"></script>
+</body>
+</html>

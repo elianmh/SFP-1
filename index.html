@@ -3,21 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>South Florida Patio | Bioclimatic Pergolas, Outdoor Kitchens & Luxury Gazebos | Miami & Tampa</title>
-  <meta name="description" content="Custom bioclimatic pergolas, outdoor kitchens, and luxury gazebos engineered for the Florida sun. Marine-grade aluminum, motorized louvers, and architectural LED lighting. Serving Coral Gables, Pinecrest, Key Biscayne & all of Florida." />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="South Florida Patio — Bioclimatic Pergolas & Outdoor Living" />
-  <meta property="og:description" content="Custom bioclimatic pergolas, outdoor kitchens, and luxury gazebos engineered for the Florida sun. Marine-grade aluminum, motorized louvers, architectural precision." />
-  <meta property="og:image" content="/images/hero.png" />
-  <meta property="og:url" content="https://southfloridapatio.com" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="South Florida Patio — Bioclimatic Pergolas & Outdoor Living" />
-  <meta name="twitter:description" content="Custom bioclimatic pergolas, outdoor kitchens, and luxury gazebos engineered for the Florida sun." />
-  <meta name="twitter:image" content="/images/hero.png" />
+  <title>South Florida Patio | Cinematic Experience</title>
+  <meta name="description" content="Custom bioclimatic pergolas, outdoor kitchens, and luxury gazebos engineered for the Florida sun." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,104 +12,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="/src/style.css" />
-
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "South Florida Patio",
-    "url": "https://southfloridapatio.com",
-    "logo": "/images/hero.png",
-    "image": "/images/hero.png",
-    "description": "Custom bioclimatic pergolas, outdoor kitchens, and luxury gazebos engineered for the Florida sun. Marine-grade aluminum, motorized louvers, and architectural LED lighting.",
-    "telephone": "+1-786-501-0664",
-    "email": "contacto@southfloridapatio.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Miami",
-      "addressRegion": "FL",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      {"@type": "City", "name": "Miami"},
-      {"@type": "City", "name": "Tampa"},
-      {"@type": "City", "name": "Coral Gables"},
-      {"@type": "City", "name": "Pinecrest"},
-      {"@type": "City", "name": "Key Biscayne"},
-      {"@type": "City", "name": "Fort Lauderdale"},
-      {"@type": "City", "name": "Coconut Grove"}
-    ],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Design Packages",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "name": "Oasis Package",
-          "description": "Marine-grade foundation pergola with essential lighting",
-          "price": "18500",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Escape Package",
-          "description": "Motorized bioclimatic louvers, integrated lighting, and teak accent wall",
-          "price": "32900",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Resort Package",
-          "description": "Full outdoor kitchen, porcelain deck, and complete bioclimatic enclosure",
-          "price": "54000",
-          "priceCurrency": "USD"
-        }
-      ]
-    },
-    "sameAs": [
-      "https://www.instagram.com/southfloridapatio/"
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 
-  <!-- Page Loader -->
-  <div id="page-loader">
-    <span class="loader-mark">SFP</span>
+  <!-- Fixed Dual Video Background for Seamless Loop -->
+  <div class="video-bg">
+    <video id="video-A" class="dual-video active-video" muted playsinline preload="auto" src="/videos/runway.mp4"></video>
+    <video id="video-B" class="dual-video" muted playsinline preload="auto" src="/videos/runway.mp4"></video>
+    <div class="video-overlay"></div>
   </div>
 
-  <!-- Section 1: Announcement Bar -->
-  <div class="announcement-bar">
-    <div class="marquee">
-      <span>Engineered for 180mph Florida Storms &mdash; Free 3D Design Consultation &mdash; Coral Gables &middot; Pinecrest &middot; Key Biscayne &mdash; Premium Outdoor Living &mdash; Engineered for 180mph Florida Storms &mdash; Free 3D Design Consultation &mdash; Coral Gables &middot; Pinecrest &middot; Key Biscayne &mdash; Premium Outdoor Living &mdash;</span>
-      <span>Engineered for 180mph Florida Storms &mdash; Free 3D Design Consultation &mdash; Coral Gables &middot; Pinecrest &middot; Key Biscayne &mdash; Premium Outdoor Living &mdash; Engineered for 180mph Florida Storms &mdash; Free 3D Design Consultation &mdash; Coral Gables &middot; Pinecrest &middot; Key Biscayne &mdash; Premium Outdoor Living &mdash;</span>
-    </div>
-  </div>
-
-  <!-- Section 2: Site Header -->
+  <!-- Fixed Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#" class="logo">South Florida Patio</a>
       <nav class="main-nav">
-        <a href="#packages" class="nav-link" data-i18n-nav="packages">Packages</a>
-        <a href="#portfolio" class="nav-link" data-i18n-nav="portfolio">Portfolio</a>
-        <a href="#engineering" class="nav-link" data-i18n-nav="engineering">Engineering</a>
-        <a href="#contact" class="nav-link" data-i18n-nav="contact">Contact</a>
+        <a href="/packages.html" class="nav-link" data-i18n="nav.packages">Packages</a>
+        <a href="/index.html#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="/index.html#engineering" class="nav-link" data-i18n="nav.engineering">Engineering</a>
+        <a href="/store.html" class="nav-link" data-i18n="nav.store">Patio Shopping</a>
+        <a href="/index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header-actions">
         <button class="lang-toggle" aria-label="Toggle language">ES</button>
         <a href="tel:+17865010664" class="header-phone">(786) 501-0664</a>
-        <a href="#contact" class="btn btn-gold header-cta">Book Consultation</a>
       </div>
       <button class="mobile-menu-btn" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -133,116 +47,142 @@
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu-overlay">
     <nav class="mobile-nav">
-      <a href="#packages" class="mobile-nav-link">Packages</a>
-      <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
-      <a href="#engineering" class="mobile-nav-link">Engineering</a>
-      <a href="#contact" class="mobile-nav-link">Contact</a>
+      <a href="/packages.html" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
+      <a href="/index.html#portfolio" class="mobile-nav-link" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="/index.html#engineering" class="mobile-nav-link" data-i18n="nav.engineering">Engineering</a>
+      <a href="/store.html" class="mobile-nav-link" data-i18n="nav.store">Patio Shopping</a>
+      <a href="/index.html#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
       <a href="tel:+17865010664" class="mobile-nav-link mobile-nav-phone">(786) 501-0664</a>
-      <a href="#contact" class="btn btn-gold" style="margin-top: 20px;">Book Consultation</a>
     </nav>
   </div>
 
-  <!-- Section 3: Hero — The Showroom Moment -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <span class="hero-badge" data-i18n="hero.badge">Bioclimatic Architecture &middot; Est. Florida</span>
-      <h1 class="hero-title" data-i18n="hero.title">Outdoor Living, Engineered for the Florida Sun</h1>
-      <p class="hero-subtitle" data-i18n="hero.subtitle">Marine-grade aluminum, motorized louvers, and architectural precision &mdash; we design and build outdoor living spaces that perform as beautifully as they look.</p>
-      <div class="hero-actions">
+  <!-- ═══════════════════════════════════════════════════════
+       SCROLL-DRIVEN CINEMATIC SECTIONS
+       Each .scroll-scene has height for scroll room.
+       The fixed video scrubs through its timeline as you scroll.
+       Text elements pin and animate within each scene.
+       ═══════════════════════════════════════════════════════ -->
+
+  <!-- Scene 1: Hero — Full screen title reveal -->
+  <section class="scroll-scene scene-hero" id="hero">
+    <div class="scene-content">
+      <span class="scene-welcome">Welcome to</span>
+      <h1 class="scene-title">South Florida<br>Patio</h1>
+      <span class="scene-tagline">Bioclimatic Architecture · Est. Florida</span>
+      <div class="scene-cta">
         <a href="#contact" class="btn btn-gold" data-i18n="hero.cta1">Request a Quote</a>
-        <a href="#portfolio" class="btn btn-outline" data-i18n="hero.cta2">View Portfolio</a>
+        <a href="/packages.html" class="btn btn-outline" data-i18n="hero.cta2">View Packages</a>
       </div>
     </div>
-    <div class="hero-canvas-wrapper">
-      <div id="canvas-container-hero"></div>
-      <!-- 3D Configurator Controls -->
-      <div class="configurator-panel">
-        <div class="config-group">
-          <label>Frame Finish</label>
-          <div class="color-swatches">
-            <button class="swatch active" data-color="charcoal" style="background:#1a1a1a;" aria-label="Charcoal finish"></button>
-            <button class="swatch" data-color="bronze" style="background:#8B6914;" aria-label="Bronze finish"></button>
-            <button class="swatch" data-color="white" style="background:#e8e5e0;" aria-label="White finish"></button>
-          </div>
-        </div>
-        <div class="config-group">
-          <label>Louver Angle</label>
-          <div class="config-range-wrap">
-            <input type="range" id="louver-angle" min="0" max="90" value="45" />
-            <span class="range-value">45°</span>
-          </div>
-        </div>
-        <div class="config-group">
-          <label>LED Lighting</label>
-          <button class="toggle-switch" id="led-toggle" aria-label="Toggle LED lighting">
-            <span class="toggle-label-off">☀</span>
-            <span class="toggle-label-on">☾</span>
-          </button>
-        </div>
-        <div class="config-group">
-          <label>Teak Accent Wall</label>
-          <button class="toggle-switch" id="teak-toggle" aria-label="Toggle teak wall"></button>
-        </div>
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- Scene 2: Tagline reveal -->
+  <section class="scroll-scene scene-tagline-reveal">
+    <div class="scene-content">
+      <span class="scene-label">Our Promise</span>
+      <p class="scene-big-text">Outdoor Living,<br><em>Engineered</em> for the<br>Florida Sun.</p>
+    </div>
+  </section>
+
+  <!-- Scene 3: Features fly-in -->
+  <section class="scroll-scene scene-features">
+    <div class="scene-content scene-features-grid">
+      <div class="feature-card" data-delay="0">
+        <div class="feature-icon">⚓</div>
+        <h3>Marine-Grade Aluminum</h3>
+        <p>Resists salt air, humidity, and UV degradation.</p>
+      </div>
+      <div class="feature-card" data-delay="1">
+        <div class="feature-icon">☀</div>
+        <h3>Motorized Louvers</h3>
+        <p>Bioclimatic rotating louvers, rain or shine.</p>
+      </div>
+      <div class="feature-card" data-delay="2">
+        <div class="feature-icon">💡</div>
+        <h3>Integrated LED</h3>
+        <p>Architectural lighting built into the structure.</p>
+      </div>
+      <div class="feature-card" data-delay="3">
+        <div class="feature-icon">🌳</div>
+        <h3>Teak Accents</h3>
+        <p>Sustainably sourced, ages beautifully.</p>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Design Packages -->
+  <!-- Scene 4: Quote -->
+  <section class="scroll-scene scene-quote">
+    <div class="scene-content">
+      <blockquote class="scene-blockquote">
+        &ldquo;They turned a flat concrete slab into the best room in our house &mdash; we live out there now, rain or shine.&rdquo;
+      </blockquote>
+      <span class="scene-attribution">&mdash; Ronald H., Pinecrest, FL</span>
+    </div>
+  </section>
+
+  <!-- Scene 5: CTA -->
+  <section class="scroll-scene scene-final-cta">
+    <div class="scene-content">
+      <span class="scene-label">Ready?</span>
+      <h2 class="scene-title">Let's Design Your<br>Outdoor Space</h2>
+      <div class="scene-cta">
+        <a href="#contact" class="btn btn-gold btn-lg">Book Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NORMAL SCROLLING SECTIONS (after cinematic)
+       ═══════════════════════════════════════════════════════ -->
+
+  <!-- Packages Overview -->
   <section class="packages section" id="packages">
     <div class="container">
       <span class="section-label" data-i18n="packages.label">Design Packages</span>
       <h2 class="section-title" data-i18n="packages.title">Choose Your Outdoor Experience</h2>
       <div class="packages-grid">
-        <article class="package-card" style="background-image: url('/images/oasis.png');">
+        <article class="package-card" style="background-image: url('/images/oasis.png');" onclick="window.location.href='/packages.html'">
           <div class="package-overlay">
-            <h3 class="package-name" data-i18n="packages.oasis.name">Oasis</h3>
-            <p class="package-desc" data-i18n="packages.oasis.desc">A clean foundation pergola with marine-grade structure and essential lighting.</p>
-            <span class="package-price" data-i18n="packages.oasis.price">From $18,500</span>
-            <a href="#contact" class="btn btn-outline package-btn" data-i18n="packages.oasis.cta">Select Oasis</a>
+            <h3 class="package-name" data-i18n="packages.oasis.name">Essential</h3>
+            <p class="package-desc" data-i18n="packages.oasis.desc">The clarity you need to get started.</p>
+            <span class="package-price" data-i18n="packages.oasis.price">From $350</span>
+            <a href="/packages.html" class="btn btn-outline package-btn" data-i18n="packages.oasis.cta">Select Essential</a>
           </div>
         </article>
-        <article class="package-card package-popular" style="background-image: url('/images/escape.png');">
+        <article class="package-card package-popular" style="background-image: url('/images/escape.png');" onclick="window.location.href='/packages.html'">
           <span class="popular-badge" data-i18n="popular">Popular</span>
           <div class="package-overlay">
-            <h3 class="package-name" data-i18n="packages.escape.name">Escape</h3>
-            <p class="package-desc" data-i18n="packages.escape.desc">Motorized bioclimatic louvers, integrated lighting, and a teak accent wall.</p>
-            <span class="package-price" data-i18n="packages.escape.price">From $32,900</span>
-            <a href="#contact" class="btn btn-gold package-btn" data-i18n="packages.escape.cta">Select Escape</a>
+            <h3 class="package-name" data-i18n="packages.escape.name">Signature</h3>
+            <p class="package-desc" data-i18n="packages.escape.desc">Your complete vision, ready to build.</p>
+            <span class="package-price" data-i18n="packages.escape.price">From $550</span>
+            <a href="/packages.html" class="btn btn-gold package-btn" data-i18n="packages.escape.cta">Select Signature</a>
           </div>
         </article>
-        <article class="package-card" style="background-image: url('/images/resort.png');">
+        <article class="package-card" style="background-image: url('/images/resort.png');" onclick="window.location.href='/packages.html'">
           <div class="package-overlay">
-            <h3 class="package-name" data-i18n="packages.resort.name">Resort</h3>
-            <p class="package-desc" data-i18n="packages.resort.desc">Full outdoor kitchen, porcelain deck, and a complete bioclimatic enclosure.</p>
-            <span class="package-price" data-i18n="packages.resort.price">From $54,000</span>
-            <a href="#contact" class="btn btn-outline package-btn" data-i18n="packages.resort.cta">Select Resort</a>
+            <h3 class="package-name" data-i18n="packages.resort.name">Master Plan</h3>
+            <p class="package-desc" data-i18n="packages.resort.desc">The full experience. Your outdoor, no compromises.</p>
+            <span class="package-price" data-i18n="packages.resort.price">From $800</span>
+            <a href="/packages.html" class="btn btn-outline package-btn" data-i18n="packages.resort.cta">Select Master Plan</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 5: Before/After Transformation -->
-  <section class="transformation section" id="transformation">
-    <div class="container">
-      <span class="section-label" data-i18n="transformation.label">Transformations</span>
-      <h2 class="section-title" data-i18n="transformation.title">From Empty Patio to Architectural Masterpiece</h2>
-      <div class="before-after-slider" id="before-after-slider">
-        <img src="/images/before-empty-lot.png" alt="Backyard before the pergola installation" class="ba-image ba-before" />
-        <div class="ba-after-clip">
-          <img src="/images/after-pergola-sunset.png" alt="Backyard after the pergola installation" class="ba-image ba-after" />
-        </div>
-        <div class="ba-handle">
-          <span class="ba-handle-grip">&harr;</span>
-        </div>
-        <span class="ba-label ba-label-before">Before</span>
-        <span class="ba-label ba-label-after">After</span>
-        <input type="range" min="0" max="100" value="50" class="ba-range" id="before-after-range" aria-label="Drag to compare before and after" />
-      </div>
+  <!-- As Featured In -->
+  <section class="featured-in section">
+    <div class="container" style="text-align: center;">
+      <span class="section-label" style="margin-bottom: 32px;">As Featured In</span>
+      <h2 class="scene-title" style="font-size: 2rem; color: var(--color-gold); font-family: var(--font-display);">VOYAGEMIA MAGAZINE</h2>
     </div>
   </section>
 
-  <!-- Section 6: Engineering Resilience -->
+  <!-- Engineering (Transforming Yards) -->
   <section class="engineering section" id="engineering">
     <div class="container">
       <span class="section-label" data-i18n="engineering.label">Engineering</span>
@@ -272,106 +212,68 @@
     </div>
   </section>
 
-  <!-- Section 7: Portfolio -->
+  <!-- Portfolio -->
   <section class="portfolio section" id="portfolio">
     <div class="container">
       <span class="section-label" data-i18n="portfolio.label">Portfolio</span>
       <h2 class="section-title" data-i18n="portfolio.title">Recent Work</h2>
       <div class="portfolio-grid">
         <article class="portfolio-item">
-          <img src="/images/portfolio_pergola.png" alt="Bioclimatic pergola with motorized louvers next to a pool in Miami" loading="lazy" />
-          <div class="portfolio-overlay">
-            <span class="portfolio-name">Bioclimatic Pergola</span>
-            <span class="portfolio-location">Coral Gables, FL</span>
-          </div>
+          <img src="/images/portfolio_pergola.png" alt="Bioclimatic pergola" loading="lazy" />
+          <div class="portfolio-overlay"><span class="portfolio-name">Bioclimatic Pergola</span></div>
         </article>
         <article class="portfolio-item">
-          <img src="/images/portfolio_kitchen.png" alt="Custom outdoor kitchen with granite countertops in Pinecrest" loading="lazy" />
-          <div class="portfolio-overlay">
-            <span class="portfolio-name">Outdoor Kitchen</span>
-            <span class="portfolio-location">Pinecrest, FL</span>
-          </div>
+          <img src="/images/portfolio_kitchen.png" alt="Outdoor kitchen" loading="lazy" />
+          <div class="portfolio-overlay"><span class="portfolio-name">Outdoor Kitchen</span></div>
         </article>
         <article class="portfolio-item">
-          <img src="/images/portfolio_deck.png" alt="Teak pool deck installation in Key Biscayne" loading="lazy" />
-          <div class="portfolio-overlay">
-            <span class="portfolio-name">Teak Pool Deck</span>
-            <span class="portfolio-location">Key Biscayne, FL</span>
-          </div>
+          <img src="/images/portfolio_deck.png" alt="Teak pool deck" loading="lazy" />
+          <div class="portfolio-overlay"><span class="portfolio-name">Teak Pool Deck</span></div>
         </article>
         <article class="portfolio-item">
-          <img src="/images/portfolio_lighting.png" alt="Architectural LED lighting integrated into a pergola in Tampa" loading="lazy" />
-          <div class="portfolio-overlay">
-            <span class="portfolio-name">Architectural Lighting</span>
-            <span class="portfolio-location">South Tampa, FL</span>
-          </div>
+          <img src="/images/portfolio_lighting.png" alt="Architectural lighting" loading="lazy" />
+          <div class="portfolio-overlay"><span class="portfolio-name">Architectural Lighting</span></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 8: Client Testimonial -->
-  <section class="testimonial section" id="testimonial">
-    <div class="container testimonial-inner">
-      <span class="section-label" data-i18n="testimonial.label">Client Story</span>
-      <blockquote class="client-quote" data-i18n="testimonial.quote">
-        &ldquo;They turned a flat concrete slab into the best room in our house &mdash; we live out there now, rain or shine.&rdquo;
-      </blockquote>
-      <span class="client-attribution" data-i18n="testimonial.attribution">&mdash; Ronald H., Pinecrest, FL</span>
-    </div>
-  </section>
-
-  <!-- Section 9: Newsletter -->
-  <section class="newsletter section" id="newsletter">
-    <div class="container newsletter-inner">
-      <div>
-        <span class="section-label" data-i18n="newsletter.label">Stay In The Loop</span>
-        <h2 class="section-title" data-i18n="newsletter.title">Get Design Ideas & Offers</h2>
-      </div>
-      <form class="newsletter-form" id="newsletter-form">
-        <input type="email" placeholder="Your email address" required aria-label="Email address" data-i18n="newsletter.placeholder" />
-        <button type="submit" class="btn btn-gold" data-i18n="newsletter.cta">Subscribe</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Section 10: Multi-Step Contact Inquiry Portal -->
+  <!-- Contact -->
   <section class="contact section" id="contact">
     <div class="container">
       <div class="contact-card">
         <span class="section-label" data-i18n="contact.label">Get Started</span>
         <h2 class="section-title" data-i18n="contact.title">Let's Design Your Outdoor Space</h2>
-
-        <!-- Progress Indicator -->
         <div class="form-progress">
           <span class="progress-dot active" data-step="1"></span>
           <span class="progress-dot" data-step="2"></span>
           <span class="progress-dot" data-step="3"></span>
         </div>
+        <form class="contact-form" id="contact-form" action="https://your-secure-webhook-url.com/api" method="POST">
+          <!-- Etiquetas invisibles para el embudo de ventas (CRM / DB) -->
+          <input type="hidden" name="source" value="landing_page" />
+          <input type="hidden" name="campaign" value="organic_web" />
+          <input type="hidden" name="funnel_stage" value="lead_capture" />
 
-        <form class="contact-form" id="contact-form">
-          <!-- Step 1: Basic Info -->
           <div class="form-step active" data-step="1">
             <div class="form-row">
               <div class="form-field">
                 <label for="c-name" data-i18n="contact.step1.name">Name</label>
-                <input type="text" id="c-name" name="name" required />
+                <input type="text" id="c-name" name="name" autocomplete="name" required />
               </div>
               <div class="form-field">
                 <label for="c-phone" data-i18n="contact.step1.phone">Phone</label>
-                <input type="tel" id="c-phone" name="phone" required />
+                <input type="tel" id="c-phone" name="phone" autocomplete="tel" required />
               </div>
             </div>
             <div class="form-field">
               <label for="c-email" data-i18n="contact.step1.email">Email</label>
-              <input type="email" id="c-email" name="email" required />
+              <input type="email" id="c-email" name="email" autocomplete="email" required />
             </div>
             <div class="form-actions">
               <button type="button" class="btn btn-gold form-next" data-i18n="contact.next">Next</button>
             </div>
           </div>
-
-          <!-- Step 2: Project Details -->
           <div class="form-step" data-step="2">
             <div class="form-row">
               <div class="form-field">
@@ -403,8 +305,6 @@
               <button type="button" class="btn btn-gold form-next" data-i18n="contact.next">Next</button>
             </div>
           </div>
-
-          <!-- Step 3: Preferences & Message -->
           <div class="form-step" data-step="3">
             <div class="form-row">
               <div class="form-field">
@@ -435,8 +335,6 @@
               <button type="submit" class="btn btn-gold" data-i18n="contact.submit">Send Inquiry</button>
             </div>
           </div>
-
-          <!-- Success State -->
           <div class="form-success" id="form-success" style="display: none;">
             <h3 data-i18n="contact.success.title">Inquiry Sent!</h3>
             <p data-i18n="contact.success.text">We'll be in touch within 24 hours to discuss your project.</p>

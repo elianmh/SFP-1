@@ -1,0 +1,105 @@
+{
+  "storeInfo": {
+    "name": "South Florida Patio",
+    "description": "Premium Outdoor Living, Bioclimatic Architecture and KoKoMo Grills",
+    "currency": "USD",
+    "languages": ["en", "es"]
+  },
+  "packages": [
+    {
+      "id": "pkg_ess",
+      "name_en": "Essential",
+      "name_es": "Essential",
+      "category": "Design Service",
+      "price_range": [350, 450],
+      "variants": [
+        { "id": "pkg_ess_low", "price": 350, "stripe_id": "STRIPE_PRICE_ESSENTIAL_LOW" },
+        { "id": "pkg_ess_high", "price": 450, "stripe_id": "STRIPE_PRICE_ESSENTIAL_HIGH" }
+      ],
+      "description_en": "The clarity you need to get started. 2D Plan & Renders.",
+      "description_es": "La claridad que necesitas para arrancar. Planos 2D y Renders."
+    },
+    {
+      "id": "pkg_sig",
+      "name_en": "Signature",
+      "name_es": "Signature",
+      "category": "Design Service",
+      "price_range": [550, 750],
+      "variants": [
+        { "id": "pkg_sig_low", "price": 550, "stripe_id": "STRIPE_PRICE_SIGNATURE_LOW" },
+        { "id": "pkg_sig_high", "price": 750, "stripe_id": "STRIPE_PRICE_SIGNATURE_HIGH" }
+      ],
+      "description_en": "Your complete vision, ready to build. Full renders & specs.",
+      "description_es": "Tu visión completa, lista para construir. Renders y Specs."
+    },
+    {
+      "id": "pkg_mas",
+      "name_en": "Master Plan",
+      "name_es": "Master Plan",
+      "category": "Design Service",
+      "price_range": [800, 1000],
+      "variants": [
+        { "id": "pkg_mas_low", "price": 800, "stripe_id": "STRIPE_PRICE_MASTER_LOW" },
+        { "id": "pkg_mas_high", "price": 1000, "stripe_id": "STRIPE_PRICE_MASTER_HIGH" }
+      ],
+      "description_en": "The full experience. Your outdoor, no compromises.",
+      "description_es": "La experiencia completa. Tu outdoor, sin compromisos."
+    }
+  ],
+  "products": [
+    {
+      "id": "KO-BAK-3BG",
+      "name_en": "KoKoMo 3 Burner Classic Grill",
+      "name_es": "Parrilla Clásica 3 Quemadores KoKoMo",
+      "category": "Grills & Griddles",
+      "price": 1399.00,
+      "stripe_id": "STRIPE_PRICE_KO_BAK_3BG",
+      "status": "limited_stock"
+    },
+    {
+      "id": "KO-BAK5BG",
+      "name_en": "KoKoMo 5 Burner Classic Built-In Grill",
+      "name_es": "Parrilla Clásica Empotrada 5 Quemadores KoKoMo",
+      "category": "Grills & Griddles",
+      "price": 1699.00,
+      "stripe_id": "STRIPE_PRICE_KO_BAK5BG",
+      "status": "active"
+    },
+    {
+      "id": "KO-PRO-4BG",
+      "name_en": "KoKoMo 4 Burner Professional Grill",
+      "name_es": "Parrilla Profesional 4 Quemadores KoKoMo",
+      "category": "Grills & Griddles",
+      "price": 2499.00,
+      "stripe_id": "STRIPE_PRICE_KO_PRO_4BG",
+      "status": "new"
+    },
+    {
+      "id": "KO-ELITE-3BG",
+      "name_en": "KoKoMo 3 Burner Elite Grill",
+      "name_es": "Parrilla Elite 3 Quemadores KoKoMo",
+      "category": "Grills & Griddles",
+      "price": 1749.00,
+      "stripe_id": "STRIPE_PRICE_KO_ELITE_3BG",
+      "status": "coming_soon"
+    },
+    {
+      "id": "KO-GRDL30-PRO",
+      "name_en": "Professional 30\" Griddle",
+      "name_es": "Plancha Profesional 30\"",
+      "category": "Grills & Griddles",
+      "price": 2499.00,
+      "stripe_id": "STRIPE_PRICE_KO_GRDL30_PRO",
+      "status": "active"
+    },
+    {
+      "id": "KO-LUX-KEG",
+      "name_en": "Luxury Kegerator",
+      "name_es": "Kegerator de Lujo",
+      "category": "Refrigeration",
+      "price": 2995.00,
+      "stripe_id": "STRIPE_PRICE_KO_LUX_KEG",
+      "status": "new"
+    }
+  ]
+}
