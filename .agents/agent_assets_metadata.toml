@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "sLXU0KFnvl9gQpTwJ8ZLf"
+uri = "file://SFP_CRM_AGENT_PROMPT.md"
+type = "text"
+title = "SFP Admin — Prompt completo para el agente"

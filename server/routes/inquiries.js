@@ -50,6 +50,15 @@ router.post('/', async (req, res) => {
     );
     const inquiry = inqRes.rows[0];
 
+    // Auto-classify contact based on new data (fire-and-forget)
+    query('SELECT classify_contact($1)', [contactId]).catch(e => console.error('[Classify]', e.message));
+    // Log event
+    query(
+      `INSERT INTO contact_events (contact_id, event_type, event_data)
+       VALUES ($1, 'inquiry_submitted', $2)`,
+      [contactId, JSON.stringify({ inquiry_id: inquiry.id, package: package_interest, budget: budget_range })]
+    ).catch(() => {});
+
     // Sync to external services (fire-and-forget, don't block response)
     Promise.allSettled([
       syncInquiryToNotion(inquiry).then(async (pageId) => {

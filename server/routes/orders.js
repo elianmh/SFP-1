@@ -83,6 +83,16 @@ router.post('/', async (req, res) => {
       );
     }
 
+    // Auto-classify + log event
+    if (contactId) {
+      query('SELECT classify_contact($1)', [contactId]).catch(e => console.error('[Classify]', e.message));
+      query(
+        `INSERT INTO contact_events (contact_id, event_type, event_data)
+         VALUES ($1, 'order_placed', $2)`,
+        [contactId, JSON.stringify({ order_id: order.id, total, payment_method })]
+      ).catch(() => {});
+    }
+
     // Fire-and-forget external syncs
     Promise.allSettled([
       syncOrderToNotion(order).then(async (pageId) => {
