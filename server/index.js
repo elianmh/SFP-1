@@ -1,0 +1,86 @@
+import express from 'express';
+import cors from 'cors';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+import { runMigrations } from './schema.js';
+import inquiryRoutes from './routes/inquiries.js';
+import orderRoutes from './routes/orders.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const isProd = process.env.NODE_ENV === 'production';
+const PORT = isProd ? (Number(process.env.PORT) || 5000) : 3001;
+
+const app = express();
+
+// ── Middleware ────────────────────────────────────────────
+app.use(cors({
+  origin: isProd ? false : ['http://localhost:5000', 'http://0.0.0.0:5000'],
+  credentials: true,
+}));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true }));
+
+// Request logger (dev only)
+if (!isProd) {
+  app.use((req, _res, next) => {
+    if (req.path.startsWith('/api')) console.log(`[API] ${req.method} ${req.path}`);
+    next();
+  });
+}
+
+// ── API Routes ────────────────────────────────────────────
+app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/orders',    orderRoutes);
+
+// Health + status
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status:  'ok',
+    version: '1.0.0',
+    env:     isProd ? 'production' : 'development',
+    time:    new Date().toISOString(),
+    integrations: {
+      notion: !!(process.env.NOTION_TOKEN && process.env.NOTION_INQUIRIES_DB),
+      ghl:    !!(process.env.GHL_WEBHOOK_URL || (process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID)),
+    },
+  });
+});
+
+// ── Production: serve Vite dist ──────────────────────────
+if (isProd) {
+  const dist = join(__dirname, '..', 'dist');
+  app.use(express.static(dist));
+  app.get('*', (_req, res) => {
+    res.sendFile(join(dist, 'index.html'));
+  });
+}
+
+// ── 404 for unknown API paths ─────────────────────────────
+app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
+
+// ── Global error handler ─────────────────────────────────
+app.use((err, _req, res, _next) => {
+  console.error('[Server] Unhandled error:', err.message);
+  res.status(500).json({ error: 'Internal server error.' });
+});
+
+// ── Boot ─────────────────────────────────────────────────
+async function start() {
+  try {
+    await runMigrations();
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`\n🚀 API Server ready on port ${PORT}`);
+      console.log(`   Health: http://localhost:${PORT}/api/health`);
+      if (!isProd) {
+        console.log(`   Notion: ${process.env.NOTION_TOKEN ? '✓ configured' : '✗ not set'}`);
+        console.log(`   GHL:    ${process.env.GHL_WEBHOOK_URL || process.env.GHL_API_KEY ? '✓ configured' : '✗ not set'}`);
+      }
+      console.log('');
+    });
+  } catch (err) {
+    console.error('[Server] Failed to start:', err.message);
+    process.exit(1);
+  }
+}
+
+start();

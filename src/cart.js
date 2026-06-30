@@ -217,7 +217,7 @@ window.removeFromCart = (index) => {
 };
 
 // ==========================================
-// E-COMMERCE BACKEND CONNECTOR STUBS
+// E-COMMERCE BACKEND CONNECTOR
 // ==========================================
 async function processCheckout(method) {
   const tcAccepted = document.getElementById('tc-checkbox').checked;
@@ -226,36 +226,49 @@ async function processCheckout(method) {
     return;
   }
 
-  // Log T&C Acceptance
-  const tcLog = {
-    timestamp: new Date().toISOString(),
-    ip: '127.0.0.1', // STUB: Should be captured by backend
-    tc_version: "1.0",
-    language: getLang(),
-    accepted: true
-  };
-  console.log("Logged T&C Acceptance:", tcLog);
-  // TO-DO: Send tcLog to database securely
+  const payBtn  = document.getElementById(method === 'STRIPE' ? 'pay-stripe' : 'pay-zelle');
+  const origTxt = payBtn?.textContent || '';
+  if (payBtn) { payBtn.disabled = true; payBtn.textContent = '…'; }
 
   const orderPayload = {
-    items: cart,
-    method: method,
-    language: getLang(),
-    // STRIPE_WEBHOOK_URL: "https://..." (Configured securely on server)
+    items:          cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
+    payment_method: method,
+    tc_accepted:    true,
+    tc_version:     '1.0',
+    language:       getLang(),
   };
 
-  console.log("Processing Order:", orderPayload);
+  try {
+    const res  = await fetch('/api/orders', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(orderPayload),
+    });
+    const data = await res.json();
 
-  if (method === 'STRIPE') {
-    // TO-DO: Replace with fetch('/api/create-checkout-session')
-    alert("Redirecting to Stripe Hosted Checkout... (STUB)\n\nDeveloper: Insert Stripe API call here using the STRIPE_PRICE_ID mappings from the .env file.");
-  } else if (method === 'ZELLE') {
-    // ZELLE / CASH PENDING FLOW
-    // TO-DO: Replace with fetch('/api/submit-pending-order')
-    alert(t('order.pending_zelle') + "\n\n(STUB: PENDING_MANUAL_PAYMENT record created in DB. Automation email triggered to client and team.)");
+    if (!res.ok) {
+      alert(data.error || 'Order failed. Please try again.');
+      return;
+    }
+
+    if (method === 'STRIPE') {
+      // Stripe: show pending message until Stripe integration is configured
+      alert(`Order #${data.id} saved.\n\nStripe Checkout coming soon — contact us to complete payment.`);
+    } else {
+      // Zelle flow: order reserved
+      alert(t('order.pending_zelle'));
+    }
+
     cart = [];
     saveCart();
-    window.location.href = '/index.html';
+    updateCartUI();
+    document.getElementById('checkout-modal').style.display = 'none';
+
+  } catch (err) {
+    console.error('[Cart] Order submission error:', err.message);
+    alert('Network error. Please check your connection and try again.');
+  } finally {
+    if (payBtn) { payBtn.disabled = false; payBtn.textContent = origTxt; }
   }
 }
 

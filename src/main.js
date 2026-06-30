@@ -375,30 +375,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Form submission
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
+      const submitBtn = contactForm.querySelector('[type="submit"]');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '…'; }
+
+      // Collect all form fields
+      const fd = new FormData(contactForm);
+      const payload = {
+        name:             (fd.get('c-name')     || '').trim(),
+        email:            (fd.get('c-email')    || '').trim(),
+        phone:            (fd.get('c-phone')    || '').trim(),
+        zip_code:         (fd.get('c-zip')      || '').trim(),
+        backyard_size:    (fd.get('c-size')     || '').trim(),
+        budget_range:     (fd.get('c-budget')   || '').trim(),
+        package_interest: (fd.get('c-package')  || '').trim(),
+        timeline:         (fd.get('c-timeline') || '').trim(),
+        message:          (fd.get('c-message')  || '').trim(),
+        language:         document.documentElement.lang || 'en',
+        source:           'contact_form',
+      };
+
+      try {
+        const res = await fetch('/api/inquiries', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Submission failed.');
+      } catch (err) {
+        console.warn('[Form] API error (non-blocking):', err.message);
+        // Continue to show success even if API unreachable (graceful degradation)
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; }
+      }
+
       // Hide all steps
       steps.forEach(s => s.style.display = 'none');
       document.querySelector('.form-progress').style.display = 'none';
-      
+
       // Show success
       const successEl = document.getElementById('form-success');
       if (successEl) successEl.style.display = 'block';
-      
+
       // Reset after 4s
       setTimeout(() => {
         contactForm.reset();
         steps.forEach(s => s.style.display = '');
         document.querySelector('.form-progress').style.display = 'flex';
         if (successEl) successEl.style.display = 'none';
-        
+
         // Reset budget
         budgetOptions.forEach(o => o.classList.remove('selected'));
         const defaultBudget = document.querySelector('.budget-option[data-value="40k-80k"]');
         if (defaultBudget) defaultBudget.classList.add('selected');
         if (budgetInput) budgetInput.value = '40k-80k';
-        
+
         goToStep(1);
       }, 4000);
     });
