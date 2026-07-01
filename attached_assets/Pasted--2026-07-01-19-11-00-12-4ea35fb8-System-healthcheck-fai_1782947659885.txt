@@ -1,0 +1,215 @@
+
+2026-07-01 19:11:00.12
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:00.59
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:02.37
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:02.89
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:03.65
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:05.19
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:05.21
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:05.68
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:07.50
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:08.26
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:09.16
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:10.87
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:11.26
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:11.50
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:13.00
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:13.93
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:14.39
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:16.08
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:16.70
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:17.86
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:19.82
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:21.03
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:21.76
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:23.19
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:23.79
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:25.13
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:25.61
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:26.19
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:27.83
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:28.77
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:29.92
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:31.18
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:31.36
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:31.83
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:33.24
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:34.05
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:34.46
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:36.42
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:37.13
+4ea35fb8
+System
+a port configuration was specified but the required port was never opened, expected port 5000
+
+2026-07-01 19:11:37.20
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:38.35
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:38.39
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
+
+2026-07-01 19:11:38.72
+4ea35fb8
+System
+healthcheck failed error=healthcheck / returned status 500
