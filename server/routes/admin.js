@@ -359,10 +359,45 @@ router.get('/analytics', async (req, res) => {
 // ── GET /api/admin/users ─── list portal users ────────────
 router.get('/users', async (req, res) => {
   try {
-    const result = await query(`SELECT id, email, name, role, created_at FROM users ORDER BY created_at DESC`);
+    const result = await query(`SELECT id, email, name, role, google_id, created_at FROM users ORDER BY created_at DESC`);
     return res.json({ users: result.rows });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to fetch users.' });
+  }
+});
+
+// ── PATCH /api/admin/users/:id/google ── set or clear google_id
+router.patch('/users/:id/google', async (req, res) => {
+  const { google_id } = req.body;
+  const newGoogleId = google_id && typeof google_id === 'string' ? google_id.trim() : null;
+
+  try {
+    // If setting a non-null value, ensure it's not already used by another user
+    if (newGoogleId) {
+      const conflict = await query(
+        `SELECT id FROM users WHERE google_id = $1 AND id != $2`,
+        [newGoogleId, req.params.id]
+      );
+      if (conflict.rows.length) {
+        return res.status(409).json({ error: 'That Google ID is already linked to another account.' });
+      }
+    }
+
+    // Clearing google_id sets google_login_disabled=true so the email-fallback
+    // auto-link in the Google OAuth callback cannot immediately re-link the user.
+    // Setting a google_id clears the disable flag (admin is explicitly enabling Google login).
+    const result = await query(
+      `UPDATE users
+          SET google_id = $1, google_login_disabled = $2
+        WHERE id = $3
+        RETURNING id, email, name, role, google_id, google_login_disabled`,
+      [newGoogleId, newGoogleId === null, req.params.id]
+    );
+    if (!result.rows.length) return res.status(404).json({ error: 'User not found.' });
+    return res.json({ success: true, user: result.rows[0] });
+  } catch (err) {
+    console.error('[Admin] PATCH /users/:id/google error:', err.message);
+    return res.status(500).json({ error: 'Failed to update Google link.' });
   }
 });
 

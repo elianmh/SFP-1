@@ -335,7 +335,7 @@
           <button class="btn btn-gold btn-sm" id="create-user-btn">+ Create User</button>
         </div>
         <table>
-          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Google Login</th><th>Created</th><th>Actions</th></tr></thead>
           <tbody id="users-tbody"></tbody>
         </table>
       </div>
@@ -421,6 +421,25 @@
     <div class="modal-foot">
       <button class="btn btn-outline" id="user-modal-cancel">Cancel</button>
       <button class="btn btn-gold" id="user-save-btn">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Google Link Modal -->
+<div class="modal-overlay" id="google-link-modal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <span class="modal-title" id="google-link-modal-title">Link Google Account</span>
+      <button class="modal-close" id="google-link-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.83rem;color:var(--muted);">Enter the user's Google ID (the <code style="color:var(--gold)">sub</code> value from Google's OAuth token). This is automatically set on first Google sign-in, but can be manually linked here.</p>
+      <div id="google-link-error" style="background:rgba(200,50,50,0.12);border:1px solid rgba(200,50,50,0.3);border-radius:8px;padding:10px 14px;font-size:0.83rem;color:#e57373;display:none;"></div>
+      <div class="field full"><label>Google ID</label><input id="gl-google-id" placeholder="e.g. 104321098765432198765" /></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="google-link-modal-cancel">Cancel</button>
+      <button class="btn btn-gold" id="google-link-save-btn">Save</button>
     </div>
   </div>
 </div>
@@ -920,13 +939,23 @@ const loadUsers = loadSafe(async function() {
       <td>${esc(u.name||'—')}</td>
       <td style="color:var(--muted)">${esc(u.email)}</td>
       <td><span class="pill ${u.role==='admin'?'pill-vip':'pill-lead'}">${esc(u.role)}</span></td>
+      <td>
+        ${u.google_id
+          ? `<span style="color:var(--gold);font-size:0.78rem;font-weight:500;">&#10003; Linked</span>
+             <button class="btn btn-outline btn-sm user-google-btn" style="margin-left:6px;" data-id="${esc(u.id)}" data-name="${esc(u.name)}" data-google-id="${esc(u.google_id)}">Edit</button>
+             <button class="btn btn-danger btn-sm user-google-unlink-btn" style="margin-left:4px;" data-id="${esc(u.id)}" data-name="${esc(u.name)}">Unlink</button>`
+          : `<span style="color:var(--muted);font-size:0.78rem;">Not linked</span>
+             <button class="btn btn-outline btn-sm user-google-btn" style="margin-left:6px;" data-id="${esc(u.id)}" data-name="${esc(u.name)}" data-google-id="">Link</button>`}
+      </td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(u.created_at).toLocaleDateString()}</td>
       <td>${u.id !== user.id
         ? `<button class="btn btn-danger btn-sm user-del-btn" data-id="${esc(u.id)}" data-email="${esc(u.email)}">Delete</button>`
         : '<span style="color:var(--muted);font-size:0.78rem">You</span>'}</td>
     </tr>`).join('');
   utbody.querySelectorAll('.user-del-btn').forEach(btn => btn.addEventListener('click', () => deleteUser(Number(btn.dataset.id), btn.dataset.email)));
-});
+  utbody.querySelectorAll('.user-google-btn').forEach(btn => btn.addEventListener('click', () => openGoogleLinkModal(Number(btn.dataset.id), btn.dataset.name, btn.dataset.googleId || '')));
+  utbody.querySelectorAll('.user-google-unlink-btn').forEach(btn => btn.addEventListener('click', () => unlinkGoogle(Number(btn.dataset.id), btn.dataset.name)));
+}
 
 document.getElementById('create-user-btn').addEventListener('click', () => {
   document.getElementById('u-name').value = '';
@@ -961,6 +990,52 @@ async function deleteUser(id, email) {
   const r = await authFetch(`/api/admin/users/${id}`, { method: 'DELETE' });
   if (r.ok) { toast(`User ${email} deleted.`); loadUsers(); }
   else toast('Failed to delete user.');
+}
+
+// ── Google link modal ───────────────────────────────────────
+let _googleLinkUserId = null;
+
+function openGoogleLinkModal(id, name, currentGoogleId) {
+  _googleLinkUserId = id;
+  document.getElementById('google-link-modal-title').textContent = `Google Login — ${name}`;
+  document.getElementById('gl-google-id').value = currentGoogleId || '';
+  document.getElementById('google-link-error').style.display = 'none';
+  document.getElementById('google-link-modal').classList.add('open');
+}
+
+document.getElementById('google-link-modal-close').addEventListener('click', () => document.getElementById('google-link-modal').classList.remove('open'));
+document.getElementById('google-link-modal-cancel').addEventListener('click', () => document.getElementById('google-link-modal').classList.remove('open'));
+
+document.getElementById('google-link-save-btn').addEventListener('click', async () => {
+  const googleId = document.getElementById('gl-google-id').value.trim();
+  const errEl = document.getElementById('google-link-error');
+  errEl.style.display = 'none';
+  const btn = document.getElementById('google-link-save-btn');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  const r = await authFetch(`/api/admin/users/${_googleLinkUserId}/google`, {
+    method: 'PATCH',
+    body: JSON.stringify({ google_id: googleId || null }),
+  });
+  const d = await r.json();
+  if (r.ok) {
+    document.getElementById('google-link-modal').classList.remove('open');
+    toast(googleId ? 'Google account linked.' : 'Google link cleared.');
+    loadUsers();
+  } else {
+    errEl.textContent = d.error || 'Failed to update Google link.';
+    errEl.style.display = 'block';
+  }
+  btn.textContent = 'Save'; btn.disabled = false;
+});
+
+async function unlinkGoogle(id, name) {
+  if (!confirm(`Remove Google login for ${name}? They will no longer be able to sign in with Google.`)) return;
+  const r = await authFetch(`/api/admin/users/${id}/google`, {
+    method: 'PATCH',
+    body: JSON.stringify({ google_id: null }),
+  });
+  if (r.ok) { toast(`Google login unlinked for ${name}.`); loadUsers(); }
+  else { const d = await r.json(); toast(d.error || 'Failed to unlink Google.'); }
 }
 
 // All event listeners are bound via addEventListener — no window.* globals needed.

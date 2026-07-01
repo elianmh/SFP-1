@@ -327,6 +327,8 @@ export async function runMigrations() {
 
   // ── Add google_id to users if missing ────────────────────
   await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE`);
+  // ── Add google_login_disabled to block email-fallback auto-link after admin unlink
+  await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_login_disabled BOOLEAN NOT NULL DEFAULT false`);
 
   // Trigger for users updated_at
   await query(`

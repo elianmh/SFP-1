@@ -268,13 +268,13 @@ router.get('/google/callback', async (req, res) => {
 
     // Look up user — first by google_id, then by email
     let result = await query(
-      `SELECT id, email, name, role, google_id FROM users WHERE google_id = $1`,
+      `SELECT id, email, name, role, google_id, google_login_disabled FROM users WHERE google_id = $1`,
       [googleId]
     );
 
     if (!result.rows.length) {
       result = await query(
-        `SELECT id, email, name, role, google_id FROM users WHERE email = $1`,
+        `SELECT id, email, name, role, google_id, google_login_disabled FROM users WHERE email = $1`,
         [googleEmail]
       );
     }
@@ -285,6 +285,14 @@ router.get('/google/callback', async (req, res) => {
     }
 
     const user = result.rows[0];
+
+    // If an admin explicitly unlinked this user's Google access, reject the sign-in
+    // even if their Google email matches the account email (email-fallback path).
+    // The disable flag is cleared when an admin re-links a google_id.
+    if (user.google_login_disabled && !user.google_id) {
+      console.warn(`[Auth] Google login blocked for ${googleEmail} — admin disabled Google login for this account`);
+      return res.redirect('/login?error=google_no_account');
+    }
 
     // Link google_id to this user on first Google login via email match
     if (!user.google_id) {
