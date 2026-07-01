@@ -1231,38 +1231,86 @@ async function unlinkGoogle(id, name) {
     if (!grid) return;
     const active = getCurrentPalette();
     grid.innerHTML = '';
-    PALETTES.forEach(pal => {
+    PALETTES.forEach(function(pal) {
       const isActive = pal.id === active;
       const card = document.createElement('div');
       card.className = 'palette-card' + (isActive ? ' pal-active' : '');
+
       const bg   = pal.vars['--color-bg-primary'];
       const bg2  = pal.vars['--color-bg-secondary'];
       const card2= pal.vars['--color-bg-card'];
       const acc  = pal.vars['--color-gold'];
-      const acc2 = pal.vars['--color-gold-hover'];
-      card.innerHTML = `
-        <div class="pal-swatches">
-          ${pal.swatches.map(c => `<div class="pal-swatch" style="background:${c}"></div>`).join('')}
-        </div>
-        <div class="pal-name">${pal.name}</div>
-        <div class="pal-desc">${pal.desc}</div>
-        <div class="pal-mock">
-          <div class="pal-mock-side" style="background:${bg2}">
-            <div class="pal-mock-bar" style="background:${acc};opacity:.9;width:70%"></div>
-            <div class="pal-mock-bar" style="background:${acc};opacity:.45;width:55%"></div>
-            <div class="pal-mock-bar" style="background:${acc};opacity:.3;width:65%"></div>
-          </div>
-          <div class="pal-mock-main" style="background:${bg}">
-            <div class="pal-mock-card" style="background:${card2}"></div>
-            <div style="display:flex;gap:5px;align-items:center;">
-              <div class="pal-mock-btn" style="background:${acc}"></div>
-              <div class="pal-mock-btn" style="background:${acc};opacity:.35"></div>
-            </div>
-          </div>
-        </div>
-        ${isActive ? '<div class="pal-badge">Activa</div>' : ''}
-      `;
-      card.addEventListener('click', () => applyPalette(pal.id));
+
+      // Swatches row
+      const swatchDiv = document.createElement('div');
+      swatchDiv.className = 'pal-swatches';
+      pal.swatches.forEach(function(c) {
+        const s = document.createElement('div');
+        s.className = 'pal-swatch';
+        s.style.background = c;
+        swatchDiv.appendChild(s);
+      });
+
+      // Name + desc
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'pal-name';
+      nameDiv.textContent = pal.name;
+
+      const descDiv = document.createElement('div');
+      descDiv.className = 'pal-desc';
+      descDiv.textContent = pal.desc;
+
+      // Mini mockup preview
+      const mock = document.createElement('div');
+      mock.className = 'pal-mock';
+
+      const side = document.createElement('div');
+      side.className = 'pal-mock-side';
+      side.style.background = bg2;
+      ['.9', '.45', '.3'].forEach(function(op) {
+        const bar = document.createElement('div');
+        bar.className = 'pal-mock-bar';
+        bar.style.background = acc;
+        bar.style.opacity = op;
+        bar.style.width = (op === '.9' ? '70%' : op === '.45' ? '55%' : '65%');
+        side.appendChild(bar);
+      });
+
+      const mainArea = document.createElement('div');
+      mainArea.className = 'pal-mock-main';
+      mainArea.style.background = bg;
+
+      const cardEl = document.createElement('div');
+      cardEl.className = 'pal-mock-card';
+      cardEl.style.background = card2;
+
+      const btnRow = document.createElement('div');
+      btnRow.style.cssText = 'display:flex;gap:5px;align-items:center;';
+      [1, .35].forEach(function(op) {
+        const btn = document.createElement('div');
+        btn.className = 'pal-mock-btn';
+        btn.style.background = acc;
+        btn.style.opacity = op;
+        btnRow.appendChild(btn);
+      });
+      mainArea.appendChild(cardEl);
+      mainArea.appendChild(btnRow);
+      mock.appendChild(side);
+      mock.appendChild(mainArea);
+
+      card.appendChild(swatchDiv);
+      card.appendChild(nameDiv);
+      card.appendChild(descDiv);
+      card.appendChild(mock);
+
+      if (isActive) {
+        const badge = document.createElement('div');
+        badge.className = 'pal-badge';
+        badge.textContent = 'Activa';
+        card.appendChild(badge);
+      }
+
+      card.addEventListener('click', function() { applyPalette(pal.id); });
       grid.appendChild(card);
     });
   }
