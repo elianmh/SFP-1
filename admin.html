@@ -296,6 +296,7 @@
             <option value="pending_payment">Pending Payment</option>
             <option value="confirmed">Confirmed</option>
             <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
             <option value="delivered">Delivered</option>
             <option value="cancelled">Cancelled</option>
           </select>
@@ -355,7 +356,7 @@
         <div class="field"><label>SKU / ID *</label><input id="p-id" placeholder="KO-BAK-3BG" /></div>
         <div class="field"><label>Category *</label>
           <select id="p-category">
-            <option>Grills &amp; Griddles</option><option>Accessories</option><option>Drawers &amp; Doors</option>
+            <option value="">Loading…</option>
           </select>
         </div>
       </div>
@@ -467,8 +468,27 @@ function esc(str) {
 }
 
 function authHeaders() { return { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }; }
-function authFetch(url, opts={}) {
-  return fetch(`${API}${url}`, { ...opts, headers: { ...authHeaders(), ...(opts.headers||{}) } });
+async function authFetch(url, opts={}) {
+  const res = await fetch(`${API}${url}`, { ...opts, headers: { ...authHeaders(), ...(opts.headers||{}) } });
+  if (res.status === 401 || res.status === 403) {
+    localStorage.clear();
+    window.location.href = '/login.html';
+    return res;
+  }
+  return res;
+}
+
+// Safe JSON parse from a Response — returns null on error
+async function safeJson(res) {
+  try { return await res.json(); } catch { return null; }
+}
+
+// Wrap async load functions — shows toast on error, prevents silent crashes
+function loadSafe(fn) {
+  return async (...args) => {
+    try { await fn(...args); }
+    catch (err) { toast('Error loading data: ' + (err.message || 'unknown error')); console.error(err); }
+  };
 }
 
 function toast(msg, dur=3000) {
@@ -508,48 +528,73 @@ function loadTab(tab) {
 loadTab('analytics');
 
 // ── ANALYTICS ─────────────────────────────────────────────
-async function loadAnalytics() {
-  const data = await authFetch('/api/admin/analytics').then(r=>r.json());
-  document.getElementById('s-views').textContent   = data.page_views?.toLocaleString()  || '0';
-  document.getElementById('s-inq-m').textContent   = data.inquiries_month?.toLocaleString() || '0';
-  document.getElementById('s-ord-m').textContent   = data.orders_month?.toLocaleString() || '0';
-  document.getElementById('s-rev').textContent     = '$' + (data.revenue||0).toLocaleString('en-US',{minimumFractionDigits:0});
-  document.getElementById('s-contacts').textContent = (data.pipeline||[]).reduce((s,r)=>s+Number(r.count),0).toLocaleString();
-  document.getElementById('s-inq-t').textContent   = data.inquiries_total?.toLocaleString() || '0';
+const loadAnalytics = loadSafe(async function() {
+  const res  = await authFetch('/api/admin/analytics');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Analytics unavailable.'); return; }
 
-  const total = (data.pipeline||[]).reduce((s,r)=>s+Number(r.count),0) || 1;
-  const labels = { lead:'Lead', prospect:'Prospect', proposal_sent:'Proposal Sent', client:'Client', vip_client:'VIP Client', inactive:'Inactive' };
-  document.getElementById('pipeline-chart').innerHTML = '<div class="pipeline-bars">' +
-    (data.pipeline||[]).map(r=>`
-      <div class="pipeline-row">
-        <span class="label">${esc(labels[r.pipeline_stage]||r.pipeline_stage)}</span>
-        <div class="pipeline-bar-wrap"><div class="pipeline-bar" style="width:${Math.round(Number(r.count)/total*100)}%"></div></div>
-        <span class="count">${esc(r.count)}</span>
-      </div>`).join('') + '</div>';
+  document.getElementById('s-views').textContent    = (data.page_views ?? 0).toLocaleString();
+  document.getElementById('s-inq-m').textContent    = (data.inquiries_month ?? 0).toLocaleString();
+  document.getElementById('s-ord-m').textContent    = (data.orders_month ?? 0).toLocaleString();
+  document.getElementById('s-rev').textContent      = '$' + (data.revenue || 0).toLocaleString('en-US', { minimumFractionDigits: 0 });
+  document.getElementById('s-contacts').textContent = (data.pipeline || []).reduce((s, r) => s + Number(r.count), 0).toLocaleString();
+  document.getElementById('s-inq-t').textContent    = (data.inquiries_total ?? 0).toLocaleString();
 
-  document.getElementById('top-pages').innerHTML = '<div class="top-pages-list">' +
-    (data.top_pages||[]).map(p=>`
-      <div class="top-page-row">
-        <span class="top-page-path">${esc(p.path)}</span>
-        <span class="top-page-views">${esc(p.views)} views</span>
-      </div>`).join('') + '</div>';
-}
+  const total  = (data.pipeline || []).reduce((s, r) => s + Number(r.count), 0) || 1;
+  const labels = { lead: 'Lead', prospect: 'Prospect', proposal_sent: 'Proposal Sent', client: 'Client', vip_client: 'VIP Client', inactive: 'Inactive' };
+  const pipelineEl = document.getElementById('pipeline-chart');
+  if (!(data.pipeline || []).length) {
+    pipelineEl.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;padding:16px 0">No pipeline data yet.</p>';
+  } else {
+    pipelineEl.innerHTML = '<div class="pipeline-bars">' +
+      (data.pipeline || []).map(r => `
+        <div class="pipeline-row">
+          <span class="label">${esc(labels[r.pipeline_stage] || r.pipeline_stage)}</span>
+          <div class="pipeline-bar-wrap"><div class="pipeline-bar" style="width:${Math.round(Number(r.count) / total * 100)}%"></div></div>
+          <span class="count">${esc(r.count)}</span>
+        </div>`).join('') + '</div>';
+  }
+
+  const topPagesEl = document.getElementById('top-pages');
+  if (!(data.top_pages || []).length) {
+    topPagesEl.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;padding:16px 0">No page views recorded yet.</p>';
+  } else {
+    topPagesEl.innerHTML = '<div class="top-pages-list">' +
+      (data.top_pages || []).map(p => `
+        <div class="top-page-row">
+          <span class="top-page-path">${esc(p.path)}</span>
+          <span class="top-page-views">${esc(p.views)} views</span>
+        </div>`).join('') + '</div>';
+  }
+});
 
 // ── PRODUCTS ───────────────────────────────────────────────
 let products = [];
 let editingProductId = null;
 let pendingImages = [];
 
-async function loadProducts() {
-  const data = await authFetch('/api/admin/products').then(r=>r.json());
+const loadProducts = loadSafe(async function() {
+  const res  = await authFetch('/api/admin/products');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load products.'); return; }
   products = data.products || [];
   document.getElementById('prod-count').textContent = products.length;
+  // Sync category dropdown with unique categories from catalog
+  const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort();
+  const catSel = document.getElementById('p-category');
+  const current = catSel.value;
+  catSel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (cats.includes(current)) catSel.value = current;
   renderProducts();
-}
+});
 
 function renderProducts() {
   const statusPill = s => { const m={active:'pill-active',limited_stock:'pill-limited',new:'pill-new',coming_soon:'pill-soon'}; return `<span class="pill ${m[s]||''}">${esc(s)}</span>`; };
   const tbody = document.getElementById('products-tbody');
+  if (!products.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="ico">🛍</div><p>No products yet. Click "+ Add Product" to create one.</p></div></td></tr>`;
+    return;
+  }
   tbody.innerHTML = products.map(p => `
     <tr>
       <td>${p.images?.[0] ? `<img class="product-thumb" src="${esc(p.images[0])}" />` : '<div class="product-no-img">No img</div>'}</td>
@@ -579,7 +624,7 @@ function openProductModal(product=null) {
   f('p-id').value = product?.id || ''; f('p-id').disabled = !!product;
   f('p-name-en').value = product?.name_en || '';
   f('p-name-es').value = product?.name_es || '';
-  f('p-category').value = product?.category || 'Grills & Griddles';
+  f('p-category').value = product?.category || '';
   f('p-price').value = product?.price || '';
   f('p-status').value = product?.status || 'active';
   f('p-stripe').value = product?.stripe_id || '';
@@ -647,7 +692,7 @@ document.getElementById('product-save-btn').addEventListener('click', async () =
     const url    = editingProductId ? `/api/admin/products/${editingProductId}` : '/api/admin/products';
     const method = editingProductId ? 'PUT' : 'POST';
     const r = await authFetch(url, { method, body: JSON.stringify(body) });
-    if (!r.ok) { const d=await r.json(); throw new Error(d.error); }
+    if (!r.ok) { const d = await safeJson(r); throw new Error(d?.error || 'Save failed.'); }
     for (const file of pendingImages) {
       const fd = new FormData(); fd.append('image', file);
       await fetch(`${API}/api/admin/products/${id}/images`, {
@@ -668,17 +713,23 @@ async function deleteProduct(id) {
 }
 
 // ── CLIENTS ────────────────────────────────────────────────
-async function loadClients(search='') {
+const loadClients = loadSafe(async function(search='') {
   const url = search ? `/api/admin/clients?search=${encodeURIComponent(search)}` : '/api/admin/clients';
-  const data = await authFetch(url).then(r=>r.json());
+  const res  = await authFetch(url);
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load clients.'); return; }
   document.getElementById('client-count').textContent = data.total || 0;
   const stageClass = { lead:'pill-lead', prospect:'pill-prospect', proposal_sent:'pill-proposal', client:'pill-client', vip_client:'pill-vip', inactive:'pill-inactive' };
   const ctbody = document.getElementById('clients-tbody');
+  if (!(data.clients||[]).length) {
+    ctbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">👥</div><p>${search ? 'No clients match your search.' : 'No clients yet.'}</p></div></td></tr>`;
+    return;
+  }
   ctbody.innerHTML = (data.clients||[]).map(c=>`
     <tr>
       <td style="font-weight:500">${esc(c.name||'—')}</td>
       <td style="color:var(--muted);font-size:0.82rem">${esc(c.email)}</td>
-      <td><span class="pill ${esc(stageClass[c.pipeline_stage]||'')}">${esc(c.pipeline_stage)}</span></td>
+      <td><span class="pill ${esc(stageClass[c.pipeline_stage]||'')}">${esc(c.pipeline_stage||'—')}</span></td>
       <td style="color:var(--gold)">${esc(c.lead_score||0)}</td>
       <td>${esc(c.total_orders||0)}</td>
       <td style="font-family:monospace">$${Number(c.ltv||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
@@ -686,7 +737,7 @@ async function loadClients(search='') {
       <td><button class="btn btn-outline btn-sm client-detail-btn" data-id="${esc(c.id)}">Details</button></td>
     </tr>`).join('');
   ctbody.querySelectorAll('.client-detail-btn').forEach(btn => btn.addEventListener('click', () => loadClientDetail(Number(btn.dataset.id))));
-}
+});
 
 let _clientSearchTimer;
 document.getElementById('client-search').addEventListener('input', e => {
@@ -694,8 +745,10 @@ document.getElementById('client-search').addEventListener('input', e => {
   _clientSearchTimer = setTimeout(() => loadClients(e.target.value), 350);
 });
 
-async function loadClientDetail(id) {
-  const data = await authFetch(`/api/admin/clients/${id}`).then(r=>r.json());
+const loadClientDetail = loadSafe(async function(id) {
+  const res  = await authFetch(`/api/admin/clients/${id}`);
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load client details.'); return; }
   const c = data.client;
   const det = document.getElementById('client-detail');
   det.style.display = 'block';
@@ -724,51 +777,65 @@ async function loadClientDetail(id) {
   // Populate notes safely via textContent after rendering
   const notesEl = det.querySelector(`#client-notes-${id}`);
   if (notesEl) notesEl.value = c.notes || '';
-}
+});
 
 async function saveClientNotes(id) {
-  const notes = document.getElementById(`client-notes-${id}`).value;
+  const notes = document.getElementById(`client-notes-${id}`)?.value ?? '';
   const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({notes}) });
-  if (r.ok) toast('Notes saved.'); else toast('Failed to save notes.');
+  if (r.ok) toast('Notes saved.'); else { const d = await safeJson(r); toast('Failed to save notes.' + (d?.error ? ' ' + d.error : '')); }
 }
 
 // ── ORDERS ─────────────────────────────────────────────────
-async function loadOrders() {
+const loadOrders = loadSafe(async function() {
   const status = document.getElementById('order-status-filter').value;
-  const url = status ? `/api/admin/orders?status=${status}` : '/api/admin/orders';
-  const data = await authFetch(url).then(r=>r.json());
+  const url = status ? `/api/admin/orders?status=${encodeURIComponent(status)}` : '/api/admin/orders';
+  const res  = await authFetch(url);
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load orders.'); return; }
   document.getElementById('order-count').textContent = data.total || 0;
   const statusClass = { pending:'pill-pending', pending_payment:'pill-pending', confirmed:'pill-confirmed', processing:'pill-confirmed', shipped:'pill-confirmed', delivered:'pill-active', cancelled:'pill-cancelled' };
+  const allStatuses = ['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'];
   const otbody = document.getElementById('orders-tbody');
+  if (!(data.orders||[]).length) {
+    otbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">📦</div><p>${status ? 'No orders with status "' + esc(status) + '".' : 'No orders yet.'}</p></div></td></tr>`;
+    return;
+  }
   otbody.innerHTML = (data.orders||[]).map(o=>`
     <tr>
       <td style="color:var(--muted);font-size:0.78rem">#${esc(o.id)}</td>
       <td>${esc(o.customer_name||'—')}<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_email||'')}</span></td>
       <td style="font-size:0.78rem;color:var(--muted)">${Array.isArray(o.items)?o.items.length:0} item(s)</td>
-      <td style="font-family:monospace;color:var(--gold)">$${Number(o.total).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
+      <td style="font-family:monospace;color:var(--gold)">$${Number(o.total||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
       <td style="font-size:0.8rem">${esc(o.payment_method||'—')}</td>
       <td><span class="pill ${esc(statusClass[o.status]||'')}">${esc(o.status)}</span></td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(o.created_at).toLocaleDateString()}</td>
       <td>
         <select class="order-status-sel" data-id="${esc(o.id)}" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:var(--font);font-size:0.75rem;outline:none;">
-          ${['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}
+          ${allStatuses.map(s=>`<option value="${esc(s)}"${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}
         </select>
       </td>
     </tr>`).join('');
   otbody.querySelectorAll('.order-status-sel').forEach(sel => sel.addEventListener('change', () => updateOrderStatus(Number(sel.dataset.id), sel.value)));
-}
+});
 
 document.getElementById('order-status-filter').addEventListener('change', loadOrders);
 
 async function updateOrderStatus(id, status) {
   const r = await authFetch(`/api/admin/orders/${id}/status`, { method:'PATCH', body: JSON.stringify({status}) });
-  if (r.ok) toast(`Order #${id} → ${status}`); else toast('Failed to update order.');
+  if (r.ok) toast(`Order #${id} → ${status}`);
+  else { const d = await safeJson(r); toast('Failed to update order.' + (d?.error ? ' ' + d.error : '')); }
 }
 
 // ── REVIEWS ────────────────────────────────────────────────
 let replyReviewId = null;
-async function loadReviews() {
-  const status = await authFetch('/api/admin/reviews/status').then(r=>r.json());
+const loadReviews = loadSafe(async function() {
+  const res    = await authFetch('/api/admin/reviews/status');
+  const status = await safeJson(res);
+  if (!status || status.error) {
+    document.getElementById('reviews-connect').style.display = 'block';
+    document.getElementById('reviews-panel').style.display   = 'none';
+    return;
+  }
   if (!status.connected) {
     document.getElementById('reviews-connect').style.display = 'block';
     document.getElementById('reviews-panel').style.display   = 'none';
@@ -776,7 +843,9 @@ async function loadReviews() {
   }
   document.getElementById('reviews-connect').style.display = 'none';
   document.getElementById('reviews-panel').style.display   = 'block';
-  const data = await authFetch('/api/admin/reviews').then(r=>r.json());
+  const r2   = await authFetch('/api/admin/reviews');
+  const data = await safeJson(r2);
+  if (!data) { toast('Failed to load reviews.'); return; }
   document.getElementById('reviews-count').textContent = `${data.totalReviewCount||0} total reviews`;
   const list = document.getElementById('reviews-list');
   if (!data.reviews?.length) { list.innerHTML = '<div class="empty"><div class="ico">⭐</div><p>No reviews found.</p></div>'; return; }
@@ -804,9 +873,12 @@ async function loadReviews() {
 function starNum(rating) { return {ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5}[rating]||0; }
 
 document.getElementById('google-connect-btn').addEventListener('click', async () => {
-  const data = await authFetch('/api/admin/reviews/auth').then(r=>r.json());
-  if (data.error) { toast('Error: ' + data.error); return; }
-  window.open(data.auth_url, '_blank', 'width=600,height=700');
+  try {
+    const res  = await authFetch('/api/admin/reviews/auth');
+    const data = await safeJson(res);
+    if (!data || data.error) { toast('Error: ' + (data?.error || 'Could not start Google auth.')); return; }
+    window.open(data.auth_url, '_blank', 'width=600,height=700');
+  } catch (err) { toast('Error: ' + err.message); }
 });
 document.getElementById('google-disconnect-btn').addEventListener('click', async () => {
   if (!confirm('Disconnect Google?')) return;
@@ -829,17 +901,23 @@ document.getElementById('reply-submit').addEventListener('click', async () => {
   btn.textContent = 'Posting…'; btn.disabled = true;
   const r = await authFetch(`/api/admin/reviews/${replyReviewId}/reply`, { method:'PUT', body: JSON.stringify({comment}) });
   if (r.ok) { document.getElementById('reply-modal').classList.remove('open'); toast('Reply posted!'); loadReviews(); }
-  else { const d=await r.json(); toast('Error: ' + d.error); }
+  else { const d = await safeJson(r); toast('Error: ' + (d?.error || 'Failed to post reply.')); }
   btn.textContent = 'Post Reply'; btn.disabled = false;
 });
 
 // ── USERS ──────────────────────────────────────────────────
-async function loadUsers() {
-  const data = await authFetch('/api/admin/users').then(r=>r.json());
+const loadUsers = loadSafe(async function() {
+  const res  = await authFetch('/api/admin/users');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load users.'); return; }
   const utbody = document.getElementById('users-tbody');
+  if (!(data.users||[]).length) {
+    utbody.innerHTML = `<tr><td colspan="5"><div class="empty"><div class="ico">👤</div><p>No users yet.</p></div></td></tr>`;
+    return;
+  }
   utbody.innerHTML = (data.users||[]).map(u=>`
     <tr>
-      <td>${esc(u.name)}</td>
+      <td>${esc(u.name||'—')}</td>
       <td style="color:var(--muted)">${esc(u.email)}</td>
       <td><span class="pill ${u.role==='admin'?'pill-vip':'pill-lead'}">${esc(u.role)}</span></td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(u.created_at).toLocaleDateString()}</td>
@@ -848,7 +926,7 @@ async function loadUsers() {
         : '<span style="color:var(--muted);font-size:0.78rem">You</span>'}</td>
     </tr>`).join('');
   utbody.querySelectorAll('.user-del-btn').forEach(btn => btn.addEventListener('click', () => deleteUser(Number(btn.dataset.id), btn.dataset.email)));
-}
+});
 
 document.getElementById('create-user-btn').addEventListener('click', () => {
   document.getElementById('u-name').value = '';
@@ -872,9 +950,9 @@ document.getElementById('user-save-btn').addEventListener('click', async () => {
   const btn = document.getElementById('user-save-btn');
   btn.textContent = 'Creating…'; btn.disabled = true;
   const r = await authFetch('/api/admin/users/create', { method:'POST', body: JSON.stringify({name,email,password,role}) });
-  const d = await r.json();
+  const d = await safeJson(r);
   if (r.ok) { document.getElementById('user-modal').classList.remove('open'); toast(`Account created for ${email}`); loadUsers(); }
-  else { errEl.textContent = d.error || 'Failed to create user.'; errEl.style.display = 'block'; }
+  else { errEl.textContent = (d?.error) || 'Failed to create user.'; errEl.style.display = 'block'; }
   btn.textContent = 'Create Account'; btn.disabled = false;
 });
 
