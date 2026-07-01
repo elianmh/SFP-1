@@ -55,6 +55,34 @@ router.get('/me', requireAuth, (req, res) => {
   return res.json({ id: user_id, email, name, role });
 });
 
+// ── POST /api/auth/signup ── public self-registration (client role only) ──
+router.post('/signup', async (req, res) => {
+  const { email, password, name } = req.body;
+  if (!email || !password || !name) return res.status(400).json({ error: 'Name, email, and password required.' });
+  if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+
+  try {
+    const existing = await query(`SELECT id FROM users WHERE email = $1`, [email.trim().toLowerCase()]);
+    if (existing.rows.length) return res.status(409).json({ error: 'Email already registered.' });
+
+    const hash   = await bcrypt.hash(password, SALT_ROUNDS);
+    const result = await query(
+      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'client') RETURNING id, email, name, role`,
+      [email.trim().toLowerCase(), name.trim(), hash]
+    );
+    const user  = result.rows[0];
+    const token = signToken({ id: user.id, email: user.email, role: user.role });
+    await query(
+      `INSERT INTO sessions (user_id, token, expires_at) VALUES ($1, $2, NOW() + INTERVAL '30 days')`,
+      [user.id, token]
+    );
+    return res.status(201).json({ success: true, token, user });
+  } catch (err) {
+    console.error('[Auth] Signup error:', err.message);
+    return res.status(500).json({ error: 'Registration failed.' });
+  }
+});
+
 // ── POST /api/auth/register ── admin-only user creation ──
 // Requires a valid admin JWT. To create the first admin account,
 // use the one-time bootstrap endpoint: POST /api/auth/bootstrap
