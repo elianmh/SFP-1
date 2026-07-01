@@ -112,19 +112,19 @@ async function ensureAdminAccount() {
       [email.trim().toLowerCase()]
     );
 
+    // Always sync password + role from env — ADMIN_PASSWORD is the source of truth
+    const hash = await bcrypt.hash(password, 12);
+
     if (existing.rows.length) {
-      const user = existing.rows[0];
-      if (user.role !== 'admin') {
-        await query(`UPDATE users SET role = 'admin' WHERE id = $1`, [user.id]);
-        console.log(`   Admin: promoted ${email} to admin ✓`);
-      } else {
-        console.log(`   Admin: ${email} already exists ✓`);
-      }
+      await query(
+        `UPDATE users SET role = 'admin', password_hash = $1 WHERE id = $2`,
+        [hash, existing.rows[0].id]
+      );
+      console.log(`   Admin: synced password for ${email} ✓`);
       return;
     }
 
     // Create fresh admin account
-    const hash = await bcrypt.hash(password, 12);
     await query(
       `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'admin')`,
       [email.trim().toLowerCase(), email.split('@')[0], hash]
