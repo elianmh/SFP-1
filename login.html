@@ -96,12 +96,21 @@
   <button class="btn-login" id="login-btn">Sign In</button>
 
   <p class="login-info">Don't have an account? Contact us to get access to your client portal.</p>
+  <p id="setup-hint" style="display:none;text-align:center;font-size:0.8rem;margin-top:10px;">
+    First time here? <a href="/setup" id="setup-link" style="color:var(--gold);text-decoration:none;">Create the admin account →</a>
+  </p>
   <p class="login-back"><a href="/index.html">← Back to site</a></p>
 </div>
 
 <script>
   // Vite proxies /api → :3001 in dev; same origin in production
   const API = '';
+
+  // Show first-run setup hint only when no admin account exists yet
+  fetch(`${API}/api/auth/setup-status`)
+    .then(r => r.json())
+    .then(d => { if (d.available) document.getElementById('setup-hint').style.display = 'block'; })
+    .catch(() => {});
 
   // If already logged in, redirect
   const stored = localStorage.getItem('sfp_token');

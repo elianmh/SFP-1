@@ -70,6 +70,7 @@ const htmlAlias = (file) => (_req, res) => {
 app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
+app.get('/setup',  htmlAlias('setup.html'));
 
 // ── Production: serve Vite dist ──────────────────────────
 if (isProd) {

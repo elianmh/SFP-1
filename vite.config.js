@@ -25,6 +25,7 @@ export default defineConfig({
         login:    'login.html',
         admin:    'admin.html',
         portal:   'portal.html',
+        setup:    'setup.html',
       },
     },
   },

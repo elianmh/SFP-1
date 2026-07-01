@@ -102,6 +102,17 @@ router.post('/change-password', requireAuth, async (req, res) => {
   }
 });
 
+// ── GET /api/auth/setup-status ── is first-run setup still available?
+router.get('/setup-status', async (_req, res) => {
+  try {
+    const check = await query(`SELECT id FROM users WHERE role = 'admin' LIMIT 1`);
+    return res.json({ available: check.rows.length === 0 });
+  } catch (err) {
+    console.error('[Auth] setup-status error:', err.message);
+    return res.status(500).json({ error: 'Could not check setup status.' });
+  }
+});
+
 // ── POST /api/auth/bootstrap ── first-time admin setup ───
 // Only works when ZERO admin accounts exist in the database.
 // Automatically locked out after the first admin is created.
