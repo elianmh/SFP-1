@@ -34,11 +34,14 @@ if (!isProd) {
 }
 
 // ── API Routes ────────────────────────────────────────────
+// IMPORTANT: /api/admin/reviews MUST be mounted before /api/admin.
+// The admin router uses router.use(requireAuth, requireAdmin) which would intercept
+// the Google OAuth /callback route (no Bearer token on Google redirect).
 app.use('/api/inquiries',        inquiryRoutes);
 app.use('/api/orders',           orderRoutes);
 app.use('/api/auth',             authRoutes);
+app.use('/api/admin/reviews',    reviewRoutes);   // ← before /api/admin
 app.use('/api/admin',            adminRoutes);
-app.use('/api/admin/reviews',    reviewRoutes);
 app.use('/api/track',            trackingRoutes);
 app.use('/api/portal',           portalRoutes);
 

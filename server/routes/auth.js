@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import { query } from '../db.js';
-import { signToken, requireAuth } from '../middleware/auth.js';
+import { signToken, requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = Router();
 const SALT_ROUNDS = 12;
@@ -55,12 +55,14 @@ router.get('/me', requireAuth, (req, res) => {
   return res.json({ id: user_id, email, name, role });
 });
 
-// ── POST /api/auth/register ── public self-signup (client role only)
-// Admin accounts must be created by an existing admin via POST /api/admin/users/create
-router.post('/register', async (req, res) => {
-  const { email, password, name } = req.body;
+// ── POST /api/auth/register ── admin-only user creation ──
+// Requires a valid admin JWT. To create the first admin account,
+// use POST /api/admin/users/first-setup (see admin.js for bootstrap logic).
+router.post('/register', requireAuth, requireAdmin, async (req, res) => {
+  const { email, password, name, role = 'client' } = req.body;
   if (!email || !password || !name) return res.status(400).json({ error: 'Email, password, and name required.' });
   if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+  const targetRole = ['admin', 'client'].includes(role) ? role : 'client';
 
   try {
     const existing = await query(`SELECT id FROM users WHERE email = $1`, [email.trim().toLowerCase()]);
@@ -68,8 +70,8 @@ router.post('/register', async (req, res) => {
 
     const hash = await bcrypt.hash(password, SALT_ROUNDS);
     const result = await query(
-      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'client') RETURNING id, email, name, role`,
-      [email.trim().toLowerCase(), name.trim(), hash]
+      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, email, name, role`,
+      [email.trim().toLowerCase(), name.trim(), hash, targetRole]
     );
     return res.status(201).json({ success: true, user: result.rows[0] });
   } catch (err) {

@@ -1,11 +1,13 @@
 import { Router } from 'express';
+import { randomBytes } from 'crypto';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = Router();
 
-// NOTE: /callback is NOT behind auth middleware — Google's redirect has no Bearer token.
-// All other routes require auth + admin.
+// NOTE: /callback is intentionally NOT behind auth middleware.
+// Google's redirect URL will not carry a Bearer token.
+// All other routes apply requireAuth + requireAdmin per-route.
 
 const GOOGLE_CLIENT_ID     = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
@@ -16,13 +18,34 @@ const REDIRECT_URI         = process.env.GOOGLE_REDIRECT_URI ||
 
 const SCOPES = 'https://www.googleapis.com/auth/business.manage';
 
+// In-memory CSRF state store (short-lived, keyed by random state value)
+const pendingStates = new Map();
+const STATE_TTL_MS  = 10 * 60 * 1000; // 10 minutes
+
+function generateState() {
+  const state = randomBytes(24).toString('hex');
+  pendingStates.set(state, Date.now());
+  // Cleanup stale states
+  for (const [k, ts] of pendingStates) {
+    if (Date.now() - ts > STATE_TTL_MS) pendingStates.delete(k);
+  }
+  return state;
+}
+
+function consumeState(state) {
+  const ts = pendingStates.get(state);
+  if (!ts || Date.now() - ts > STATE_TTL_MS) return false;
+  pendingStates.delete(state);
+  return true;
+}
+
 // ── GET /api/admin/reviews/status ─────────────────────────
 router.get('/status', requireAuth, requireAdmin, async (_req, res) => {
   try {
-    const r = await query(`SELECT * FROM google_oauth LIMIT 1`);
+    const r = await query(`SELECT account_name, location_name FROM google_oauth LIMIT 1`);
     if (!r.rows.length) return res.json({ connected: false });
     return res.json({
-      connected: true,
+      connected:     true,
       account_name:  r.rows[0].account_name,
       location_name: r.rows[0].location_name,
     });
@@ -38,6 +61,7 @@ router.get('/auth', requireAuth, requireAdmin, (_req, res) => {
       error: 'Google OAuth not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables.',
     });
   }
+  const state = generateState();
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.searchParams.set('client_id',     GOOGLE_CLIENT_ID);
   url.searchParams.set('redirect_uri',  REDIRECT_URI);
@@ -45,19 +69,28 @@ router.get('/auth', requireAuth, requireAdmin, (_req, res) => {
   url.searchParams.set('scope',         SCOPES);
   url.searchParams.set('access_type',   'offline');
   url.searchParams.set('prompt',        'consent');
+  url.searchParams.set('state',         state);
   return res.json({ auth_url: url.toString() });
 });
 
-// ── GET /api/admin/reviews/callback ── OAuth callback (NO auth middleware — Google redirect)
+// ── GET /api/admin/reviews/callback ── OAuth callback (NO auth middleware)
 router.get('/callback', async (req, res) => {
-  const { code, error } = req.query;
-  if (error) return res.status(400).send(`OAuth error: ${error}`);
+  const { code, error, state } = req.query;
+
+  if (error) return res.status(400).send(`Google OAuth error: ${error}`);
   if (!code)  return res.status(400).send('No authorization code received from Google.');
+
+  // CSRF state verification
+  if (!state || !consumeState(state)) {
+    return res.status(400).send('Invalid or expired OAuth state. Please try connecting again from the admin panel.');
+  }
+
   if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
-    return res.status(503).send('Google OAuth not configured on this server.');
+    return res.status(503).send('Google OAuth credentials are not configured on this server.');
   }
 
   try {
+    // Exchange code for tokens
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

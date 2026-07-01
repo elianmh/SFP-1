@@ -355,9 +355,8 @@
   <script type="module" src="/src/main.js"></script>
   <script>
     (function() {
-      // Pageview tracking
-      const API_BASE = `${location.protocol}//${location.hostname}:3001`;
-      fetch(`${API_BASE}/api/track/pageview`, {
+      // Pageview tracking (Vite proxies /api → :3001 in dev; same origin in prod)
+      fetch(`/api/track/pageview`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ path: location.pathname }),

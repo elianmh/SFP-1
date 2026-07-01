@@ -169,8 +169,7 @@
   <script type="module" src="/src/cart.js"></script>
   <script>
     (function() {
-      const API_BASE = `${location.protocol}//${location.hostname}:3001`;
-      fetch(`${API_BASE}/api/track/pageview`, {
+      fetch(`/api/track/pageview`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ path: location.pathname }),
