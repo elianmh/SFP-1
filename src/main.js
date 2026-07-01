@@ -324,52 +324,60 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  /* ─── HERO LOGO SPOTLIGHT — irregular canvas fill ──────────────────────── */
+  /* ─── HERO LOGO SPOTLIGHT — water spread + drain ────────────────────────── */
   const logoWrap = document.getElementById('logo-spotlight');
   if (logoWrap) {
-    const goldSrc = logoWrap.querySelector('.scene-logo-gold')?.src || '/logo-hero-gold.png';
-
-    // Display canvas (visible, on top of white logo)
+    // Display canvas
     const canvas = document.createElement('canvas');
     canvas.className = 'scene-logo-canvas';
     logoWrap.appendChild(canvas);
     const ctx = canvas.getContext('2d');
 
-    // Mask canvas (offscreen — accumulates the "painted" area)
+    // Accumulation mask (offscreen)
     const maskCanvas = document.createElement('canvas');
     const mctx = maskCanvas.getContext('2d');
 
-    // Preload gold logo
     const goldImg = new Image();
-    goldImg.src = goldSrc;
+    goldImg.src = '/logo-hero-gold.png';
 
-    let W = 0, H = 0;
-    let fadeRaf = null;
+    let W = 0, H = 0, fadeRaf = null;
+    let prevX = -1, prevY = -1, velX = 0, velY = 0;
 
     function resize() {
       W = logoWrap.offsetWidth;
       H = logoWrap.offsetHeight;
-      canvas.width  = maskCanvas.width  = W;
+      canvas.width = maskCanvas.width = W;
       canvas.height = maskCanvas.height = H;
     }
     resize();
     new ResizeObserver(resize).observe(logoWrap);
 
-    // Draw an irregular organic blob at (x, y)
-    function paintBlob(x, y) {
-      const base = W * 0.13;
-      const clusters = 9;
-      for (let i = 0; i < clusters; i++) {
-        const angle  = Math.random() * Math.PI * 2;
-        const spread = Math.random() * base * 0.55;
-        const r      = base * (0.45 + Math.random() * 0.85);
-        const cx = x + Math.cos(angle) * spread;
-        const cy = y + Math.sin(angle) * spread;
+    // Paint a water-like directional stroke
+    function paintWater(x, y) {
+      if (prevX >= 0) {
+        velX = velX * 0.45 + (x - prevX) * 0.55;
+        velY = velY * 0.45 + (y - prevY) * 0.55;
+      }
+      prevX = x; prevY = y;
+
+      const speed   = Math.sqrt(velX * velX + velY * velY) || 0.5;
+      const angle   = Math.atan2(velY, velX);
+      const base    = W * 0.08;
+      const stretch = Math.min(1 + speed * 0.35, 5); // elongate with speed
+
+      const drops = Math.ceil(5 + speed * 0.6);
+      for (let i = 0; i < drops; i++) {
+        // Forward spread (wide) vs perpendicular spread (narrow)
+        const fwd  = (Math.random() * 2 - 0.4) * base * stretch;
+        const side = (Math.random() * 2 - 1)   * base * 0.45;
+        const cx = x + Math.cos(angle) * fwd - Math.sin(angle) * side;
+        const cy = y + Math.sin(angle) * fwd + Math.cos(angle) * side;
+        const r  = base * (0.25 + Math.random() * 0.75);
+
         const g = mctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0,                               'rgba(255,255,255,1)');
-        g.addColorStop(0.45 + Math.random() * 0.3,     `rgba(255,255,255,${0.35 + Math.random() * 0.45})`);
-        g.addColorStop(1,                               'rgba(255,255,255,0)');
-        mctx.globalCompositeOperation = 'source-over';
+        g.addColorStop(0,   'rgba(255,255,255,1)');
+        g.addColorStop(0.5 + Math.random() * 0.25, `rgba(255,255,255,${0.35 + Math.random() * 0.45})`);
+        g.addColorStop(1,   'rgba(255,255,255,0)');
         mctx.fillStyle = g;
         mctx.beginPath();
         mctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -377,7 +385,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Composite: gold logo clipped by accumulated mask
     function render() {
       if (!goldImg.complete || !W) return;
       ctx.clearRect(0, 0, W, H);
@@ -389,26 +396,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     logoWrap.addEventListener('mousemove', (e) => {
-      if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; canvas.style.opacity = '1'; }
+      if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
+      canvas.style.opacity = '1';
       const rect = logoWrap.getBoundingClientRect();
-      paintBlob(e.clientX - rect.left, e.clientY - rect.top);
+      paintWater(e.clientX - rect.left, e.clientY - rect.top);
       render();
     });
 
     logoWrap.addEventListener('mouseleave', () => {
-      let alpha = 1;
-      function fade() {
-        alpha -= 0.035;
+      prevX = prevY = -1; velX = velY = 0;
+
+      // Snapshot current mask so we can animate it independently
+      const snap = document.createElement('canvas');
+      snap.width = W; snap.height = H;
+      snap.getContext('2d').drawImage(maskCanvas, 0, 0);
+
+      let drip = 0, alpha = 1;
+
+      function drain() {
+        drip  += 2.2;          // pixels to slide down per frame
+        alpha -= 0.022;        // fade speed
         if (alpha <= 0) {
           canvas.style.opacity = '0';
           ctx.clearRect(0, 0, W, H);
           mctx.clearRect(0, 0, W, H);
           return;
         }
-        canvas.style.opacity = String(alpha);
-        fadeRaf = requestAnimationFrame(fade);
+        // Redraw mask sliding downward (escurrido)
+        mctx.clearRect(0, 0, W, H);
+        mctx.save();
+        mctx.globalAlpha = alpha;
+        mctx.drawImage(snap, 0, drip);          // main layer sliding down
+        mctx.globalAlpha = alpha * 0.25;
+        mctx.drawImage(snap, 0, drip * 2.2);    // ghost trail — faster drip
+        mctx.restore();
+        render();
+        fadeRaf = requestAnimationFrame(drain);
       }
-      fade();
+      drain();
     });
   }
 
