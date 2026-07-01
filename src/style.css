@@ -310,27 +310,12 @@ ul, ol { list-style: none; }
 }
 
 /* 5. Scene Typography */
-.scene-welcome {
-  font-family: var(--font-heading);
-  font-weight: 300;
-  font-style: italic;
-  font-size: clamp(1rem, 2vw, 1.4rem);
-  color: var(--color-gold);
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+.scene-logo {
+  width: clamp(260px, 38vw, 520px);
+  max-width: 90vw;
+  margin-bottom: 24px;
   display: block;
-}
-
-.scene-title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 1.05;
-  font-weight: 700;
-  color: white;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  text-shadow: 0 4px 60px rgba(0, 0, 0, 0.6);
-  margin-bottom: 20px;
+  filter: drop-shadow(0 4px 40px rgba(0,0,0,0.5));
 }
 
 .scene-tagline {
