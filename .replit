@@ -47,4 +47,3 @@ publicDir = "dist"
 [userenv]
 
 [userenv.shared]
-JWT_SECRET = "30fb0b3e9c7706de6fc835233a3d9eb056073eed3c6e84134f29e48cce9cd138d0941e0b1d30de77fb48df95cadad9ee"

@@ -19,9 +19,12 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: 'index.html',
+        main:     'index.html',
         packages: 'packages.html',
-        store: 'store.html',
+        store:    'store.html',
+        login:    'login.html',
+        admin:    'admin.html',
+        portal:   'portal.html',
       },
     },
   },
