@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | South Florida Patio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #DFB76C; --bg: #0a0f0d; --card: #111916;
+      --border: rgba(255,255,255,0.08); --muted: #5a6a5f; --text: #e8ede9;
+      --font: 'Instrument Sans', sans-serif; --font-display: 'Clash Display', sans-serif;
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+    /* ── Top nav ── */
+    .topnav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 36px; border-bottom: 1px solid var(--border);
+      background: var(--bg); position: sticky; top: 0; z-index: 50;
+    }
+    .topnav-logo { font-family: var(--font-display); font-size: 0.85rem; color: var(--gold); letter-spacing: 0.08em; text-decoration: none; }
+    .topnav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn { padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: var(--font); font-size: 0.85rem; font-weight: 500; transition: all 0.15s; }
+    .btn-outline { background: none; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm { padding: 5px 14px; font-size: 0.8rem; }
+
+    /* ── Layout ── */
+    .portal-wrap { max-width: 900px; margin: 40px auto; padding: 0 24px; }
+    .portal-hero { margin-bottom: 36px; }
+    .portal-greeting { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: #fff; }
+    .portal-sub { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+    /* ── Tabs ── */
+    .tab-nav { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .tab-btn {
+      padding: 10px 20px; background: none; border: none; border-bottom: 2px solid transparent;
+      color: var(--muted); font-family: var(--font); font-size: 0.88rem; cursor: pointer;
+      transition: all 0.15s; margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Cards ── */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+    .card-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 14px; }
+
+    /* ── Orders ── */
+    .order-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; }
+    .order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .order-id { font-family: monospace; font-size: 0.8rem; color: var(--muted); }
+    .order-date { font-size: 0.8rem; color: var(--muted); }
+    .order-total { font-family: monospace; font-size: 1.2rem; color: var(--gold); font-weight: 600; }
+    .order-items { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .order-item-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .order-item-row:last-child { border-bottom: none; }
+
+    /* ── Status pills ── */
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .pill-pending  { background: rgba(200,180,90,0.15); color: #d4b850; }
+    .pill-confirmed{ background: rgba(58,125,68,0.2);  color: #68b078; }
+    .pill-delivered{ background: rgba(44,74,62,0.3);   color: #4ecb72; }
+    .pill-cancelled{ background: rgba(200,50,50,0.15); color: #e57373; }
+    .pill-processing{ background: rgba(90,140,200,0.15); color: #90b8e0; }
+
+    /* ── Pipeline stage card ── */
+    .stage-card { background: var(--card); border: 1px solid var(--gold); border-radius: 14px; padding: 28px; text-align: center; }
+    .stage-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .stage-label { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold); margin-bottom: 8px; }
+    .stage-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; max-width: 420px; margin: 0 auto; }
+
+    /* ── Profile form ── */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .field input, .field textarea {
+      padding: 10px 14px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: var(--font); font-size: 0.88rem; outline: none; transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: var(--gold); }
+    .btn-gold { background: var(--gold); color: #000; }
+    .btn-gold:hover { opacity: 0.9; }
+
+    /* ── Empty ── */
+    .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty .ico { font-size: 2.5rem; margin-bottom: 12px; }
+
+    /* ── Payment banner ── */
+    .payment-banner {
+      background: rgba(200,150,50,0.1); border: 1px solid rgba(200,150,50,0.3);
+      border-radius: 12px; padding: 18px 22px;
+      display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+    }
+    .payment-banner .ico { font-size: 1.4rem; }
+    .payment-banner .info { flex: 1; }
+    .payment-banner .title { font-weight: 600; margin-bottom: 3px; }
+    .payment-banner .sub { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="topnav">
+  <a href="/index.html" class="topnav-logo">SOUTH FLORIDA PATIO</a>
+  <div class="topnav-actions">
+    <a href="/store.html" class="btn btn-outline btn-sm">Patio Shopping</a>
+    <button class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+  </div>
+</nav>
+
+<div class="portal-wrap">
+  <div class="portal-hero">
+    <h1 class="portal-greeting" id="greeting">Welcome back</h1>
+    <p class="portal-sub" id="portal-sub">Here's everything about your project and orders.</p>
+  </div>
+
+  <!-- Tab navigation -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="orders">My Orders</button>
+    <button class="tab-btn" data-tab="profile">Profile</button>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div class="tab-panel active" id="tab-overview">
+    <div id="pending-banner"></div>
+    <div id="project-stage-card"></div>
+    <div style="margin-top:24px">
+      <p class="card-title">Recent Orders</p>
+      <div id="recent-orders"></div>
+    </div>
+  </div>
+
+  <!-- ORDERS TAB -->
+  <div class="tab-panel" id="tab-orders">
+    <div id="all-orders"></div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div class="tab-panel" id="tab-profile">
+    <div class="card">
+      <p class="card-title">Account Information</p>
+      <div class="field"><label>Full Name</label><input id="prof-name" readonly /></div>
+      <div class="field"><label>Email</label><input id="prof-email" type="email" readonly /></div>
+      <div class="field"><label>Role</label><input id="prof-role" readonly /></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <p class="card-title">Change Password</p>
+      <div class="field"><label>Current Password</label><input type="password" id="cp-current" /></div>
+      <div class="field"><label>New Password (min 8 chars)</label><input type="password" id="cp-new" /></div>
+      <button class="btn btn-gold" id="change-pass-btn">Update Password</button>
+      <p id="pass-msg" style="font-size:0.82rem;margin-top:10px;color:var(--muted)"></p>
+    </div>
+    <div class="card" style="margin-top:0">
+      <p class="card-title">Need Help?</p>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px">Contact us directly for questions about your project or orders.</p>
+      <a href="tel:+17869053545" class="btn btn-outline btn-sm">📞 (786) 905-3545</a>
+      <a href="/index.html#contact" class="btn btn-outline btn-sm" style="margin-left:8px">Send Message</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:3001`;
+const token = localStorage.getItem('sfp_token');
+const user  = JSON.parse(localStorage.getItem('sfp_user') || '{}');
+
+if (!token || !user.id) { window.location.href = '/login.html'; }
+if (user.role === 'admin') { window.location.href = '/admin.html'; }
+
+function authHeaders() { return { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }; }
+function authFetch(url, opts={}) {
+  return fetch(`${API}${url}`, { ...opts, headers: { ...authHeaders(), ...(opts.headers||{}) } });
+}
+
+// Greeting
+document.getElementById('greeting').textContent = `Welcome back, ${user.name?.split(' ')[0] || user.email}`;
+
+// Logout
+document.getElementById('logout-btn').addEventListener('click', async () => {
+  await authFetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+  localStorage.clear(); window.location.href = '/login.html';
+});
+
+// Tabs
+document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    if (tab === 'orders') renderOrders(document.getElementById('all-orders'), orders, false);
+    if (tab === 'profile') loadProfile();
+  });
+});
+
+// Load profile
+function loadProfile() {
+  document.getElementById('prof-name').value  = user.name || '';
+  document.getElementById('prof-email').value = user.email || '';
+  document.getElementById('prof-role').value  = user.role || '';
+}
+
+document.getElementById('change-pass-btn').addEventListener('click', async () => {
+  const current = document.getElementById('cp-current').value;
+  const nw      = document.getElementById('cp-new').value;
+  const msg     = document.getElementById('pass-msg');
+  if (!current || !nw) { msg.textContent = 'Both fields required.'; msg.style.color='#e57373'; return; }
+  if (nw.length < 8)   { msg.textContent = 'New password must be 8+ characters.'; msg.style.color='#e57373'; return; }
+  const r = await authFetch('/api/auth/change-password', { method:'POST', body: JSON.stringify({current_password:current,new_password:nw}) });
+  const d = await r.json();
+  if (r.ok) { msg.textContent = '✓ Password updated. Please log in again.'; msg.style.color='var(--gold)'; setTimeout(()=>{ localStorage.clear(); window.location.href='/login.html'; },2000); }
+  else { msg.textContent = d.error || 'Failed.'; msg.style.color='#e57373'; }
+});
+
+// Order status pills
+function statusPill(s) {
+  const m = { pending:'pill-pending', pending_payment:'pill-pending', confirmed:'pill-confirmed', processing:'pill-processing', shipped:'pill-processing', delivered:'pill-delivered', cancelled:'pill-cancelled' };
+  return `<span class="pill ${m[s]||'pill-pending'}">${s.replace('_',' ')}</span>`;
+}
+
+// Stage info
+const stageInfo = {
+  lead:         { icon:'🌱', label:'Getting Started', desc:"We've received your inquiry and will be in touch soon to discuss your project." },
+  prospect:     { icon:'🔍', label:'In Review', desc:"Our team is reviewing your project details and preparing a tailored proposal for you." },
+  proposal_sent:{ icon:'📋', label:'Proposal Sent', desc:"Your design proposal has been sent. Review it and let us know if you'd like to move forward." },
+  client:       { icon:'🏗', label:'Active Project', desc:"Your project is underway! We're working on bringing your outdoor vision to life." },
+  vip_client:   { icon:'⭐', label:'VIP Client', desc:"You're a valued South Florida Patio client. Thank you for your continued trust in us." },
+  inactive:     { icon:'💤', label:'Inactive', desc:"Your project is on hold. Reach out anytime to restart or start a new project." },
+};
+
+let orders = [];
+let contactData = null;
+
+async function init() {
+  // Fetch orders for this user's email
+  const r = await authFetch('/api/portal/orders');
+  if (r.ok) {
+    const d = await r.json();
+    orders = d.orders || [];
+    contactData = d.contact || null;
+  }
+  renderOverview();
+}
+
+function renderOverview() {
+  // Pending payment banner
+  const pending = orders.filter(o=>o.status==='pending_payment');
+  const bannerEl = document.getElementById('pending-banner');
+  if (pending.length) {
+    bannerEl.innerHTML = `<div class="payment-banner">
+      <div class="ico">⚠️</div>
+      <div class="info">
+        <div class="title">Pending Payment (${pending.length} order${pending.length>1?'s':''})</div>
+        <div class="sub">You have orders awaiting payment. Contact us to complete your purchase.</div>
+      </div>
+      <a href="tel:+17869053545" class="btn btn-outline btn-sm">Contact Us</a>
+    </div>`;
+  }
+
+  // Project stage
+  const stage = contactData?.pipeline_stage || 'lead';
+  const info  = stageInfo[stage] || stageInfo.lead;
+  document.getElementById('project-stage-card').innerHTML = `
+    <div class="stage-card">
+      <div class="stage-icon">${info.icon}</div>
+      <div class="stage-label">${info.label}</div>
+      <div class="stage-desc">${info.desc}</div>
+    </div>`;
+
+  // Recent orders (last 3)
+  const recent = orders.slice(0, 3);
+  renderOrders(document.getElementById('recent-orders'), recent, true);
+}
+
+function renderOrders(container, list, compact) {
+  if (!list.length) {
+    container.innerHTML = `<div class="empty"><div class="ico">📦</div><p>No orders yet.</p></div>`;
+    return;
+  }
+  container.innerHTML = list.map(o=>`
+    <div class="order-card">
+      <div class="order-head">
+        <div>
+          <div class="order-id">Order #${o.id} · ${new Date(o.created_at).toLocaleDateString()}</div>
+          ${o.payment_method ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:2px">Payment: ${o.payment_method}</div>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          ${statusPill(o.status)}
+          <span class="order-total">$${Number(o.total).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
+        </div>
+      </div>
+      ${!compact && Array.isArray(o.items) && o.items.length ? `
+        <div class="order-items">
+          ${o.items.map(item=>`
+            <div class="order-item-row">
+              <span>${item.name} ×${item.qty||1}</span>
+              <span style="color:var(--gold);font-family:monospace">$${Number(item.price*(item.qty||1)).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
+            </div>`).join('')}
+        </div>` : ''}
+      ${o.notes ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:8px;font-style:italic">Note: ${o.notes}</div>` : ''}
+    </div>`).join('');
+}
+
+init();
+</script>
+</body>
+</html>

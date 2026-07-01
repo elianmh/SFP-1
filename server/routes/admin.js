@@ -1,0 +1,316 @@
+import { Router } from 'express';
+import { readFileSync, writeFileSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+import multer from 'multer';
+import { query } from '../db.js';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const CATALOG_PATH = join(__dirname, '../../public/api/catalog.json');
+const IMAGES_PATH  = join(__dirname, '../../public/images/products');
+
+const router = Router();
+
+// Apply auth to all admin routes
+router.use(requireAuth, requireAdmin);
+
+// Multer setup for product image uploads
+const storage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, IMAGES_PATH),
+  filename: (req, file, cb) => {
+    const ext = file.originalname.split('.').pop().toLowerCase() || 'png';
+    const slug = req.params.id ? req.params.id.toLowerCase() : `product-${Date.now()}`;
+    const ts   = Date.now();
+    cb(null, `${slug}-${ts}.${ext}`);
+  },
+});
+const upload = multer({
+  storage,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
+  fileFilter: (_req, file, cb) => {
+    if (/\.(jpe?g|png|webp|gif)$/i.test(file.originalname)) cb(null, true);
+    else cb(new Error('Only image files allowed.'));
+  },
+});
+
+function readCatalog() {
+  return JSON.parse(readFileSync(CATALOG_PATH, 'utf-8'));
+}
+function writeCatalog(catalog) {
+  writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 2), 'utf-8');
+}
+
+// ── GET /api/admin/products ───────────────────────────────
+router.get('/products', (_req, res) => {
+  try {
+    const catalog = readCatalog();
+    return res.json({ products: catalog.products, total: catalog.products.length });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to read catalog.' });
+  }
+});
+
+// ── POST /api/admin/products ─── create new product ───────
+router.post('/products', (req, res) => {
+  try {
+    const catalog = readCatalog();
+    const {
+      id, name_en, name_es, category, subcategory,
+      price, stripe_id, status, badge_color, cart_action,
+      tags, compatible_with, description_en, description_es, images
+    } = req.body;
+
+    if (!id || !name_en || !category || !price) {
+      return res.status(400).json({ error: 'id, name_en, category, price are required.' });
+    }
+    if (catalog.products.find(p => p.id === id)) {
+      return res.status(409).json({ error: 'Product with this ID already exists.' });
+    }
+
+    const product = {
+      id,
+      name_en,
+      name_es: name_es || name_en,
+      category,
+      subcategory: subcategory || null,
+      price: Number(price),
+      stripe_id: stripe_id || null,
+      status: status || 'active',
+      badge_color: badge_color || null,
+      cart_action: cart_action || 'add_to_cart',
+      tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()) : []),
+      compatible_with: Array.isArray(compatible_with) ? compatible_with : [],
+      description_en: description_en || '',
+      description_es: description_es || description_en || '',
+      images: Array.isArray(images) ? images : [],
+    };
+
+    catalog.products.push(product);
+    writeCatalog(catalog);
+    return res.status(201).json({ success: true, product });
+  } catch (err) {
+    console.error('[Admin] POST /products error:', err.message);
+    return res.status(500).json({ error: 'Failed to create product.' });
+  }
+});
+
+// ── PUT /api/admin/products/:id ─── update product ────────
+router.put('/products/:id', (req, res) => {
+  try {
+    const catalog = readCatalog();
+    const idx = catalog.products.findIndex(p => p.id === req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+
+    const existing = catalog.products[idx];
+    const updates  = req.body;
+
+    if (updates.price !== undefined) updates.price = Number(updates.price);
+    if (updates.tags && !Array.isArray(updates.tags)) {
+      updates.tags = updates.tags.split(',').map(t => t.trim());
+    }
+
+    catalog.products[idx] = { ...existing, ...updates };
+    writeCatalog(catalog);
+    return res.json({ success: true, product: catalog.products[idx] });
+  } catch (err) {
+    console.error('[Admin] PUT /products/:id error:', err.message);
+    return res.status(500).json({ error: 'Failed to update product.' });
+  }
+});
+
+// ── DELETE /api/admin/products/:id ────────────────────────
+router.delete('/products/:id', (req, res) => {
+  try {
+    const catalog = readCatalog();
+    const idx = catalog.products.findIndex(p => p.id === req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+    catalog.products.splice(idx, 1);
+    writeCatalog(catalog);
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to delete product.' });
+  }
+});
+
+// ── POST /api/admin/products/:id/images ─── upload image ──
+router.post('/products/:id/images', upload.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
+  try {
+    const catalog  = readCatalog();
+    const idx      = catalog.products.findIndex(p => p.id === req.params.id);
+    const imgPath  = `/images/products/${req.file.filename}`;
+
+    if (idx !== -1) {
+      if (!catalog.products[idx].images) catalog.products[idx].images = [];
+      catalog.products[idx].images.push(imgPath);
+      writeCatalog(catalog);
+    }
+    return res.json({ success: true, path: imgPath });
+  } catch (err) {
+    return res.status(500).json({ error: 'Image saved but catalog update failed.' });
+  }
+});
+
+// ── DELETE /api/admin/products/:id/images ─── remove image from catalog
+router.delete('/products/:id/images', (req, res) => {
+  const { path: imgPath } = req.body;
+  if (!imgPath) return res.status(400).json({ error: 'path required.' });
+  try {
+    const catalog = readCatalog();
+    const idx = catalog.products.findIndex(p => p.id === req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+    catalog.products[idx].images = (catalog.products[idx].images || []).filter(p => p !== imgPath);
+    writeCatalog(catalog);
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to remove image.' });
+  }
+});
+
+// ── GET /api/admin/clients ────────────────────────────────
+router.get('/clients', async (req, res) => {
+  const { stage, limit = 100, offset = 0, search } = req.query;
+  try {
+    const conditions = [];
+    const params = [];
+    if (stage)  { conditions.push(`pipeline_stage = $${params.length+1}`); params.push(stage); }
+    if (search) {
+      params.push(`%${search}%`);
+      conditions.push(`(name ILIKE $${params.length} OR email ILIKE $${params.length})`);
+    }
+    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+    params.push(Number(limit), Number(offset));
+    const result = await query(
+      `SELECT id, email, name, phone, pipeline_stage, lead_score,
+              total_inquiries, total_orders, ltv, last_activity_at, source, created_at, tags
+       FROM contacts ${where}
+       ORDER BY last_activity_at DESC NULLS LAST
+       LIMIT $${params.length-1} OFFSET $${params.length}`,
+      params
+    );
+    const count = await query(`SELECT COUNT(*) FROM contacts ${where}`, params.slice(0, -2));
+    return res.json({ clients: result.rows, total: Number(count.rows[0].count) });
+  } catch (err) {
+    console.error('[Admin] GET /clients error:', err.message);
+    return res.status(500).json({ error: 'Failed to fetch clients.' });
+  }
+});
+
+// ── GET /api/admin/clients/:id ── client detail ────────────
+router.get('/clients/:id', async (req, res) => {
+  try {
+    const c = await query(`SELECT * FROM contacts WHERE id = $1`, [req.params.id]);
+    if (!c.rows.length) return res.status(404).json({ error: 'Client not found.' });
+    const inqs = await query(`SELECT * FROM inquiries WHERE contact_id = $1 ORDER BY created_at DESC`, [req.params.id]);
+    const ords = await query(`SELECT * FROM orders WHERE contact_id = $1 ORDER BY created_at DESC`, [req.params.id]);
+    const evts = await query(`SELECT * FROM contact_events WHERE contact_id = $1 ORDER BY created_at DESC LIMIT 20`, [req.params.id]);
+    return res.json({ client: c.rows[0], inquiries: inqs.rows, orders: ords.rows, events: evts.rows });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to fetch client.' });
+  }
+});
+
+// ── PATCH /api/admin/clients/:id ── update client notes/tags
+router.patch('/clients/:id', async (req, res) => {
+  const { notes, tags, pipeline_stage } = req.body;
+  try {
+    const sets = [];
+    const params = [];
+    if (notes !== undefined) { params.push(notes); sets.push(`notes = $${params.length}`); }
+    if (tags  !== undefined) { params.push(tags);  sets.push(`tags  = $${params.length}`); }
+    if (pipeline_stage !== undefined) { params.push(pipeline_stage); sets.push(`pipeline_stage = $${params.length}`); }
+    if (!sets.length) return res.status(400).json({ error: 'Nothing to update.' });
+    params.push(req.params.id);
+    const result = await query(`UPDATE contacts SET ${sets.join(', ')} WHERE id = $${params.length} RETURNING *`, params);
+    return res.json({ success: true, client: result.rows[0] });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to update client.' });
+  }
+});
+
+// ── GET /api/admin/orders ─────────────────────────────────
+router.get('/orders', async (req, res) => {
+  const { status, limit = 50, offset = 0 } = req.query;
+  try {
+    const conditions = [];
+    const params = [];
+    if (status) { conditions.push(`status = $${params.length+1}`); params.push(status); }
+    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+    params.push(Number(limit), Number(offset));
+    const result = await query(
+      `SELECT * FROM orders ${where} ORDER BY created_at DESC LIMIT $${params.length-1} OFFSET $${params.length}`,
+      params
+    );
+    const count = await query(`SELECT COUNT(*) FROM orders ${where}`, params.slice(0, -2));
+    return res.json({ orders: result.rows, total: Number(count.rows[0].count) });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to fetch orders.' });
+  }
+});
+
+// ── PATCH /api/admin/orders/:id/status ───────────────────
+router.patch('/orders/:id/status', async (req, res) => {
+  const { status } = req.body;
+  const allowed = ['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'];
+  if (!allowed.includes(status)) return res.status(400).json({ error: 'Invalid status.' });
+  try {
+    const r = await query(`UPDATE orders SET status=$1 WHERE id=$2 RETURNING *`, [status, req.params.id]);
+    if (!r.rows.length) return res.status(404).json({ error: 'Order not found.' });
+    return res.json({ success: true, order: r.rows[0] });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to update order.' });
+  }
+});
+
+// ── GET /api/admin/analytics ──────────────────────────────
+router.get('/analytics', async (req, res) => {
+  try {
+    const [views, inqMonth, inqTotal, ordMonth, ordTotal, rev, pipeline, topPages] = await Promise.all([
+      query(`SELECT COUNT(*) FROM page_views`),
+      query(`SELECT COUNT(*) FROM inquiries WHERE created_at > NOW() - INTERVAL '30 days'`),
+      query(`SELECT COUNT(*) FROM inquiries`),
+      query(`SELECT COUNT(*) FROM orders WHERE created_at > NOW() - INTERVAL '30 days'`),
+      query(`SELECT COUNT(*) FROM orders`),
+      query(`SELECT COALESCE(SUM(total),0) AS revenue FROM orders WHERE status IN ('confirmed','processing','shipped','delivered')`),
+      query(`SELECT pipeline_stage, COUNT(*) AS count FROM contacts GROUP BY pipeline_stage ORDER BY count DESC`),
+      query(`SELECT path, COUNT(*) AS views FROM page_views GROUP BY path ORDER BY views DESC LIMIT 10`),
+    ]);
+    return res.json({
+      page_views:       Number(views.rows[0].count),
+      inquiries_month:  Number(inqMonth.rows[0].count),
+      inquiries_total:  Number(inqTotal.rows[0].count),
+      orders_month:     Number(ordMonth.rows[0].count),
+      orders_total:     Number(ordTotal.rows[0].count),
+      revenue:          Number(rev.rows[0].revenue),
+      pipeline:         pipeline.rows,
+      top_pages:        topPages.rows,
+    });
+  } catch (err) {
+    console.error('[Admin] GET /analytics error:', err.message);
+    return res.status(500).json({ error: 'Failed to fetch analytics.' });
+  }
+});
+
+// ── GET /api/admin/users ─── list portal users ────────────
+router.get('/users', async (req, res) => {
+  try {
+    const result = await query(`SELECT id, email, name, role, created_at FROM users ORDER BY created_at DESC`);
+    return res.json({ users: result.rows });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to fetch users.' });
+  }
+});
+
+// ── DELETE /api/admin/users/:id ───────────────────────────
+router.delete('/users/:id', async (req, res) => {
+  try {
+    await query(`DELETE FROM sessions WHERE user_id = $1`, [req.params.id]);
+    await query(`DELETE FROM users WHERE id = $1`, [req.params.id]);
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to delete user.' });
+  }
+});
+
+export default router;

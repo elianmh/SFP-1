@@ -3,8 +3,13 @@ import cors from 'cors';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { runMigrations } from './schema.js';
-import inquiryRoutes from './routes/inquiries.js';
-import orderRoutes from './routes/orders.js';
+import inquiryRoutes  from './routes/inquiries.js';
+import orderRoutes    from './routes/orders.js';
+import authRoutes     from './routes/auth.js';
+import adminRoutes    from './routes/admin.js';
+import reviewRoutes   from './routes/reviews.js';
+import trackingRoutes from './routes/tracking.js';
+import portalRoutes   from './routes/portal.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -17,8 +22,8 @@ app.use(cors({
   origin: isProd ? false : ['http://localhost:5000', 'http://0.0.0.0:5000'],
   credentials: true,
 }));
-app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Request logger (dev only)
 if (!isProd) {
@@ -29,19 +34,25 @@ if (!isProd) {
 }
 
 // ── API Routes ────────────────────────────────────────────
-app.use('/api/inquiries', inquiryRoutes);
-app.use('/api/orders',    orderRoutes);
+app.use('/api/inquiries',        inquiryRoutes);
+app.use('/api/orders',           orderRoutes);
+app.use('/api/auth',             authRoutes);
+app.use('/api/admin',            adminRoutes);
+app.use('/api/admin/reviews',    reviewRoutes);
+app.use('/api/track',            trackingRoutes);
+app.use('/api/portal',           portalRoutes);
 
 // Health + status
 app.get('/api/health', (_req, res) => {
   res.json({
     status:  'ok',
-    version: '1.0.0',
+    version: '2.0.0',
     env:     isProd ? 'production' : 'development',
     time:    new Date().toISOString(),
     integrations: {
-      notion: !!(process.env.NOTION_TOKEN && process.env.NOTION_INQUIRIES_DB),
-      ghl:    !!(process.env.GHL_WEBHOOK_URL || (process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID)),
+      notion:        !!(process.env.NOTION_TOKEN && process.env.NOTION_INQUIRIES_DB),
+      ghl:           !!(process.env.GHL_WEBHOOK_URL || (process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID)),
+      google_reviews: !!(process.env.GOOGLE_CLIENT_ID),
     },
   });
 });
@@ -61,6 +72,7 @@ app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not f
 // ── Global error handler ─────────────────────────────────
 app.use((err, _req, res, _next) => {
   console.error('[Server] Unhandled error:', err.message);
+  if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'File too large. Max 10MB.' });
   res.status(500).json({ error: 'Internal server error.' });
 });
 
@@ -74,6 +86,7 @@ async function start() {
       if (!isProd) {
         console.log(`   Notion: ${process.env.NOTION_TOKEN ? '✓ configured' : '✗ not set'}`);
         console.log(`   GHL:    ${process.env.GHL_WEBHOOK_URL || process.env.GHL_API_KEY ? '✓ configured' : '✗ not set'}`);
+        console.log(`   Google: ${process.env.GOOGLE_CLIENT_ID ? '✓ configured' : '✗ not set'}`);
       }
       console.log('');
     });

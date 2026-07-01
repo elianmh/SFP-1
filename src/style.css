@@ -193,6 +193,27 @@ ul, ol { list-style: none; }
   transition: color 0.2s ease;
 }
 
+.btn-client-login {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border: 1px solid rgba(223, 183, 108, 0.4);
+  border-radius: 20px;
+  color: var(--color-gold);
+  background: rgba(223, 183, 108, 0.06);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-client-login:hover {
+  background: rgba(223, 183, 108, 0.14);
+  border-color: var(--color-gold);
+}
+
 .header-phone:hover {
   color: var(--color-gold);
 }

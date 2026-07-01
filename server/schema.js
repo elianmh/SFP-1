@@ -274,5 +274,67 @@ export async function runMigrations() {
       END;
   `);
 
+  // ── users ─────────────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS users (
+      id            SERIAL PRIMARY KEY,
+      email         VARCHAR(255) UNIQUE NOT NULL,
+      name          VARCHAR(255) NOT NULL,
+      password_hash VARCHAR(255) NOT NULL,
+      role          VARCHAR(20)  NOT NULL DEFAULT 'client',
+      contact_id    INTEGER REFERENCES contacts(id) ON DELETE SET NULL,
+      created_at    TIMESTAMPTZ  DEFAULT NOW(),
+      updated_at    TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+
+  // ── sessions ──────────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS sessions (
+      id         SERIAL PRIMARY KEY,
+      user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      token      TEXT    NOT NULL UNIQUE,
+      expires_at TIMESTAMPTZ NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_sessions_user  ON sessions(user_id);`);
+
+  // ── page_views ────────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS page_views (
+      id         SERIAL PRIMARY KEY,
+      path       VARCHAR(255) NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_page_views_path ON page_views(path);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_page_views_time ON page_views(created_at);`);
+
+  // ── google_oauth ──────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS google_oauth (
+      id             SERIAL PRIMARY KEY,
+      access_token   TEXT,
+      refresh_token  TEXT,
+      token_expiry   TIMESTAMPTZ,
+      account_name   VARCHAR(255),
+      location_name  VARCHAR(255),
+      updated_at     TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+
+  // Trigger for users updated_at
+  await query(`
+    DROP TRIGGER IF EXISTS trg_users_updated_at ON users;
+    CREATE TRIGGER trg_users_updated_at
+      BEFORE UPDATE ON users
+      FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+  `);
+
+  // Clean expired sessions periodically (on startup)
+  query(`DELETE FROM sessions WHERE expires_at < NOW()`).catch(() => {});
+
   console.log('[DB] Migrations complete ✓');
 }
