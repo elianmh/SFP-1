@@ -55,17 +55,12 @@ router.get('/me', requireAuth, (req, res) => {
   return res.json({ id: user_id, email, name, role });
 });
 
-// ── POST /api/auth/register ── (admin-only or first-user bootstrap)
+// ── POST /api/auth/register ── public self-signup (client role only)
+// Admin accounts must be created by an existing admin via POST /api/admin/users/create
 router.post('/register', async (req, res) => {
-  const { email, password, name, role = 'client', admin_secret } = req.body;
+  const { email, password, name } = req.body;
   if (!email || !password || !name) return res.status(400).json({ error: 'Email, password, and name required.' });
   if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
-
-  const targetRole = role === 'admin' ? 'admin' : 'client';
-  if (targetRole === 'admin') {
-    const secret = process.env.ADMIN_REGISTER_SECRET || 'sfp_admin_2026';
-    if (admin_secret !== secret) return res.status(403).json({ error: 'Invalid admin secret.' });
-  }
 
   try {
     const existing = await query(`SELECT id FROM users WHERE email = $1`, [email.trim().toLowerCase()]);
@@ -73,8 +68,8 @@ router.post('/register', async (req, res) => {
 
     const hash = await bcrypt.hash(password, SALT_ROUNDS);
     const result = await query(
-      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, email, name, role`,
-      [email.trim().toLowerCase(), name.trim(), hash, targetRole]
+      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'client') RETURNING id, email, name, role`,
+      [email.trim().toLowerCase(), name.trim(), hash]
     );
     return res.status(201).json({ success: true, user: result.rows[0] });
   } catch (err) {

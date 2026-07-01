@@ -304,12 +304,39 @@ router.get('/users', async (req, res) => {
 
 // ── DELETE /api/admin/users/:id ───────────────────────────
 router.delete('/users/:id', async (req, res) => {
+  if (Number(req.params.id) === req.user.user_id) {
+    return res.status(400).json({ error: 'You cannot delete your own account.' });
+  }
   try {
     await query(`DELETE FROM sessions WHERE user_id = $1`, [req.params.id]);
     await query(`DELETE FROM users WHERE id = $1`, [req.params.id]);
     return res.json({ success: true });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to delete user.' });
+  }
+});
+
+// ── POST /api/admin/users/create ── admin creates a new user (any role)
+router.post('/users/create', async (req, res) => {
+  const { email, name, password, role = 'client' } = req.body;
+  if (!email || !name || !password) return res.status(400).json({ error: 'email, name, and password required.' });
+  if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+  const targetRole = ['admin', 'client'].includes(role) ? role : 'client';
+
+  try {
+    const existing = await query(`SELECT id FROM users WHERE email = $1`, [email.trim().toLowerCase()]);
+    if (existing.rows.length) return res.status(409).json({ error: 'Email already registered.' });
+
+    const bcrypt = (await import('bcrypt')).default;
+    const hash   = await bcrypt.hash(password, 12);
+    const result = await query(
+      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, email, name, role`,
+      [email.trim().toLowerCase(), name.trim(), hash, targetRole]
+    );
+    return res.status(201).json({ success: true, user: result.rows[0] });
+  } catch (err) {
+    console.error('[Admin] POST /users/create error:', err.message);
+    return res.status(500).json({ error: 'Failed to create user.' });
   }
 });
 

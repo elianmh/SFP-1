@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { query } from '../db.js';
 import { syncInquiryToNotion } from '../integrations/notion.js';
 import { pushInquiryToGHL } from '../integrations/ghl.js';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -88,8 +89,8 @@ router.post('/', async (req, res) => {
   }
 });
 
-// ── GET /api/admin/inquiries — list all ──────────────────
-router.get('/admin', async (req, res) => {
+// ── GET /api/inquiries/admin — list all (admin only) ─────
+router.get('/admin', requireAuth, requireAdmin, async (req, res) => {
   const { status, limit = 50, offset = 0 } = req.query;
   try {
     const conditions = [];
@@ -109,8 +110,8 @@ router.get('/admin', async (req, res) => {
   }
 });
 
-// ── PATCH /api/inquiries/:id/status ──────────────────────
-router.patch('/:id/status', async (req, res) => {
+// ── PATCH /api/inquiries/:id/status (admin only) ─────────
+router.patch('/:id/status', requireAuth, requireAdmin, async (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
   const allowed = ['new', 'contacted', 'qualified', 'proposal_sent', 'closed_won', 'closed_lost'];

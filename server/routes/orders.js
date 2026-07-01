@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { query } from '../db.js';
 import { syncOrderToNotion } from '../integrations/notion.js';
 import { pushOrderToGHL } from '../integrations/ghl.js';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -124,8 +125,8 @@ router.post('/', async (req, res) => {
   }
 });
 
-// ── GET /api/admin/orders — list orders ──────────────────
-router.get('/admin', async (req, res) => {
+// ── GET /api/orders/admin — list orders (admin only) ─────
+router.get('/admin', requireAuth, requireAdmin, async (req, res) => {
   const { status, limit = 50, offset = 0 } = req.query;
   try {
     const conditions = [];
@@ -145,8 +146,8 @@ router.get('/admin', async (req, res) => {
   }
 });
 
-// ── PATCH /api/orders/:id/status ─────────────────────────
-router.patch('/:id/status', async (req, res) => {
+// ── PATCH /api/orders/:id/status (admin only) ────────────
+router.patch('/:id/status', requireAuth, requireAdmin, async (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
   const allowed = ['pending', 'pending_payment', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];

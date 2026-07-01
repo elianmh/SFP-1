@@ -3,7 +3,9 @@ import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = Router();
-router.use(requireAuth, requireAdmin);
+
+// NOTE: /callback is NOT behind auth middleware — Google's redirect has no Bearer token.
+// All other routes require auth + admin.
 
 const GOOGLE_CLIENT_ID     = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
@@ -12,30 +14,28 @@ const REDIRECT_URI         = process.env.GOOGLE_REDIRECT_URI ||
     ? `https://${process.env.REPLIT_DEV_DOMAIN}/api/admin/reviews/callback`
     : 'http://localhost:3001/api/admin/reviews/callback');
 
-const SCOPES = [
-  'https://www.googleapis.com/auth/business.manage',
-].join(' ');
+const SCOPES = 'https://www.googleapis.com/auth/business.manage';
 
 // ── GET /api/admin/reviews/status ─────────────────────────
-router.get('/status', async (_req, res) => {
+router.get('/status', requireAuth, requireAdmin, async (_req, res) => {
   try {
     const r = await query(`SELECT * FROM google_oauth LIMIT 1`);
     if (!r.rows.length) return res.json({ connected: false });
     return res.json({
       connected: true,
-      account_name: r.rows[0].account_name,
+      account_name:  r.rows[0].account_name,
       location_name: r.rows[0].location_name,
     });
-  } catch (err) {
+  } catch {
     return res.json({ connected: false });
   }
 });
 
 // ── GET /api/admin/reviews/auth ── start OAuth flow ───────
-router.get('/auth', (_req, res) => {
+router.get('/auth', requireAuth, requireAdmin, (_req, res) => {
   if (!GOOGLE_CLIENT_ID) {
     return res.status(503).json({
-      error: 'Google OAuth not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables.'
+      error: 'Google OAuth not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables.',
     });
   }
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -48,14 +48,16 @@ router.get('/auth', (_req, res) => {
   return res.json({ auth_url: url.toString() });
 });
 
-// ── GET /api/admin/reviews/callback ── OAuth callback ─────
+// ── GET /api/admin/reviews/callback ── OAuth callback (NO auth middleware — Google redirect)
 router.get('/callback', async (req, res) => {
   const { code, error } = req.query;
   if (error) return res.status(400).send(`OAuth error: ${error}`);
-  if (!code)  return res.status(400).send('No code received.');
+  if (!code)  return res.status(400).send('No authorization code received from Google.');
+  if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
+    return res.status(503).send('Google OAuth not configured on this server.');
+  }
 
   try {
-    // Exchange code for tokens
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -68,7 +70,7 @@ router.get('/callback', async (req, res) => {
       }),
     });
     const tokens = await tokenRes.json();
-    if (!tokens.access_token) throw new Error('No access token received.');
+    if (!tokens.access_token) throw new Error('No access token in Google response.');
 
     // Fetch account info
     const accountsRes = await fetch(
@@ -76,8 +78,8 @@ router.get('/callback', async (req, res) => {
       { headers: { Authorization: `Bearer ${tokens.access_token}` } }
     );
     const accountsData = await accountsRes.json();
-    const account = accountsData.accounts?.[0];
-    const accountName = account?.name || '';
+    const account      = accountsData.accounts?.[0];
+    const accountName  = account?.name || '';
 
     // Fetch first location
     let locationName = '';
@@ -87,10 +89,9 @@ router.get('/callback', async (req, res) => {
         { headers: { Authorization: `Bearer ${tokens.access_token}` } }
       );
       const locData = await locRes.json();
-      locationName = locData.locations?.[0]?.name || '';
+      locationName  = locData.locations?.[0]?.name || '';
     }
 
-    // Store tokens
     await query(`DELETE FROM google_oauth`);
     await query(
       `INSERT INTO google_oauth (access_token, refresh_token, token_expiry, account_name, location_name)
@@ -98,8 +99,7 @@ router.get('/callback', async (req, res) => {
       [tokens.access_token, tokens.refresh_token || null, accountName, locationName]
     );
 
-    // Redirect back to admin reviews tab
-    return res.redirect(`/admin.html#reviews`);
+    return res.redirect('/admin.html#reviews');
   } catch (err) {
     console.error('[Reviews] OAuth callback error:', err.message);
     return res.status(500).send('OAuth failed: ' + err.message);
@@ -113,7 +113,6 @@ async function getAccessToken() {
 
   if (new Date(row.token_expiry) > new Date()) return row.access_token;
 
-  // Refresh
   if (!row.refresh_token) throw new Error('No refresh token. Please reconnect Google.');
   const refreshRes = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -126,7 +125,7 @@ async function getAccessToken() {
     }),
   });
   const data = await refreshRes.json();
-  if (!data.access_token) throw new Error('Failed to refresh token.');
+  if (!data.access_token) throw new Error('Failed to refresh Google token.');
   await query(
     `UPDATE google_oauth SET access_token = $1, token_expiry = NOW() + INTERVAL '1 hour'`,
     [data.access_token]
@@ -135,12 +134,12 @@ async function getAccessToken() {
 }
 
 // ── GET /api/admin/reviews ─── list reviews ───────────────
-router.get('/', async (_req, res) => {
+router.get('/', requireAuth, requireAdmin, async (_req, res) => {
   try {
-    const token = await getAccessToken();
-    const r     = await query(`SELECT location_name FROM google_oauth LIMIT 1`);
+    const token        = await getAccessToken();
+    const r            = await query(`SELECT location_name FROM google_oauth LIMIT 1`);
     const locationName = r.rows[0]?.location_name;
-    if (!locationName) return res.status(503).json({ error: 'No location configured.' });
+    if (!locationName) return res.status(503).json({ error: 'No Google Business location configured.' });
 
     const apiRes = await fetch(
       `https://mybusiness.googleapis.com/v4/${locationName}/reviews?pageSize=50`,
@@ -154,24 +153,21 @@ router.get('/', async (_req, res) => {
 });
 
 // ── PUT /api/admin/reviews/:reviewId/reply ─────────────────
-router.put('/:reviewId/reply', async (req, res) => {
+router.put('/:reviewId/reply', requireAuth, requireAdmin, async (req, res) => {
   const { comment } = req.body;
   if (!comment) return res.status(400).json({ error: 'comment required.' });
   try {
-    const token = await getAccessToken();
-    const r     = await query(`SELECT location_name FROM google_oauth LIMIT 1`);
+    const token        = await getAccessToken();
+    const r            = await query(`SELECT location_name FROM google_oauth LIMIT 1`);
     const locationName = r.rows[0]?.location_name;
     if (!locationName) return res.status(503).json({ error: 'No location configured.' });
 
     const reviewName = `${locationName}/reviews/${req.params.reviewId}`;
-    const apiRes = await fetch(
-      `https://mybusiness.googleapis.com/v4/${reviewName}/reply`,
-      {
-        method: 'PUT',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ comment }),
-      }
-    );
+    const apiRes = await fetch(`https://mybusiness.googleapis.com/v4/${reviewName}/reply`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ comment }),
+    });
     const data = await apiRes.json();
     if (data.error) return res.status(400).json({ error: data.error.message });
     return res.json({ success: true, reply: data });
@@ -181,14 +177,14 @@ router.put('/:reviewId/reply', async (req, res) => {
 });
 
 // ── DELETE /api/admin/reviews/:reviewId/reply ──────────────
-router.delete('/:reviewId/reply', async (req, res) => {
+router.delete('/:reviewId/reply', requireAuth, requireAdmin, async (req, res) => {
   try {
-    const token = await getAccessToken();
-    const r     = await query(`SELECT location_name FROM google_oauth LIMIT 1`);
+    const token        = await getAccessToken();
+    const r            = await query(`SELECT location_name FROM google_oauth LIMIT 1`);
     const locationName = r.rows[0]?.location_name;
-    const reviewName = `${locationName}/reviews/${req.params.reviewId}`;
+    const reviewName   = `${locationName}/reviews/${req.params.reviewId}`;
     await fetch(`https://mybusiness.googleapis.com/v4/${reviewName}/reply`, {
-      method: 'DELETE',
+      method:  'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
     return res.json({ success: true });
@@ -197,8 +193,8 @@ router.delete('/:reviewId/reply', async (req, res) => {
   }
 });
 
-// ── GET /api/admin/reviews/disconnect ─────────────────────
-router.delete('/disconnect', async (_req, res) => {
+// ── DELETE /api/admin/reviews/disconnect ──────────────────
+router.delete('/disconnect', requireAuth, requireAdmin, async (_req, res) => {
   await query(`DELETE FROM google_oauth`).catch(() => {});
   return res.json({ success: true });
 });
