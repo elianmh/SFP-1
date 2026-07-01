@@ -3,7 +3,10 @@
     "name": "South Florida Patio",
     "description": "Premium Outdoor Living, Bioclimatic Architecture and KoKoMo Grills",
     "currency": "USD",
-    "languages": ["en", "es"]
+    "languages": [
+      "en",
+      "es"
+    ]
   },
   "packages": [
     {
@@ -11,10 +14,21 @@
       "name_en": "Essential",
       "name_es": "Essential",
       "category": "Design Service",
-      "price_range": [350, 450],
+      "price_range": [
+        350,
+        450
+      ],
       "variants": [
-        { "id": "pkg_ess_low", "price": 350, "stripe_id": "STRIPE_PRICE_ESSENTIAL_LOW" },
-        { "id": "pkg_ess_high", "price": 450, "stripe_id": "STRIPE_PRICE_ESSENTIAL_HIGH" }
+        {
+          "id": "pkg_ess_low",
+          "price": 350,
+          "stripe_id": "STRIPE_PRICE_ESSENTIAL_LOW"
+        },
+        {
+          "id": "pkg_ess_high",
+          "price": 450,
+          "stripe_id": "STRIPE_PRICE_ESSENTIAL_HIGH"
+        }
       ],
       "description_en": "The clarity you need to get started. 2D Plan & Renders.",
       "description_es": "La claridad que necesitas para arrancar. Planos 2D y Renders."
@@ -24,10 +38,21 @@
       "name_en": "Signature",
       "name_es": "Signature",
       "category": "Design Service",
-      "price_range": [550, 750],
+      "price_range": [
+        550,
+        750
+      ],
       "variants": [
-        { "id": "pkg_sig_low", "price": 550, "stripe_id": "STRIPE_PRICE_SIGNATURE_LOW" },
-        { "id": "pkg_sig_high", "price": 750, "stripe_id": "STRIPE_PRICE_SIGNATURE_HIGH" }
+        {
+          "id": "pkg_sig_low",
+          "price": 550,
+          "stripe_id": "STRIPE_PRICE_SIGNATURE_LOW"
+        },
+        {
+          "id": "pkg_sig_high",
+          "price": 750,
+          "stripe_id": "STRIPE_PRICE_SIGNATURE_HIGH"
+        }
       ],
       "description_en": "Your complete vision, ready to build. Full renders & specs.",
       "description_es": "Tu visión completa, lista para construir. Renders y Specs."
@@ -37,10 +62,21 @@
       "name_en": "Master Plan",
       "name_es": "Master Plan",
       "category": "Design Service",
-      "price_range": [800, 1000],
+      "price_range": [
+        800,
+        1000
+      ],
       "variants": [
-        { "id": "pkg_mas_low", "price": 800, "stripe_id": "STRIPE_PRICE_MASTER_LOW" },
-        { "id": "pkg_mas_high", "price": 1000, "stripe_id": "STRIPE_PRICE_MASTER_HIGH" }
+        {
+          "id": "pkg_mas_low",
+          "price": 800,
+          "stripe_id": "STRIPE_PRICE_MASTER_LOW"
+        },
+        {
+          "id": "pkg_mas_high",
+          "price": 1000,
+          "stripe_id": "STRIPE_PRICE_MASTER_HIGH"
+        }
       ],
       "description_en": "The full experience. Your outdoor, no compromises.",
       "description_es": "La experiencia completa. Tu outdoor, sin compromisos."
@@ -58,8 +94,23 @@
       "status": "limited_stock",
       "badge_color": "#B89860",
       "cart_action": "add_to_cart",
-      "tags": ["grill", "built-in", "gas", "3-burner", "classic", "limited"],
-      "compatible_with": ["KO-BAK3BCVR", "KO-BAK3BG-C", "KO-BAK1BG", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAKRA"],
+      "tags": [
+        "grill",
+        "built-in",
+        "gas",
+        "3-burner",
+        "classic",
+        "limited"
+      ],
+      "compatible_with": [
+        "KO-BAK3BCVR",
+        "KO-BAK3BG-C",
+        "KO-BAK1BG",
+        "KO-IRSB",
+        "KO-BAK-GRDL",
+        "KO-BAK-SMKBX",
+        "KO-BAKRA"
+      ],
       "description_en": "The KoKoMo 3 Burner Classic Grill is a built-in gas grill designed for seamless integration into any outdoor kitchen. Three high-output burners deliver consistent heat across a full cooking surface — ideal for South Florida entertaining year-round. Available while supplies last.",
       "description_es": "La Parrilla Clásica 3 Quemadores KoKoMo es una parrilla a gas empotrable diseñada para integrarse perfectamente en cualquier cocina de exterior. Sus tres quemadores de alto rendimiento distribuyen calor uniforme en toda la superficie de cocción — ideal para entretenimiento en South Florida todo el año. Disponible hasta agotar existencias.",
       "images": [
@@ -80,8 +131,22 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["grill", "built-in", "gas", "5-burner", "classic"],
-      "compatible_with": ["KO-BAK5BCVR", "KO-BAK5BG-C", "KO-BAK2BG-PRO", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAK5BG-R"],
+      "tags": [
+        "grill",
+        "built-in",
+        "gas",
+        "5-burner",
+        "classic"
+      ],
+      "compatible_with": [
+        "KO-BAK5BCVR",
+        "KO-BAK5BG-C",
+        "KO-BAK2BG-PRO",
+        "KO-IRSB",
+        "KO-BAK-GRDL",
+        "KO-BAK-SMKBX",
+        "KO-BAK5BG-R"
+      ],
       "description_en": "Five powerful burners and a generous cooking surface make this the centerpiece of any serious outdoor kitchen. The Classic Built-In design fits flush into stone, tile, or stainless countertops. Built for high-volume cooking — from Sunday brunches to full backyard events.",
       "description_es": "Cinco potentes quemadores y una amplia superficie de cocción hacen de esta parrilla el centro de cualquier cocina exterior seria. El diseño Classic Built-In se integra perfectamente en encimeras de piedra, cerámica o acero inoxidable. Construida para cocción de alto volumen — desde brunchs dominicales hasta eventos completos en el patio.",
       "images": [
@@ -100,8 +165,20 @@
       "status": "coming_soon",
       "badge_color": "#4A7C65",
       "cart_action": "notify_me",
-      "tags": ["grill", "built-in", "gas", "3-burner", "elite", "coming-soon"],
-      "compatible_with": ["KO-BAK3BCVR", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX"],
+      "tags": [
+        "grill",
+        "built-in",
+        "gas",
+        "3-burner",
+        "elite",
+        "coming-soon"
+      ],
+      "compatible_with": [
+        "KO-BAK3BCVR",
+        "KO-IRSB",
+        "KO-BAK-GRDL",
+        "KO-BAK-SMKBX"
+      ],
       "description_en": "The Elite line brings upgraded materials, refined burner technology, and a premium stainless finish to the 3-burner format. Coming soon — join the waitlist to be the first notified when it's available.",
       "description_es": "La línea Elite lleva materiales mejorados, tecnología de quemadores refinada y un acabado premium en acero inoxidable al formato de 3 quemadores. Próximamente — únete a la lista de espera para ser el primero en enterarte cuando esté disponible.",
       "images": [
@@ -119,10 +196,32 @@
       "status": "new",
       "badge_color": "#2C4A3E",
       "cart_action": "add_to_cart",
-      "tags": ["grill", "built-in", "gas", "4-burner", "elite", "new"],
-      "compatible_with": ["KO-BAK4BCVR", "KO-BAK4BG-C", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAKRA"],
+      "tags": [
+        "grill",
+        "built-in",
+        "gas",
+        "4-burner",
+        "elite",
+        "new"
+      ],
+      "compatible_with": [
+        "KO-BAK4BCVR",
+        "KO-BAK4BG-C",
+        "KO-IRSB",
+        "KO-BAK-GRDL",
+        "KO-BAK-SMKBX",
+        "KO-BAKRA"
+      ],
       "description_en": "New to the lineup — the Elite 4 Burner steps up in power, precision, and finish. Four high-BTU burners with enhanced heat distribution. Engineered for the South Florida outdoor kitchen that demands both performance and aesthetics.",
-      "description_es": "Nuevo en la línea — la Elite 4 Quemadores da un paso adelante en potencia, precisión y acabado. Cuatro quemadores de alto BTU con distribución de calor mejorada. Diseñada para la cocina exterior de South Florida que exige rendimiento y estética por igual."
+      "description_es": "Nuevo en la línea — la Elite 4 Quemadores da un paso adelante en potencia, precisión y acabado. Cuatro quemadores de alto BTU con distribución de calor mejorada. Diseñada para la cocina exterior de South Florida que exige rendimiento y estética por igual.",
+      "images": [
+        "/images/products/ko-elite-4bg-1782913837010.jpg",
+        "/images/products/ko-elite-4bg-1782913837105.jpg",
+        "/images/products/ko-elite-4bg-1782913837158.jpg",
+        "/images/products/ko-elite-4bg-1782913837206.jpg",
+        "/images/products/ko-elite-4bg-1782913837260.jpg",
+        "/images/products/ko-elite-4bg-1782913837334.jpg"
+      ]
     },
     {
       "id": "KO-PRO-4BG",
@@ -135,8 +234,24 @@
       "status": "new",
       "badge_color": "#2C4A3E",
       "cart_action": "add_to_cart",
-      "tags": ["grill", "built-in", "gas", "4-burner", "professional", "new", "high-ticket"],
-      "compatible_with": ["KO-BAK4BCVR", "KO-BAK4BG-C", "KO-PRO-PB", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAKRA"],
+      "tags": [
+        "grill",
+        "built-in",
+        "gas",
+        "4-burner",
+        "professional",
+        "new",
+        "high-ticket"
+      ],
+      "compatible_with": [
+        "KO-BAK4BCVR",
+        "KO-BAK4BG-C",
+        "KO-PRO-PB",
+        "KO-IRSB",
+        "KO-BAK-GRDL",
+        "KO-BAK-SMKBX",
+        "KO-BAKRA"
+      ],
       "description_en": "The Professional 4 Burner is KoKoMo's statement piece — commercial-grade construction, restaurant-level BTU output, and a built-in design that elevates any outdoor kitchen to a professional standard. New for 2026.",
       "description_es": "La Parrilla Profesional 4 Quemadores es la pieza insignia de KoKoMo — construcción de grado comercial, potencia de BTU a nivel restaurante y un diseño empotrable que eleva cualquier cocina exterior a un estándar profesional. Nueva para 2026."
     },
@@ -151,8 +266,25 @@
       "status": "new",
       "badge_color": "#2C4A3E",
       "cart_action": "add_to_cart",
-      "tags": ["grill", "built-in", "gas", "5-burner", "professional", "new", "high-ticket", "flagship"],
-      "compatible_with": ["KO-BAK5BCVR", "KO-BAK5BG-C", "KO-PRO-PB", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAK5BG-R"],
+      "tags": [
+        "grill",
+        "built-in",
+        "gas",
+        "5-burner",
+        "professional",
+        "new",
+        "high-ticket",
+        "flagship"
+      ],
+      "compatible_with": [
+        "KO-BAK5BCVR",
+        "KO-BAK5BG-C",
+        "KO-PRO-PB",
+        "KO-IRSB",
+        "KO-BAK-GRDL",
+        "KO-BAK-SMKBX",
+        "KO-BAK5BG-R"
+      ],
       "description_en": "The flagship of the KoKoMo Professional line. Five burners. Maximum surface area. Built for the outdoor kitchen that is the heart of the home — where every weekend is an event. Premium stainless construction, built to handle South Florida weather without compromise.",
       "description_es": "El buque insignia de la línea KoKoMo Professional. Cinco quemadores. Máxima superficie de cocción. Construida para la cocina exterior que es el corazón del hogar — donde cada fin de semana es un evento. Construcción premium en acero inoxidable, diseñada para resistir el clima de South Florida sin concesiones."
     },
@@ -167,8 +299,17 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["grill", "built-in", "charcoal", "32-inch"],
-      "compatible_with": ["KO-BAK3BCVR", "KO-BAK4BCVR", "KO-BAK-SMKBX"],
+      "tags": [
+        "grill",
+        "built-in",
+        "charcoal",
+        "32-inch"
+      ],
+      "compatible_with": [
+        "KO-BAK3BCVR",
+        "KO-BAK4BCVR",
+        "KO-BAK-SMKBX"
+      ],
       "description_en": "For those who refuse to compromise on flavor — the KoKoMo 32\" Charcoal Grill delivers authentic smoke and char that no gas grill can replicate. Built-in format, premium stainless, and a 32-inch cooking surface that means business.",
       "description_es": "Para quienes no están dispuestos a sacrificar el sabor — la Parrilla de Carbón 32\" KoKoMo entrega el ahumado y carbonizado auténtico que ninguna parrilla a gas puede replicar. Formato empotrable, acero inoxidable premium y una superficie de cocción de 32 pulgadas que habla sola."
     },
@@ -183,8 +324,17 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["griddle", "built-in", "flat-top", "30-inch", "professional"],
-      "compatible_with": ["KO-BAK4BG-C", "KO-BAK5BG-C"],
+      "tags": [
+        "griddle",
+        "built-in",
+        "flat-top",
+        "30-inch",
+        "professional"
+      ],
+      "compatible_with": [
+        "KO-BAK4BG-C",
+        "KO-BAK5BG-C"
+      ],
       "description_en": "A full 30-inch flat-top griddle built for outdoor kitchen integration. Uniform heat distribution across the entire cooking surface makes it perfect for breakfast spreads, smash burgers, stir fry, and everything in between. Professional-grade materials, weather-ready design.",
       "description_es": "Una plancha plana completa de 30 pulgadas diseñada para integrarse en cocinas de exterior. La distribución uniforme del calor en toda la superficie de cocción la hace perfecta para desayunos, smash burgers, salteados y todo lo demás. Materiales de grado profesional, diseño resistente a las condiciones climáticas."
     },
@@ -199,8 +349,18 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "burner", "side-burner", "built-in"],
-      "compatible_with": ["KO-BAK-3BG", "KO-BAK5BG", "KO-ELITE-3BG", "KO-ELITE-4BG"],
+      "tags": [
+        "accessory",
+        "burner",
+        "side-burner",
+        "built-in"
+      ],
+      "compatible_with": [
+        "KO-BAK-3BG",
+        "KO-BAK5BG",
+        "KO-ELITE-3BG",
+        "KO-ELITE-4BG"
+      ],
       "description_en": "Add a dedicated side burner to your outdoor kitchen for sauces, soups, and side dishes — without taking up space on your main grill. Single burner, built-in format, stainless finish.",
       "description_es": "Agrega un quemador lateral dedicado a tu cocina exterior para salsas, sopas y guarniciones — sin ocupar espacio en tu parrilla principal. Un solo quemador, formato empotrable, acabado en acero inoxidable."
     },
@@ -215,8 +375,18 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "burner", "double", "professional", "built-in"],
-      "compatible_with": ["KO-BAK5BG", "KO-PRO-4BG", "KO-PRO-5BG"],
+      "tags": [
+        "accessory",
+        "burner",
+        "double",
+        "professional",
+        "built-in"
+      ],
+      "compatible_with": [
+        "KO-BAK5BG",
+        "KO-PRO-4BG",
+        "KO-PRO-5BG"
+      ],
       "description_en": "Two high-output burners in a single built-in unit — the professional choice for outdoor kitchens that need maximum cooking flexibility. Handles two large pots or pans simultaneously at full power.",
       "description_es": "Dos quemadores de alto rendimiento en una sola unidad empotrable — la elección profesional para cocinas exteriores que necesitan máxima flexibilidad de cocción. Maneja dos ollas o sartenes grandes simultáneamente a plena potencia."
     },
@@ -231,8 +401,18 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "burner", "power", "professional", "high-btu", "built-in"],
-      "compatible_with": ["KO-PRO-4BG", "KO-PRO-5BG"],
+      "tags": [
+        "accessory",
+        "burner",
+        "power",
+        "professional",
+        "high-btu",
+        "built-in"
+      ],
+      "compatible_with": [
+        "KO-PRO-4BG",
+        "KO-PRO-5BG"
+      ],
       "description_en": "Maximum BTU output for wok cooking, deep frying, boiling large quantities, and anything else that demands serious heat. The Professional Power Burner is the commercial-kitchen secret weapon for your outdoor setup.",
       "description_es": "Máxima potencia de BTU para cocción en wok, frituras, cocción de grandes cantidades y todo lo que exija calor intenso. El Quemador de Alta Potencia Profesional es el arma secreta de las cocinas comerciales para tu setup de exterior."
     },
@@ -247,7 +427,14 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "kamado", "ceramic", "charcoal", "specialty", "21-inch"],
+      "tags": [
+        "accessory",
+        "kamado",
+        "ceramic",
+        "charcoal",
+        "specialty",
+        "21-inch"
+      ],
       "compatible_with": [],
       "description_en": "The 21\" Kamado ceramic grill brings ancient cooking wisdom to your modern outdoor kitchen. Superior heat retention, precise temperature control from 200°F to 750°F, and natural smoke infusion make it the ultimate tool for low-and-slow BBQ, searing, baking, and smoking.",
       "description_es": "La parrilla cerámica Kamado de 21\" lleva la sabiduría ancestral de la cocción a tu cocina exterior moderna. Retención de calor superior, control de temperatura preciso de 200°F a 750°F y la infusión natural de humo la convierten en la herramienta definitiva para BBQ lento, sellados, horneado y ahumado."
@@ -263,8 +450,16 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cart", "freestanding", "3-burner"],
-      "compatible_with": ["KO-BAK-3BG", "KO-BAK3BG-CCVR"],
+      "tags": [
+        "accessory",
+        "cart",
+        "freestanding",
+        "3-burner"
+      ],
+      "compatible_with": [
+        "KO-BAK-3BG",
+        "KO-BAK3BG-CCVR"
+      ],
       "description_en": "Convert your KoKoMo 3 Burner grill into a freestanding cart setup — no outdoor kitchen island required. Mobile, sturdy, and finished in matching stainless steel. Perfect for patios that need flexibility.",
       "description_es": "Convierte tu parrilla KoKoMo 3 Quemadores en una configuración de carrito independiente — sin necesidad de isla de cocina exterior. Móvil, robusto y acabado en acero inoxidable a juego. Perfecto para patios que necesitan flexibilidad."
     },
@@ -279,8 +474,19 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cart", "freestanding", "4-burner", "griddle"],
-      "compatible_with": ["KO-ELITE-4BG", "KO-PRO-4BG", "KO-GRDL30-PRO", "KO-BAK4BG-CCVR"],
+      "tags": [
+        "accessory",
+        "cart",
+        "freestanding",
+        "4-burner",
+        "griddle"
+      ],
+      "compatible_with": [
+        "KO-ELITE-4BG",
+        "KO-PRO-4BG",
+        "KO-GRDL30-PRO",
+        "KO-BAK4BG-CCVR"
+      ],
       "description_en": "Freestanding cart compatible with both 4-burner grills and the 30\" Professional Griddle. Gives you the freedom to rearrange your outdoor setup any time. Stainless steel construction, lockable wheels.",
       "description_es": "Carrito independiente compatible con parrillas de 4 quemadores y la Plancha Profesional de 30\". Te da la libertad de reorganizar tu setup exterior cuando quieras. Construcción en acero inoxidable, ruedas con freno."
     },
@@ -295,8 +501,18 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cart", "freestanding", "5-burner", "large"],
-      "compatible_with": ["KO-BAK5BG", "KO-PRO-5BG", "KO-BAK5BG-CCVR"],
+      "tags": [
+        "accessory",
+        "cart",
+        "freestanding",
+        "5-burner",
+        "large"
+      ],
+      "compatible_with": [
+        "KO-BAK5BG",
+        "KO-PRO-5BG",
+        "KO-BAK5BG-CCVR"
+      ],
       "description_en": "The largest freestanding cart in the KoKoMo lineup — built to house the 5-burner grills with room for accessories. Full stainless steel body, side tables, and heavy-duty wheels for easy relocation.",
       "description_es": "El carrito independiente más grande de la línea KoKoMo — construido para albergar las parrillas de 5 quemadores con espacio para accesorios. Cuerpo completo en acero inoxidable, mesas laterales y ruedas resistentes para una reubicación sencilla."
     },
@@ -311,8 +527,17 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cover", "built-in", "3-burner", "protection"],
-      "compatible_with": ["KO-BAK-3BG", "KO-ELITE-3BG"],
+      "tags": [
+        "accessory",
+        "cover",
+        "built-in",
+        "3-burner",
+        "protection"
+      ],
+      "compatible_with": [
+        "KO-BAK-3BG",
+        "KO-ELITE-3BG"
+      ],
       "description_en": "Purpose-built cover for the KoKoMo 3-burner built-in grills. Protects against South Florida sun, rain, and humidity. Heavy-duty material, precise fit.",
       "description_es": "Cubierta diseñada específicamente para las parrillas empotradas KoKoMo de 3 quemadores. Protege contra el sol, la lluvia y la humedad de South Florida. Material resistente, ajuste preciso."
     },
@@ -327,8 +552,17 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cover", "built-in", "4-burner", "protection"],
-      "compatible_with": ["KO-ELITE-4BG", "KO-PRO-4BG"],
+      "tags": [
+        "accessory",
+        "cover",
+        "built-in",
+        "4-burner",
+        "protection"
+      ],
+      "compatible_with": [
+        "KO-ELITE-4BG",
+        "KO-PRO-4BG"
+      ],
       "description_en": "Exact-fit cover for KoKoMo 4-burner built-in grills. Weather-resistant, UV-protected material keeps your grill protected year-round.",
       "description_es": "Cubierta de ajuste exacto para parrillas empotradas KoKoMo de 4 quemadores. Material resistente a la intemperie y protegido contra UV mantiene tu parrilla protegida todo el año."
     },
@@ -343,8 +577,17 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cover", "built-in", "5-burner", "protection"],
-      "compatible_with": ["KO-BAK5BG", "KO-PRO-5BG"],
+      "tags": [
+        "accessory",
+        "cover",
+        "built-in",
+        "5-burner",
+        "protection"
+      ],
+      "compatible_with": [
+        "KO-BAK5BG",
+        "KO-PRO-5BG"
+      ],
       "description_en": "Designed to cover the full-width 5-burner built-in grill footprint. Durable, weather-sealed, and made to handle Florida's year-round humidity without cracking or fading.",
       "description_es": "Diseñada para cubrir toda la anchura de la parrilla empotrada de 5 quemadores. Duradera, sellada contra la intemperie y fabricada para resistir la humedad constante de Florida sin agrietarse ni desteñirse."
     },
@@ -359,8 +602,16 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cover", "cart", "3-burner", "protection"],
-      "compatible_with": ["KO-BAK3BG-C"],
+      "tags": [
+        "accessory",
+        "cover",
+        "cart",
+        "3-burner",
+        "protection"
+      ],
+      "compatible_with": [
+        "KO-BAK3BG-C"
+      ],
       "description_en": "Full coverage for the KoKoMo 3-burner cart configuration — covers both the grill and the cart body. Keep your freestanding setup protected when not in use.",
       "description_es": "Cobertura total para la configuración de carrito KoKoMo de 3 quemadores — cubre tanto la parrilla como el cuerpo del carrito. Mantén tu setup independiente protegido cuando no lo uses."
     },
@@ -375,8 +626,16 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cover", "cart", "4-burner", "protection"],
-      "compatible_with": ["KO-BAK4BG-C"],
+      "tags": [
+        "accessory",
+        "cover",
+        "cart",
+        "4-burner",
+        "protection"
+      ],
+      "compatible_with": [
+        "KO-BAK4BG-C"
+      ],
       "description_en": "Protective cart cover for the KoKoMo 4-burner cart. Weather-resistant and sized to cover the full cart and grill combo.",
       "description_es": "Cubierta protectora para el carrito KoKoMo de 4 quemadores. Resistente a la intemperie y con dimensiones para cubrir el combo completo de carrito y parrilla."
     },
@@ -391,8 +650,16 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "cover", "cart", "5-burner", "protection"],
-      "compatible_with": ["KO-BAK5BG-C"],
+      "tags": [
+        "accessory",
+        "cover",
+        "cart",
+        "5-burner",
+        "protection"
+      ],
+      "compatible_with": [
+        "KO-BAK5BG-C"
+      ],
       "description_en": "The largest cart cover in the KoKoMo lineup — full protection for the 5-burner cart setup. Durable material, precision fit, secure closure.",
       "description_es": "La cubierta de carrito más grande de la línea KoKoMo — protección total para el setup de carrito de 5 quemadores. Material duradero, ajuste de precisión, cierre seguro."
     },
@@ -407,8 +674,17 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "rotisserie", "4-burner", "cooking-insert", "stainless"],
-      "compatible_with": ["KO-ELITE-4BG", "KO-PRO-4BG"],
+      "tags": [
+        "accessory",
+        "rotisserie",
+        "4-burner",
+        "cooking-insert",
+        "stainless"
+      ],
+      "compatible_with": [
+        "KO-ELITE-4BG",
+        "KO-PRO-4BG"
+      ],
       "description_en": "Stainless steel rotisserie kit compatible with KoKoMo 4-burner grills. Slow-rotate whole chickens, roasts, and legs over direct heat for even cooking and crispy, flavorful results every time.",
       "description_es": "Kit de asador rotatorio en acero inoxidable compatible con parrillas KoKoMo de 4 quemadores. Rota lentamente pollos enteros, asados y piernas sobre calor directo para una cocción uniforme y resultados crujientes y sabrosos en cada ocasión."
     },
@@ -423,8 +699,18 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "rotisserie", "5-burner", "cooking-insert", "stainless", "large"],
-      "compatible_with": ["KO-BAK5BG", "KO-PRO-5BG"],
+      "tags": [
+        "accessory",
+        "rotisserie",
+        "5-burner",
+        "cooking-insert",
+        "stainless",
+        "large"
+      ],
+      "compatible_with": [
+        "KO-BAK5BG",
+        "KO-PRO-5BG"
+      ],
       "description_en": "Extended-width stainless steel rotisserie for KoKoMo 5-burner grills. Accommodates larger cuts and whole animals across the full 5-burner cooking surface.",
       "description_es": "Asador rotatorio de anchura extendida en acero inoxidable para parrillas KoKoMo de 5 quemadores. Acomoda cortes más grandes y animales enteros a lo largo de toda la superficie de cocción de 5 quemadores."
     },
@@ -439,8 +725,20 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "burner", "infrared", "sear", "high-heat"],
-      "compatible_with": ["KO-BAK-3BG", "KO-BAK5BG", "KO-ELITE-4BG", "KO-PRO-4BG", "KO-PRO-5BG"],
+      "tags": [
+        "accessory",
+        "burner",
+        "infrared",
+        "sear",
+        "high-heat"
+      ],
+      "compatible_with": [
+        "KO-BAK-3BG",
+        "KO-BAK5BG",
+        "KO-ELITE-4BG",
+        "KO-PRO-4BG",
+        "KO-PRO-5BG"
+      ],
       "description_en": "Get steakhouse-level searing at home. The Infrared Sear Burner reaches temperatures that standard gas burners can't — locking in juices and delivering that perfect crust. Compatible with most KoKoMo built-in grills.",
       "description_es": "Obtén un sellado de nivel restaurante en casa. El Quemador Infrarrojo alcanza temperaturas que los quemadores de gas estándar no pueden — sellando los jugos y logrando esa costra perfecta. Compatible con la mayoría de las parrillas empotradas KoKoMo."
     },
@@ -455,8 +753,21 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "insert", "griddle", "flat-top", "cooking-insert"],
-      "compatible_with": ["KO-BAK-3BG", "KO-BAK5BG", "KO-ELITE-3BG", "KO-ELITE-4BG", "KO-PRO-4BG", "KO-PRO-5BG"],
+      "tags": [
+        "accessory",
+        "insert",
+        "griddle",
+        "flat-top",
+        "cooking-insert"
+      ],
+      "compatible_with": [
+        "KO-BAK-3BG",
+        "KO-BAK5BG",
+        "KO-ELITE-3BG",
+        "KO-ELITE-4BG",
+        "KO-PRO-4BG",
+        "KO-PRO-5BG"
+      ],
       "description_en": "Transform your KoKoMo grill into a flat-top griddle with this drop-in insert. Perfect for eggs, pancakes, smash burgers, and anything that needs a uniform flat cooking surface — without needing a separate griddle unit.",
       "description_es": "Transforma tu parrilla KoKoMo en una plancha plana con este inserto intercambiable. Perfecto para huevos, pancakes, smash burgers y todo lo que necesite una superficie de cocción plana y uniforme — sin necesitar una unidad de plancha separada."
     },
@@ -471,8 +782,22 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "smoker", "insert", "wood-chips", "flavor"],
-      "compatible_with": ["KO-BAK-3BG", "KO-BAK5BG", "KO-ELITE-3BG", "KO-ELITE-4BG", "KO-PRO-4BG", "KO-PRO-5BG", "KO-CHAR32"],
+      "tags": [
+        "accessory",
+        "smoker",
+        "insert",
+        "wood-chips",
+        "flavor"
+      ],
+      "compatible_with": [
+        "KO-BAK-3BG",
+        "KO-BAK5BG",
+        "KO-ELITE-3BG",
+        "KO-ELITE-4BG",
+        "KO-PRO-4BG",
+        "KO-PRO-5BG",
+        "KO-CHAR32"
+      ],
       "description_en": "Add real smoke flavor to your gas grill. Drop wood chips or chunks into this stainless insert, place it over a burner, and let it work. Brings the flavor of a charcoal smoker to your KoKoMo built-in setup.",
       "description_es": "Añade sabor a humo real a tu parrilla de gas. Coloca astillas o trozos de madera en este inserto de acero inoxidable, ponlo sobre un quemador y déjalo hacer su trabajo. Trae el sabor de un ahumador de carbón a tu setup KoKoMo empotrable."
     },
@@ -487,7 +812,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "bar", "bottle-opener", "add-on", "stainless"],
+      "tags": [
+        "accessory",
+        "bar",
+        "bottle-opener",
+        "add-on",
+        "stainless"
+      ],
       "compatible_with": [],
       "description_en": "Built-in bottle opener with integrated cap catcher — the finishing touch for any outdoor bar or kitchen island. Mounts flush to the countertop face. Stainless steel.",
       "description_es": "Abridor de botellas empotrable con recolector de chapas integrado — el toque final para cualquier barra o isla de cocina exterior. Se monta al ras del frente de la encimera. Acero inoxidable."
@@ -503,7 +834,12 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "umbrella", "shade", "add-on"],
+      "tags": [
+        "accessory",
+        "umbrella",
+        "shade",
+        "add-on"
+      ],
       "compatible_with": [],
       "description_en": "Built-in umbrella sleeve that mounts into your outdoor kitchen countertop — allowing any standard market umbrella to be positioned exactly where you need shade. Stainless steel finish.",
       "description_es": "Manga para sombrilla empotrable que se instala en la encimera de tu cocina exterior — permitiendo posicionar cualquier sombrilla estándar exactamente donde necesitas sombra. Acabado en acero inoxidable."
@@ -514,12 +850,18 @@
       "name_es": "Tapa de Ventilación",
       "category": "Accessories",
       "subcategory": "Kitchen Add-ons",
-      "price": 62.50,
+      "price": 62.5,
       "stripe_id": "STRIPE_PRICE_KO_IDVT",
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "vent", "protection", "add-on", "stainless"],
+      "tags": [
+        "accessory",
+        "vent",
+        "protection",
+        "add-on",
+        "stainless"
+      ],
       "compatible_with": [],
       "description_en": "Stainless steel vent cover for outdoor kitchen islands — protects internal components from rain, debris, and pests while maintaining proper airflow. Clean flush-mount design.",
       "description_es": "Tapa de ventilación en acero inoxidable para islas de cocina exterior — protege los componentes internos de lluvia, suciedad y plagas mientras mantiene el flujo de aire adecuado. Diseño limpio de montaje al ras."
@@ -535,7 +877,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "sink", "plumbing", "kitchen", "stainless"],
+      "tags": [
+        "accessory",
+        "sink",
+        "plumbing",
+        "kitchen",
+        "stainless"
+      ],
       "compatible_with": [],
       "description_en": "A drop-in stainless steel sink for your outdoor kitchen island — making cleanup fast and keeping the action outdoors. Requires plumbing connection. Stainless steel construction, weather-rated.",
       "description_es": "Fregadero en acero inoxidable empotrable para tu isla de cocina exterior — agilizando la limpieza y manteniendo toda la acción al aire libre. Requiere conexión de plomería. Construcción en acero inoxidable, calificado para exteriores."
@@ -551,7 +899,14 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "bar", "cocktail", "sink", "entertainment", "high-ticket"],
+      "tags": [
+        "accessory",
+        "bar",
+        "cocktail",
+        "sink",
+        "entertainment",
+        "high-ticket"
+      ],
       "compatible_with": [],
       "description_en": "The ultimate outdoor entertaining upgrade — a 30-inch built-in cocktail station with integrated sink. Ice well, workspace, and drain all in one unit. Transforms any outdoor kitchen into a full entertainment bar. Requires plumbing connection.",
       "description_es": "La mejora definitiva para el entretenimiento exterior — una estación coctelera empotrable de 30 pulgadas con fregadero integrado. Hielera, espacio de trabajo y desagüe en una sola unidad. Transforma cualquier cocina exterior en una barra de entretenimiento completa. Requiere conexión de plomería."
@@ -567,7 +922,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "ice-chest", "storage", "beverage", "built-in"],
+      "tags": [
+        "drawer",
+        "ice-chest",
+        "storage",
+        "beverage",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "A built-in insulated ice chest for your outdoor kitchen island — keeps beverages and ingredients cold without needing a separate cooler. Stainless steel interior and exterior, drain plug for easy cleanup.",
       "description_es": "Una hielera aislada empotrable para tu isla de cocina exterior — mantiene bebidas e ingredientes fríos sin necesitar una hielera separada. Interior y exterior en acero inoxidable, tapón de drenaje para limpieza sencilla."
@@ -583,7 +944,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "storage", "single", "stainless", "built-in"],
+      "tags": [
+        "drawer",
+        "storage",
+        "single",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "A single built-in stainless steel drawer — essential for keeping utensils, tools, and accessories organized and within reach. Smooth-glide mechanism, marine-grade stainless.",
       "description_es": "Un cajón sencillo empotrable en acero inoxidable — esencial para mantener utensilios, herramientas y accesorios organizados y al alcance. Mecanismo de deslizamiento suave, acero inoxidable de grado marino."
@@ -599,7 +966,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "storage", "double", "stainless", "built-in"],
+      "tags": [
+        "drawer",
+        "storage",
+        "double",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Two stainless steel drawers stacked in a single built-in unit — double the storage in the same footprint. Ideal for separating tools from linens or ingredients. Smooth-glide, weather-sealed.",
       "description_es": "Dos cajones de acero inoxidable apilados en una sola unidad empotrable — el doble de almacenamiento en la misma huella. Ideal para separar herramientas de manteles o ingredientes. Deslizamiento suave, sellado contra la intemperie."
@@ -615,7 +988,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "storage", "triple", "stainless", "built-in"],
+      "tags": [
+        "drawer",
+        "storage",
+        "triple",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Maximum built-in drawer storage — three stainless steel drawers in a single unit. The go-to solution for fully equipped outdoor kitchens that need organized storage for everything from spatulas to spice rubs.",
       "description_es": "Máximo almacenamiento en cajones empotrados — tres cajones de acero inoxidable en una sola unidad. La solución ideal para cocinas exteriores completamente equipadas que necesitan almacenamiento organizado para todo, desde espátulas hasta mezclas de especias."
@@ -631,7 +1010,14 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "door", "combo", "storage", "stainless", "built-in"],
+      "tags": [
+        "drawer",
+        "door",
+        "combo",
+        "storage",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "The best of both worlds — two drawers on top for quick-access items, plus a door below for larger storage. Stainless steel throughout, built-in format, smooth operation in all weather conditions.",
       "description_es": "Lo mejor de ambos mundos — dos cajones arriba para artículos de acceso rápido, más una puerta abajo para almacenamiento de mayor tamaño. Acero inoxidable en toda la unidad, formato empotrable, operación suave en todas las condiciones climáticas."
@@ -647,7 +1033,14 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["door", "30-inch", "double", "storage", "stainless", "large"],
+      "tags": [
+        "door",
+        "30-inch",
+        "double",
+        "storage",
+        "stainless",
+        "large"
+      ],
       "compatible_with": [],
       "description_en": "A 30-inch double door for large access panels in your outdoor kitchen island — ideal for housing LP tanks, large cookware, or major appliances. Stainless steel, flush mount, piano hinge construction.",
       "description_es": "Una puerta doble de 30 pulgadas para paneles de acceso amplio en tu isla de cocina exterior — ideal para albergar tanques de LP, utensilios grandes o electrodomésticos importantes. Acero inoxidable, montaje al ras, construcción con bisagra de piano."
@@ -663,7 +1056,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["door", "horizontal", "small", "stainless", "built-in"],
+      "tags": [
+        "door",
+        "horizontal",
+        "small",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Compact horizontal access door — 14 x 20 inches. Ideal for filling gaps in your outdoor kitchen island layout or providing access to utilities and smaller storage spaces. Stainless steel.",
       "description_es": "Puerta de acceso horizontal compacta — 14 x 20 pulgadas. Ideal para llenar espacios en el diseño de tu isla de cocina exterior o proporcionar acceso a servicios y espacios de almacenamiento menores. Acero inoxidable."
@@ -679,7 +1078,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["door", "vertical", "small", "stainless", "built-in"],
+      "tags": [
+        "door",
+        "vertical",
+        "small",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Same dimensions as the 1420H but in vertical orientation — 20 x 14 inches. Provides a taller, narrower access panel for specific island configurations. Stainless steel.",
       "description_es": "Las mismas dimensiones que la 1420H pero en orientación vertical — 20 x 14 pulgadas. Proporciona un panel de acceso más alto y estrecho para configuraciones de isla específicas. Acero inoxidable."
@@ -695,7 +1100,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["door", "horizontal", "medium", "stainless", "built-in"],
+      "tags": [
+        "door",
+        "horizontal",
+        "medium",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Mid-size horizontal access door — 17 x 24 inches. Wider coverage for medium storage bays and utility access in your outdoor kitchen. Stainless steel construction.",
       "description_es": "Puerta de acceso horizontal de tamaño medio — 17 x 24 pulgadas. Mayor cobertura para bahías de almacenamiento medianas y acceso a servicios en tu cocina exterior. Construcción en acero inoxidable."
@@ -711,7 +1122,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["door", "vertical", "medium", "stainless", "built-in"],
+      "tags": [
+        "door",
+        "vertical",
+        "medium",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Mid-size vertical access door — 24 x 17 inches. Provides a taller panel for configurations that need height. Stainless steel, flush mount.",
       "description_es": "Puerta de acceso vertical de tamaño medio — 24 x 17 pulgadas. Proporciona un panel más alto para configuraciones que requieren altura. Acero inoxidable, montaje al ras."
@@ -727,7 +1144,14 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "trash", "LP-tank", "dual-purpose", "ventilated", "built-in"],
+      "tags": [
+        "drawer",
+        "trash",
+        "LP-tank",
+        "dual-purpose",
+        "ventilated",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "A dual-purpose built-in drawer that handles both trash and LP tank storage — two critical outdoor kitchen needs in a single unit. Keeps your propane tank safely housed and your waste bin out of sight. Ventilated for LP safety.",
       "description_es": "Un cajón empotrable de doble propósito que maneja tanto la basura como el almacenamiento del tanque LP — dos necesidades críticas de la cocina exterior en una sola unidad. Mantiene tu tanque de propano alojado de forma segura y tu contenedor de residuos fuera de la vista. Ventilado para la seguridad del LP."
@@ -743,7 +1167,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["drawer", "trash-chute", "countertop", "waste", "built-in"],
+      "tags": [
+        "drawer",
+        "trash-chute",
+        "countertop",
+        "waste",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "Built-in countertop trash chute — slide food scraps and waste directly from the prep surface into a hidden bin below. Keeps your outdoor kitchen countertop clean and your workflow moving. Stainless steel flip door.",
       "description_es": "Canal de basura empotrable en encimera — desliza restos de comida y residuos directamente desde la superficie de preparación a un contenedor oculto debajo. Mantiene la encimera de tu cocina exterior limpia y tu flujo de trabajo en movimiento. Puerta abatible en acero inoxidable."
@@ -759,7 +1189,13 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["accessory", "paper-towel", "add-on", "stainless", "built-in"],
+      "tags": [
+        "accessory",
+        "paper-towel",
+        "add-on",
+        "stainless",
+        "built-in"
+      ],
       "compatible_with": [],
       "description_en": "A built-in paper towel holder for your outdoor kitchen island — keeps rolls accessible, protected from wind, and out of the way. Stainless steel, flush-mount design.",
       "description_es": "Un portarrollos de cocina empotrable para tu isla de cocina exterior — mantiene los rollos accesibles, protegidos del viento y fuera del camino. Acero inoxidable, diseño de montaje al ras."
@@ -775,8 +1211,18 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["refrigeration", "fridge", "built-in", "outdoor-rated", "beverage", "appliance"],
-      "compatible_with": ["KO-FDS-L", "KO-FDS-R"],
+      "tags": [
+        "refrigeration",
+        "fridge",
+        "built-in",
+        "outdoor-rated",
+        "beverage",
+        "appliance"
+      ],
+      "compatible_with": [
+        "KO-FDS-L",
+        "KO-FDS-R"
+      ],
       "description_en": "An outdoor-rated built-in refrigerator engineered for South Florida's heat and humidity. Keeps beverages and ingredients perfectly chilled even in extreme weather. Stainless steel door, adjustable shelving, temperature control. Requires electrical connection.",
       "description_es": "Un refrigerador empotrable calificado para exteriores diseñado para el calor y la humedad de South Florida. Mantiene bebidas e ingredientes perfectamente fríos incluso en condiciones climáticas extremas. Puerta de acero inoxidable, estantes ajustables, control de temperatura. Requiere conexión eléctrica."
     },
@@ -792,8 +1238,18 @@
       "badge_color": null,
       "cart_action": "add_to_cart",
       "variant": "LEFT",
-      "tags": ["refrigeration", "fridge-sleeve", "door", "left", "stainless", "built-in"],
-      "compatible_with": ["KO-FRIDGE", "KO-LUX-FRIDGE"],
+      "tags": [
+        "refrigeration",
+        "fridge-sleeve",
+        "door",
+        "left",
+        "stainless",
+        "built-in"
+      ],
+      "compatible_with": [
+        "KO-FRIDGE",
+        "KO-LUX-FRIDGE"
+      ],
       "description_en": "Stainless steel door sleeve that integrates the KoKoMo outdoor refrigerator flush into your kitchen island — left hinge configuration. Gives the fridge a seamless, built-in appearance matching the rest of your outdoor kitchen.",
       "description_es": "Marco de puerta en acero inoxidable que integra el refrigerador exterior KoKoMo al ras de tu isla de cocina — configuración de bisagra izquierda. Le da al refrigerador una apariencia de empotrado perfecto que combina con el resto de tu cocina exterior."
     },
@@ -809,8 +1265,18 @@
       "badge_color": null,
       "cart_action": "add_to_cart",
       "variant": "RIGHT",
-      "tags": ["refrigeration", "fridge-sleeve", "door", "right", "stainless", "built-in"],
-      "compatible_with": ["KO-FRIDGE", "KO-LUX-FRIDGE"],
+      "tags": [
+        "refrigeration",
+        "fridge-sleeve",
+        "door",
+        "right",
+        "stainless",
+        "built-in"
+      ],
+      "compatible_with": [
+        "KO-FRIDGE",
+        "KO-LUX-FRIDGE"
+      ],
       "description_en": "Same as KO-FDS-L but with right hinge — for island layouts where the refrigerator door opens to the right. Always confirm hinge direction before ordering.",
       "description_es": "Igual que KO-FDS-L pero con bisagra derecha — para distribuciones de isla donde la puerta del refrigerador abre hacia la derecha. Confirma siempre la dirección de la bisagra antes de ordenar."
     },
@@ -825,8 +1291,19 @@
       "status": "active",
       "badge_color": null,
       "cart_action": "add_to_cart",
-      "tags": ["refrigeration", "fridge", "luxury", "professional", "built-in", "high-ticket", "appliance"],
-      "compatible_with": ["KO-FDS-L", "KO-FDS-R"],
+      "tags": [
+        "refrigeration",
+        "fridge",
+        "luxury",
+        "professional",
+        "built-in",
+        "high-ticket",
+        "appliance"
+      ],
+      "compatible_with": [
+        "KO-FDS-L",
+        "KO-FDS-R"
+      ],
       "description_en": "The pinnacle of outdoor refrigeration — the Professional Luxury Fridge delivers commercial-grade cooling performance with a premium stainless steel finish designed for high-end outdoor kitchens. Precise temperature zones, superior insulation, and a presence that commands attention. Requires electrical connection.",
       "description_es": "La cima de la refrigeración exterior — el Refrigerador de Lujo Profesional ofrece rendimiento de enfriamiento de grado comercial con un acabado premium en acero inoxidable diseñado para cocinas exteriores de alto nivel. Zonas de temperatura precisas, aislamiento superior y una presencia que llama la atención. Requiere conexión eléctrica."
     },
@@ -841,7 +1318,17 @@
       "status": "new",
       "badge_color": "#2C4A3E",
       "cart_action": "add_to_cart",
-      "tags": ["refrigeration", "kegerator", "draft-beer", "luxury", "new", "built-in", "high-ticket", "entertainment", "appliance"],
+      "tags": [
+        "refrigeration",
+        "kegerator",
+        "draft-beer",
+        "luxury",
+        "new",
+        "built-in",
+        "high-ticket",
+        "entertainment",
+        "appliance"
+      ],
       "compatible_with": [],
       "description_en": "New for 2026 — the KoKoMo Luxury Kegerator brings draft beer on tap to your outdoor kitchen. Built-in format, stainless steel exterior, precision temperature control, and the capacity to make every gathering an event. The ultimate outdoor entertainment investment.",
       "description_es": "Nuevo para 2026 — el Kegerator de Lujo KoKoMo lleva cerveza de barril a tu cocina exterior. Formato empotrable, exterior en acero inoxidable, control de temperatura de precisión y la capacidad de convertir cada reunión en un evento. La inversión definitiva en entretenimiento exterior."
