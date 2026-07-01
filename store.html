@@ -353,7 +353,7 @@
     .pd-body::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 2px; }
 
     /* Image placeholder */
-    .pd-img {
+    .pd-img-placeholder {
       width: 100%;
       height: 240px;
       background: #0e1310;
@@ -368,6 +368,45 @@
       letter-spacing: 0.1em;
       flex-shrink: 0;
     }
+
+    /* Gallery */
+    .pd-gallery { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+    .pd-main-img-wrap {
+      width: 100%;
+      height: 260px;
+      background: #fff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pd-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.2s ease;
+    }
+    .pd-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .pd-thumb {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease;
+      padding: 4px;
+    }
+    .pd-thumb.active,
+    .pd-thumb:hover { border-color: var(--color-gold); }
 
     /* Badge row */
     .pd-badge-row {
@@ -957,9 +996,26 @@
           </div>`
         : '';
 
+      // Image gallery
+      let galleryHTML = '';
+      if (p.images && p.images.length > 0) {
+        const thumbs = p.images.map((src, i) =>
+          `<img src="${src}" class="pd-thumb${i === 0 ? ' active' : ''}" data-full="${src}" alt="${name} view ${i+1}" loading="lazy" />`
+        ).join('');
+        galleryHTML = `
+          <div class="pd-gallery">
+            <div class="pd-main-img-wrap">
+              <img id="pd-main-img" src="${p.images[0]}" alt="${name}" class="pd-main-img" />
+            </div>
+            ${p.images.length > 1 ? `<div class="pd-thumbs">${thumbs}</div>` : ''}
+          </div>`;
+      } else {
+        galleryHTML = `<div class="pd-img-placeholder">No image available yet</div>`;
+      }
+
       // Body content
       document.getElementById('pd-body').innerHTML = `
-        <div class="pd-img">No image available yet</div>
+        ${galleryHTML}
 
         <div>
           <div class="pd-badge-row">
@@ -987,6 +1043,15 @@
         ${compatSection}
         ${tagsSection}
       `;
+
+      // Thumbnail click → swap main image
+      document.getElementById('pd-body').querySelectorAll('.pd-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          document.getElementById('pd-main-img').src = thumb.dataset.full;
+          document.querySelectorAll('.pd-thumb').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+        });
+      });
 
       pdOverlay.classList.add('open');
       pdDrawer.classList.add('open');

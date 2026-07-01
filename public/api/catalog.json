@@ -61,7 +61,13 @@
       "tags": ["grill", "built-in", "gas", "3-burner", "classic", "limited"],
       "compatible_with": ["KO-BAK3BCVR", "KO-BAK3BG-C", "KO-BAK1BG", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAKRA"],
       "description_en": "The KoKoMo 3 Burner Classic Grill is a built-in gas grill designed for seamless integration into any outdoor kitchen. Three high-output burners deliver consistent heat across a full cooking surface — ideal for South Florida entertaining year-round. Available while supplies last.",
-      "description_es": "La Parrilla Clásica 3 Quemadores KoKoMo es una parrilla a gas empotrable diseñada para integrarse perfectamente en cualquier cocina de exterior. Sus tres quemadores de alto rendimiento distribuyen calor uniforme en toda la superficie de cocción — ideal para entretenimiento en South Florida todo el año. Disponible hasta agotar existencias."
+      "description_es": "La Parrilla Clásica 3 Quemadores KoKoMo es una parrilla a gas empotrable diseñada para integrarse perfectamente en cualquier cocina de exterior. Sus tres quemadores de alto rendimiento distribuyen calor uniforme en toda la superficie de cocción — ideal para entretenimiento en South Florida todo el año. Disponible hasta agotar existencias.",
+      "images": [
+        "/images/products/ko-3bg-1.png",
+        "/images/products/ko-3bg-2.png",
+        "/images/products/ko-3bg-3.png",
+        "/images/products/ko-3bg-4.png"
+      ]
     },
     {
       "id": "KO-BAK5BG",
