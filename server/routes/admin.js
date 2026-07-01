@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { readFileSync, writeFileSync } from 'fs';
-import { join, dirname } from 'path';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { unlink } from 'fs/promises';
+import { join, dirname, resolve, basename } from 'path';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
 import { query } from '../db.js';
@@ -8,29 +9,71 @@ import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '../../public/api/catalog.json');
-const IMAGES_PATH  = join(__dirname, '../../public/images/products');
+const IMAGES_PATH  = resolve(join(__dirname, '../../public/images/products'));
+
+// Ensure the upload directory exists at startup
+mkdirSync(IMAGES_PATH, { recursive: true });
 
 const router = Router();
 
 // Apply auth to all admin routes
 router.use(requireAuth, requireAdmin);
 
+// ── Image upload security helpers ─────────────────────────
+
+// MIME → safe extension whitelist (derived from server-verified MIME, not filename)
+const ALLOWED_MIME = {
+  'image/jpeg': 'jpg',
+  'image/png':  'png',
+  'image/webp': 'webp',
+  'image/gif':  'gif',
+};
+
+// Strip everything except alphanumeric, hyphens, underscores to prevent
+// path traversal via a crafted product ID (e.g. "../../etc/passwd").
+function sanitizeSlug(raw) {
+  return String(raw || 'product')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64) || 'product';
+}
+
+// Verify an image path is strictly confined within IMAGES_PATH.
+// Returns the absolute path if safe, throws otherwise.
+function safeImagePath(imgPath) {
+  // imgPath comes from the client as a web-relative path like /images/products/foo.jpg
+  // We resolve it relative to the static root (two levels above server/).
+  const staticRoot = resolve(join(__dirname, '../../public'));
+  const abs = resolve(join(staticRoot, imgPath));
+  if (!abs.startsWith(IMAGES_PATH + '/') && abs !== IMAGES_PATH) {
+    throw new Error('Path traversal detected — refused.');
+  }
+  return abs;
+}
+
 // Multer setup for product image uploads
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, IMAGES_PATH),
   filename: (req, file, cb) => {
-    const ext = file.originalname.split('.').pop().toLowerCase() || 'png';
-    const slug = req.params.id ? req.params.id.toLowerCase() : `product-${Date.now()}`;
-    const ts   = Date.now();
-    cb(null, `${slug}-${ts}.${ext}`);
+    // Extension is derived from the server-verified MIME type, never from the filename.
+    const ext  = ALLOWED_MIME[file.mimetype] || 'bin';
+    // Slug is sanitized to prevent path traversal via crafted product IDs.
+    const slug = sanitizeSlug(req.params.id || `product-${Date.now()}`);
+    cb(null, `${slug}-${Date.now()}.${ext}`);
   },
 });
 const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
   fileFilter: (_req, file, cb) => {
-    if (/\.(jpe?g|png|webp|gif)$/i.test(file.originalname)) cb(null, true);
-    else cb(new Error('Only image files allowed.'));
+    // Check server-assigned MIME type — not the attacker-controlled filename.
+    if (ALLOWED_MIME[file.mimetype]) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.'));
+    }
   },
 });
 
@@ -152,16 +195,37 @@ router.post('/products/:id/images', upload.single('image'), (req, res) => {
   }
 });
 
-// ── DELETE /api/admin/products/:id/images ─── remove image from catalog
-router.delete('/products/:id/images', (req, res) => {
+// ── DELETE /api/admin/products/:id/images ─── remove image from catalog + disk
+router.delete('/products/:id/images', async (req, res) => {
   const { path: imgPath } = req.body;
-  if (!imgPath) return res.status(400).json({ error: 'path required.' });
+  if (!imgPath || typeof imgPath !== 'string') {
+    return res.status(400).json({ error: 'path required.' });
+  }
+
+  // Reject paths that don't start with the expected prefix to catch obvious misuse early.
+  if (!imgPath.startsWith('/images/products/')) {
+    return res.status(400).json({ error: 'Invalid image path.' });
+  }
+
+  let absPath;
+  try {
+    absPath = safeImagePath(imgPath);
+  } catch {
+    return res.status(400).json({ error: 'Invalid image path.' });
+  }
+
   try {
     const catalog = readCatalog();
     const idx = catalog.products.findIndex(p => p.id === req.params.id);
     if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
     catalog.products[idx].images = (catalog.products[idx].images || []).filter(p => p !== imgPath);
     writeCatalog(catalog);
+
+    // Delete from disk; ignore ENOENT (already gone is fine).
+    await unlink(absPath).catch(err => {
+      if (err.code !== 'ENOENT') console.error('[Admin] unlink error:', err.message);
+    });
+
     return res.json({ success: true });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to remove image.' });
