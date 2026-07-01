@@ -237,6 +237,33 @@
       .form-row { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* ── Palette picker ── */
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .palette-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+      padding: 18px; cursor: pointer; transition: border-color .15s, box-shadow .15s;
+    }
+    .palette-card:hover { border-color: var(--accent); box-shadow: 0 4px 18px rgba(0,0,0,.09); }
+    .palette-card.pal-active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(22,101,52,.15); }
+    .pal-swatches { display: flex; height: 32px; border-radius: 7px; overflow: hidden; margin-bottom: 14px; gap: 2px; }
+    .pal-swatch { flex: 1; border-radius: 4px; }
+    .pal-name { font-size: .88rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .pal-desc { font-size: .74rem; color: var(--muted); line-height: 1.4; }
+    .pal-badge {
+      display: inline-block; margin-top: 10px; font-size: .67rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px;
+      border-radius: 20px; background: var(--accent); color: #fff;
+    }
+    .pal-mock {
+      margin-top: 14px; border-radius: 8px; overflow: hidden; height: 68px;
+      display: flex; font-size: 0;
+    }
+    .pal-mock-side { width: 28%; display: flex; flex-direction: column; padding: 8px 6px; gap: 5px; }
+    .pal-mock-main { flex: 1; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .pal-mock-bar  { height: 5px; border-radius: 3px; }
+    .pal-mock-card { flex: 1; border-radius: 5px; opacity: .7; }
+    .pal-mock-btn  { height: 12px; width: 44px; border-radius: 3px; }
   </style>
 </head>
 <body>
@@ -253,6 +280,8 @@
   <div class="sidebar-label">Marketing</div>
   <button class="nav-item" data-tab="reviews"><span class="ico">⭐</span> Reviews</button>
   <button class="nav-item" data-tab="users"><span class="ico">🔑</span> Users</button>
+  <div class="sidebar-label">Diseño</div>
+  <button class="nav-item" data-tab="palette"><span class="ico">🎨</span> Paleta</button>
 
   <div class="sidebar-footer">
     <div class="sidebar-user" id="admin-name">—</div>
@@ -376,6 +405,17 @@
           <tbody id="users-tbody"></tbody>
         </table>
       </div>
+    </div>
+
+    <!-- PALETTE PICKER -->
+    <div class="tab-panel" id="tab-palette">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div>
+          <div class="section-title">Paleta de Colores del Sitio</div>
+          <div class="section-sub">Elige la combinación que mejor representa la marca. Se aplica al visitar el sitio.</div>
+        </div>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
     </div>
 
   </div>
@@ -1076,6 +1116,164 @@ async function unlinkGoogle(id, name) {
 }
 
 // All event listeners are bound via addEventListener — no window.* globals needed.
+
+// ── Palette Picker ────────────────────────────────────────────────────────────
+(function () {
+  const PALETTES = [
+    {
+      id: 'clasico',
+      name: 'Clásico Oscuro',
+      desc: 'Dark cinematográfico con toques dorados. El look original de la marca.',
+      swatches: ['#0c0e0e', '#0f1c18', '#141a17', '#dfb76c', '#edc97e'],
+      vars: {
+        '--color-bg-primary':    '#0c0e0e',
+        '--color-bg-secondary':  '#0f1c18',
+        '--color-bg-card':       '#141a17',
+        '--color-gold':          '#dfb76c',
+        '--color-gold-hover':    '#edc97e',
+        '--color-text-primary':  '#faf8f5',
+        '--color-text-secondary':'#a8b5ab',
+        '--color-text-muted':    '#5a6a5f',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.15)',
+      }
+    },
+    {
+      id: 'deepforest',
+      name: 'Deep Forest',
+      desc: 'Verde bosque profundo con acento naranja vibrante. Tropical y bold.',
+      swatches: ['#040d06', '#07210d', '#00380e', '#fd9a32', '#feae54'],
+      vars: {
+        '--color-bg-primary':    '#040d06',
+        '--color-bg-secondary':  '#07210d',
+        '--color-bg-card':       '#0b1e0f',
+        '--color-gold':          '#fd9a32',
+        '--color-gold-hover':    '#feae54',
+        '--color-text-primary':  '#f4f9f0',
+        '--color-text-secondary':'#91b498',
+        '--color-text-muted':    '#4a6b52',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.15)',
+      }
+    },
+    {
+      id: 'emerald',
+      name: 'Emerald Night',
+      desc: 'Oscuro profundo con acento verde esmeralda. Naturaleza y frescura.',
+      swatches: ['#050e08', '#071b0d', '#0a2012', '#009a4c', '#00b558'],
+      vars: {
+        '--color-bg-primary':    '#050e08',
+        '--color-bg-secondary':  '#071b0d',
+        '--color-bg-card':       '#0a2012',
+        '--color-gold':          '#009a4c',
+        '--color-gold-hover':    '#00b558',
+        '--color-text-primary':  '#eef8f2',
+        '--color-text-secondary':'#7aaa88',
+        '--color-text-muted':    '#3a6648',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.15)',
+      }
+    },
+    {
+      id: 'sunset',
+      name: 'Sunset Gold',
+      desc: 'Oscuro cálido con dorado puro. Energía, sol y estilo Miami.',
+      swatches: ['#0d0c08', '#1a1608', '#1e1a0a', '#f0c71d', '#f5d540'],
+      vars: {
+        '--color-bg-primary':    '#0d0c08',
+        '--color-bg-secondary':  '#1a1608',
+        '--color-bg-card':       '#1e1a0a',
+        '--color-gold':          '#f0c71d',
+        '--color-gold-hover':    '#f5d540',
+        '--color-text-primary':  '#faf8ee',
+        '--color-text-secondary':'#b5ad78',
+        '--color-text-muted':    '#6e6642',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.16)',
+      }
+    },
+    {
+      id: 'cream',
+      name: 'Cream Garden',
+      desc: 'Paleta clara y aireada. Crema con verde bosque. Elegante y diferente.',
+      swatches: ['#f9f3d9', '#ede7c6', '#ffffff', '#00380e', '#009a4c'],
+      vars: {
+        '--color-bg-primary':    '#f9f3d9',
+        '--color-bg-secondary':  '#ede7c6',
+        '--color-bg-card':       '#ffffff',
+        '--color-gold':          '#00380e',
+        '--color-gold-hover':    '#004d13',
+        '--color-text-primary':  '#1a1a0e',
+        '--color-text-secondary':'#4a5e42',
+        '--color-text-muted':    '#7a8870',
+        '--color-border':        'rgba(0,0,0,0.10)',
+        '--color-border-hover':  'rgba(0,0,0,0.20)',
+      }
+    },
+  ];
+
+  function getCurrentPalette() {
+    return localStorage.getItem('sfp_palette') || 'clasico';
+  }
+
+  function applyPalette(id) {
+    const pal = PALETTES.find(p => p.id === id);
+    if (!pal) return;
+    // Also set on the main site via palette-loader convention
+    localStorage.setItem('sfp_palette', id);
+    // Refresh cards
+    renderCards();
+    toast(`Paleta "${pal.name}" aplicada. Abre el sitio para verla.`);
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('palette-grid');
+    if (!grid) return;
+    const active = getCurrentPalette();
+    grid.innerHTML = '';
+    PALETTES.forEach(pal => {
+      const isActive = pal.id === active;
+      const card = document.createElement('div');
+      card.className = 'palette-card' + (isActive ? ' pal-active' : '');
+      const bg   = pal.vars['--color-bg-primary'];
+      const bg2  = pal.vars['--color-bg-secondary'];
+      const card2= pal.vars['--color-bg-card'];
+      const acc  = pal.vars['--color-gold'];
+      const acc2 = pal.vars['--color-gold-hover'];
+      card.innerHTML = `
+        <div class="pal-swatches">
+          ${pal.swatches.map(c => `<div class="pal-swatch" style="background:${c}"></div>`).join('')}
+        </div>
+        <div class="pal-name">${pal.name}</div>
+        <div class="pal-desc">${pal.desc}</div>
+        <div class="pal-mock">
+          <div class="pal-mock-side" style="background:${bg2}">
+            <div class="pal-mock-bar" style="background:${acc};opacity:.9;width:70%"></div>
+            <div class="pal-mock-bar" style="background:${acc};opacity:.45;width:55%"></div>
+            <div class="pal-mock-bar" style="background:${acc};opacity:.3;width:65%"></div>
+          </div>
+          <div class="pal-mock-main" style="background:${bg}">
+            <div class="pal-mock-card" style="background:${card2}"></div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <div class="pal-mock-btn" style="background:${acc}"></div>
+              <div class="pal-mock-btn" style="background:${acc};opacity:.35"></div>
+            </div>
+          </div>
+        </div>
+        ${isActive ? '<div class="pal-badge">Activa</div>' : ''}
+      `;
+      card.addEventListener('click', () => applyPalette(pal.id));
+      grid.appendChild(card);
+    });
+  }
+
+  // Render on tab open
+  document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tab === 'palette') setTimeout(renderCards, 50);
+    });
+  });
+})();
 </script>
 </body>
 </html>
