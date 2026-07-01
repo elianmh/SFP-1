@@ -51,7 +51,7 @@ function injectCartHTML() {
     <div id="cart-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: none;"></div>
     
     <!-- Checkout Modal (Stub) -->
-    <div id="checkout-modal" style="position: fixed; inset: 0; background: rgba(12, 14, 14, 0.95); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+    <div id="checkout-modal" style="position: fixed; inset: 0; background: rgba(var(--color-bg-primary-rgb, 12, 14, 14), 0.95); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
       <div style="background: var(--color-bg-card); padding: 40px; border-radius: var(--radius-md); max-width: 500px; width: 100%; border: 1px solid var(--color-border);">
         <h2 style="font-family: var(--font-display); margin-bottom: 20px;" data-i18n="btn.checkout">Checkout</h2>
         <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px;">

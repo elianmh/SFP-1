@@ -71,7 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (videoOverlay) {
       const baseOpacity = 0.3;
       const maxOpacity = 0.7;
-      videoOverlay.style.background = `rgba(12, 14, 14, ${baseOpacity + (maxOpacity - baseOpacity) * progress})`;
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue('--color-bg-primary-rgb').trim() || '12, 14, 14';
+      videoOverlay.style.background = `rgba(${rgb}, ${baseOpacity + (maxOpacity - baseOpacity) * progress})`;
     }
   }
 
