@@ -38,11 +38,35 @@
     .product-img {
       width: 100%;
       height: 200px;
-      object-fit: cover;
       border-radius: var(--radius-sm);
       margin-bottom: 20px;
       background: #111;
     }
+
+    /* Image hover-swap wrapper */
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .product-img-1,
+    .product-img-2 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      transition: opacity 0.35s ease;
+    }
+    .product-img-2 { opacity: 0; }
+    .product-card:hover .product-img-1 { opacity: 0; }
+    .product-card:hover .product-img-2 { opacity: 1; }
     .product-meta {
       font-family: var(--font-ui);
       font-size: 0.72rem;
@@ -750,7 +774,20 @@
           data-status="${p.status}"
           data-price="${p.price}">
           ${badgeHTML(p)}
-          <div class="product-img"></div>
+          ${(() => {
+            if (p.images && p.images.length >= 2) {
+              return `<div class="product-img-wrap">
+                <img class="product-img-1" src="${p.images[0]}" alt="${name}" loading="lazy" />
+                <img class="product-img-2" src="${p.images[1]}" alt="${name}" loading="lazy" />
+              </div>`;
+            } else if (p.images && p.images.length === 1) {
+              return `<div class="product-img-wrap">
+                <img class="product-img-1" src="${p.images[0]}" alt="${name}" loading="lazy" />
+              </div>`;
+            } else {
+              return `<div class="product-img"></div>`;
+            }
+          })()}
           ${subcat}
           <h3 class="product-title">${name}</h3>
           <span class="product-price">${price}</span>
