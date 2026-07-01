@@ -456,6 +456,16 @@ const user  = JSON.parse(localStorage.getItem('sfp_user') || '{}');
 if (!token || user.role !== 'admin') { window.location.href = '/login.html'; }
 document.getElementById('admin-name').textContent = user.name || user.email || 'Admin';
 
+// ── XSS-safe HTML escaping ─────────────────────────────────
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function authHeaders() { return { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }; }
 function authFetch(url, opts={}) {
   return fetch(`${API}${url}`, { ...opts, headers: { ...authHeaders(), ...(opts.headers||{}) } });
@@ -512,16 +522,16 @@ async function loadAnalytics() {
   document.getElementById('pipeline-chart').innerHTML = '<div class="pipeline-bars">' +
     (data.pipeline||[]).map(r=>`
       <div class="pipeline-row">
-        <span class="label">${labels[r.pipeline_stage]||r.pipeline_stage}</span>
+        <span class="label">${esc(labels[r.pipeline_stage]||r.pipeline_stage)}</span>
         <div class="pipeline-bar-wrap"><div class="pipeline-bar" style="width:${Math.round(Number(r.count)/total*100)}%"></div></div>
-        <span class="count">${r.count}</span>
+        <span class="count">${esc(r.count)}</span>
       </div>`).join('') + '</div>';
 
   document.getElementById('top-pages').innerHTML = '<div class="top-pages-list">' +
     (data.top_pages||[]).map(p=>`
       <div class="top-page-row">
-        <span class="top-page-path">${p.path}</span>
-        <span class="top-page-views">${p.views} views</span>
+        <span class="top-page-path">${esc(p.path)}</span>
+        <span class="top-page-views">${esc(p.views)} views</span>
       </div>`).join('') + '</div>';
 }
 
@@ -538,20 +548,23 @@ async function loadProducts() {
 }
 
 function renderProducts() {
-  const statusPill = s => { const m={active:'pill-active',limited_stock:'pill-limited',new:'pill-new',coming_soon:'pill-soon'}; return `<span class="pill ${m[s]||''}">${s}</span>`; };
-  document.getElementById('products-tbody').innerHTML = products.map(p => `
+  const statusPill = s => { const m={active:'pill-active',limited_stock:'pill-limited',new:'pill-new',coming_soon:'pill-soon'}; return `<span class="pill ${m[s]||''}">${esc(s)}</span>`; };
+  const tbody = document.getElementById('products-tbody');
+  tbody.innerHTML = products.map(p => `
     <tr>
-      <td>${p.images?.[0] ? `<img class="product-thumb" src="${p.images[0]}" />` : '<div class="product-no-img">No img</div>'}</td>
-      <td style="font-family:monospace;font-size:0.78rem;color:var(--gold)">${p.id}</td>
-      <td>${p.name_en}</td>
-      <td style="color:var(--muted);font-size:0.8rem">${p.category}</td>
+      <td>${p.images?.[0] ? `<img class="product-thumb" src="${esc(p.images[0])}" />` : '<div class="product-no-img">No img</div>'}</td>
+      <td style="font-family:monospace;font-size:0.78rem;color:var(--gold)">${esc(p.id)}</td>
+      <td>${esc(p.name_en)}</td>
+      <td style="color:var(--muted);font-size:0.8rem">${esc(p.category)}</td>
       <td style="font-family:monospace">$${Number(p.price).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
       <td>${statusPill(p.status)}</td>
       <td><div class="action-btns">
-        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditProduct('${p.id}')" title="Edit">✏️</button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteProduct('${p.id}')" title="Delete">🗑</button>
+        <button class="btn btn-outline btn-sm btn-icon prod-edit" data-id="${esc(p.id)}" title="Edit">✏️</button>
+        <button class="btn btn-danger btn-sm btn-icon prod-del"  data-id="${esc(p.id)}" title="Delete">🗑</button>
       </div></td>
     </tr>`).join('');
+  tbody.querySelectorAll('.prod-edit').forEach(btn => btn.addEventListener('click', () => openEditProduct(btn.dataset.id)));
+  tbody.querySelectorAll('.prod-del').forEach(btn  => btn.addEventListener('click', () => deleteProduct(btn.dataset.id)));
 }
 
 document.getElementById('add-product-btn').addEventListener('click', () => openProductModal());
@@ -575,11 +588,14 @@ function openProductModal(product=null) {
   f('p-desc-es').value = product?.description_es || '';
   f('p-tags').value = (product?.tags||[]).join(', ');
   const grid = document.getElementById('img-preview-grid');
-  grid.innerHTML = (product?.images||[]).map(src=>`
-    <div class="img-prev-wrap">
-      <img class="img-prev" src="${src}" />
-      <button class="img-remove" onclick="removeExistingImage('${product.id}','${src}',this)">×</button>
-    </div>`).join('');
+  grid.innerHTML = '';
+  (product?.images||[]).forEach(src => {
+    const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
+    const img  = document.createElement('img');  img.className = 'img-prev'; img.src = src;
+    const btn  = document.createElement('button'); btn.className = 'img-remove'; btn.textContent = '×';
+    btn.addEventListener('click', () => removeExistingImage(product.id, src, btn));
+    wrap.appendChild(img); wrap.appendChild(btn); grid.appendChild(wrap);
+  });
   document.getElementById('product-modal').classList.add('open');
 }
 
@@ -604,8 +620,10 @@ imgInput.addEventListener('change', () => {
     pendingImages.push(file);
     const url = URL.createObjectURL(file);
     const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
-    wrap.innerHTML = `<img class="img-prev" src="${url}"><button class="img-remove" type="button">×</button>`;
-    wrap.querySelector('.img-remove').addEventListener('click', () => { pendingImages = pendingImages.filter(f=>f!==file); wrap.remove(); });
+    const img2 = document.createElement('img');    img2.className = 'img-prev'; img2.src = url;
+    const rbtn = document.createElement('button'); rbtn.className = 'img-remove'; rbtn.type = 'button'; rbtn.textContent = '×';
+    rbtn.addEventListener('click', () => { pendingImages = pendingImages.filter(f=>f!==file); wrap.remove(); });
+    wrap.appendChild(img2); wrap.appendChild(rbtn);
     document.getElementById('img-preview-grid').appendChild(wrap);
   });
   imgInput.value = '';
@@ -655,17 +673,19 @@ async function loadClients(search='') {
   const data = await authFetch(url).then(r=>r.json());
   document.getElementById('client-count').textContent = data.total || 0;
   const stageClass = { lead:'pill-lead', prospect:'pill-prospect', proposal_sent:'pill-proposal', client:'pill-client', vip_client:'pill-vip', inactive:'pill-inactive' };
-  document.getElementById('clients-tbody').innerHTML = (data.clients||[]).map(c=>`
+  const ctbody = document.getElementById('clients-tbody');
+  ctbody.innerHTML = (data.clients||[]).map(c=>`
     <tr>
-      <td style="font-weight:500">${c.name||'—'}</td>
-      <td style="color:var(--muted);font-size:0.82rem">${c.email}</td>
-      <td><span class="pill ${stageClass[c.pipeline_stage]||''}">${c.pipeline_stage}</span></td>
-      <td style="color:var(--gold)">${c.lead_score||0}</td>
-      <td>${c.total_orders||0}</td>
+      <td style="font-weight:500">${esc(c.name||'—')}</td>
+      <td style="color:var(--muted);font-size:0.82rem">${esc(c.email)}</td>
+      <td><span class="pill ${esc(stageClass[c.pipeline_stage]||'')}">${esc(c.pipeline_stage)}</span></td>
+      <td style="color:var(--gold)">${esc(c.lead_score||0)}</td>
+      <td>${esc(c.total_orders||0)}</td>
       <td style="font-family:monospace">$${Number(c.ltv||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
       <td style="color:var(--muted);font-size:0.78rem">${c.last_activity_at ? new Date(c.last_activity_at).toLocaleDateString() : '—'}</td>
-      <td><button class="btn btn-outline btn-sm" onclick="loadClientDetail(${c.id})">Details</button></td>
+      <td><button class="btn btn-outline btn-sm client-detail-btn" data-id="${esc(c.id)}">Details</button></td>
     </tr>`).join('');
+  ctbody.querySelectorAll('.client-detail-btn').forEach(btn => btn.addEventListener('click', () => loadClientDetail(Number(btn.dataset.id))));
 }
 
 let _clientSearchTimer;
@@ -682,23 +702,28 @@ async function loadClientDetail(id) {
   det.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
       <div>
-        <h3 style="font-size:1.1rem;margin-bottom:4px">${c.name||c.email}</h3>
-        <p style="color:var(--muted);font-size:0.85rem">${c.email}${c.phone ? ` · ${c.phone}` : ''}</p>
+        <h3 style="font-size:1.1rem;margin-bottom:4px">${esc(c.name||c.email)}</h3>
+        <p style="color:var(--muted);font-size:0.85rem">${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ''}</p>
       </div>
-      <button class="btn btn-outline btn-sm" onclick="document.getElementById('client-detail').style.display='none'">✕ Close</button>
+      <button class="btn btn-outline btn-sm" id="det-close-btn">✕ Close</button>
     </div>
-    <div class="detail-section-title">Inquiries (${data.inquiries.length})</div>
+    <div class="detail-section-title">Inquiries (${esc(data.inquiries.length)})</div>
     ${data.inquiries.length
-      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Package</th><th>Budget</th><th>Status</th></tr></thead><tbody>${data.inquiries.map(i=>`<tr><td>${new Date(i.created_at).toLocaleDateString()}</td><td>${i.package_interest||'—'}</td><td>${i.budget_range||'—'}</td><td>${i.status}</td></tr>`).join('')}</tbody></table>`
+      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Package</th><th>Budget</th><th>Status</th></tr></thead><tbody>${data.inquiries.map(i=>`<tr><td>${new Date(i.created_at).toLocaleDateString()}</td><td>${esc(i.package_interest||'—')}</td><td>${esc(i.budget_range||'—')}</td><td>${esc(i.status)}</td></tr>`).join('')}</tbody></table>`
       : '<p style="color:var(--muted);font-size:0.83rem">No inquiries.</p>'}
-    <div class="detail-section-title">Orders (${data.orders.length})</div>
+    <div class="detail-section-title">Orders (${esc(data.orders.length)})</div>
     ${data.orders.length
-      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td style="font-family:monospace">$${Number(o.total).toLocaleString()}</td><td>${o.status}</td></tr>`).join('')}</tbody></table>`
+      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td style="font-family:monospace">$${Number(o.total).toLocaleString()}</td><td>${esc(o.status)}</td></tr>`).join('')}</tbody></table>`
       : '<p style="color:var(--muted);font-size:0.83rem">No orders.</p>'}
     <div class="detail-section-title">Notes</div>
-    <textarea style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-family:var(--font);font-size:0.85rem;resize:vertical;outline:none;" id="client-notes-${id}" rows="3">${c.notes||''}</textarea>
-    <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="saveClientNotes(${id})">Save Notes</button>
+    <textarea style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-family:var(--font);font-size:0.85rem;resize:vertical;outline:none;" id="client-notes-${esc(id)}" rows="3"></textarea>
+    <button class="btn btn-outline btn-sm" style="margin-top:8px" id="det-save-notes-btn">Save Notes</button>
   `;
+  det.querySelector('#det-close-btn').addEventListener('click', () => { det.style.display='none'; });
+  det.querySelector('#det-save-notes-btn').addEventListener('click', () => saveClientNotes(id));
+  // Populate notes safely via textContent after rendering
+  const notesEl = det.querySelector(`#client-notes-${id}`);
+  if (notesEl) notesEl.value = c.notes || '';
 }
 
 async function saveClientNotes(id) {
@@ -714,21 +739,23 @@ async function loadOrders() {
   const data = await authFetch(url).then(r=>r.json());
   document.getElementById('order-count').textContent = data.total || 0;
   const statusClass = { pending:'pill-pending', pending_payment:'pill-pending', confirmed:'pill-confirmed', processing:'pill-confirmed', shipped:'pill-confirmed', delivered:'pill-active', cancelled:'pill-cancelled' };
-  document.getElementById('orders-tbody').innerHTML = (data.orders||[]).map(o=>`
+  const otbody = document.getElementById('orders-tbody');
+  otbody.innerHTML = (data.orders||[]).map(o=>`
     <tr>
-      <td style="color:var(--muted);font-size:0.78rem">#${o.id}</td>
-      <td>${o.customer_name||'—'}<br><span style="color:var(--muted);font-size:0.75rem">${o.customer_email||''}</span></td>
+      <td style="color:var(--muted);font-size:0.78rem">#${esc(o.id)}</td>
+      <td>${esc(o.customer_name||'—')}<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_email||'')}</span></td>
       <td style="font-size:0.78rem;color:var(--muted)">${Array.isArray(o.items)?o.items.length:0} item(s)</td>
       <td style="font-family:monospace;color:var(--gold)">$${Number(o.total).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
-      <td style="font-size:0.8rem">${o.payment_method||'—'}</td>
-      <td><span class="pill ${statusClass[o.status]||''}">${o.status}</span></td>
+      <td style="font-size:0.8rem">${esc(o.payment_method||'—')}</td>
+      <td><span class="pill ${esc(statusClass[o.status]||'')}">${esc(o.status)}</span></td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(o.created_at).toLocaleDateString()}</td>
       <td>
-        <select onchange="updateOrderStatus(${o.id},this.value)" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:var(--font);font-size:0.75rem;outline:none;">
-          ${['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}
+        <select class="order-status-sel" data-id="${esc(o.id)}" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:var(--font);font-size:0.75rem;outline:none;">
+          ${['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}
         </select>
       </td>
     </tr>`).join('');
+  otbody.querySelectorAll('.order-status-sel').forEach(sel => sel.addEventListener('change', () => updateOrderStatus(Number(sel.dataset.id), sel.value)));
 }
 
 document.getElementById('order-status-filter').addEventListener('change', loadOrders);
@@ -754,21 +781,27 @@ async function loadReviews() {
   const list = document.getElementById('reviews-list');
   if (!data.reviews?.length) { list.innerHTML = '<div class="empty"><div class="ico">⭐</div><p>No reviews found.</p></div>'; return; }
   list.innerHTML = data.reviews.map(r=>`
-    <div class="review-card" data-review-id="${r.reviewId}">
+    <div class="review-card" data-review-id="${esc(r.reviewId)}">
       <div class="review-meta">
         <div>
-          <div class="reviewer-name">${r.reviewer?.displayName||'Anonymous'}</div>
+          <div class="reviewer-name">${esc(r.reviewer?.displayName||'Anonymous')}</div>
           <div class="review-stars">${'★'.repeat(starNum(r.starRating))}${'☆'.repeat(5-starNum(r.starRating))}</div>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="openReply('${r.reviewId}',\`${escQ(r.comment||'')}\`)">Reply</button>
+        <button class="btn btn-outline btn-sm review-reply-btn" data-id="${esc(r.reviewId)}">Reply</button>
       </div>
-      ${r.comment ? `<div class="review-body">${r.comment}</div>` : ''}
-      ${r.reviewReply ? `<div class="review-reply"><div class="reply-label">Our Reply</div>${r.reviewReply.comment}</div>` : ''}
+      ${r.comment ? `<div class="review-body">${esc(r.comment)}</div>` : ''}
+      ${r.reviewReply ? `<div class="review-reply"><div class="reply-label">Our Reply</div>${esc(r.reviewReply.comment)}</div>` : ''}
     </div>`).join('');
+  // Bind reply buttons using data attributes — no inline JS, no XSS
+  list.querySelectorAll('.review-reply-btn').forEach(btn => {
+    const card = btn.closest('.review-card');
+    const rid  = btn.dataset.id;
+    const bodyEl = card.querySelector('.review-body');
+    btn.addEventListener('click', () => openReply(rid, bodyEl ? bodyEl.textContent : ''));
+  });
 }
 
 function starNum(rating) { return {ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5}[rating]||0; }
-function escQ(s) { return s.replace(/`/g,'\\`').replace(/'/g,"\\'"); }
 
 document.getElementById('google-connect-btn').addEventListener('click', async () => {
   const data = await authFetch('/api/admin/reviews/auth').then(r=>r.json());
@@ -803,16 +836,18 @@ document.getElementById('reply-submit').addEventListener('click', async () => {
 // ── USERS ──────────────────────────────────────────────────
 async function loadUsers() {
   const data = await authFetch('/api/admin/users').then(r=>r.json());
-  document.getElementById('users-tbody').innerHTML = (data.users||[]).map(u=>`
+  const utbody = document.getElementById('users-tbody');
+  utbody.innerHTML = (data.users||[]).map(u=>`
     <tr>
-      <td>${u.name}</td>
-      <td style="color:var(--muted)">${u.email}</td>
-      <td><span class="pill ${u.role==='admin'?'pill-vip':'pill-lead'}">${u.role}</span></td>
+      <td>${esc(u.name)}</td>
+      <td style="color:var(--muted)">${esc(u.email)}</td>
+      <td><span class="pill ${u.role==='admin'?'pill-vip':'pill-lead'}">${esc(u.role)}</span></td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(u.created_at).toLocaleDateString()}</td>
       <td>${u.id !== user.id
-        ? `<button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id},'${u.email}')">Delete</button>`
+        ? `<button class="btn btn-danger btn-sm user-del-btn" data-id="${esc(u.id)}" data-email="${esc(u.email)}">Delete</button>`
         : '<span style="color:var(--muted);font-size:0.78rem">You</span>'}</td>
     </tr>`).join('');
+  utbody.querySelectorAll('.user-del-btn').forEach(btn => btn.addEventListener('click', () => deleteUser(Number(btn.dataset.id), btn.dataset.email)));
 }
 
 document.getElementById('create-user-btn').addEventListener('click', () => {
@@ -850,14 +885,7 @@ async function deleteUser(id, email) {
   else toast('Failed to delete user.');
 }
 
-window.openEditProduct = openEditProduct;
-window.deleteProduct = deleteProduct;
-window.removeExistingImage = removeExistingImage;
-window.loadClientDetail = loadClientDetail;
-window.saveClientNotes = saveClientNotes;
-window.updateOrderStatus = updateOrderStatus;
-window.openReply = openReply;
-window.deleteUser = deleteUser;
+// All event listeners are bound via addEventListener — no window.* globals needed.
 </script>
 </body>
 </html>
