@@ -152,9 +152,16 @@ router.post('/bootstrap', async (req, res) => {
 
 function getGoogleCallbackUrl(req) {
   if (process.env.GOOGLE_CALLBACK_URL) return process.env.GOOGLE_CALLBACK_URL;
+  // Fallback: guess from request headers. Unreliable behind proxies/CDNs.
+  // In production this should never be reached — startup refuses if GOOGLE_CALLBACK_URL is missing.
   const proto = req.headers['x-forwarded-proto'] || req.protocol;
   const host  = req.headers['x-forwarded-host'] || req.get('host');
-  return `${proto}://${host}/api/auth/google/callback`;
+  const guessed = `${proto}://${host}/api/auth/google/callback`;
+  if (process.env.NODE_ENV === 'production') {
+    console.error(`[Auth] GOOGLE_CALLBACK_URL is not set — falling back to guessed URL: ${guessed}`);
+    console.error(`       This will likely cause redirect_uri_mismatch. Set GOOGLE_CALLBACK_URL.`);
+  }
+  return guessed;
 }
 
 function parseCookieValue(req, name) {

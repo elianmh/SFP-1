@@ -143,10 +143,17 @@ async function start() {
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`\n🚀 API Server ready on port ${PORT}`);
       console.log(`   Health: http://localhost:${PORT}/api/health`);
-      // Always warn when Google OAuth is partially configured (applies in prod too)
+      // Validate Google OAuth config — hard error in production, warning in dev
       const gClientId    = process.env.GOOGLE_CLIENT_ID;
       const gCallbackUrl = process.env.GOOGLE_CALLBACK_URL;
       if (gClientId && !gCallbackUrl) {
+        if (isProd) {
+          console.error(`[Server] FATAL: GOOGLE_CLIENT_ID is set but GOOGLE_CALLBACK_URL is missing.`);
+          console.error(`         Google OAuth will fail with redirect_uri_mismatch in production.`);
+          console.error(`         Set GOOGLE_CALLBACK_URL=https://<your-domain>/api/auth/google/callback`);
+          console.error(`         Refusing to start to prevent a broken auth flow.`);
+          process.exit(1);
+        }
         console.warn(`   Google: ⚠ GOOGLE_CLIENT_ID is set but GOOGLE_CALLBACK_URL is missing.`);
         console.warn(`           OAuth redirects will be guessed from request headers — this WILL`);
         console.warn(`           break behind proxies/CDNs. Set GOOGLE_CALLBACK_URL to fix this.`);
