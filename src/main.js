@@ -329,13 +329,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const logoImg  = logoWrap?.querySelector('.scene-logo-white');
   if (logoWrap && logoImg) {
     let tRX = 0, tRY = 0, cRX = 0, cRY = 0, rafId = null;
-    const MAX = 14; // max tilt degrees
+    const MAX = 6; // max tilt degrees — subtle
 
     function lerp(a, b, t) { return a + (b - a) * t; }
 
     function tick() {
-      cRX = lerp(cRX, tRX, 0.07);
-      cRY = lerp(cRY, tRY, 0.07);
+      cRX = lerp(cRX, tRX, 0.04);
+      cRY = lerp(cRY, tRY, 0.04);
       logoImg.style.transform = `rotateX(${cRX}deg) rotateY(${cRY}deg)`;
       rafId = requestAnimationFrame(tick);
     }
@@ -345,9 +345,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = logoWrap.getBoundingClientRect();
       const cx   = rect.left + rect.width  / 2;
       const cy   = rect.top  + rect.height / 2;
-      // Normalize offset relative to viewport so it still reacts from far away
-      tRY =  ((e.clientX - cx) / window.innerWidth)  * MAX * 2.2;
-      tRX = -((e.clientY - cy) / window.innerHeight) * MAX * 2.2;
+      tRY =  ((e.clientX - cx) / window.innerWidth)  * MAX * 2;
+      tRX = -((e.clientY - cy) / window.innerHeight) * MAX * 2;
     });
 
     // Return to neutral when mouse leaves the page
