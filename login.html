@@ -93,6 +93,31 @@
     .back a:hover { color: #111; }
 
     #setup-hint a { color: #111; text-decoration: underline; }
+
+    /* ── Google OAuth ─────────────────────── */
+    .or-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0 16px;
+    }
+    .or-divider::before,
+    .or-divider::after {
+      content: ''; flex: 1;
+      border-top: 1px solid var(--border);
+    }
+    .or-divider span {
+      font-size: 0.75rem; color: var(--muted); white-space: nowrap;
+    }
+    .btn-google {
+      width: 100%; padding: 12px 16px;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: var(--font-ui);
+      font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      text-decoration: none;
+    }
+    .btn-google:hover { background: #f5f5f5; border-color: #ccc; }
+    .btn-google svg { flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -110,13 +135,25 @@
     <div class="alert error" id="in-error"></div>
     <div class="field">
       <label for="in-email">Email</label>
-      <input type="email" id="in-email" placeholder="your@email.com" autocomplete="email" />
+      <input type="email" id="in-email" name="email" placeholder="your@email.com" autocomplete="email" />
     </div>
     <div class="field">
       <label for="in-pass">Password</label>
-      <input type="password" id="in-pass" placeholder="••••••••" autocomplete="current-password" />
+      <input type="password" id="in-pass" name="password" placeholder="••••••••" autocomplete="current-password" />
     </div>
     <button class="btn" id="in-btn">Sign In</button>
+
+    <div class="or-divider"><span>or</span></div>
+    <a href="/api/auth/google" class="btn-google" id="google-btn">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+        <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+        <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+        <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+      </svg>
+      Sign in with Google
+    </a>
+
     <p id="setup-hint" class="foot" style="display:none;margin-top:14px;">
       First time? <a href="/setup">Create the admin account →</a>
     </p>
@@ -169,6 +206,52 @@
     .then(d => { if (d.available) document.getElementById('setup-hint').style.display = 'block'; })
     .catch(() => {});
 
+  // ── Google OAuth error/callback handling ───────────────
+  const GOOGLE_ERRORS = {
+    google_cancelled:      'Google sign-in was cancelled.',
+    google_no_account:     'No account is linked to that Google address. Contact your admin for access.',
+    google_token_failed:   'Google sign-in failed. Please try again.',
+    google_token_invalid:  'Google sign-in failed. Please try again.',
+    google_failed:         'Google sign-in failed. Please try again.',
+    google_not_configured: 'Google login is not available yet. Please use email and password.',
+  };
+
+  // Errors arrive via ?error= (query param).
+  // The JWT arrives via #google_token= (URL fragment — never sent to the server).
+  function handleGoogleCallback() {
+    const queryParams = new URLSearchParams(window.location.search);
+    const error = queryParams.get('error');
+
+    if (error) {
+      const errEl = document.getElementById('in-error');
+      errEl.textContent = GOOGLE_ERRORS[error] || 'Sign-in failed. Please try again.';
+      errEl.style.display = 'block';
+      history.replaceState({}, '', '/login');
+      return;
+    }
+
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+
+    const hashParams  = new URLSearchParams(hash);
+    const googleToken = hashParams.get('google_token');
+    const redirect    = hashParams.get('redirect');
+
+    if (googleToken) {
+      fetch(`${API}/api/auth/me`, { headers: { Authorization: `Bearer ${googleToken}` } })
+        .then(r => r.json())
+        .then(u => {
+          if (u.id) {
+            localStorage.setItem('sfp_token', googleToken);
+            localStorage.setItem('sfp_user', JSON.stringify(u));
+            window.location.href = redirect || (u.role === 'admin' ? '/admin.html' : '/portal.html');
+          }
+        })
+        .catch(() => {});
+      history.replaceState({}, '', '/login');
+    }
+  }
+
   // ── Auto-redirect if already logged in ─────────────────
   const stored = localStorage.getItem('sfp_token');
   if (stored) {
@@ -176,6 +259,8 @@
       .then(r => r.json())
       .then(u => { if (u.id) window.location.href = u.role === 'admin' ? '/admin.html' : '/portal.html'; })
       .catch(() => {});
+  } else {
+    handleGoogleCallback();
   }
 
   // ── Sign In ────────────────────────────────────────────

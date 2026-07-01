@@ -325,6 +325,9 @@ export async function runMigrations() {
     );
   `);
 
+  // ── Add google_id to users if missing ────────────────────
+  await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE`);
+
   // Trigger for users updated_at
   await query(`
     DROP TRIGGER IF EXISTS trg_users_updated_at ON users;

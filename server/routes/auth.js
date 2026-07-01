@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import bcrypt from 'bcrypt';
+import { randomBytes } from 'crypto';
 import { query } from '../db.js';
 import { signToken, requireAuth, requireAdmin } from '../middleware/auth.js';
 
@@ -143,6 +144,162 @@ router.post('/bootstrap', async (req, res) => {
   } catch (err) {
     console.error('[Auth] Bootstrap error:', err.message);
     return res.status(500).json({ error: 'Bootstrap failed.' });
+  }
+});
+
+// ── Google OAuth ──────────────────────────────────────────
+// Requires: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_CALLBACK_URL
+
+function getGoogleCallbackUrl(req) {
+  if (process.env.GOOGLE_CALLBACK_URL) return process.env.GOOGLE_CALLBACK_URL;
+  const proto = req.headers['x-forwarded-proto'] || req.protocol;
+  const host  = req.headers['x-forwarded-host'] || req.get('host');
+  return `${proto}://${host}/api/auth/google/callback`;
+}
+
+function parseCookieValue(req, name) {
+  const header = req.headers.cookie || '';
+  const match  = header.split(';').map(s => s.trim()).find(s => s.startsWith(`${name}=`));
+  return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+}
+
+// GET /api/auth/google — redirect to Google consent screen
+router.get('/google', (req, res) => {
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  if (!clientId) {
+    return res.redirect('/login?error=google_not_configured');
+  }
+
+  // Generate a random state token for CSRF protection
+  const state       = randomBytes(24).toString('hex');
+  const callbackUrl = getGoogleCallbackUrl(req);
+
+  // Store state in a short-lived, HttpOnly, SameSite=Lax cookie
+  res.cookie('oauth_state', state, {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge:   10 * 60 * 1000, // 10 minutes
+    secure:   process.env.NODE_ENV === 'production',
+  });
+
+  const params = new URLSearchParams({
+    client_id:     clientId,
+    redirect_uri:  callbackUrl,
+    response_type: 'code',
+    scope:         'openid email profile',
+    access_type:   'online',
+    prompt:        'select_account',
+    state,
+  });
+
+  return res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`);
+});
+
+// GET /api/auth/google/callback — exchange code, find user, issue JWT
+router.get('/google/callback', async (req, res) => {
+  const { code, error, state } = req.query;
+
+  // Verify CSRF state
+  const storedState = parseCookieValue(req, 'oauth_state');
+  res.clearCookie('oauth_state');
+
+  if (!storedState || storedState !== state) {
+    console.warn('[Auth] Google OAuth state mismatch — possible CSRF attempt');
+    return res.redirect('/login?error=google_cancelled');
+  }
+
+  if (error || !code) {
+    console.warn('[Auth] Google OAuth cancelled or error:', error);
+    return res.redirect('/login?error=google_cancelled');
+  }
+
+  const clientId     = process.env.GOOGLE_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+  if (!clientId || !clientSecret) {
+    return res.redirect('/login?error=google_not_configured');
+  }
+
+  try {
+    const callbackUrl = getGoogleCallbackUrl(req);
+
+    // Exchange authorization code for tokens
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code,
+        client_id:     clientId,
+        client_secret: clientSecret,
+        redirect_uri:  callbackUrl,
+        grant_type:    'authorization_code',
+      }),
+    });
+
+    if (!tokenRes.ok) {
+      const detail = await tokenRes.text();
+      console.error('[Auth] Google token exchange failed:', detail);
+      return res.redirect('/login?error=google_token_failed');
+    }
+
+    const { id_token } = await tokenRes.json();
+
+    // Verify the ID token via Google's tokeninfo endpoint
+    const infoRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${id_token}`);
+    if (!infoRes.ok) {
+      console.error('[Auth] Google tokeninfo check failed');
+      return res.redirect('/login?error=google_token_invalid');
+    }
+
+    const info = await infoRes.json();
+    if (!info.email_verified || info.aud !== clientId) {
+      console.warn('[Auth] Google ID token audience mismatch or unverified email');
+      return res.redirect('/login?error=google_token_invalid');
+    }
+
+    const googleEmail = info.email.toLowerCase();
+    const googleId    = info.sub;
+
+    // Look up user — first by google_id, then by email
+    let result = await query(
+      `SELECT id, email, name, role, google_id FROM users WHERE google_id = $1`,
+      [googleId]
+    );
+
+    if (!result.rows.length) {
+      result = await query(
+        `SELECT id, email, name, role, google_id FROM users WHERE email = $1`,
+        [googleEmail]
+      );
+    }
+
+    if (!result.rows.length) {
+      console.warn(`[Auth] Google login: no account for ${googleEmail}`);
+      return res.redirect('/login?error=google_no_account');
+    }
+
+    const user = result.rows[0];
+
+    // Link google_id to this user on first Google login via email match
+    if (!user.google_id) {
+      await query(`UPDATE users SET google_id = $1 WHERE id = $2`, [googleId, user.id]).catch(() => {});
+    }
+
+    const token = signToken({ id: user.id, email: user.email, role: user.role });
+
+    await query(
+      `INSERT INTO sessions (user_id, token, expires_at) VALUES ($1, $2, NOW() + INTERVAL '30 days')`,
+      [user.id, token]
+    );
+
+    // Deliver token via URL fragment (#) — fragments are never sent to the server,
+    // so the JWT does not appear in access logs or browser history as a query param.
+    const dashboard = user.role === 'admin' ? '/admin.html' : '/portal.html';
+    return res.redirect(
+      `/login#google_token=${encodeURIComponent(token)}&redirect=${encodeURIComponent(dashboard)}`
+    );
+  } catch (err) {
+    console.error('[Auth] Google OAuth callback error:', err.message);
+    return res.redirect('/login?error=google_failed');
   }
 });
 
