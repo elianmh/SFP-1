@@ -323,5 +323,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // Make sure they have transition classes applied from CSS initially
     revealObserver.observe(el);
   });
-  
+
+  /* ─── HERO LOGO SPOTLIGHT ────────────────────────────────────────────────── */
+  const logoWrap = document.getElementById('logo-spotlight');
+  const logoGold = logoWrap?.querySelector('.scene-logo-gold');
+  if (logoWrap && logoGold) {
+    logoWrap.addEventListener('mouseenter', () => {
+      logoGold.style.opacity = '1';
+    });
+    logoWrap.addEventListener('mousemove', (e) => {
+      const rect = logoWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      logoWrap.style.setProperty('--mx', x + 'px');
+      logoWrap.style.setProperty('--my', y + 'px');
+    });
+    logoWrap.addEventListener('mouseleave', () => {
+      logoGold.style.opacity = '0';
+      logoWrap.style.setProperty('--mx', '-300px');
+      logoWrap.style.setProperty('--my', '-300px');
+    });
+  }
+
 });
