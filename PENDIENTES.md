@@ -20,15 +20,18 @@ El botón ya está implementado en el login. Para activarlo, el administrador de
 
 En la pestaña **Secrets** del proyecto, agregar:
 
-| Nombre | Valor |
-|--------|-------|
-| `GOOGLE_CLIENT_ID` | El Client ID de Google |
-| `GOOGLE_CLIENT_SECRET` | El Client Secret de Google |
-| `GOOGLE_CALLBACK_URL` | `https://<tu-dominio>/api/auth/google/callback` |
+| Nombre | Obligatorio | Valor |
+|--------|-------------|-------|
+| `GOOGLE_CLIENT_ID` | ✅ Sí | El Client ID de Google |
+| `GOOGLE_CLIENT_SECRET` | ✅ Sí | El Client Secret de Google |
+| `GOOGLE_CALLBACK_URL` | ✅ Sí | `https://<tu-dominio>/api/auth/google/callback` |
+
+> **Importante:** `GOOGLE_CALLBACK_URL` es **obligatorio**. Sin él, el servidor intentará construir la URL de callback desde los headers de la petición (`x-forwarded-proto`, `x-forwarded-host`), lo que **fallará** detrás de proxies, CDNs o dominios personalizados con un error `redirect_uri_mismatch`. Si `GOOGLE_CLIENT_ID` está configurado pero falta `GOOGLE_CALLBACK_URL`, el servidor mostrará una advertencia `⚠` al arrancar.
 
 ### 3. Reiniciar el servidor
 
 Después de agregar los secretos, reiniciar el workflow **Start application**.
+El log de inicio mostrará `Google: ✓ configured (callback: ...)` cuando todo esté correcto.
 
 ### Comportamiento esperado
 

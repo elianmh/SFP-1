@@ -146,7 +146,18 @@ async function start() {
       if (!isProd) {
         console.log(`   Notion: ${process.env.NOTION_TOKEN ? '✓ configured' : '✗ not set'}`);
         console.log(`   GHL:    ${process.env.GHL_WEBHOOK_URL || process.env.GHL_API_KEY ? '✓ configured' : '✗ not set'}`);
-        console.log(`   Google: ${process.env.GOOGLE_CLIENT_ID ? '✓ configured' : '✗ not set'}`);
+        const gClientId  = process.env.GOOGLE_CLIENT_ID;
+        const gCallbackUrl = process.env.GOOGLE_CALLBACK_URL;
+        if (gClientId && gCallbackUrl) {
+          console.log(`   Google: ✓ configured (callback: ${gCallbackUrl})`);
+        } else if (gClientId && !gCallbackUrl) {
+          console.warn(`   Google: ⚠ GOOGLE_CLIENT_ID is set but GOOGLE_CALLBACK_URL is missing.`);
+          console.warn(`           OAuth redirects will be guessed from request headers — this WILL`);
+          console.warn(`           break behind proxies/CDNs. Set GOOGLE_CALLBACK_URL to fix this.`);
+          console.warn(`           Example: https://<your-domain>/api/auth/google/callback`);
+        } else {
+          console.log(`   Google: ✗ not configured`);
+        }
       }
       console.log('');
     });
