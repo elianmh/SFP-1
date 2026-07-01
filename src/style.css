@@ -316,9 +316,6 @@ ul, ol { list-style: none; }
   width: clamp(260px, 38vw, 520px);
   max-width: 90vw;
   margin-bottom: 24px;
-  cursor: crosshair;
-  --mx: -300px;
-  --my: -300px;
 }
 .scene-logo {
   width: 100%;
@@ -326,12 +323,12 @@ ul, ol { list-style: none; }
   filter: drop-shadow(0 4px 40px rgba(0,0,0,0.5));
 }
 .scene-logo-gold {
+  display: none; /* canvas handles this */
+}
+.scene-logo-canvas {
   position: absolute;
-  inset: 0;
-  -webkit-mask-image: radial-gradient(circle 90px at var(--mx) var(--my), black 20%, transparent 75%);
-  mask-image:         radial-gradient(circle 90px at var(--mx) var(--my), black 20%, transparent 75%);
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   pointer-events: none;
 }
 

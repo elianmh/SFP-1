@@ -324,24 +324,91 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  /* ─── HERO LOGO SPOTLIGHT ────────────────────────────────────────────────── */
+  /* ─── HERO LOGO SPOTLIGHT — irregular canvas fill ──────────────────────── */
   const logoWrap = document.getElementById('logo-spotlight');
-  const logoGold = logoWrap?.querySelector('.scene-logo-gold');
-  if (logoWrap && logoGold) {
-    logoWrap.addEventListener('mouseenter', () => {
-      logoGold.style.opacity = '1';
-    });
+  if (logoWrap) {
+    const goldSrc = logoWrap.querySelector('.scene-logo-gold')?.src || '/logo-hero-gold.png';
+
+    // Display canvas (visible, on top of white logo)
+    const canvas = document.createElement('canvas');
+    canvas.className = 'scene-logo-canvas';
+    logoWrap.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    // Mask canvas (offscreen — accumulates the "painted" area)
+    const maskCanvas = document.createElement('canvas');
+    const mctx = maskCanvas.getContext('2d');
+
+    // Preload gold logo
+    const goldImg = new Image();
+    goldImg.src = goldSrc;
+
+    let W = 0, H = 0;
+    let fadeRaf = null;
+
+    function resize() {
+      W = logoWrap.offsetWidth;
+      H = logoWrap.offsetHeight;
+      canvas.width  = maskCanvas.width  = W;
+      canvas.height = maskCanvas.height = H;
+    }
+    resize();
+    new ResizeObserver(resize).observe(logoWrap);
+
+    // Draw an irregular organic blob at (x, y)
+    function paintBlob(x, y) {
+      const base = W * 0.13;
+      const clusters = 9;
+      for (let i = 0; i < clusters; i++) {
+        const angle  = Math.random() * Math.PI * 2;
+        const spread = Math.random() * base * 0.55;
+        const r      = base * (0.45 + Math.random() * 0.85);
+        const cx = x + Math.cos(angle) * spread;
+        const cy = y + Math.sin(angle) * spread;
+        const g = mctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0,                               'rgba(255,255,255,1)');
+        g.addColorStop(0.45 + Math.random() * 0.3,     `rgba(255,255,255,${0.35 + Math.random() * 0.45})`);
+        g.addColorStop(1,                               'rgba(255,255,255,0)');
+        mctx.globalCompositeOperation = 'source-over';
+        mctx.fillStyle = g;
+        mctx.beginPath();
+        mctx.arc(cx, cy, r, 0, Math.PI * 2);
+        mctx.fill();
+      }
+    }
+
+    // Composite: gold logo clipped by accumulated mask
+    function render() {
+      if (!goldImg.complete || !W) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(goldImg, 0, 0, W, H);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(maskCanvas, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
     logoWrap.addEventListener('mousemove', (e) => {
+      if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; canvas.style.opacity = '1'; }
       const rect = logoWrap.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      logoWrap.style.setProperty('--mx', x + 'px');
-      logoWrap.style.setProperty('--my', y + 'px');
+      paintBlob(e.clientX - rect.left, e.clientY - rect.top);
+      render();
     });
+
     logoWrap.addEventListener('mouseleave', () => {
-      logoGold.style.opacity = '0';
-      logoWrap.style.setProperty('--mx', '-300px');
-      logoWrap.style.setProperty('--my', '-300px');
+      let alpha = 1;
+      function fade() {
+        alpha -= 0.035;
+        if (alpha <= 0) {
+          canvas.style.opacity = '0';
+          ctx.clearRect(0, 0, W, H);
+          mctx.clearRect(0, 0, W, H);
+          return;
+        }
+        canvas.style.opacity = String(alpha);
+        fadeRaf = requestAnimationFrame(fade);
+      }
+      fade();
     });
   }
 
