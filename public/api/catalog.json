@@ -83,7 +83,10 @@
       "tags": ["grill", "built-in", "gas", "5-burner", "classic"],
       "compatible_with": ["KO-BAK5BCVR", "KO-BAK5BG-C", "KO-BAK2BG-PRO", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX", "KO-BAK5BG-R"],
       "description_en": "Five powerful burners and a generous cooking surface make this the centerpiece of any serious outdoor kitchen. The Classic Built-In design fits flush into stone, tile, or stainless countertops. Built for high-volume cooking — from Sunday brunches to full backyard events.",
-      "description_es": "Cinco potentes quemadores y una amplia superficie de cocción hacen de esta parrilla el centro de cualquier cocina exterior seria. El diseño Classic Built-In se integra perfectamente en encimeras de piedra, cerámica o acero inoxidable. Construida para cocción de alto volumen — desde brunchs dominicales hasta eventos completos en el patio."
+      "description_es": "Cinco potentes quemadores y una amplia superficie de cocción hacen de esta parrilla el centro de cualquier cocina exterior seria. El diseño Classic Built-In se integra perfectamente en encimeras de piedra, cerámica o acero inoxidable. Construida para cocción de alto volumen — desde brunchs dominicales hasta eventos completos en el patio.",
+      "images": [
+        "/images/products/ko-5bg-1.png"
+      ]
     },
     {
       "id": "KO-ELITE-3BG",
