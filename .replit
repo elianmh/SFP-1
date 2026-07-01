@@ -51,3 +51,4 @@ publicDir = "dist"
 [userenv]
 
 [userenv.shared]
+ADMIN_EMAIL = "elianmh21@gmail.com"
