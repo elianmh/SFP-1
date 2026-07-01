@@ -530,6 +530,52 @@
       border-top: 1px solid var(--color-border);
     }
 
+    /* ── Notify Me Modal ── */
+    .notify-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 2000; display: none; align-items: center; justify-content: center;
+    }
+    .notify-overlay.open { display: flex; }
+    .notify-modal {
+      background: #0e1310; border: 1px solid var(--color-gold);
+      border-radius: 16px; padding: 36px 32px; width: 100%;
+      max-width: 440px; margin: 16px; position: relative;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .notify-close {
+      position: absolute; top: 14px; right: 18px; background: none;
+      border: none; color: var(--color-text-muted); font-size: 1.4rem;
+      cursor: pointer; line-height: 1;
+    }
+    .notify-close:hover { color: #fff; }
+    .notify-tag {
+      display: inline-block; font-family: var(--font-ui); font-size: 0.7rem;
+      letter-spacing: 0.12em; color: var(--color-gold); text-transform: uppercase;
+    }
+    .notify-modal h3 {
+      font-family: var(--font-display); font-size: 1.5rem; color: #fff;
+      margin: 0; line-height: 1.2;
+    }
+    .notify-product-name {
+      font-family: var(--font-ui); font-size: 0.8rem;
+      color: var(--color-text-muted); margin-top: -10px;
+    }
+    .notify-field { display: flex; flex-direction: column; gap: 6px; }
+    .notify-field label {
+      font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-text-muted);
+    }
+    .notify-field input {
+      background: #111; border: 1px solid var(--color-border); border-radius: 8px;
+      padding: 10px 14px; color: #fff; font-family: var(--font-body); font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .notify-field input:focus { border-color: var(--color-gold); }
+    .notify-success {
+      text-align: center; padding: 16px 0; display: none;
+    }
+    .notify-success p { color: var(--color-gold); font-family: var(--font-ui); font-size: 0.85rem; }
+
     /* Drawer footer / CTA */
     .pd-footer {
       padding: 20px 28px;
@@ -705,6 +751,44 @@
     </div>
   </div>
 
+  <!-- Notify Me Modal -->
+  <div class="notify-overlay" id="notify-overlay">
+    <div class="notify-modal" role="dialog" aria-modal="true">
+      <button class="notify-close" id="notify-close" aria-label="Close">&times;</button>
+      <span class="notify-tag">Coming Soon — Notify Me</span>
+      <h3>Be the first to know</h3>
+      <p class="notify-product-name" id="notify-product-label"></p>
+
+      <div id="notify-form-wrap">
+        <div class="notify-field">
+          <label for="nf-name">Name *</label>
+          <input type="text" id="nf-name" placeholder="Your name" required />
+        </div>
+        <div class="notify-field">
+          <label for="nf-email">Email *</label>
+          <input type="email" id="nf-email" placeholder="your@email.com" required />
+        </div>
+        <div class="notify-field">
+          <label for="nf-phone">Phone (optional)</label>
+          <input type="tel" id="nf-phone" placeholder="(786) 000-0000" />
+        </div>
+        <button class="btn btn-gold" id="notify-submit" style="width:100%;margin-top:4px;">
+          Notify Me When Available
+        </button>
+        <p id="notify-error" style="color:#e55;font-size:0.8rem;text-align:center;display:none;">
+          Please enter your name and a valid email.
+        </p>
+      </div>
+
+      <div class="notify-success" id="notify-success">
+        <p>✓ You're on the list!</p>
+        <p style="color:var(--color-text-muted);margin-top:8px;font-size:0.8rem;">
+          We'll email you as soon as this product is available.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/cart.js"></script>
 
@@ -760,7 +844,7 @@
 
       let actionBtn;
       if (p.status === 'coming_soon') {
-        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="alert('Notify me — coming soon')">Notify Me</button>`;
+        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me</button>`;
       } else {
         actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price})">Add to Cart</button>`;
       }
@@ -1005,7 +1089,7 @@
       // Footer CTA
       const actionEl = document.getElementById('pd-footer-action');
       if (p.status === 'coming_soon') {
-        actionEl.innerHTML = `<button class="btn btn-gold" style="width:100%;" onclick="alert('Notify me — próximamente')">Notify Me / Avisarme</button>`;
+        actionEl.innerHTML = `<button class="btn btn-gold" style="width:100%;" onclick="window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me / Avisarme</button>`;
       } else {
         const safeName = name.replace(/'/g, "\\'");
         actionEl.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="window.addToCart('${p.id}','${safeName}',${p.price}); closeDrawer();">Add to Cart — ${price}</button>`;
@@ -1126,6 +1210,78 @@
       render();
       closeDrawer();
     };
+
+    // ── Notify Me Modal ────────────────────────────────────
+    const notifyOverlay = document.getElementById('notify-overlay');
+    const notifyClose   = document.getElementById('notify-close');
+    let _notifyProductId   = '';
+    let _notifyProductName = '';
+
+    window.openNotifyModal = (productId, productName) => {
+      _notifyProductId   = productId;
+      _notifyProductName = productName;
+      document.getElementById('notify-product-label').textContent = productName;
+      document.getElementById('nf-name').value  = '';
+      document.getElementById('nf-email').value = '';
+      document.getElementById('nf-phone').value = '';
+      document.getElementById('notify-error').style.display   = 'none';
+      document.getElementById('notify-success').style.display = 'none';
+      document.getElementById('notify-form-wrap').style.display = 'flex';
+      document.getElementById('notify-form-wrap').style.flexDirection = 'column';
+      document.getElementById('notify-form-wrap').style.gap = '14px';
+      notifyOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeNotifyModal() {
+      notifyOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    notifyClose.addEventListener('click', closeNotifyModal);
+    notifyOverlay.addEventListener('click', e => {
+      if (e.target === notifyOverlay) closeNotifyModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeNotifyModal();
+    });
+
+    document.getElementById('notify-submit').addEventListener('click', async () => {
+      const name  = document.getElementById('nf-name').value.trim();
+      const email = document.getElementById('nf-email').value.trim();
+      const phone = document.getElementById('nf-phone').value.trim();
+
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('notify-error').style.display = 'block';
+        return;
+      }
+      document.getElementById('notify-error').style.display = 'none';
+
+      const btn = document.getElementById('notify-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      try {
+        await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            phone: phone || null,
+            package_interest: _notifyProductId,
+            message: `Interested in: ${_notifyProductName} (coming soon — notify me)`,
+            source: 'notify_me_store',
+            language: document.documentElement.lang || 'en'
+          })
+        });
+      } catch (_) { /* silent — still show success */ }
+
+      document.getElementById('notify-form-wrap').style.display = 'none';
+      document.getElementById('notify-success').style.display   = 'block';
+
+      setTimeout(closeNotifyModal, 3000);
+    });
   </script>
 </body>
 </html>
