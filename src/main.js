@@ -324,117 +324,34 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  /* ─── HERO LOGO SPOTLIGHT — water spread + drain ────────────────────────── */
+  /* ─── HERO LOGO — 3D tilt tracking mouse ────────────────────────────────── */
   const logoWrap = document.getElementById('logo-spotlight');
-  if (logoWrap) {
-    // Display canvas
-    const canvas = document.createElement('canvas');
-    canvas.className = 'scene-logo-canvas';
-    logoWrap.appendChild(canvas);
-    const ctx = canvas.getContext('2d');
+  const logoImg  = logoWrap?.querySelector('.scene-logo-white');
+  if (logoWrap && logoImg) {
+    let tRX = 0, tRY = 0, cRX = 0, cRY = 0, rafId = null;
+    const MAX = 14; // max tilt degrees
 
-    // Accumulation mask (offscreen)
-    const maskCanvas = document.createElement('canvas');
-    const mctx = maskCanvas.getContext('2d');
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
-    const goldImg = new Image();
-    goldImg.src = '/logo-hero-gold.png';
-
-    let W = 0, H = 0, fadeRaf = null;
-    let prevX = -1, prevY = -1, velX = 0, velY = 0;
-
-    function resize() {
-      W = logoWrap.offsetWidth;
-      H = logoWrap.offsetHeight;
-      canvas.width = maskCanvas.width = W;
-      canvas.height = maskCanvas.height = H;
+    function tick() {
+      cRX = lerp(cRX, tRX, 0.07);
+      cRY = lerp(cRY, tRY, 0.07);
+      logoImg.style.transform = `rotateX(${cRX}deg) rotateY(${cRY}deg)`;
+      rafId = requestAnimationFrame(tick);
     }
-    resize();
-    new ResizeObserver(resize).observe(logoWrap);
+    rafId = requestAnimationFrame(tick);
 
-    // Paint a water-like directional stroke
-    function paintWater(x, y) {
-      if (prevX >= 0) {
-        velX = velX * 0.45 + (x - prevX) * 0.55;
-        velY = velY * 0.45 + (y - prevY) * 0.55;
-      }
-      prevX = x; prevY = y;
-
-      const speed   = Math.sqrt(velX * velX + velY * velY) || 0.5;
-      const angle   = Math.atan2(velY, velX);
-      const base    = W * 0.08;
-      const stretch = Math.min(1 + speed * 0.35, 5); // elongate with speed
-
-      const drops = Math.ceil(5 + speed * 0.6);
-      for (let i = 0; i < drops; i++) {
-        // Forward spread (wide) vs perpendicular spread (narrow)
-        const fwd  = (Math.random() * 2 - 0.4) * base * stretch;
-        const side = (Math.random() * 2 - 1)   * base * 0.45;
-        const cx = x + Math.cos(angle) * fwd - Math.sin(angle) * side;
-        const cy = y + Math.sin(angle) * fwd + Math.cos(angle) * side;
-        const r  = base * (0.25 + Math.random() * 0.75);
-
-        const g = mctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0,   'rgba(255,255,255,1)');
-        g.addColorStop(0.5 + Math.random() * 0.25, `rgba(255,255,255,${0.35 + Math.random() * 0.45})`);
-        g.addColorStop(1,   'rgba(255,255,255,0)');
-        mctx.fillStyle = g;
-        mctx.beginPath();
-        mctx.arc(cx, cy, r, 0, Math.PI * 2);
-        mctx.fill();
-      }
-    }
-
-    function render() {
-      if (!goldImg.complete || !W) return;
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.drawImage(goldImg, 0, 0, W, H);
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(maskCanvas, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-
-    logoWrap.addEventListener('mousemove', (e) => {
-      if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
-      canvas.style.opacity = '1';
+    window.addEventListener('mousemove', (e) => {
       const rect = logoWrap.getBoundingClientRect();
-      paintWater(e.clientX - rect.left, e.clientY - rect.top);
-      render();
+      const cx   = rect.left + rect.width  / 2;
+      const cy   = rect.top  + rect.height / 2;
+      // Normalize offset relative to viewport so it still reacts from far away
+      tRY =  ((e.clientX - cx) / window.innerWidth)  * MAX * 2.2;
+      tRX = -((e.clientY - cy) / window.innerHeight) * MAX * 2.2;
     });
 
-    logoWrap.addEventListener('mouseleave', () => {
-      prevX = prevY = -1; velX = velY = 0;
-
-      // Snapshot current mask so we can animate it independently
-      const snap = document.createElement('canvas');
-      snap.width = W; snap.height = H;
-      snap.getContext('2d').drawImage(maskCanvas, 0, 0);
-
-      let drip = 0, alpha = 1;
-
-      function drain() {
-        drip  += 2.2;          // pixels to slide down per frame
-        alpha -= 0.022;        // fade speed
-        if (alpha <= 0) {
-          canvas.style.opacity = '0';
-          ctx.clearRect(0, 0, W, H);
-          mctx.clearRect(0, 0, W, H);
-          return;
-        }
-        // Redraw mask sliding downward (escurrido)
-        mctx.clearRect(0, 0, W, H);
-        mctx.save();
-        mctx.globalAlpha = alpha;
-        mctx.drawImage(snap, 0, drip);          // main layer sliding down
-        mctx.globalAlpha = alpha * 0.25;
-        mctx.drawImage(snap, 0, drip * 2.2);    // ghost trail — faster drip
-        mctx.restore();
-        render();
-        fadeRaf = requestAnimationFrame(drain);
-      }
-      drain();
-    });
+    // Return to neutral when mouse leaves the page
+    document.addEventListener('mouseleave', () => { tRX = 0; tRY = 0; });
   }
 
 });

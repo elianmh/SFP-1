@@ -310,27 +310,21 @@ ul, ol { list-style: none; }
 }
 
 /* 5. Scene Typography */
-/* Hero logo spotlight */
+/* Hero logo — 3D tilt on mouse */
 .scene-logo-wrap {
-  position: relative;
   width: clamp(260px, 38vw, 520px);
   max-width: 90vw;
   margin-bottom: 24px;
+  perspective: 900px;
 }
 .scene-logo {
   width: 100%;
   display: block;
-  filter: drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+  filter: drop-shadow(0 8px 40px rgba(0,0,0,0.55));
+  will-change: transform;
+  transform-origin: center center;
 }
-.scene-logo-gold {
-  display: none; /* canvas handles this */
-}
-.scene-logo-canvas {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-}
+.scene-logo-gold { display: none; }
 
 .scene-tagline {
   font-family: var(--font-ui);
