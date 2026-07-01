@@ -1,8 +1,10 @@
 import express from 'express';
 import cors from 'cors';
+import bcrypt from 'bcrypt';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { runMigrations } from './schema.js';
+import { query } from './db.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
 import authRoutes     from './routes/auth.js';
@@ -70,7 +72,8 @@ const htmlAlias = (file) => (_req, res) => {
 app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
-app.get('/setup',  htmlAlias('setup.html'));
+// /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
+app.get('/setup',  (_req, res) => res.redirect('/login'));
 
 // ── Production: serve Vite dist ──────────────────────────
 if (isProd) {
@@ -91,10 +94,52 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Internal server error.' });
 });
 
+// ── Ensure admin account exists from env vars ─────────────
+// ADMIN_EMAIL (env var) + ADMIN_PASSWORD (secret) → auto-creates admin on boot.
+// No endpoint, no UI, no secret code — purely server-side at startup.
+async function ensureAdminAccount() {
+  const email    = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+
+  if (!email || !password) {
+    console.log('   Admin: ADMIN_EMAIL or ADMIN_PASSWORD not set — skipping auto-create.');
+    return;
+  }
+
+  try {
+    const existing = await query(
+      `SELECT id, role FROM users WHERE email = $1`,
+      [email.trim().toLowerCase()]
+    );
+
+    if (existing.rows.length) {
+      const user = existing.rows[0];
+      if (user.role !== 'admin') {
+        await query(`UPDATE users SET role = 'admin' WHERE id = $1`, [user.id]);
+        console.log(`   Admin: promoted ${email} to admin ✓`);
+      } else {
+        console.log(`   Admin: ${email} already exists ✓`);
+      }
+      return;
+    }
+
+    // Create fresh admin account
+    const hash = await bcrypt.hash(password, 12);
+    await query(
+      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'admin')`,
+      [email.trim().toLowerCase(), email.split('@')[0], hash]
+    );
+    console.log(`   Admin: created ${email} ✓`);
+  } catch (err) {
+    console.error(`   Admin: failed to ensure admin account — ${err.message}`);
+  }
+}
+
 // ── Boot ─────────────────────────────────────────────────
 async function start() {
   try {
     await runMigrations();
+    await ensureAdminAccount();
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`\n🚀 API Server ready on port ${PORT}`);
       console.log(`   Health: http://localhost:${PORT}/api/health`);

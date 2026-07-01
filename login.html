@@ -125,13 +125,8 @@
 <div class="card">
   <a href="/index.html" class="logo">South Florida Patio</a>
 
-  <div class="tabs">
-    <button class="tab active" id="tab-in">Sign In</button>
-    <button class="tab" id="tab-up">Create Account</button>
-  </div>
-
   <!-- ── Sign In panel ── -->
-  <div class="panel active" id="panel-in">
+  <div id="panel-in">
     <div class="alert error" id="in-error"></div>
     <div class="field">
       <label for="in-email">Email</label>
@@ -153,34 +148,6 @@
       </svg>
       Sign in with Google
     </a>
-
-    <p id="setup-hint" class="foot" style="display:none;margin-top:14px;">
-      First time? <a href="/setup">Create the admin account →</a>
-    </p>
-  </div>
-
-  <!-- ── Sign Up panel ── -->
-  <div class="panel" id="panel-up">
-    <div class="alert error" id="up-error"></div>
-    <div class="alert success" id="up-success"></div>
-    <div class="field">
-      <label for="up-name">Full Name</label>
-      <input type="text" id="up-name" placeholder="Jane Smith" autocomplete="name" />
-    </div>
-    <div class="field">
-      <label for="up-email">Email</label>
-      <input type="email" id="up-email" placeholder="your@email.com" autocomplete="email" />
-    </div>
-    <div class="field">
-      <label for="up-pass">Password</label>
-      <input type="password" id="up-pass" placeholder="Min. 8 characters" autocomplete="new-password" />
-    </div>
-    <div class="field">
-      <label for="up-pass2">Confirm Password</label>
-      <input type="password" id="up-pass2" placeholder="••••••••" autocomplete="new-password" />
-    </div>
-    <button class="btn" id="up-btn">Create Account</button>
-    <p class="foot" style="margin-top:14px;">Already have an account? <a href="#" id="switch-to-in">Sign in →</a></p>
   </div>
 
   <p class="back"><a href="/index.html">← Back to site</a></p>
@@ -188,23 +155,6 @@
 
 <script>
   const API = '';
-
-  // ── Tab switching ──────────────────────────────────────
-  function showTab(tab) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('tab-' + tab).classList.add('active');
-    document.getElementById('panel-' + tab).classList.add('active');
-  }
-  document.getElementById('tab-in').addEventListener('click', () => showTab('in'));
-  document.getElementById('tab-up').addEventListener('click', () => showTab('up'));
-  document.getElementById('switch-to-in').addEventListener('click', e => { e.preventDefault(); showTab('in'); });
-
-  // ── First-run admin hint ────────────────────────────────
-  fetch(`${API}/api/auth/setup-status`)
-    .then(r => r.json())
-    .then(d => { if (d.available) document.getElementById('setup-hint').style.display = 'block'; })
-    .catch(() => {});
 
   // ── Google OAuth error/callback handling ───────────────
   const GOOGLE_ERRORS = {
@@ -291,48 +241,6 @@
   document.getElementById('in-btn').addEventListener('click', doLogin);
   ['in-email', 'in-pass'].forEach(id =>
     document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); })
-  );
-
-  // ── Sign Up ────────────────────────────────────────────
-  async function doSignup() {
-    const name     = document.getElementById('up-name').value.trim();
-    const email    = document.getElementById('up-email').value.trim();
-    const pass     = document.getElementById('up-pass').value;
-    const pass2    = document.getElementById('up-pass2').value;
-    const errEl    = document.getElementById('up-error');
-    const okEl     = document.getElementById('up-success');
-    const btn      = document.getElementById('up-btn');
-    errEl.style.display = 'none'; okEl.style.display = 'none';
-
-    if (!name || !email || !pass || !pass2) {
-      errEl.textContent = 'All fields are required.'; errEl.style.display = 'block'; return;
-    }
-    if (pass !== pass2) {
-      errEl.textContent = 'Passwords do not match.'; errEl.style.display = 'block'; return;
-    }
-    if (pass.length < 8) {
-      errEl.textContent = 'Password must be at least 8 characters.'; errEl.style.display = 'block'; return;
-    }
-
-    btn.textContent = 'Creating account…'; btn.disabled = true;
-    try {
-      const res  = await fetch(`${API}/api/auth/signup`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password: pass }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Registration failed.');
-      localStorage.setItem('sfp_token', data.token);
-      localStorage.setItem('sfp_user', JSON.stringify(data.user));
-      window.location.href = '/portal.html';
-    } catch (err) {
-      errEl.textContent = err.message; errEl.style.display = 'block';
-      btn.textContent = 'Create Account'; btn.disabled = false;
-    }
-  }
-  document.getElementById('up-btn').addEventListener('click', doSignup);
-  ['up-name', 'up-email', 'up-pass', 'up-pass2'].forEach(id =>
-    document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') doSignup(); })
   );
 </script>
 </body>
