@@ -60,6 +60,17 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// ── Clean URL aliases (no .html) ─────────────────────────
+// Serve /login → /login.html, /admin → /admin.html, /portal → /portal.html
+// Works in both dev (served from project root via static) and prod (dist).
+const htmlAlias = (file) => (_req, res) => {
+  const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+  res.sendFile(join(base, file));
+};
+app.get('/login',  htmlAlias('login.html'));
+app.get('/admin',  htmlAlias('admin.html'));
+app.get('/portal', htmlAlias('portal.html'));
+
 // ── Production: serve Vite dist ──────────────────────────
 if (isProd) {
   const dist = join(__dirname, '..', 'dist');

@@ -1,7 +1,11 @@
 import jwt from 'jsonwebtoken';
 import { query } from '../db.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'sfp_dev_secret_change_in_prod';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.error('[Auth] FATAL: JWT_SECRET environment variable is not set. Refusing to start.');
+  process.exit(1);
+}
 
 export function signToken(payload) {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: '30d' });

@@ -57,7 +57,8 @@ router.get('/me', requireAuth, (req, res) => {
 
 // ── POST /api/auth/register ── admin-only user creation ──
 // Requires a valid admin JWT. To create the first admin account,
-// use POST /api/admin/users/first-setup (see admin.js for bootstrap logic).
+// use the one-time bootstrap endpoint: POST /api/auth/bootstrap
+// (only available when no admin accounts exist yet).
 router.post('/register', requireAuth, requireAdmin, async (req, res) => {
   const { email, password, name, role = 'client' } = req.body;
   if (!email || !password || !name) return res.status(400).json({ error: 'Email, password, and name required.' });
@@ -98,6 +99,38 @@ router.post('/change-password', requireAuth, async (req, res) => {
     return res.json({ success: true, message: 'Password changed. Please log in again.' });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to change password.' });
+  }
+});
+
+// ── POST /api/auth/bootstrap ── first-time admin setup ───
+// Only works when ZERO admin accounts exist in the database.
+// Automatically locked out after the first admin is created.
+router.post('/bootstrap', async (req, res) => {
+  const { email, password, name } = req.body;
+  if (!email || !password || !name) return res.status(400).json({ error: 'email, password, and name required.' });
+  if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+
+  try {
+    const check = await query(`SELECT id FROM users WHERE role = 'admin' LIMIT 1`);
+    if (check.rows.length) {
+      return res.status(409).json({
+        error: 'An admin account already exists. Bootstrap is disabled. Log in at /login.',
+      });
+    }
+    const hash   = await bcrypt.hash(password, SALT_ROUNDS);
+    const result = await query(
+      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'admin') RETURNING id, email, name, role`,
+      [email.trim().toLowerCase(), name.trim(), hash]
+    );
+    console.log(`[Auth] Bootstrap: first admin created — ${email}`);
+    return res.status(201).json({
+      success: true,
+      message: 'First admin account created. Bootstrap endpoint is now permanently disabled.',
+      user: result.rows[0],
+    });
+  } catch (err) {
+    console.error('[Auth] Bootstrap error:', err.message);
+    return res.status(500).json({ error: 'Bootstrap failed.' });
   }
 });
 
