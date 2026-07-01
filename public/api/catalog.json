@@ -102,7 +102,10 @@
       "tags": ["grill", "built-in", "gas", "3-burner", "elite", "coming-soon"],
       "compatible_with": ["KO-BAK3BCVR", "KO-IRSB", "KO-BAK-GRDL", "KO-BAK-SMKBX"],
       "description_en": "The Elite line brings upgraded materials, refined burner technology, and a premium stainless finish to the 3-burner format. Coming soon — join the waitlist to be the first notified when it's available.",
-      "description_es": "La línea Elite lleva materiales mejorados, tecnología de quemadores refinada y un acabado premium en acero inoxidable al formato de 3 quemadores. Próximamente — únete a la lista de espera para ser el primero en enterarte cuando esté disponible."
+      "description_es": "La línea Elite lleva materiales mejorados, tecnología de quemadores refinada y un acabado premium en acero inoxidable al formato de 3 quemadores. Próximamente — únete a la lista de espera para ser el primero en enterarte cuando esté disponible.",
+      "images": [
+        "/images/products/ko-elite-3bg-1.png"
+      ]
     },
     {
       "id": "KO-ELITE-4BG",
