@@ -7,3 +7,4 @@
 - [Seed migration guard pattern](seed-migration-guard-pattern.md) — guard new-dimension seed backfills (e.g. per-language) independently, not with one "table empty" check, or new rows silently never insert.
 - [Admin panel independent language toggle](admin-i18n-independent-toggle.md) — `initI18n({storageKey})` gives a page its own EN/ES state separate from the public site, reusing `src/i18n.js`.
 - [FormData field name mismatch](formdata-name-vs-id.md) — silent form submission bugs from confusing HTML `id` with `name` attributes in `FormData.get()`.
+- [Palette system architecture](palette-system.md) — heritage palette follows official brand hex codes; `--color-cta` split from `--color-gold`; `data-palette` attr on `<html>` enables per-theme CSS overrides.
