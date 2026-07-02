@@ -1,0 +1,216 @@
+(function () {
+  var PALETTES = [
+    {
+      id: 'clasico',
+      name: 'Cl\u00e1sico Oscuro',
+      desc: 'Dark cinematogr\u00e1fico con toques dorados. El look original de la marca.',
+      swatches: ['#0c0e0e', '#0f1c18', '#141a17', '#dfb76c', '#edc97e'],
+      vars: {
+        '--color-bg-primary':    '#0c0e0e',
+        '--color-bg-secondary':  '#0f1c18',
+        '--color-bg-card':       '#141a17',
+        '--color-gold':          '#dfb76c',
+        '--color-gold-hover':    '#edc97e',
+        '--color-text-primary':  '#faf8f5',
+        '--color-text-secondary':'#a8b5ab',
+        '--color-text-muted':    '#5a6a5f',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.15)',
+      }
+    },
+    {
+      id: 'deepforest',
+      name: 'Deep Forest',
+      desc: 'Verde bosque profundo con acento naranja vibrante. Tropical y bold.',
+      swatches: ['#040d06', '#07210d', '#00380e', '#fd9a32', '#feae54'],
+      vars: {
+        '--color-bg-primary':    '#040d06',
+        '--color-bg-secondary':  '#07210d',
+        '--color-bg-card':       '#0b1e0f',
+        '--color-gold':          '#fd9a32',
+        '--color-gold-hover':    '#feae54',
+        '--color-text-primary':  '#f4f9f0',
+        '--color-text-secondary':'#91b498',
+        '--color-text-muted':    '#4a6b52',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.15)',
+      }
+    },
+    {
+      id: 'emerald',
+      name: 'Emerald Night',
+      desc: 'Oscuro profundo con acento verde esmeralda. Naturaleza y frescura.',
+      swatches: ['#050e08', '#071b0d', '#0a2012', '#009a4c', '#00b558'],
+      vars: {
+        '--color-bg-primary':    '#050e08',
+        '--color-bg-secondary':  '#071b0d',
+        '--color-bg-card':       '#0a2012',
+        '--color-gold':          '#009a4c',
+        '--color-gold-hover':    '#00b558',
+        '--color-text-primary':  '#eef8f2',
+        '--color-text-secondary':'#7aaa88',
+        '--color-text-muted':    '#3a6648',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.15)',
+      }
+    },
+    {
+      id: 'sunset',
+      name: 'Sunset Gold',
+      desc: 'Oscuro c\u00e1lido con dorado puro. Energ\u00eda, sol y estilo Miami.',
+      swatches: ['#0d0c08', '#1a1608', '#1e1a0a', '#f0c71d', '#f5d540'],
+      vars: {
+        '--color-bg-primary':    '#0d0c08',
+        '--color-bg-secondary':  '#1a1608',
+        '--color-bg-card':       '#1e1a0a',
+        '--color-gold':          '#f0c71d',
+        '--color-gold-hover':    '#f5d540',
+        '--color-text-primary':  '#faf8ee',
+        '--color-text-secondary':'#b5ad78',
+        '--color-text-muted':    '#6e6642',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.16)',
+      }
+    },
+    {
+      id: 'cream',
+      name: 'Cream Garden',
+      desc: 'Paleta clara y aireada. Crema con verde bosque. Elegante y diferente.',
+      swatches: ['#f9f3d9', '#ede7c6', '#ffffff', '#00380e', '#009a4c'],
+      vars: {
+        '--color-bg-primary':    '#f9f3d9',
+        '--color-bg-secondary':  '#ede7c6',
+        '--color-bg-card':       '#ffffff',
+        '--color-gold':          '#00380e',
+        '--color-gold-hover':    '#004d13',
+        '--color-text-primary':  '#1a1a0e',
+        '--color-text-secondary':'#4a5e42',
+        '--color-text-muted':    '#7a8870',
+        '--color-border':        'rgba(0,0,0,0.10)',
+        '--color-border-hover':  'rgba(0,0,0,0.20)',
+      }
+    },
+  ];
+
+  function getCurrentPalette() {
+    return localStorage.getItem('sfp_palette') || 'clasico';
+  }
+
+  function applyPalette(id) {
+    var pal = null;
+    for (var i = 0; i < PALETTES.length; i++) {
+      if (PALETTES[i].id === id) { pal = PALETTES[i]; break; }
+    }
+    if (!pal) return;
+    localStorage.setItem('sfp_palette', id);
+    renderCards();
+    if (typeof toast === 'function') toast('Paleta "' + pal.name + '" aplicada. Abre el sitio para verla.');
+  }
+
+  function renderCards() {
+    var grid = document.getElementById('palette-grid');
+    if (!grid) return;
+    var active = getCurrentPalette();
+    grid.innerHTML = '';
+
+    for (var i = 0; i < PALETTES.length; i++) {
+      (function(pal) {
+        var isActive = pal.id === active;
+        var card = document.createElement('div');
+        card.className = 'palette-card' + (isActive ? ' pal-active' : '');
+
+        var bg   = pal.vars['--color-bg-primary'];
+        var bg2  = pal.vars['--color-bg-secondary'];
+        var bg3  = pal.vars['--color-bg-card'];
+        var acc  = pal.vars['--color-gold'];
+
+        // Swatches
+        var swatchDiv = document.createElement('div');
+        swatchDiv.className = 'pal-swatches';
+        for (var s = 0; s < pal.swatches.length; s++) {
+          var sw = document.createElement('div');
+          sw.className = 'pal-swatch';
+          sw.style.background = pal.swatches[s];
+          swatchDiv.appendChild(sw);
+        }
+
+        var nameDiv = document.createElement('div');
+        nameDiv.className = 'pal-name';
+        nameDiv.textContent = pal.name;
+
+        var descDiv = document.createElement('div');
+        descDiv.className = 'pal-desc';
+        descDiv.textContent = pal.desc;
+
+        // Mini mockup
+        var mock = document.createElement('div');
+        mock.className = 'pal-mock';
+
+        var side = document.createElement('div');
+        side.className = 'pal-mock-side';
+        side.style.background = bg2;
+        var opacities = [0.9, 0.45, 0.3];
+        var widths    = ['70%', '55%', '65%'];
+        for (var b = 0; b < opacities.length; b++) {
+          var bar = document.createElement('div');
+          bar.className = 'pal-mock-bar';
+          bar.style.background = acc;
+          bar.style.opacity    = opacities[b];
+          bar.style.width      = widths[b];
+          side.appendChild(bar);
+        }
+
+        var main = document.createElement('div');
+        main.className = 'pal-mock-main';
+        main.style.background = bg;
+
+        var cardEl = document.createElement('div');
+        cardEl.className = 'pal-mock-card';
+        cardEl.style.background = bg3;
+
+        var btnRow = document.createElement('div');
+        btnRow.style.cssText = 'display:flex;gap:5px;align-items:center;';
+        var btnOpacities = [1, 0.35];
+        for (var bt = 0; bt < btnOpacities.length; bt++) {
+          var btn = document.createElement('div');
+          btn.className = 'pal-mock-btn';
+          btn.style.background = acc;
+          btn.style.opacity    = btnOpacities[bt];
+          btnRow.appendChild(btn);
+        }
+
+        main.appendChild(cardEl);
+        main.appendChild(btnRow);
+        mock.appendChild(side);
+        mock.appendChild(main);
+
+        card.appendChild(swatchDiv);
+        card.appendChild(nameDiv);
+        card.appendChild(descDiv);
+        card.appendChild(mock);
+
+        if (isActive) {
+          var badge = document.createElement('div');
+          badge.className = 'pal-badge';
+          badge.textContent = 'Activa';
+          card.appendChild(badge);
+        }
+
+        card.addEventListener('click', function() { applyPalette(pal.id); });
+        grid.appendChild(card);
+      })(PALETTES[i]);
+    }
+  }
+
+  // Hook into tab navigation once DOM is ready
+  document.addEventListener('DOMContentLoaded', function() {
+    var navBtns = document.querySelectorAll('.nav-item[data-tab]');
+    for (var i = 0; i < navBtns.length; i++) {
+      (function(btn) {
+        btn.addEventListener('click', function() {
+          if (btn.dataset.tab === 'palette') setTimeout(renderCards, 80);
+        });
+      })(navBtns[i]);
+    }
+  });
+})();

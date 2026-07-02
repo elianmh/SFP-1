@@ -1,0 +1,1 @@
+- [Admin panel JS bugs](admin-js-bugs.md) — three pre-existing syntax/TDZ errors that killed all admin JS; pattern to watch for in future admin.html edits.
