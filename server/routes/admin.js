@@ -232,6 +232,89 @@ router.delete('/products/:id/images', async (req, res) => {
   }
 });
 
+const PROJECT_STAGES = ['new_lead', 'contacted', 'quote_sent', 'contract_signed', 'in_production', 'installation', 'completed', 'warranty'];
+
+// ── POST /api/admin/clients ── manually create a client ───
+router.post('/clients', async (req, res) => {
+  const { name, email, phone, notes, zip_code } = req.body;
+  if (!name || !email) return res.status(400).json({ error: 'Name and email are required.' });
+  try {
+    const existing = await query(`SELECT id FROM contacts WHERE email = $1`, [email.trim().toLowerCase()]);
+    if (existing.rows.length) return res.status(409).json({ error: 'A contact with this email already exists.' });
+
+    const result = await query(
+      `INSERT INTO contacts (name, email, phone, zip_code, notes, source, pipeline_stage, project_stage, last_activity_at)
+       VALUES ($1, $2, $3, $4, $5, 'manual', 'client', 'new_lead', NOW())
+       RETURNING *`,
+      [name.trim(), email.trim().toLowerCase(), phone?.trim() || null, zip_code?.trim() || null, notes?.trim() || null]
+    );
+    const client = result.rows[0];
+    await query(
+      `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'note_added', $2)`,
+      [client.id, JSON.stringify({ note: 'Client created manually by admin.' })]
+    );
+    return res.status(201).json({ success: true, client });
+  } catch (err) {
+    console.error('[Admin] POST /clients error:', err.message);
+    return res.status(500).json({ error: 'Failed to create client.' });
+  }
+});
+
+// ── POST /api/admin/clients/:id/create-login ── portal login ──
+router.post('/clients/:id/create-login', async (req, res) => {
+  try {
+    const c = await query(`SELECT * FROM contacts WHERE id = $1`, [req.params.id]);
+    if (!c.rows.length) return res.status(404).json({ error: 'Client not found.' });
+    const contact = c.rows[0];
+
+    const existingUser = await query(`SELECT id FROM users WHERE contact_id = $1 OR email = $2`, [contact.id, contact.email]);
+    if (existingUser.rows.length) return res.status(409).json({ error: 'This client already has a portal login.' });
+
+    const bcrypt = (await import('bcrypt')).default;
+    const crypto = (await import('crypto')).default;
+    const tempPassword = crypto.randomBytes(6).toString('base64').replace(/[^a-zA-Z0-9]/g, '').slice(0, 10) + 'A1!';
+    const hash = await bcrypt.hash(tempPassword, 12);
+
+    const userResult = await query(
+      `INSERT INTO users (email, name, password_hash, role, contact_id) VALUES ($1, $2, $3, 'client', $4) RETURNING id, email, name, role, contact_id`,
+      [contact.email, contact.name || contact.email, hash, contact.id]
+    );
+
+    await query(
+      `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'portal_login_created', $2)`,
+      [contact.id, JSON.stringify({ email: contact.email })]
+    );
+    await query(`UPDATE contacts SET last_activity_at = NOW() WHERE id = $1`, [contact.id]);
+
+    return res.status(201).json({ success: true, user: userResult.rows[0], temp_password: tempPassword });
+  } catch (err) {
+    console.error('[Admin] POST /clients/:id/create-login error:', err.message);
+    return res.status(500).json({ error: 'Failed to create portal login.' });
+  }
+});
+
+// ── POST /api/admin/clients/:id/events ── log a call/email/note ──
+router.post('/clients/:id/events', async (req, res) => {
+  const { event_type, note } = req.body;
+  const allowed = ['call_logged', 'email_sent', 'note_added'];
+  if (!allowed.includes(event_type)) return res.status(400).json({ error: 'Invalid event type.' });
+  if (!note || !note.trim()) return res.status(400).json({ error: 'A note/description is required.' });
+  try {
+    const c = await query(`SELECT id FROM contacts WHERE id = $1`, [req.params.id]);
+    if (!c.rows.length) return res.status(404).json({ error: 'Client not found.' });
+
+    const result = await query(
+      `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, $2, $3) RETURNING *`,
+      [req.params.id, event_type, JSON.stringify({ note: note.trim() })]
+    );
+    await query(`UPDATE contacts SET last_activity_at = NOW() WHERE id = $1`, [req.params.id]);
+    return res.status(201).json({ success: true, event: result.rows[0] });
+  } catch (err) {
+    console.error('[Admin] POST /clients/:id/events error:', err.message);
+    return res.status(500).json({ error: 'Failed to log activity.' });
+  }
+});
+
 // ── GET /api/admin/clients ────────────────────────────────
 router.get('/clients', async (req, res) => {
   const { stage, limit = 100, offset = 0, search } = req.query;
@@ -268,28 +351,117 @@ router.get('/clients/:id', async (req, res) => {
     if (!c.rows.length) return res.status(404).json({ error: 'Client not found.' });
     const inqs = await query(`SELECT * FROM inquiries WHERE contact_id = $1 ORDER BY created_at DESC`, [req.params.id]);
     const ords = await query(`SELECT * FROM orders WHERE contact_id = $1 ORDER BY created_at DESC`, [req.params.id]);
-    const evts = await query(`SELECT * FROM contact_events WHERE contact_id = $1 ORDER BY created_at DESC LIMIT 20`, [req.params.id]);
-    return res.json({ client: c.rows[0], inquiries: inqs.rows, orders: ords.rows, events: evts.rows });
+    const evts = await query(`SELECT * FROM contact_events WHERE contact_id = $1 ORDER BY created_at DESC LIMIT 50`, [req.params.id]);
+    const docs = await query(`SELECT * FROM documents WHERE contact_id = $1 ORDER BY uploaded_at DESC`, [req.params.id]);
+    const loginRes = await query(`SELECT id, email, created_at FROM users WHERE contact_id = $1 OR email = $2`, [req.params.id, c.rows[0].email]);
+    return res.json({
+      client: c.rows[0], inquiries: inqs.rows, orders: ords.rows, events: evts.rows,
+      documents: docs.rows, portal_user: loginRes.rows[0] || null, project_stages: PROJECT_STAGES,
+    });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to fetch client.' });
   }
 });
 
-// ── PATCH /api/admin/clients/:id ── update client notes/tags
+// ── PATCH /api/admin/clients/:id ── update client notes/tags/stage
 router.patch('/clients/:id', async (req, res) => {
-  const { notes, tags, pipeline_stage } = req.body;
+  const { notes, tags, pipeline_stage, project_stage } = req.body;
+  if (project_stage !== undefined && !PROJECT_STAGES.includes(project_stage)) {
+    return res.status(400).json({ error: 'Invalid project stage.' });
+  }
   try {
     const sets = [];
     const params = [];
     if (notes !== undefined) { params.push(notes); sets.push(`notes = $${params.length}`); }
     if (tags  !== undefined) { params.push(tags);  sets.push(`tags  = $${params.length}`); }
     if (pipeline_stage !== undefined) { params.push(pipeline_stage); sets.push(`pipeline_stage = $${params.length}`); }
+    if (project_stage  !== undefined) { params.push(project_stage);  sets.push(`project_stage = $${params.length}`); }
     if (!sets.length) return res.status(400).json({ error: 'Nothing to update.' });
+    sets.push(`last_activity_at = NOW()`);
     params.push(req.params.id);
     const result = await query(`UPDATE contacts SET ${sets.join(', ')} WHERE id = $${params.length} RETURNING *`, params);
+    if (!result.rows.length) return res.status(404).json({ error: 'Client not found.' });
+    if (project_stage !== undefined) {
+      await query(
+        `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'project_stage_changed', $2)`,
+        [req.params.id, JSON.stringify({ project_stage })]
+      );
+    }
     return res.json({ success: true, client: result.rows[0] });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to update client.' });
+  }
+});
+
+// ── Documents upload (contract / warranty / invoice / other) ──
+const DOCS_PATH = resolve(join(__dirname, '../../public/documents'));
+mkdirSync(DOCS_PATH, { recursive: true });
+const ALLOWED_DOC_MIME = {
+  'application/pdf': 'pdf',
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'application/msword': 'doc',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+};
+const docStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, DOCS_PATH),
+  filename: (req, file, cb) => {
+    const ext = ALLOWED_DOC_MIME[file.mimetype] || 'bin';
+    cb(null, `contact-${sanitizeSlug(req.params.id)}-${Date.now()}.${ext}`);
+  },
+});
+const uploadDoc = multer({
+  storage: docStorage,
+  limits: { fileSize: 15 * 1024 * 1024 }, // 15 MB
+  fileFilter: (_req, file, cb) => {
+    if (ALLOWED_DOC_MIME[file.mimetype]) cb(null, true);
+    else cb(new Error('Only PDF, JPEG, PNG, DOC, or DOCX files are allowed.'));
+  },
+});
+
+// ── POST /api/admin/clients/:id/documents ── upload a document ──
+router.post('/clients/:id/documents', (req, res) => {
+  uploadDoc.single('file')(req, res, async (err) => {
+    if (err) return res.status(400).json({ error: err.message });
+    if (!req.file) return res.status(400).json({ error: 'No file uploaded.' });
+    const { name, type } = req.body;
+    const allowedTypes = ['contract', 'warranty', 'invoice', 'other'];
+    const docType = allowedTypes.includes(type) ? type : 'other';
+    try {
+      const c = await query(`SELECT id FROM contacts WHERE id = $1`, [req.params.id]);
+      if (!c.rows.length) return res.status(404).json({ error: 'Client not found.' });
+      const filePath = `/documents/${req.file.filename}`;
+      const result = await query(
+        `INSERT INTO documents (contact_id, name, type, file_path) VALUES ($1, $2, $3, $4) RETURNING *`,
+        [req.params.id, (name && name.trim()) || req.file.originalname, docType, filePath]
+      );
+      await query(
+        `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'document_added', $2)`,
+        [req.params.id, JSON.stringify({ name: result.rows[0].name, type: docType })]
+      );
+      await query(`UPDATE contacts SET last_activity_at = NOW() WHERE id = $1`, [req.params.id]);
+      return res.status(201).json({ success: true, document: result.rows[0] });
+    } catch (e) {
+      console.error('[Admin] POST /clients/:id/documents error:', e.message);
+      return res.status(500).json({ error: 'Failed to save document.' });
+    }
+  });
+});
+
+// ── DELETE /api/admin/documents/:id ────────────────────────
+router.delete('/documents/:id', async (req, res) => {
+  try {
+    const d = await query(`SELECT * FROM documents WHERE id = $1`, [req.params.id]);
+    if (!d.rows.length) return res.status(404).json({ error: 'Document not found.' });
+    const doc = d.rows[0];
+    await query(`DELETE FROM documents WHERE id = $1`, [req.params.id]);
+    const abs = resolve(join(DOCS_PATH, basename(doc.file_path)));
+    if (abs.startsWith(DOCS_PATH + '/') || abs === DOCS_PATH) {
+      await unlink(abs).catch(() => {});
+    }
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to delete document.' });
   }
 });
 

@@ -81,6 +81,28 @@
 
     .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
     .empty .ico { font-size: 2.5rem; margin-bottom: 12px; }
+
+    .progress-tree { display: flex; align-items: flex-start; overflow-x: auto; padding: 6px 2px 4px; gap: 0; }
+    .pt-step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 84px; position: relative; }
+    .pt-dot { width: 26px; height: 26px; border-radius: 50%; background: #e5e7eb; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; border: 2px solid #e5e7eb; z-index: 1; }
+    .pt-step.done .pt-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pt-step.current .pt-dot { background: #fff; border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
+    .pt-line { position: absolute; top: 13px; left: -50%; width: 100%; height: 2px; background: #e5e7eb; z-index: 0; }
+    .pt-step:first-child .pt-line { display: none; }
+    .pt-step.done .pt-line, .pt-step.current .pt-line { background: var(--accent); }
+    .pt-label { font-size: 0.66rem; color: var(--muted); margin-top: 6px; text-align: center; line-height: 1.25; }
+    .pt-step.current .pt-label { color: var(--accent); font-weight: 700; }
+    .pt-step.done .pt-label { color: var(--text); }
+
+    .doc-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+    .doc-row:last-child { border-bottom: none; }
+
+    .timeline-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-ico { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+    .timeline-body { flex: 1; }
+    .timeline-title { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+    .timeline-date { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -100,12 +122,18 @@
   <div class="tab-nav">
     <button class="tab-btn active" data-tab="overview">Overview</button>
     <button class="tab-btn" data-tab="orders">My Orders</button>
+    <button class="tab-btn" data-tab="documents">Documents</button>
+    <button class="tab-btn" data-tab="activity">Activity</button>
     <button class="tab-btn" data-tab="profile">Profile</button>
   </div>
 
   <div class="tab-panel active" id="tab-overview">
     <div id="pending-banner"></div>
     <div id="project-stage-card"></div>
+    <div style="margin-top:24px">
+      <p class="card-title">Project Progress</p>
+      <div class="card" id="progress-tree-card"></div>
+    </div>
     <div style="margin-top:24px">
       <p class="card-title">Recent Orders</p>
       <div id="recent-orders"></div>
@@ -114,6 +142,20 @@
 
   <div class="tab-panel" id="tab-orders">
     <div id="all-orders"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-documents">
+    <div class="card">
+      <p class="card-title">Contracts, Warranty &amp; Invoices</p>
+      <div id="documents-list"></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-activity">
+    <div class="card">
+      <p class="card-title">Full History — From First Contact to Post-Sale</p>
+      <div id="activity-list"></div>
+    </div>
   </div>
 
   <div class="tab-panel" id="tab-profile">
@@ -180,8 +222,75 @@ document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
     document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
     if (btn.dataset.tab === 'orders') renderOrders(document.getElementById('all-orders'), orders, false);
     if (btn.dataset.tab === 'profile') loadProfile();
+    if (btn.dataset.tab === 'documents' && !documentsLoaded) loadDocuments();
+    if (btn.dataset.tab === 'activity' && !activityLoaded) loadActivity();
   });
 });
+
+const PROJECT_STAGE_LABELS = {
+  new_lead: 'New Lead', contacted: 'Contacted', quote_sent: 'Quote Sent',
+  contract_signed: 'Contract Signed', in_production: 'In Production',
+  installation: 'Installation', completed: 'Completed', warranty: 'Warranty',
+};
+const EVENT_ICONS = {
+  inquiry_submitted: '📝', order_placed: '🛒', order_confirmed: '✅', stage_changed: '📊',
+  project_stage_changed: '🌳', email_sent: '✉️', call_logged: '📞', note_added: '🗒️',
+  document_added: '📄', portal_login_created: '🔑',
+};
+function eventTitle(e) {
+  const d = e.event_data || {};
+  switch (e.event_type) {
+    case 'inquiry_submitted': return 'You submitted an inquiry';
+    case 'order_placed': return 'An order was placed';
+    case 'order_confirmed': return 'Your order was confirmed';
+    case 'project_stage_changed': return `Project moved to "${esc(PROJECT_STAGE_LABELS[d.project_stage]||d.project_stage)}"`;
+    case 'stage_changed': return 'Your status was updated';
+    case 'email_sent': return `We emailed you: ${esc(d.note||'')}`;
+    case 'call_logged': return `We called you: ${esc(d.note||'')}`;
+    case 'note_added': return esc(d.note || 'Note added');
+    case 'document_added': return `New document: ${esc(d.name||'')}`;
+    case 'portal_login_created': return 'Your portal account was created';
+    default: return esc(e.event_type.replace(/_/g,' '));
+  }
+}
+
+let documentsLoaded = false, activityLoaded = false;
+
+async function loadDocuments() {
+  documentsLoaded = true;
+  const r = await authFetch('/api/portal/documents');
+  const container = document.getElementById('documents-list');
+  if (!r.ok) { container.innerHTML = `<div class="empty"><div class="ico">📄</div><p>Could not load documents.</p></div>`; return; }
+  const d = await r.json();
+  const docs = d.documents || [];
+  if (!docs.length) { container.innerHTML = `<div class="empty"><div class="ico">📄</div><p>No documents yet. Your contracts, warranty info, and invoices will appear here.</p></div>`; return; }
+  container.innerHTML = docs.map(doc => `
+    <div class="doc-row">
+      <span>📄 <a href="${esc(doc.file_path)}" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500">${esc(doc.name)}</a></span>
+      <span style="display:flex;align-items:center;gap:10px">
+        <span class="pill pill-pending">${esc(doc.type)}</span>
+        <span style="color:var(--muted);font-size:0.76rem">${new Date(doc.uploaded_at).toLocaleDateString()}</span>
+      </span>
+    </div>`).join('');
+}
+
+async function loadActivity() {
+  activityLoaded = true;
+  const r = await authFetch('/api/portal/timeline');
+  const container = document.getElementById('activity-list');
+  if (!r.ok) { container.innerHTML = `<div class="empty"><div class="ico">🕓</div><p>Could not load activity.</p></div>`; return; }
+  const d = await r.json();
+  const events = d.events || [];
+  if (!events.length) { container.innerHTML = `<div class="empty"><div class="ico">🕓</div><p>No activity yet.</p></div>`; return; }
+  container.innerHTML = events.map(e => `
+    <div class="timeline-item">
+      <div class="timeline-ico">${EVENT_ICONS[e.event_type]||'•'}</div>
+      <div class="timeline-body">
+        <div class="timeline-title">${eventTitle(e)}</div>
+        <div class="timeline-date">${new Date(e.created_at).toLocaleString()}</div>
+      </div>
+    </div>`).join('');
+}
 
 function loadProfile() {
   document.getElementById('prof-name').value  = user.name  || '';
@@ -251,7 +360,23 @@ function renderOverview() {
       <div class="stage-desc">${info.desc}</div>
     </div>`;
 
+  renderProgressTree();
   renderOrders(document.getElementById('recent-orders'), orders.slice(0, 3), true);
+}
+
+function renderProgressTree() {
+  const stages = Object.keys(PROJECT_STAGE_LABELS);
+  const current = contactData?.project_stage || 'new_lead';
+  const currentIdx = Math.max(0, stages.indexOf(current));
+  document.getElementById('progress-tree-card').innerHTML = `
+    <div class="progress-tree">
+      ${stages.map((s,i)=>`
+        <div class="pt-step ${i<currentIdx?'done':''} ${i===currentIdx?'current':''}">
+          <div class="pt-line"></div>
+          <div class="pt-dot">${i<currentIdx?'✓':(i+1)}</div>
+          <div class="pt-label">${esc(PROJECT_STAGE_LABELS[s])}</div>
+        </div>`).join('')}
+    </div>`;
 }
 
 function renderOrders(container, list, compact) {

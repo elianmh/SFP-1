@@ -39,6 +39,42 @@ router.get('/orders', async (req, res) => {
   }
 });
 
+// ── GET /api/portal/documents ── client's own documents ───
+router.get('/documents', async (req, res) => {
+  try {
+    const userEmail = req.user.email;
+    const contactRes = await query(`SELECT id FROM contacts WHERE email = $1`, [userEmail]);
+    const contact = contactRes.rows[0] || null;
+    if (!contact) return res.json({ documents: [] });
+    const docs = await query(
+      `SELECT id, name, type, file_path, uploaded_at FROM documents WHERE contact_id = $1 ORDER BY uploaded_at DESC`,
+      [contact.id]
+    );
+    return res.json({ documents: docs.rows });
+  } catch (err) {
+    console.error('[Portal] GET /documents error:', err.message);
+    return res.status(500).json({ error: 'Failed to fetch documents.' });
+  }
+});
+
+// ── GET /api/portal/timeline ── client's own activity history ──
+router.get('/timeline', async (req, res) => {
+  try {
+    const userEmail = req.user.email;
+    const contactRes = await query(`SELECT id FROM contacts WHERE email = $1`, [userEmail]);
+    const contact = contactRes.rows[0] || null;
+    if (!contact) return res.json({ events: [] });
+    const evts = await query(
+      `SELECT id, event_type, event_data, created_at FROM contact_events WHERE contact_id = $1 ORDER BY created_at DESC LIMIT 100`,
+      [contact.id]
+    );
+    return res.json({ events: evts.rows });
+  } catch (err) {
+    console.error('[Portal] GET /timeline error:', err.message);
+    return res.status(500).json({ error: 'Failed to fetch timeline.' });
+  }
+});
+
 // ── GET /api/portal/profile ── current user profile ───────
 router.get('/profile', async (req, res) => {
   try {

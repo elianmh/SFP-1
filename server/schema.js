@@ -112,9 +112,24 @@ export async function runMigrations() {
       contact_id  INTEGER REFERENCES contacts(id) ON DELETE CASCADE,
       event_type  VARCHAR(50) NOT NULL,
       -- inquiry_submitted | order_placed | order_confirmed | stage_changed |
-      -- email_sent | call_logged | note_added | ad_click | page_view
+      -- email_sent | call_logged | note_added | ad_click | page_view |
+      -- project_stage_changed | document_added | portal_login_created
       event_data  JSONB DEFAULT '{}',
       created_at  TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+
+  // ── documents — contracts, warranty, invoices per client ──
+  await query(`
+    CREATE TABLE IF NOT EXISTS documents (
+      id          SERIAL PRIMARY KEY,
+      contact_id  INTEGER REFERENCES contacts(id) ON DELETE CASCADE,
+      order_id    INTEGER REFERENCES orders(id) ON DELETE SET NULL,
+      name        VARCHAR(255) NOT NULL,
+      type        VARCHAR(50) DEFAULT 'other',
+      -- contract | warranty | invoice | other
+      file_path   VARCHAR(500) NOT NULL,
+      uploaded_at TIMESTAMPTZ DEFAULT NOW()
     );
   `);
 
@@ -129,6 +144,8 @@ export async function runMigrations() {
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS tags             TEXT[]        DEFAULT '{}'`,
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS notes            TEXT`,
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS zip_code         VARCHAR(20)`,
+    // new_lead → contacted → quote_sent → contract_signed → in_production → installation → completed → warranty
+    `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS project_stage    VARCHAR(50)   DEFAULT 'new_lead'`,
   ];
   for (const col of newCols) {
     await query(col);
@@ -143,6 +160,7 @@ export async function runMigrations() {
   await query(`CREATE INDEX IF NOT EXISTS idx_orders_status     ON orders(status);`);
   await query(`CREATE INDEX IF NOT EXISTS idx_orders_email      ON orders(customer_email);`);
   await query(`CREATE INDEX IF NOT EXISTS idx_events_contact    ON contact_events(contact_id, created_at DESC);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_documents_contact ON documents(contact_id);`);
 
   // ── Auto updated_at trigger ───────────────────────────────
   await query(`

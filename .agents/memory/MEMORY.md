@@ -6,3 +6,4 @@
 - [FAQ content language decision](faq-content-language-decision.md) — faqs/blog_posts/site_reviews use a per-row `language` column, filtered via `?lang=en|es`; defaults differ by type.
 - [Seed migration guard pattern](seed-migration-guard-pattern.md) — guard new-dimension seed backfills (e.g. per-language) independently, not with one "table empty" check, or new rows silently never insert.
 - [Admin panel independent language toggle](admin-i18n-independent-toggle.md) — `initI18n({storageKey})` gives a page its own EN/ES state separate from the public site, reusing `src/i18n.js`.
+- [FormData field name mismatch](formdata-name-vs-id.md) — silent form submission bugs from confusing HTML `id` with `name` attributes in `FormData.get()`.

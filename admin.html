@@ -204,6 +204,30 @@
     .client-detail { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 18px; display: none; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .detail-section-title { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; margin-top: 18px; font-weight: 600; }
 
+    /* ── Progress tree / stepper ── */
+    .progress-tree { display: flex; align-items: flex-start; overflow-x: auto; padding: 6px 2px 14px; gap: 0; }
+    .pt-step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 92px; position: relative; cursor: pointer; }
+    .pt-dot { width: 26px; height: 26px; border-radius: 50%; background: #e5e7eb; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; border: 2px solid #e5e7eb; z-index: 1; transition: all .15s; }
+    .pt-step.done .pt-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pt-step.current .pt-dot { background: #fff; border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
+    .pt-line { position: absolute; top: 13px; left: -50%; width: 100%; height: 2px; background: #e5e7eb; z-index: 0; }
+    .pt-step:first-child .pt-line { display: none; }
+    .pt-step.done .pt-line, .pt-step.current .pt-line { background: var(--accent); }
+    .pt-label { font-size: 0.68rem; color: var(--muted); margin-top: 6px; text-align: center; line-height: 1.25; }
+    .pt-step.current .pt-label { color: var(--accent); font-weight: 700; }
+    .pt-step.done .pt-label { color: var(--text); }
+    .pt-step:hover .pt-dot { box-shadow: 0 0 0 4px rgba(22,101,52,0.12); }
+
+    .timeline-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-ico { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+    .timeline-body { flex: 1; }
+    .timeline-title { font-size: 0.84rem; color: var(--text); font-weight: 500; }
+    .timeline-date { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .doc-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+    .doc-row:last-child { border-bottom: none; }
+
     .review-card { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 12px; }
     .review-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .reviewer-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
@@ -456,7 +480,10 @@
       <div class="table-wrap">
         <div class="table-header">
           <span class="table-title"><span data-i18n="admin.clients.title">Clients</span> (<span id="client-count">0</span>)</span>
-          <input class="search-bar" id="client-search" data-i18n="admin.clients.search" placeholder="Search name or email…" />
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="search-bar" id="client-search" data-i18n="admin.clients.search" placeholder="Search name or email…" />
+            <button class="btn btn-gold btn-sm" id="add-client-btn">+ Add Client</button>
+          </div>
         </div>
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>Pipeline</th><th>Score</th><th>Orders</th><th>LTV</th><th>Last Activity</th><th></th></tr></thead>
@@ -729,6 +756,29 @@
     <div class="modal-foot">
       <button class="btn btn-outline" id="user-modal-cancel">Cancel</button>
       <button class="btn btn-gold" id="user-save-btn">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Client Modal -->
+<div class="modal-overlay" id="add-client-modal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <span class="modal-title">Add Client</span>
+      <button class="modal-close" id="add-client-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.83rem;color:var(--muted);">Manually add a client to the CRM (e.g. someone who contacted you by phone).</p>
+      <div id="add-client-modal-error" style="background:rgba(200,50,50,0.12);border:1px solid rgba(200,50,50,0.3);border-radius:8px;padding:10px 14px;font-size:0.83rem;color:#e57373;display:none;"></div>
+      <div class="field full"><label>Full Name *</label><input id="ac-name" placeholder="Client Name" /></div>
+      <div class="field full"><label>Email *</label><input type="email" id="ac-email" placeholder="client@email.com" /></div>
+      <div class="field full"><label>Phone</label><input id="ac-phone" placeholder="(305) 555-1234" /></div>
+      <div class="field full"><label>Zip Code</label><input id="ac-zip" placeholder="33131" /></div>
+      <div class="field full"><label>Notes</label><textarea id="ac-notes" rows="3" style="width:100%;background:#fff;border:1px solid var(--border);border-radius:7px;padding:10px;font-family:var(--font);font-size:0.85rem;resize:vertical;outline:none;"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="add-client-modal-cancel">Cancel</button>
+      <button class="btn btn-gold" id="add-client-save-btn">Add Client</button>
     </div>
   </div>
 </div>
@@ -1240,38 +1290,218 @@ document.getElementById('client-search').addEventListener('input', e => {
   _clientSearchTimer = setTimeout(() => loadClients(e.target.value), 350);
 });
 
+const PROJECT_STAGE_LABELS = {
+  new_lead: 'New Lead', contacted: 'Contacted', quote_sent: 'Quote Sent',
+  contract_signed: 'Contract Signed', in_production: 'In Production',
+  installation: 'Installation', completed: 'Completed', warranty: 'Warranty',
+};
+const EVENT_ICONS = {
+  inquiry_submitted: '📝', order_placed: '🛒', order_confirmed: '✅', stage_changed: '📊',
+  project_stage_changed: '🌳', email_sent: '✉️', call_logged: '📞', note_added: '🗒️',
+  document_added: '📄', portal_login_created: '🔑', ad_click: '📣', page_view: '👁️',
+};
+function eventTitle(e) {
+  const d = e.event_data || {};
+  switch (e.event_type) {
+    case 'inquiry_submitted': return 'Submitted an inquiry from the website';
+    case 'order_placed': return `Placed an order`;
+    case 'order_confirmed': return `Order confirmed`;
+    case 'project_stage_changed': return `Project stage set to "${esc(PROJECT_STAGE_LABELS[d.project_stage]||d.project_stage)}"`;
+    case 'stage_changed': return `Pipeline stage changed`;
+    case 'email_sent': return `Email sent: ${esc(d.note||'')}`;
+    case 'call_logged': return `Call logged: ${esc(d.note||'')}`;
+    case 'note_added': return esc(d.note || 'Note added');
+    case 'document_added': return `Document uploaded: ${esc(d.name||'')} (${esc(d.type||'other')})`;
+    case 'portal_login_created': return `Portal login created (${esc(d.email||'')})`;
+    default: return esc(e.event_type.replace(/_/g,' '));
+  }
+}
+
 const loadClientDetail = loadSafe(async function(id) {
   const res  = await authFetch(`/api/admin/clients/${id}`);
   const data = await safeJson(res);
   if (!data || data.error) { toast('Failed to load client details.'); return; }
   const c = data.client;
+  const stages = data.project_stages || Object.keys(PROJECT_STAGE_LABELS);
+  const currentIdx = Math.max(0, stages.indexOf(c.project_stage || 'new_lead'));
   const det = document.getElementById('client-detail');
   det.style.display = 'block';
   det.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
       <div>
         <h3 style="font-size:1.1rem;margin-bottom:4px">${esc(c.name||c.email)}</h3>
-        <p style="color:var(--muted);font-size:0.85rem">${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ''}</p>
+        <p style="color:var(--muted);font-size:0.85rem">${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ''}${c.zip_code ? ` · ${esc(c.zip_code)}` : ''}</p>
       </div>
-      <button class="btn btn-outline btn-sm" id="det-close-btn">✕ Close</button>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${data.portal_user
+          ? `<span class="pill pill-client">🔑 Has Portal Login</span>`
+          : `<button class="btn btn-outline btn-sm" id="det-create-login-btn">Create Portal Login</button>`}
+        <button class="btn btn-outline btn-sm" id="det-close-btn">✕ Close</button>
+      </div>
     </div>
+
+    <div class="detail-section-title">Project Progress (árbol de progreso)</div>
+    <div class="progress-tree" id="pt-${esc(id)}">
+      ${stages.map((s,i)=>`
+        <div class="pt-step ${i<currentIdx?'done':''} ${i===currentIdx?'current':''}" data-stage="${esc(s)}" title="Set stage to ${esc(PROJECT_STAGE_LABELS[s]||s)}">
+          <div class="pt-line"></div>
+          <div class="pt-dot">${i<currentIdx?'✓':(i+1)}</div>
+          <div class="pt-label">${esc(PROJECT_STAGE_LABELS[s]||s)}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="detail-section-title">Payments &amp; Orders (${esc(data.orders.length)})</div>
+    ${data.orders.length
+      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td style="font-family:monospace">$${Number(o.total).toLocaleString()}</td><td>${esc(o.status)}</td></tr>`).join('')}</tbody></table>`
+      : '<p style="color:var(--muted);font-size:0.83rem">No orders yet.</p>'}
+
     <div class="detail-section-title">Inquiries (${esc(data.inquiries.length)})</div>
     ${data.inquiries.length
       ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Package</th><th>Budget</th><th>Status</th></tr></thead><tbody>${data.inquiries.map(i=>`<tr><td>${new Date(i.created_at).toLocaleDateString()}</td><td>${esc(i.package_interest||'—')}</td><td>${esc(i.budget_range||'—')}</td><td>${esc(i.status)}</td></tr>`).join('')}</tbody></table>`
       : '<p style="color:var(--muted);font-size:0.83rem">No inquiries.</p>'}
-    <div class="detail-section-title">Orders (${esc(data.orders.length)})</div>
-    ${data.orders.length
-      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td style="font-family:monospace">$${Number(o.total).toLocaleString()}</td><td>${esc(o.status)}</td></tr>`).join('')}</tbody></table>`
-      : '<p style="color:var(--muted);font-size:0.83rem">No orders.</p>'}
-    <div class="detail-section-title">Notes</div>
+
+    <div class="detail-section-title">Documents (contracts, warranty, invoices)</div>
+    <div id="det-docs-${esc(id)}">
+      ${data.documents.length ? data.documents.map(d=>`
+        <div class="doc-row">
+          <span>📄 <a href="${esc(d.file_path)}" target="_blank" style="color:var(--accent);text-decoration:none">${esc(d.name)}</a> <span class="pill pill-lead" style="margin-left:6px">${esc(d.type)}</span></span>
+          <button class="btn btn-outline btn-sm det-doc-del" data-doc="${esc(d.id)}">Delete</button>
+        </div>`).join('') : '<p style="color:var(--muted);font-size:0.83rem">No documents yet.</p>'}
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
+      <input type="file" id="det-doc-file-${esc(id)}" style="font-size:0.8rem;max-width:220px" />
+      <input type="text" id="det-doc-name-${esc(id)}" placeholder="Document name" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:0.82rem;width:160px" />
+      <select id="det-doc-type-${esc(id)}" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:0.82rem">
+        <option value="contract">Contract</option>
+        <option value="warranty">Warranty</option>
+        <option value="invoice">Invoice</option>
+        <option value="other">Other</option>
+      </select>
+      <button class="btn btn-outline btn-sm" id="det-doc-upload-btn">Upload</button>
+    </div>
+
+    <div class="detail-section-title">Activity Timeline</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+      <select id="det-evt-type-${esc(id)}" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:0.82rem">
+        <option value="call_logged">📞 Log a Call</option>
+        <option value="email_sent">✉️ Log an Email</option>
+        <option value="note_added">🗒️ Add a Note</option>
+      </select>
+      <input type="text" id="det-evt-note-${esc(id)}" placeholder="Details…" style="flex:1;min-width:180px;background:#fff;border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:0.82rem" />
+      <button class="btn btn-outline btn-sm" id="det-evt-add-btn">Log Activity</button>
+    </div>
+    <div id="det-timeline-${esc(id)}">
+      ${data.events.length ? data.events.map(e=>`
+        <div class="timeline-item">
+          <div class="timeline-ico">${EVENT_ICONS[e.event_type]||'•'}</div>
+          <div class="timeline-body">
+            <div class="timeline-title">${eventTitle(e)}</div>
+            <div class="timeline-date">${new Date(e.created_at).toLocaleString()}</div>
+          </div>
+        </div>`).join('') : '<p style="color:var(--muted);font-size:0.83rem">No activity recorded yet.</p>'}
+    </div>
+
+    <div class="detail-section-title">Internal Notes</div>
     <textarea style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-family:var(--font);font-size:0.85rem;resize:vertical;outline:none;" id="client-notes-${esc(id)}" rows="3"></textarea>
     <button class="btn btn-outline btn-sm" style="margin-top:8px" id="det-save-notes-btn">Save Notes</button>
   `;
   det.querySelector('#det-close-btn').addEventListener('click', () => { det.style.display='none'; });
   det.querySelector('#det-save-notes-btn').addEventListener('click', () => saveClientNotes(id));
+  const loginBtn = det.querySelector('#det-create-login-btn');
+  if (loginBtn) loginBtn.addEventListener('click', () => createPortalLogin(id));
+  det.querySelectorAll(`#pt-${id} .pt-step`).forEach(step => {
+    step.addEventListener('click', () => setProjectStage(id, step.dataset.stage));
+  });
+  det.querySelectorAll('.det-doc-del').forEach(btn => {
+    btn.addEventListener('click', () => deleteClientDocument(id, btn.dataset.doc));
+  });
+  det.querySelector('#det-doc-upload-btn').addEventListener('click', () => uploadClientDocument(id));
+  det.querySelector('#det-evt-add-btn').addEventListener('click', () => logClientActivity(id));
   // Populate notes safely via textContent after rendering
   const notesEl = det.querySelector(`#client-notes-${id}`);
   if (notesEl) notesEl.value = c.notes || '';
+});
+
+async function setProjectStage(id, stage) {
+  const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({ project_stage: stage }) });
+  if (r.ok) { toast('Project stage updated.'); loadClientDetail(id); loadClients(document.getElementById('client-search').value); }
+  else { const d = await safeJson(r); toast('Failed to update stage.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function createPortalLogin(id) {
+  const r = await authFetch(`/api/admin/clients/${id}/create-login`, { method:'POST' });
+  const d = await safeJson(r);
+  if (r.ok) {
+    alert(`Portal login created!\n\nEmail: ${d.user.email}\nTemporary password: ${d.temp_password}\n\nShare these with the client — they should change the password after first login.`);
+    loadClientDetail(id);
+  } else {
+    toast('Failed to create login.' + (d?.error ? ' ' + d.error : ''));
+  }
+}
+
+async function logClientActivity(id) {
+  const type = document.getElementById(`det-evt-type-${id}`).value;
+  const note = document.getElementById(`det-evt-note-${id}`).value.trim();
+  if (!note) { toast('Please enter details for this activity.'); return; }
+  const r = await authFetch(`/api/admin/clients/${id}/events`, { method:'POST', body: JSON.stringify({ event_type: type, note }) });
+  if (r.ok) { toast('Activity logged.'); loadClientDetail(id); }
+  else { const d = await safeJson(r); toast('Failed to log activity.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function uploadClientDocument(id) {
+  const fileEl = document.getElementById(`det-doc-file-${id}`);
+  const nameEl = document.getElementById(`det-doc-name-${id}`);
+  const typeEl = document.getElementById(`det-doc-type-${id}`);
+  if (!fileEl.files.length) { toast('Please choose a file to upload.'); return; }
+  const fd = new FormData();
+  fd.append('file', fileEl.files[0]);
+  fd.append('name', nameEl.value.trim());
+  fd.append('type', typeEl.value);
+  const r = await fetch(`/api/admin/clients/${id}/documents`, { method:'POST', headers: { Authorization: `Bearer ${token}` }, body: fd });
+  const d = await safeJson(r);
+  if (r.ok) { toast('Document uploaded.'); loadClientDetail(id); }
+  else { toast('Failed to upload document.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function deleteClientDocument(id, docId) {
+  if (!confirm('Delete this document?')) return;
+  const r = await authFetch(`/api/admin/documents/${docId}`, { method:'DELETE' });
+  if (r.ok) { toast('Document deleted.'); loadClientDetail(id); }
+  else toast('Failed to delete document.');
+}
+
+document.getElementById('add-client-btn').addEventListener('click', () => {
+  document.getElementById('ac-name').value = '';
+  document.getElementById('ac-email').value = '';
+  document.getElementById('ac-phone').value = '';
+  document.getElementById('ac-zip').value = '';
+  document.getElementById('ac-notes').value = '';
+  document.getElementById('add-client-modal-error').style.display = 'none';
+  document.getElementById('add-client-modal').classList.add('open');
+});
+document.getElementById('add-client-modal-close').addEventListener('click', () => document.getElementById('add-client-modal').classList.remove('open'));
+document.getElementById('add-client-modal-cancel').addEventListener('click', () => document.getElementById('add-client-modal').classList.remove('open'));
+document.getElementById('add-client-save-btn').addEventListener('click', async () => {
+  const errEl = document.getElementById('add-client-modal-error');
+  errEl.style.display = 'none';
+  const payload = {
+    name:  document.getElementById('ac-name').value.trim(),
+    email: document.getElementById('ac-email').value.trim(),
+    phone: document.getElementById('ac-phone').value.trim(),
+    zip_code: document.getElementById('ac-zip').value.trim(),
+    notes: document.getElementById('ac-notes').value.trim(),
+  };
+  if (!payload.name || !payload.email) { errEl.textContent = 'Name and email are required.'; errEl.style.display = 'block'; return; }
+  const r = await authFetch('/api/admin/clients', { method:'POST', body: JSON.stringify(payload) });
+  const d = await safeJson(r);
+  if (r.ok) {
+    document.getElementById('add-client-modal').classList.remove('open');
+    toast('Client added.');
+    loadClients();
+  } else {
+    errEl.textContent = d?.error || 'Failed to add client.';
+    errEl.style.display = 'block';
+  }
 });
 
 async function saveClientNotes(id) {
