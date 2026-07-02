@@ -35,7 +35,7 @@
     /* ── Nav ── */
     .blog-nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(0,0,0,0.85);
+      background: rgba(var(--color-overlay-rgb), 0.85);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
       padding: 14px 32px;
@@ -78,7 +78,7 @@
       padding: 72px 32px 56px;
       text-align: center;
       background: linear-gradient(180deg, rgba(0,56,14,0.18) 0%, transparent 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.06));
     }
     .blog-hero-label {
       font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.18em;
@@ -87,10 +87,10 @@
     .blog-hero h1 {
       font-family: 'Clash Display', sans-serif;
       font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700; color: #fff; margin-bottom: 16px; line-height: 1.1;
+      font-weight: 700; color: var(--color-text-primary, #fff); margin-bottom: 16px; line-height: 1.1;
     }
     .blog-hero p {
-      font-size: 1.05rem; color: rgba(255,255,255,0.6);
+      font-size: 1.05rem; color: var(--color-text-secondary, rgba(255,255,255,0.6));
       max-width: 540px; margin: 0 auto; line-height: 1.65;
     }
 
@@ -105,7 +105,7 @@
     .posts-grid { display: flex; flex-direction: column; gap: 28px; }
     .post-card {
       background: var(--color-bg-card, rgba(255,255,255,0.04));
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--color-border, rgba(255,255,255,0.08));
       border-radius: 14px; overflow: hidden;
       transition: border-color 0.2s;
     }
@@ -123,21 +123,21 @@
     .post-body { padding: 24px; }
     .post-meta {
       display: flex; align-items: center; gap: 12px;
-      font-size: 0.75rem; color: rgba(255,255,255,0.45);
+      font-size: 0.75rem; color: var(--color-text-secondary, rgba(255,255,255,0.45));
       margin-bottom: 12px;
     }
     .post-type-badge {
       padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.06em;
     }
-    .badge-admin  { background: rgba(0,56,14,0.5); color: #4ade80; }
+    .badge-admin  { background: rgba(0,154,76,0.14); color: #009a4c; }
     .badge-client { background: rgba(253,154,50,0.15); color: #FD9A32; }
     .post-title {
       font-family: 'Clash Display', sans-serif;
-      font-size: 1.3rem; font-weight: 600; color: #fff;
+      font-size: 1.3rem; font-weight: 600; color: var(--color-text-primary, #fff);
       margin-bottom: 10px; line-height: 1.25;
     }
-    .post-excerpt { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+    .post-excerpt { font-size: 0.88rem; color: var(--color-text-secondary, rgba(255,255,255,0.55)); line-height: 1.65; }
     .post-readmore {
       display: inline-flex; align-items: center; gap: 6px;
       margin-top: 14px; color: var(--color-gold, #FD9A32);
@@ -156,7 +156,7 @@
     .post-modal-overlay.open { display: flex; }
     .post-modal {
       background: var(--color-bg-primary, #0c0e0e);
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid var(--color-border, rgba(255,255,255,0.1));
       border-radius: 16px; max-width: 720px; width: 100%;
       overflow: hidden; position: relative;
     }
@@ -170,61 +170,61 @@
     .post-modal-body { padding: 32px; }
     .post-modal-title {
       font-family: 'Clash Display', sans-serif; font-size: 1.7rem; font-weight: 700;
-      color: #fff; margin-bottom: 12px; line-height: 1.2;
+      color: var(--color-text-primary, #fff); margin-bottom: 12px; line-height: 1.2;
     }
-    .post-modal-content { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.75; white-space: pre-wrap; }
-    .post-modal-reviews { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .post-modal-content { font-size: 0.95rem; color: var(--color-text-secondary, rgba(255,255,255,0.75)); line-height: 1.75; white-space: pre-wrap; }
+    .post-modal-reviews { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border, rgba(255,255,255,0.08)); }
 
     /* ── Review photo upload ── */
-    .rf-photo-label { font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em; }
-    .rf-photo-hint { font-size:0.72rem;color:rgba(255,255,255,0.35); }
+    .rf-photo-label { font-size:0.75rem;color:var(--color-text-secondary, rgba(255,255,255,0.4));text-transform:uppercase;letter-spacing:0.1em; }
+    .rf-photo-hint { font-size:0.72rem;color:var(--color-text-secondary, rgba(255,255,255,0.35)); }
     .rf-photo-area {
-      border: 1px dashed rgba(255,255,255,0.2); border-radius: 8px;
+      border: 1px dashed var(--color-border, rgba(255,255,255,0.2)); border-radius: 8px;
       padding: 12px; text-align: center; cursor: pointer; transition: border-color 0.2s;
-      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+      font-size: 0.8rem; color: var(--color-text-secondary, rgba(255,255,255,0.5));
     }
     .rf-photo-area:hover { border-color: var(--color-gold, #FD9A32); }
     .rf-photo-area input { display: none; }
     .rf-photo-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .rf-photo-thumb { position: relative; }
-    .rf-photo-thumb img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); }
+    .rf-photo-thumb img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border, rgba(255,255,255,0.15)); }
     .rf-photo-remove {
       position: absolute; top: -6px; right: -6px; background: #dc2626; border: none;
       color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem;
       cursor: pointer; line-height: 18px;
     }
     .review-photos { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .review-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
+    .review-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border, rgba(255,255,255,0.1)); cursor: pointer; }
 
     /* ── Sidebar ── */
     .blog-sidebar { display: flex; flex-direction: column; gap: 24px; }
     .sidebar-card {
       background: var(--color-bg-card, rgba(255,255,255,0.04));
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--color-border, rgba(255,255,255,0.08));
       border-radius: 14px; padding: 24px;
     }
     .sidebar-title {
       font-family: 'Clash Display', sans-serif;
-      font-size: 1rem; font-weight: 600; color: #fff;
+      font-size: 1rem; font-weight: 600; color: var(--color-text-primary, #fff);
       margin-bottom: 18px; padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.08));
     }
 
     /* ── Review form ── */
     .review-form { display: flex; flex-direction: column; gap: 10px; }
     .rf-input {
-      padding: 9px 12px; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
-      color: #fff; font-family: 'Instrument Sans', sans-serif;
+      padding: 9px 12px; background: rgba(var(--color-overlay-rgb, 0,0,0), 0.06);
+      border: 1px solid var(--color-border, rgba(255,255,255,0.12)); border-radius: 8px;
+      color: var(--color-text-primary, #fff); font-family: 'Instrument Sans', sans-serif;
       font-size: 0.85rem; outline: none; transition: border-color 0.2s;
     }
     .rf-input:focus { border-color: var(--color-gold, #FD9A32); }
-    .rf-input::placeholder { color: rgba(255,255,255,0.3); }
+    .rf-input::placeholder { color: var(--color-text-secondary, rgba(255,255,255,0.3)); }
     .rf-textarea { min-height: 90px; resize: vertical; }
     .star-row { display: flex; gap: 4px; }
     .star-btn {
       background: none; border: none; font-size: 1.4rem;
-      color: rgba(255,255,255,0.2); transition: color 0.15s;
+      color: rgba(128,128,128,0.35); transition: color 0.15s;
     }
     .star-btn.active, .star-btn:hover { color: #f59e0b; }
     .rf-submit {
@@ -238,7 +238,7 @@
     /* ── Submit post form ── */
     .submit-post-form { display: flex; flex-direction: column; gap: 10px; }
     .sp-btn {
-      background: rgba(0,154,76,0.2); color: #4ade80;
+      background: rgba(0,154,76,0.2); color: #009a4c;
       border: 1px solid rgba(0,154,76,0.35); border-radius: 8px;
       padding: 10px; font-family: 'Instrument Sans', sans-serif;
       font-size: 0.86rem; font-weight: 600;
@@ -249,15 +249,15 @@
     /* ── Approved reviews list ── */
     .review-item {
       padding: 14px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.06));
     }
     .review-item:last-child { border-bottom: none; }
-    .review-reviewer { font-weight: 600; font-size: 0.88rem; color: #fff; margin-bottom: 3px; }
+    .review-reviewer { font-weight: 600; font-size: 0.88rem; color: var(--color-text-primary, #fff); margin-bottom: 3px; }
     .review-stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 6px; }
-    .review-text { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.55; }
+    .review-text { font-size: 0.83rem; color: var(--color-text-secondary, rgba(255,255,255,0.55)); line-height: 1.55; }
 
     /* ── Empty state ── */
-    .empty-state { text-align: center; padding: 48px 20px; color: rgba(255,255,255,0.35); }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--color-text-secondary, rgba(255,255,255,0.35)); }
     .empty-state .ico { font-size: 2.2rem; margin-bottom: 10px; }
 
     /* ── Loading ── */
@@ -266,7 +266,7 @@
     }
     .pulse-line {
       height: 14px; border-radius: 6px;
-      background: rgba(255,255,255,0.06);
+      background: rgba(var(--color-overlay-rgb, 255,255,255), 0.08);
       animation: pulse 1.6s ease-in-out infinite;
     }
     @keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
@@ -330,7 +330,7 @@
         <input class="rf-input" id="rv-name" data-i18n="blog.review.modal.name" placeholder="Your name *" required />
         <input class="rf-input" type="email" id="rv-email" data-i18n="blog.review.form.email" placeholder="Email (optional)" />
         <div>
-          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.1em;" data-i18n="blog.review.form.rating">Rating</div>
+          <div style="font-size:0.75rem;color:var(--color-text-secondary, rgba(255,255,255,0.4));margin-bottom:6px;text-transform:uppercase;letter-spacing:0.1em;" data-i18n="blog.review.form.rating">Rating</div>
           <div class="star-row" id="star-row">
             <button type="button" class="star-btn active" data-star="1">★</button>
             <button type="button" class="star-btn active" data-star="2">★</button>
@@ -356,7 +356,7 @@
     <!-- Share your story -->
     <div class="sidebar-card">
       <div class="sidebar-title" data-i18n="blog.story.title">✍️ Share Your Story</div>
-      <p style="font-size:0.83rem;color:rgba(255,255,255,0.5);line-height:1.55;margin-bottom:14px;" data-i18n="blog.story.text">Have a great experience with your South Florida Patio project? Share it with our community.</p>
+      <p style="font-size:0.83rem;color:var(--color-text-secondary, rgba(255,255,255,0.5));line-height:1.55;margin-bottom:14px;" data-i18n="blog.story.text">Have a great experience with your South Florida Patio project? Share it with our community.</p>
       <button class="sp-btn" id="sp-toggle-btn" data-i18n="blog.story.btn">+ Submit Your Story</button>
       <div class="sp-expand" id="sp-form">
         <input class="rf-input" id="sp-name"    data-i18n="blog.review.modal.name" placeholder="Your name *" />
@@ -381,12 +381,12 @@
   </aside>
 </div>
 
-<footer style="text-align:center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: rgba(255,255,255,0.4);">
+<footer style="text-align:center; padding: 40px 20px; border-top: 1px solid var(--color-border, rgba(255,255,255,0.08)); font-size: 12px; color: var(--color-text-secondary, rgba(255,255,255,0.4));">
   <div data-i18n="footer.copy">&copy; 2026 South Florida Patio. All rights reserved.</div>
   <div style="margin-top: 10px;">
-    <a href="/faq.html" style="color: rgba(255,255,255,0.5); text-decoration: underline; margin: 0 10px;" data-i18n="nav.faq">FAQ</a>
-    <a href="/privacy.html" style="color: rgba(255,255,255,0.5); text-decoration: underline; margin: 0 10px;" data-i18n="footer.privacy">Privacy Policy</a>
-    <a href="/terms.html" style="color: rgba(255,255,255,0.5); text-decoration: underline; margin: 0 10px;" data-i18n="footer.terms">Terms &amp; Conditions</a>
+    <a href="/faq.html" style="color: var(--color-text-secondary, rgba(255,255,255,0.5)); text-decoration: underline; margin: 0 10px;" data-i18n="nav.faq">FAQ</a>
+    <a href="/privacy.html" style="color: var(--color-text-secondary, rgba(255,255,255,0.5)); text-decoration: underline; margin: 0 10px;" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="/terms.html" style="color: var(--color-text-secondary, rgba(255,255,255,0.5)); text-decoration: underline; margin: 0 10px;" data-i18n="footer.terms">Terms &amp; Conditions</a>
   </div>
 </footer>
 
@@ -514,7 +514,7 @@ async function loadReviews() {
     const list    = document.getElementById('reviews-list');
     list.style.display = 'block';
     if (!reviews.length) {
-      list.innerHTML = '<p style="font-size:0.83rem;color:rgba(255,255,255,0.35);text-align:center;padding:12px 0;">' + esc(t('blog.reviews.empty')) + '</p>';
+      list.innerHTML = '<p style="font-size:0.83rem;color:var(--color-text-secondary, rgba(255,255,255,0.35));text-align:center;padding:12px 0;">' + esc(t('blog.reviews.empty')) + '</p>';
       return;
     }
     list.innerHTML = reviews.map(r => {
