@@ -341,5 +341,67 @@ export async function runMigrations() {
   // Clean expired sessions periodically (on startup)
   query(`DELETE FROM sessions WHERE expires_at < NOW()`).catch(() => {});
 
+  // ── chat_sessions ──────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS chat_sessions (
+      id              SERIAL PRIMARY KEY,
+      name            VARCHAR(255) NOT NULL,
+      email           VARCHAR(255),
+      phone           VARCHAR(50),
+      status          VARCHAR(20)  DEFAULT 'open',
+      message_count   INTEGER      DEFAULT 0,
+      last_message_at TIMESTAMPTZ,
+      created_at      TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+
+  // ── chat_messages ──────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS chat_messages (
+      id         SERIAL PRIMARY KEY,
+      session_id INTEGER NOT NULL REFERENCES chat_sessions(id) ON DELETE CASCADE,
+      sender     VARCHAR(10) NOT NULL,
+      content    TEXT        NOT NULL,
+      flagged    BOOLEAN     DEFAULT false,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages(session_id, created_at);`);
+
+  // ── blog_posts ────────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS blog_posts (
+      id           SERIAL PRIMARY KEY,
+      title        VARCHAR(255)  NOT NULL,
+      slug         VARCHAR(255)  UNIQUE,
+      content      TEXT,
+      excerpt      TEXT,
+      author_name  VARCHAR(255),
+      author_email VARCHAR(255),
+      type         VARCHAR(20)   DEFAULT 'admin',
+      status       VARCHAR(20)   DEFAULT 'draft',
+      cover_image  TEXT,
+      created_at   TIMESTAMPTZ   DEFAULT NOW(),
+      updated_at   TIMESTAMPTZ   DEFAULT NOW(),
+      published_at TIMESTAMPTZ
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_blog_posts_status ON blog_posts(status, published_at DESC);`);
+
+  // ── site_reviews ──────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS site_reviews (
+      id         SERIAL PRIMARY KEY,
+      name       VARCHAR(255) NOT NULL,
+      email      VARCHAR(255),
+      rating     INTEGER      DEFAULT 5 CHECK (rating BETWEEN 1 AND 5),
+      content    TEXT         NOT NULL,
+      status     VARCHAR(20)  DEFAULT 'pending',
+      post_id    INTEGER      REFERENCES blog_posts(id) ON DELETE SET NULL,
+      created_at TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_site_reviews_status ON site_reviews(status, created_at DESC);`);
+
   console.log('[DB] Migrations complete ✓');
 }

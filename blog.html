@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & Stories | South Florida Patio</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+  <script src="/palette-loader.js"></script>
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      font-family: 'Instrument Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    .blog-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .blog-nav-brand {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 700;
+      color: #fff; text-decoration: none; text-transform: uppercase;
+    }
+    .blog-nav-links { display: flex; gap: 24px; align-items: center; }
+    .blog-nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .blog-nav-links a:hover { color: #fff; }
+    .btn-cta-nav {
+      background: var(--color-gold, #FD9A32);
+      color: #000; padding: 8px 18px; border-radius: 8px;
+      font-weight: 600; font-size: 0.82rem; text-decoration: none;
+    }
+
+    /* ── Hero ── */
+    .blog-hero {
+      padding: 72px 32px 56px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(0,56,14,0.18) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .blog-hero-label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--color-gold, #FD9A32); margin-bottom: 16px; font-weight: 600;
+    }
+    .blog-hero h1 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700; color: #fff; margin-bottom: 16px; line-height: 1.1;
+    }
+    .blog-hero p {
+      font-size: 1.05rem; color: rgba(255,255,255,0.6);
+      max-width: 540px; margin: 0 auto; line-height: 1.65;
+    }
+
+    /* ── Layout ── */
+    .blog-layout {
+      max-width: 1100px; margin: 0 auto; padding: 56px 24px;
+      display: grid; grid-template-columns: 1fr 340px; gap: 48px;
+    }
+    @media (max-width: 900px) { .blog-layout { grid-template-columns: 1fr; } }
+
+    /* ── Post cards ── */
+    .posts-grid { display: flex; flex-direction: column; gap: 28px; }
+    .post-card {
+      background: var(--color-bg-card, rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .post-card:hover { border-color: rgba(253,154,50,0.35); }
+    .post-cover {
+      width: 100%; height: 220px; object-fit: cover;
+      display: block; background: rgba(255,255,255,0.04);
+    }
+    .post-cover-placeholder {
+      width: 100%; height: 180px;
+      background: linear-gradient(135deg, rgba(0,56,14,0.3), rgba(0,154,76,0.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .post-body { padding: 24px; }
+    .post-meta {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.75rem; color: rgba(255,255,255,0.45);
+      margin-bottom: 12px;
+    }
+    .post-type-badge {
+      padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .badge-admin  { background: rgba(0,56,14,0.5); color: #4ade80; }
+    .badge-client { background: rgba(253,154,50,0.15); color: #FD9A32; }
+    .post-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.3rem; font-weight: 600; color: #fff;
+      margin-bottom: 10px; line-height: 1.25;
+    }
+    .post-excerpt { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* ── Sidebar ── */
+    .blog-sidebar { display: flex; flex-direction: column; gap: 24px; }
+    .sidebar-card {
+      background: var(--color-bg-card, rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 24px;
+    }
+    .sidebar-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1rem; font-weight: 600; color: #fff;
+      margin-bottom: 18px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── Review form ── */
+    .review-form { display: flex; flex-direction: column; gap: 10px; }
+    .rf-input {
+      padding: 9px 12px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+      color: #fff; font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.85rem; outline: none; transition: border-color 0.2s;
+    }
+    .rf-input:focus { border-color: var(--color-gold, #FD9A32); }
+    .rf-input::placeholder { color: rgba(255,255,255,0.3); }
+    .rf-textarea { min-height: 90px; resize: vertical; }
+    .star-row { display: flex; gap: 4px; }
+    .star-btn {
+      background: none; border: none; font-size: 1.4rem;
+      color: rgba(255,255,255,0.2); transition: color 0.15s;
+    }
+    .star-btn.active, .star-btn:hover { color: #f59e0b; }
+    .rf-submit {
+      background: var(--color-gold, #FD9A32);
+      color: #000; border: none; border-radius: 8px;
+      padding: 10px; font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .rf-msg { font-size: 0.82rem; text-align: center; margin-top: 4px; min-height: 20px; }
+
+    /* ── Submit post form ── */
+    .submit-post-form { display: flex; flex-direction: column; gap: 10px; }
+    .sp-btn {
+      background: rgba(0,154,76,0.2); color: #4ade80;
+      border: 1px solid rgba(0,154,76,0.35); border-radius: 8px;
+      padding: 10px; font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .sp-expand { display: none; }
+    .sp-expand.open { display: flex; flex-direction: column; gap: 10px; }
+
+    /* ── Approved reviews list ── */
+    .review-item {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .review-item:last-child { border-bottom: none; }
+    .review-reviewer { font-weight: 600; font-size: 0.88rem; color: #fff; margin-bottom: 3px; }
+    .review-stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 6px; }
+    .review-text { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.55; }
+
+    /* ── Empty state ── */
+    .empty-state { text-align: center; padding: 48px 20px; color: rgba(255,255,255,0.35); }
+    .empty-state .ico { font-size: 2.2rem; margin-bottom: 10px; }
+
+    /* ── Loading ── */
+    .loading-pulse {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .pulse-line {
+      height: 14px; border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="blog-nav">
+  <a href="/index.html" class="blog-nav-brand">South Florida Patio</a>
+  <div class="blog-nav-links">
+    <a href="/index.html">Home</a>
+    <a href="/packages.html">Packages</a>
+    <a href="/store.html">Store</a>
+    <a href="/index.html#contact" class="btn-cta-nav">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="blog-hero">
+  <div class="blog-hero-label">Stories & Insights</div>
+  <h1>Our Blog</h1>
+  <p>Project showcases, outdoor living tips, and stories from South Florida homeowners who transformed their backyards.</p>
+</div>
+
+<!-- Main layout -->
+<div class="blog-layout">
+
+  <!-- Posts column -->
+  <main>
+    <div id="posts-loading" class="loading-pulse">
+      <div class="pulse-line" style="width:60%"></div>
+      <div class="pulse-line" style="width:100%;height:180px;border-radius:14px;"></div>
+      <div class="pulse-line" style="width:80%"></div>
+      <div class="pulse-line" style="width:100%;height:180px;border-radius:14px;"></div>
+    </div>
+    <div id="posts-grid" class="posts-grid" style="display:none;"></div>
+    <div id="posts-empty" class="empty-state" style="display:none;">
+      <div class="ico">📝</div>
+      <p>No posts published yet. Check back soon!</p>
+    </div>
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="blog-sidebar">
+
+    <!-- Leave a review -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">⭐ Leave a Review</div>
+      <form class="review-form" id="review-form">
+        <input class="rf-input" id="rv-name" placeholder="Your name *" required />
+        <input class="rf-input" type="email" id="rv-email" placeholder="Email (optional)" />
+        <div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.1em;">Rating</div>
+          <div class="star-row" id="star-row">
+            <button type="button" class="star-btn active" data-star="1">★</button>
+            <button type="button" class="star-btn active" data-star="2">★</button>
+            <button type="button" class="star-btn active" data-star="3">★</button>
+            <button type="button" class="star-btn active" data-star="4">★</button>
+            <button type="button" class="star-btn active" data-star="5">★</button>
+          </div>
+        </div>
+        <textarea class="rf-input rf-textarea" id="rv-content" placeholder="Tell us about your experience with South Florida Patio…" required></textarea>
+        <button type="submit" class="rf-submit">Submit Review</button>
+        <div class="rf-msg" id="rv-msg"></div>
+      </form>
+    </div>
+
+    <!-- Share your story -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">✍️ Share Your Story</div>
+      <p style="font-size:0.83rem;color:rgba(255,255,255,0.5);line-height:1.55;margin-bottom:14px;">Have a great experience with your South Florida Patio project? Share it with our community.</p>
+      <button class="sp-btn" id="sp-toggle-btn">+ Submit Your Story</button>
+      <div class="sp-expand" id="sp-form">
+        <input class="rf-input" id="sp-name"    placeholder="Your name *" />
+        <input class="rf-input" id="sp-email"   type="email" placeholder="Email *" />
+        <input class="rf-input" id="sp-title"   placeholder="Post title *" />
+        <textarea class="rf-input rf-textarea" id="sp-content" placeholder="Tell your story…" style="min-height:120px;"></textarea>
+        <button class="rf-submit" id="sp-submit">Submit Post</button>
+        <div class="rf-msg" id="sp-msg"></div>
+      </div>
+    </div>
+
+    <!-- Recent reviews -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">💬 Client Reviews</div>
+      <div id="reviews-loading" class="loading-pulse">
+        <div class="pulse-line"></div><div class="pulse-line" style="width:80%"></div>
+        <div class="pulse-line"></div><div class="pulse-line" style="width:70%"></div>
+      </div>
+      <div id="reviews-list" style="display:none;"></div>
+    </div>
+
+  </aside>
+</div>
+
+<script>
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ── Load posts ───────────────────────────────────────────
+async function loadPosts() {
+  try {
+    const res  = await fetch('/api/blog/posts');
+    const data = await res.json();
+    document.getElementById('posts-loading').style.display = 'none';
+    const posts = data.posts || [];
+    if (!posts.length) {
+      document.getElementById('posts-empty').style.display = 'block';
+      return;
+    }
+    const grid = document.getElementById('posts-grid');
+    grid.style.display = 'flex';
+    grid.innerHTML = posts.map(p => {
+      const badge = p.type === 'admin'
+        ? '<span class="post-type-badge badge-admin">South Florida Patio</span>'
+        : '<span class="post-type-badge badge-client">Client Story</span>';
+      const date = new Date(p.published_at || p.created_at).toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'});
+      const cover = p.cover_image
+        ? '<img class="post-cover" src="' + esc(p.cover_image) + '" alt="' + esc(p.title) + '" loading="lazy" />'
+        : '<div class="post-cover-placeholder">🏡</div>';
+      return '<div class="post-card">' +
+        cover +
+        '<div class="post-body">' +
+          '<div class="post-meta">' + badge + '<span>' + esc(date) + '</span>' + (p.author_name ? '<span>by ' + esc(p.author_name) + '</span>' : '') + '</div>' +
+          '<div class="post-title">' + esc(p.title) + '</div>' +
+          (p.excerpt ? '<div class="post-excerpt">' + esc(p.excerpt) + '</div>' : '') +
+        '</div>' +
+        '</div>';
+    }).join('');
+  } catch {
+    document.getElementById('posts-loading').style.display = 'none';
+    document.getElementById('posts-empty').style.display = 'block';
+  }
+}
+
+// ── Load reviews ─────────────────────────────────────────
+async function loadReviews() {
+  try {
+    const res  = await fetch('/api/blog/reviews');
+    const data = await res.json();
+    document.getElementById('reviews-loading').style.display = 'none';
+    const reviews = data.reviews || [];
+    const list    = document.getElementById('reviews-list');
+    list.style.display = 'block';
+    if (!reviews.length) {
+      list.innerHTML = '<p style="font-size:0.83rem;color:rgba(255,255,255,0.35);text-align:center;padding:12px 0;">No reviews yet. Be the first!</p>';
+      return;
+    }
+    list.innerHTML = reviews.map(r => {
+      const stars = '★'.repeat(r.rating||5) + '☆'.repeat(5-(r.rating||5));
+      return '<div class="review-item">' +
+        '<div class="review-reviewer">' + esc(r.name) + '</div>' +
+        '<div class="review-stars">' + stars + '</div>' +
+        '<div class="review-text">' + esc(r.content) + '</div>' +
+        '</div>';
+    }).join('');
+  } catch {
+    document.getElementById('reviews-loading').style.display = 'none';
+  }
+}
+
+// ── Star rating ──────────────────────────────────────────
+let selectedRating = 5;
+document.querySelectorAll('.star-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    selectedRating = parseInt(this.dataset.star);
+    document.querySelectorAll('.star-btn').forEach((b, i) => {
+      b.classList.toggle('active', i < selectedRating);
+    });
+  });
+});
+
+// ── Review form ──────────────────────────────────────────
+document.getElementById('review-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const name    = document.getElementById('rv-name').value.trim();
+  const email   = document.getElementById('rv-email').value.trim();
+  const content = document.getElementById('rv-content').value.trim();
+  const msgEl   = document.getElementById('rv-msg');
+  if (!name || !content) { msgEl.style.color='#f87171'; msgEl.textContent='Name and review are required.'; return; }
+  const btn = this.querySelector('.rf-submit');
+  btn.textContent = 'Submitting…'; btn.disabled = true;
+  try {
+    const res  = await fetch('/api/blog/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, rating: selectedRating, content }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      msgEl.style.color = '#4ade80';
+      msgEl.textContent = data.message || 'Thank you! Your review will appear after moderation.';
+      this.reset();
+      selectedRating = 5;
+      document.querySelectorAll('.star-btn').forEach(b => b.classList.add('active'));
+    } else {
+      msgEl.style.color = '#f87171';
+      msgEl.textContent = data.error || 'Submission failed.';
+    }
+  } catch { msgEl.style.color='#f87171'; msgEl.textContent='Connection error.'; }
+  btn.textContent = 'Submit Review'; btn.disabled = false;
+});
+
+// ── Submit story ─────────────────────────────────────────
+document.getElementById('sp-toggle-btn').addEventListener('click', function() {
+  const form = document.getElementById('sp-form');
+  const open = form.classList.toggle('open');
+  this.textContent = open ? '− Hide Form' : '+ Submit Your Story';
+});
+
+document.getElementById('sp-submit').addEventListener('click', async function() {
+  const name    = document.getElementById('sp-name').value.trim();
+  const email   = document.getElementById('sp-email').value.trim();
+  const title   = document.getElementById('sp-title').value.trim();
+  const content = document.getElementById('sp-content').value.trim();
+  const msgEl   = document.getElementById('sp-msg');
+  if (!name || !email || !title || !content) {
+    msgEl.style.color = '#f87171';
+    msgEl.textContent = 'All fields are required.';
+    return;
+  }
+  this.textContent = 'Submitting…'; this.disabled = true;
+  try {
+    const res  = await fetch('/api/blog/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, content, author_name: name, author_email: email }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      msgEl.style.color = '#4ade80';
+      msgEl.textContent = data.message || 'Submitted for review!';
+      ['sp-name','sp-email','sp-title','sp-content'].forEach(id => document.getElementById(id).value = '');
+    } else {
+      msgEl.style.color = '#f87171';
+      msgEl.textContent = data.error || 'Submission failed.';
+    }
+  } catch { msgEl.style.color='#f87171'; msgEl.textContent='Connection error.'; }
+  this.textContent = 'Submit Post'; this.disabled = false;
+});
+
+loadPosts();
+loadReviews();
+</script>
+</body>
+</html>

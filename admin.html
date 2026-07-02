@@ -214,6 +214,16 @@
     .empty { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 0.88rem; }
     .empty .ico { font-size: 2.2rem; margin-bottom: 10px; }
 
+    /* ── Chat thread ── */
+    .chat-thread { display:flex; flex-direction:column; gap:10px; padding:16px 18px; max-height:340px; overflow-y:auto; }
+    .chat-bubble-user  { align-self:flex-end; background:#166534; color:#fff; border-radius:14px 14px 3px 14px; padding:9px 13px; max-width:80%; font-size:0.85rem; line-height:1.5; word-break:break-word; }
+    .chat-bubble-bot   { align-self:flex-start; background:#f3f4f6; color:#111827; border-radius:14px 14px 14px 3px; padding:9px 13px; max-width:80%; font-size:0.85rem; line-height:1.5; word-break:break-word; }
+    .chat-bubble-admin { align-self:flex-start; background:#dcfce7; color:#14532d; border:1px solid #bbf7d0; border-radius:14px 14px 14px 3px; padding:9px 13px; max-width:80%; font-size:0.85rem; line-height:1.5; word-break:break-word; }
+    .chat-time { font-size:0.68rem; color:var(--muted); margin-top:2px; }
+
+    /* ── Blog content area ── */
+    .blog-content-area { min-height:200px; }
+
     /* ── Pipeline chart ── */
     .pipeline-bars { display: flex; flex-direction: column; gap: 10px; }
     .pipeline-row { display: flex; align-items: center; gap: 12px; font-size: 0.81rem; }
@@ -348,9 +358,13 @@
   <div class="sidebar-label">CRM</div>
   <button class="nav-item" data-tab="clients"><span class="ico">👥</span> Clients</button>
   <button class="nav-item" data-tab="orders"><span class="ico">📦</span> Orders</button>
+  <button class="nav-item" data-tab="chat"><span class="ico">💬</span> Chat Inbox</button>
   <div class="sidebar-label">Marketing</div>
   <button class="nav-item" data-tab="reviews"><span class="ico">⭐</span> Reviews</button>
   <button class="nav-item" data-tab="users"><span class="ico">🔑</span> Users</button>
+  <div class="sidebar-label">Contenido</div>
+  <button class="nav-item" data-tab="blog"><span class="ico">📝</span> Blog</button>
+  <button class="nav-item" data-tab="site-reviews"><span class="ico">💫</span> Reviews del Sitio</button>
   <div class="sidebar-label">Diseño</div>
   <button class="nav-item" data-tab="palette"><span class="ico">🎨</span> Paleta</button>
 
@@ -496,6 +510,71 @@
       <div class="palette-grid" id="palette-grid"></div>
     </div>
 
+    <!-- CHAT INBOX -->
+    <div class="tab-panel" id="tab-chat">
+      <div class="stats-grid" style="margin-bottom:20px;">
+        <div class="stat-card"><div class="stat-label">Total Sessions</div><div class="stat-value" id="chat-total">—</div></div>
+        <div class="stat-card"><div class="stat-label">Open</div><div class="stat-value" id="chat-open">—</div></div>
+        <div class="stat-card"><div class="stat-label">Closed</div><div class="stat-value" id="chat-closed">—</div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">Chat Sessions</span>
+          <input class="search-bar" id="chat-search" placeholder="Search name or email…" />
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Contact</th><th>Messages</th><th>Last Message</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="chat-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BLOG -->
+    <div class="tab-panel" id="tab-blog">
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">Posts (<span id="blog-count">0</span>)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="blog-status-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+              <option value="">All statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+              <option value="hidden">Hidden</option>
+            </select>
+            <button class="btn btn-gold btn-sm" id="add-post-btn">+ New Post</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Title</th><th>Author</th><th>Type</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="blog-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SITE REVIEWS -->
+    <div class="tab-panel" id="tab-site-reviews">
+      <div class="stats-grid" style="margin-bottom:20px;">
+        <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="sr-pending">—</div></div>
+        <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-value" id="sr-approved">—</div></div>
+        <div class="stat-card"><div class="stat-label">Hidden</div><div class="stat-value" id="sr-hidden">—</div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">Site Reviews</span>
+          <select id="sr-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="hidden">Hidden</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Rating</th><th>Review</th><th>Post</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="sr-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 </main>
 
@@ -620,6 +699,65 @@
   </div>
 </div>
 
+<!-- Chat Conversation Modal -->
+<div class="modal-overlay" id="chat-conv-modal">
+  <div class="modal" style="max-width:540px;">
+    <div class="modal-head">
+      <span class="modal-title" id="chat-conv-title">Conversation</span>
+      <button class="modal-close" id="chat-conv-close">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:0;gap:0;">
+      <div style="padding:14px 20px;background:#f9fafb;border-bottom:1px solid var(--border);font-size:0.83rem;color:var(--muted);" id="chat-conv-info"></div>
+      <div class="chat-thread" id="chat-thread"></div>
+      <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;background:#f9fafb;">
+        <input id="chat-admin-reply" placeholder="Reply as admin…" style="flex:1;background:#fff;border:1px solid var(--border);border-radius:7px;padding:8px 12px;color:var(--text);font-family:var(--font);font-size:0.85rem;outline:none;" />
+        <button class="btn btn-gold btn-sm" id="chat-reply-send">Send</button>
+      </div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Status</label>
+        <select id="chat-status-sel" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:5px 10px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+          <option value="spam">Spam</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" id="chat-conv-close-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Blog Post Modal -->
+<div class="modal-overlay" id="blog-post-modal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-head">
+      <span class="modal-title" id="blog-post-modal-title">New Post</span>
+      <button class="modal-close" id="blog-post-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field full"><label>Title *</label><input id="bp-title" placeholder="Our Latest Pergola Project in Coral Gables" /></div>
+      <div class="form-row">
+        <div class="field"><label>Excerpt (short summary)</label><input id="bp-excerpt" placeholder="One-line summary shown on the blog page…" /></div>
+        <div class="field"><label>Cover Image URL</label><input id="bp-cover" placeholder="https://…" /></div>
+      </div>
+      <div class="field full"><label>Content *</label><textarea id="bp-content" rows="9" class="blog-content-area" placeholder="Write your blog post here…"></textarea></div>
+      <div class="field">
+        <label>Status</label>
+        <select id="bp-status">
+          <option value="draft">Draft (not visible publicly)</option>
+          <option value="published">Published (visible on /blog)</option>
+          <option value="hidden">Hidden</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="blog-post-cancel">Cancel</button>
+      <button class="btn btn-gold" id="blog-post-save">Save Post</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -688,16 +826,16 @@ document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
   });
 });
 
-const hash = location.hash.replace('#', '');
-if (hash) { const b = document.querySelector(`.nav-item[data-tab="${hash}"]`); if (b) b.click(); }
-
 function loadTab(tab) {
-  if (tab === 'analytics') loadAnalytics();
+  if (tab === 'analytics')     loadAnalytics();
   else if (tab === 'products') loadProducts();
-  else if (tab === 'clients') loadClients();
-  else if (tab === 'orders') loadOrders();
-  else if (tab === 'reviews') loadReviews();
-  else if (tab === 'users') loadUsers();
+  else if (tab === 'clients')  loadClients();
+  else if (tab === 'orders')   loadOrders();
+  else if (tab === 'reviews')  loadReviews();
+  else if (tab === 'users')    loadUsers();
+  else if (tab === 'chat')     loadChat();
+  else if (tab === 'blog')     loadBlog();
+  else if (tab === 'site-reviews') loadSiteReviews();
 }
 // ── ANALYTICS ─────────────────────────────────────────────
 const loadAnalytics = loadSafe(async function() {
@@ -1145,6 +1283,252 @@ async function deleteUser(id, email) {
   else toast('Failed to delete user.');
 }
 
+// ── CHAT INBOX ─────────────────────────────────────────────
+let _chatSessions = [];
+let _chatActiveId = null;
+
+const loadChat = loadSafe(async function() {
+  const res  = await authFetch('/api/chat/admin/sessions');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load chat sessions.'); return; }
+  _chatSessions = data.sessions || [];
+  const total  = _chatSessions.length;
+  const open   = _chatSessions.filter(s => s.status === 'open').length;
+  const closed = _chatSessions.filter(s => s.status !== 'open').length;
+  document.getElementById('chat-total').textContent  = total;
+  document.getElementById('chat-open').textContent   = open;
+  document.getElementById('chat-closed').textContent = closed;
+  renderChatSessions();
+});
+
+function renderChatSessions(filter) {
+  const q = (filter || document.getElementById('chat-search').value || '').toLowerCase();
+  const sessions = q
+    ? _chatSessions.filter(s => (s.name||'').toLowerCase().includes(q) || (s.email||'').toLowerCase().includes(q))
+    : _chatSessions;
+  const tbody = document.getElementById('chat-tbody');
+  if (!sessions.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">💬</div><p>' + (q ? 'No sessions match.' : 'No chat sessions yet.') + '</p></div></td></tr>';
+    return;
+  }
+  const sP = s => { const m={open:'pill-prospect',closed:'pill-inactive',spam:'pill-cancelled'}; return '<span class="pill ' + (m[s]||'') + '">' + esc(s||'open') + '</span>'; };
+  tbody.innerHTML = sessions.map(s =>
+    '<tr>' +
+    '<td style="font-weight:500">' + esc(s.name||'—') + '</td>' +
+    '<td style="color:var(--muted);font-size:0.82rem">' + esc(s.email || s.phone || '—') + '</td>' +
+    '<td style="text-align:center;font-weight:600">' + esc(s.message_count||0) + '</td>' +
+    '<td style="color:var(--muted);font-size:0.79rem;max-width:200px">' + (s.last_message ? esc(s.last_message.substring(0,55)) + (s.last_message.length > 55 ? '…' : '') : '—') + '</td>' +
+    '<td>' + sP(s.status) + '</td>' +
+    '<td><button class="btn btn-outline btn-sm chat-view-btn" data-id="' + esc(s.id) + '">View</button></td>' +
+    '</tr>'
+  ).join('');
+  tbody.querySelectorAll('.chat-view-btn').forEach(btn => btn.addEventListener('click', () => openChatConv(Number(btn.dataset.id))));
+}
+
+let _chatSearchTimer;
+document.getElementById('chat-search').addEventListener('input', e => {
+  clearTimeout(_chatSearchTimer);
+  _chatSearchTimer = setTimeout(() => renderChatSessions(e.target.value), 300);
+});
+
+const openChatConv = loadSafe(async function(id) {
+  _chatActiveId = id;
+  const res  = await authFetch('/api/chat/admin/sessions/' + id);
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load conversation.'); return; }
+  const s = data.session;
+  document.getElementById('chat-conv-title').textContent = 'Chat — ' + esc(s.name || 'Unknown');
+  const infoEl = document.getElementById('chat-conv-info');
+  infoEl.innerHTML =
+    '<strong>' + esc(s.name) + '</strong>' +
+    (s.email ? ' &nbsp;·&nbsp; ' + esc(s.email) : '') +
+    (s.phone ? ' &nbsp;·&nbsp; ' + esc(s.phone) : '') +
+    ' &nbsp;·&nbsp; <span>Started ' + new Date(s.created_at).toLocaleDateString() + '</span>';
+  const thread = document.getElementById('chat-thread');
+  thread.innerHTML = (data.messages||[]).map(m => {
+    const cls = m.sender === 'user' ? 'chat-bubble-user' : (m.sender === 'admin' ? 'chat-bubble-admin' : 'chat-bubble-bot');
+    const lbl = m.sender === 'admin' ? 'Admin reply' : (m.sender === 'bot' ? 'Auto reply' : '');
+    const t   = new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    return '<div><div class="' + cls + '">' + esc(m.content) + '</div>' +
+      '<div class="chat-time">' + (lbl ? esc(lbl) + ' · ' : '') + t + '</div>' +
+      '</div>';
+  }).join('');
+  thread.scrollTop = thread.scrollHeight;
+  document.getElementById('chat-status-sel').value = s.status || 'open';
+  document.getElementById('chat-admin-reply').value = '';
+  document.getElementById('chat-conv-modal').classList.add('open');
+});
+
+document.getElementById('chat-conv-close').addEventListener('click',     () => document.getElementById('chat-conv-modal').classList.remove('open'));
+document.getElementById('chat-conv-close-btn').addEventListener('click', () => document.getElementById('chat-conv-modal').classList.remove('open'));
+
+document.getElementById('chat-reply-send').addEventListener('click', async () => {
+  const content = document.getElementById('chat-admin-reply').value.trim();
+  if (!content || !_chatActiveId) return;
+  const btn = document.getElementById('chat-reply-send');
+  btn.textContent = '…'; btn.disabled = true;
+  const r = await authFetch('/api/chat/admin/sessions/' + _chatActiveId + '/reply', { method:'POST', body: JSON.stringify({content}) });
+  if (r.ok) { toast('Reply sent.'); openChatConv(_chatActiveId); loadChat(); }
+  else toast('Failed to send reply.');
+  btn.textContent = 'Send'; btn.disabled = false;
+});
+
+document.getElementById('chat-status-sel').addEventListener('change', async function() {
+  if (!_chatActiveId) return;
+  const r = await authFetch('/api/chat/admin/sessions/' + _chatActiveId, { method:'PATCH', body: JSON.stringify({status: this.value}) });
+  if (r.ok) { toast('Status updated.'); loadChat(); }
+  else toast('Failed to update status.');
+});
+
+// ── BLOG ───────────────────────────────────────────────────
+let _blogPosts  = [];
+let _blogEditId = null;
+
+const loadBlog = loadSafe(async function() {
+  const res  = await authFetch('/api/blog/admin/posts');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load posts.'); return; }
+  _blogPosts = data.posts || [];
+  document.getElementById('blog-count').textContent = _blogPosts.length;
+  renderBlogPosts();
+});
+
+function renderBlogPosts() {
+  const filter = document.getElementById('blog-status-filter').value;
+  const posts  = filter ? _blogPosts.filter(p => p.status === filter) : _blogPosts;
+  const tbody  = document.getElementById('blog-tbody');
+  if (!posts.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">📝</div><p>No posts yet. Click "+ New Post".</p></div></td></tr>';
+    return;
+  }
+  const sP = s => { const m={draft:'pill-soon',published:'pill-active',hidden:'pill-inactive'}; return '<span class="pill ' + (m[s]||'pill-soon') + '">' + esc(s) + '</span>'; };
+  const tP = t => t === 'admin' ? '<span class="pill pill-vip">Admin</span>' : '<span class="pill pill-prospect">Client</span>';
+  tbody.innerHTML = posts.map(p =>
+    '<tr>' +
+    '<td style="font-weight:500;max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + esc(p.title) + '</td>' +
+    '<td style="color:var(--muted);font-size:0.82rem">' + esc(p.author_name||'—') + '</td>' +
+    '<td>' + tP(p.type) + '</td>' +
+    '<td>' + sP(p.status) + '</td>' +
+    '<td style="color:var(--muted);font-size:0.78rem">' + new Date(p.created_at).toLocaleDateString() + '</td>' +
+    '<td><div class="action-btns">' +
+      '<button class="btn btn-outline btn-sm btn-icon blog-edit-btn" data-id="' + esc(p.id) + '" title="Edit">✏️</button>' +
+      '<button class="btn btn-danger btn-sm btn-icon blog-del-btn" data-id="' + esc(p.id) + '" title="Delete">🗑</button>' +
+    '</div></td>' +
+    '</tr>'
+  ).join('');
+  tbody.querySelectorAll('.blog-edit-btn').forEach(btn => btn.addEventListener('click', () => openBlogPost(Number(btn.dataset.id))));
+  tbody.querySelectorAll('.blog-del-btn').forEach(btn  => btn.addEventListener('click', () => deleteBlogPost(Number(btn.dataset.id))));
+}
+
+document.getElementById('blog-status-filter').addEventListener('change', renderBlogPosts);
+document.getElementById('add-post-btn').addEventListener('click', () => openBlogPost(null));
+document.getElementById('blog-post-modal-close').addEventListener('click', () => document.getElementById('blog-post-modal').classList.remove('open'));
+document.getElementById('blog-post-cancel').addEventListener('click',       () => document.getElementById('blog-post-modal').classList.remove('open'));
+
+function openBlogPost(id) {
+  _blogEditId = id;
+  const p = id ? _blogPosts.find(x => x.id === id) : null;
+  document.getElementById('blog-post-modal-title').textContent = p ? 'Edit Post' : 'New Post';
+  document.getElementById('bp-title').value   = p?.title       || '';
+  document.getElementById('bp-excerpt').value = p?.excerpt     || '';
+  document.getElementById('bp-cover').value   = p?.cover_image || '';
+  document.getElementById('bp-content').value = p?.content     || '';
+  document.getElementById('bp-status').value  = p?.status      || 'draft';
+  document.getElementById('blog-post-modal').classList.add('open');
+}
+
+document.getElementById('blog-post-save').addEventListener('click', async () => {
+  const title   = document.getElementById('bp-title').value.trim();
+  const content = document.getElementById('bp-content').value.trim();
+  if (!title || !content) { toast('Title and content are required.'); return; }
+  const body = {
+    title, content,
+    excerpt:     document.getElementById('bp-excerpt').value.trim() || null,
+    cover_image: document.getElementById('bp-cover').value.trim()   || null,
+    status:      document.getElementById('bp-status').value,
+  };
+  const btn = document.getElementById('blog-post-save');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  const url    = _blogEditId ? '/api/blog/admin/posts/' + _blogEditId : '/api/blog/admin/posts';
+  const method = _blogEditId ? 'PUT' : 'POST';
+  const r = await authFetch(url, { method, body: JSON.stringify(body) });
+  if (r.ok) {
+    document.getElementById('blog-post-modal').classList.remove('open');
+    toast(_blogEditId ? 'Post updated.' : 'Post created.');
+    loadBlog();
+  } else {
+    const d = await safeJson(r);
+    toast('Error: ' + (d?.error || 'Save failed.'));
+  }
+  btn.textContent = 'Save Post'; btn.disabled = false;
+});
+
+async function deleteBlogPost(id) {
+  if (!confirm('Delete this post permanently?')) return;
+  const r = await authFetch('/api/blog/admin/posts/' + id, { method: 'DELETE' });
+  if (r.ok) { toast('Post deleted.'); loadBlog(); }
+  else toast('Failed to delete post.');
+}
+
+// ── SITE REVIEWS ──────────────────────────────────────────
+let _siteReviews = [];
+
+const loadSiteReviews = loadSafe(async function() {
+  const res  = await authFetch('/api/blog/admin/reviews');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load site reviews.'); return; }
+  _siteReviews = data.reviews || [];
+  document.getElementById('sr-pending').textContent  = _siteReviews.filter(r => r.status === 'pending').length;
+  document.getElementById('sr-approved').textContent = _siteReviews.filter(r => r.status === 'approved').length;
+  document.getElementById('sr-hidden').textContent   = _siteReviews.filter(r => r.status === 'hidden').length;
+  renderSiteReviews();
+});
+
+function renderSiteReviews() {
+  const filter  = document.getElementById('sr-filter').value;
+  const reviews = filter ? _siteReviews.filter(r => r.status === filter) : _siteReviews;
+  const tbody   = document.getElementById('sr-tbody');
+  if (!reviews.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="ico">⭐</div><p>' + (filter ? 'No ' + esc(filter) + ' reviews.' : 'No site reviews yet.') + '</p></div></td></tr>';
+    return;
+  }
+  const stars = n => '★'.repeat(n||5) + '☆'.repeat(5-(n||5));
+  const sP    = s => { const m={pending:'pill-pending',approved:'pill-active',hidden:'pill-inactive'}; return '<span class="pill ' + (m[s]||'') + '">' + esc(s) + '</span>'; };
+  tbody.innerHTML = reviews.map(r =>
+    '<tr>' +
+    '<td style="font-weight:500">' + esc(r.name) + '</td>' +
+    '<td style="color:#f59e0b">' + stars(r.rating) + '</td>' +
+    '<td style="color:var(--muted);font-size:0.82rem;max-width:220px">' + esc((r.content||'').substring(0,72)) + (r.content?.length > 72 ? '…' : '') + '</td>' +
+    '<td style="font-size:0.78rem;color:var(--muted)">' + esc(r.post_title||'General') + '</td>' +
+    '<td>' + sP(r.status) + '</td>' +
+    '<td style="color:var(--muted);font-size:0.78rem">' + new Date(r.created_at).toLocaleDateString() + '</td>' +
+    '<td><div class="action-btns">' +
+      (r.status !== 'approved' ? '<button class="btn btn-outline btn-sm sr-approve" data-id="' + esc(r.id) + '">✓</button>' : '') +
+      (r.status !== 'hidden'   ? '<button class="btn btn-outline btn-sm sr-hide"    data-id="' + esc(r.id) + '" style="margin-left:4px">Hide</button>' : '') +
+      '<button class="btn btn-danger btn-sm sr-del" data-id="' + esc(r.id) + '" style="margin-left:4px">🗑</button>' +
+    '</div></td>' +
+    '</tr>'
+  ).join('');
+  tbody.querySelectorAll('.sr-approve').forEach(btn => btn.addEventListener('click', () => updateSiteReview(Number(btn.dataset.id), 'approved')));
+  tbody.querySelectorAll('.sr-hide').forEach(btn    => btn.addEventListener('click', () => updateSiteReview(Number(btn.dataset.id), 'hidden')));
+  tbody.querySelectorAll('.sr-del').forEach(btn     => btn.addEventListener('click', () => deleteSiteReview(Number(btn.dataset.id))));
+}
+
+document.getElementById('sr-filter').addEventListener('change', renderSiteReviews);
+
+async function updateSiteReview(id, status) {
+  const r = await authFetch('/api/blog/admin/reviews/' + id, { method:'PATCH', body: JSON.stringify({status}) });
+  if (r.ok) { toast('Review ' + status + '.'); loadSiteReviews(); }
+  else toast('Failed to update review.');
+}
+
+async function deleteSiteReview(id) {
+  if (!confirm('Delete this review permanently?')) return;
+  const r = await authFetch('/api/blog/admin/reviews/' + id, { method:'DELETE' });
+  if (r.ok) { toast('Review deleted.'); loadSiteReviews(); }
+  else toast('Failed to delete review.');
+}
+
 // ── Google link modal ───────────────────────────────────────
 let _googleLinkUserId = null;
 
@@ -1226,8 +1610,15 @@ async function unlinkGoogle(id, name) {
   });
 })();
 
-// Boot: load the default tab after all consts are initialised
-loadTab('analytics');
+// Boot: load default tab (or hash tab) after ALL consts are initialised
+(function() {
+  const h = location.hash.replace('#', '');
+  if (h) {
+    const btn = document.querySelector('.nav-item[data-tab="' + h + '"]');
+    if (btn) { btn.click(); return; }
+  }
+  loadTab('analytics');
+})();
 </script>
 <script src="/palette-admin.js"></script>
 </body>

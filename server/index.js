@@ -12,6 +12,8 @@ import adminRoutes    from './routes/admin.js';
 import reviewRoutes   from './routes/reviews.js';
 import trackingRoutes from './routes/tracking.js';
 import portalRoutes   from './routes/portal.js';
+import chatRoutes     from './routes/chat.js';
+import blogRoutes     from './routes/blog.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -46,6 +48,8 @@ app.use('/api/admin/reviews',    reviewRoutes);   // ← before /api/admin
 app.use('/api/admin',            adminRoutes);
 app.use('/api/track',            trackingRoutes);
 app.use('/api/portal',           portalRoutes);
+app.use('/api/chat',             chatRoutes);
+app.use('/api/blog',             blogRoutes);
 
 // Health + status
 app.get('/api/health', (_req, res) => {
@@ -72,6 +76,7 @@ const htmlAlias = (file) => (_req, res) => {
 app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
+app.get('/blog',   htmlAlias('blog.html'));
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
 
