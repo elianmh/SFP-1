@@ -84,9 +84,23 @@
       '--color-bg-primary-rgb': '249, 243, 217',
       '--color-gold-rgb':       '0, 56, 14',
     },
+    heritage: {
+      '--color-bg-primary':     '#0a2f17',
+      '--color-bg-secondary':   '#0d3a1c',
+      '--color-bg-card':        '#123f22',
+      '--color-gold':           '#f4923a',
+      '--color-gold-hover':     '#ffab5c',
+      '--color-text-primary':   '#f7f2e4',
+      '--color-text-secondary': '#b9cdb8',
+      '--color-text-muted':     '#5f7d63',
+      '--color-border':         'rgba(255,255,255,0.08)',
+      '--color-border-hover':   'rgba(255,255,255,0.18)',
+      '--color-bg-primary-rgb': '10, 47, 23',
+      '--color-gold-rgb':       '244, 146, 58',
+    },
   };
 
-  var key     = localStorage.getItem('sfp_palette') || 'clasico';
+  var key     = localStorage.getItem('sfp_palette') || 'heritage';
   var palette = PALETTES[key] || PALETTES.clasico;
   var root    = document.documentElement;
   for (var k in palette) { root.style.setProperty(k, palette[k]); }

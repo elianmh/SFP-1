@@ -108,10 +108,28 @@
         '--color-border-hover':  'rgba(0,0,0,0.20)',
       }
     },
+    {
+      id: 'heritage',
+      name: 'Herencia Verde',
+      desc: 'Verde bosque profundo con naranja c\u00e1lido y texto crema. El estilo original del sitio.',
+      swatches: ['#0a2f17', '#0d3a1c', '#123f22', '#f4923a', '#ffab5c'],
+      vars: {
+        '--color-bg-primary':    '#0a2f17',
+        '--color-bg-secondary':  '#0d3a1c',
+        '--color-bg-card':       '#123f22',
+        '--color-gold':          '#f4923a',
+        '--color-gold-hover':    '#ffab5c',
+        '--color-text-primary':  '#f7f2e4',
+        '--color-text-secondary':'#b9cdb8',
+        '--color-text-muted':    '#5f7d63',
+        '--color-border':        'rgba(255,255,255,0.08)',
+        '--color-border-hover':  'rgba(255,255,255,0.18)',
+      }
+    },
   ];
 
   function getCurrentPalette() {
-    return localStorage.getItem('sfp_palette') || 'clasico';
+    return localStorage.getItem('sfp_palette') || 'heritage';
   }
 
   function applyPalette(id) {
