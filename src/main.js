@@ -354,4 +354,100 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('mouseleave', () => { tRX = 0; tRY = 0; });
   }
 
+  /* ─── 8. BLOG POSTS ─────────────────────────────────────── */
+  (async function loadBlogSection() {
+    try {
+      const res = await fetch('/api/blog/posts');
+      if (!res.ok) return;
+      const data = await res.json();
+      const posts = (data.posts || []).slice(0, 6);
+      if (!posts.length) return;
+
+      const section = document.getElementById('blog');
+      const grid    = document.getElementById('blog-grid');
+      if (!section || !grid) return;
+
+      section.style.display = '';
+
+      const lang = document.documentElement.lang || 'en';
+      const readLabel = lang === 'es' ? 'Leer más →' : 'Read more →';
+
+      grid.innerHTML = posts.map(p => {
+        const date = new Date(p.published_at || p.created_at).toLocaleDateString(
+          lang === 'es' ? 'es-US' : 'en-US',
+          { year: 'numeric', month: 'long', day: 'numeric' }
+        );
+        const safeTitle   = p.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        const safeExcerpt = p.excerpt ? p.excerpt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+        const imgHtml = p.cover_image
+          ? '<img class="blog-card-img" src="' + p.cover_image + '" alt="' + safeTitle + '" loading="lazy" />'
+          : '<div class="blog-card-img-placeholder">🌿</div>';
+        return '<article class="blog-card">' +
+          imgHtml +
+          '<div class="blog-card-body">' +
+            '<div class="blog-card-date">' + date + '</div>' +
+            '<h3 class="blog-card-title">' + safeTitle + '</h3>' +
+            (safeExcerpt ? '<p class="blog-card-excerpt">' + safeExcerpt + '</p>' : '') +
+            '<span class="blog-card-read">' + readLabel + '</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      grid.querySelectorAll('.blog-card').forEach(c => revealObserver.observe(c));
+    } catch (_) { /* silently ignore — blog is optional */ }
+  })();
+
+  /* ─── 9. REVIEW MODAL ────────────────────────────────────── */
+  let _reviewRating = 5;
+  const reviewOverlay = document.getElementById('review-modal-overlay');
+  const openReviewBtn = document.getElementById('open-review-modal');
+  const closeReviewBtn = document.getElementById('review-modal-close');
+
+  if (openReviewBtn)  openReviewBtn.addEventListener('click',  () => reviewOverlay.classList.add('open'));
+  if (closeReviewBtn) closeReviewBtn.addEventListener('click', () => reviewOverlay.classList.remove('open'));
+  if (reviewOverlay)  reviewOverlay.addEventListener('click', e => { if (e.target === reviewOverlay) reviewOverlay.classList.remove('open'); });
+
+  const starEls = document.querySelectorAll('#review-stars span');
+  function setStars(n) {
+    _reviewRating = n;
+    starEls.forEach(x => x.classList.toggle('active', Number(x.dataset.val) <= n));
+  }
+  starEls.forEach(s => {
+    s.addEventListener('click',      () => setStars(Number(s.dataset.val)));
+    s.addEventListener('mouseenter', () => starEls.forEach(x => x.classList.toggle('active', Number(x.dataset.val) <= Number(s.dataset.val))));
+  });
+  if (starEls.length) {
+    document.getElementById('review-stars').addEventListener('mouseleave', () => setStars(_reviewRating));
+    setStars(5);
+  }
+
+  const rvSubmit = document.getElementById('rv-submit');
+  if (rvSubmit) {
+    rvSubmit.addEventListener('click', async () => {
+      const name    = (document.getElementById('rv-name').value || '').trim();
+      const content = (document.getElementById('rv-msg').value  || '').trim();
+      if (!name || !content) return;
+      rvSubmit.disabled = true;
+      try {
+        const r = await fetch('/api/blog/reviews', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ name, content, rating: _reviewRating }),
+        });
+        if (r.ok) {
+          const successEl = document.getElementById('rv-success');
+          successEl.style.display = 'block';
+          document.getElementById('rv-name').value = '';
+          document.getElementById('rv-msg').value  = '';
+          setStars(5);
+          setTimeout(() => {
+            reviewOverlay.classList.remove('open');
+            successEl.style.display = 'none';
+          }, 2600);
+        }
+      } catch (_) { /* silent */ }
+      rvSubmit.disabled = false;
+    });
+  }
+
 });

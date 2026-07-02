@@ -252,6 +252,35 @@
     </div>
   </section>
 
+  <!-- Blog -->
+  <section class="blog-section section" id="blog" style="display:none">
+    <div class="container">
+      <span class="section-label" data-i18n="blog.label">Our Stories</span>
+      <h2 class="section-title" data-i18n="blog.title">From the Blog</h2>
+      <div class="blog-grid" id="blog-grid"></div>
+      <div class="blog-review-cta">
+        <p class="blog-review-invite" data-i18n="blog.review.invite">Worked with us? We'd love to hear about it.</p>
+        <button class="blog-review-btn" id="open-review-modal" data-i18n="blog.review.btn">⭐ Leave a Review</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review Modal -->
+  <div class="review-modal-overlay" id="review-modal-overlay" role="dialog" aria-modal="true">
+    <div class="review-modal">
+      <button class="review-modal-close" id="review-modal-close" aria-label="Close">×</button>
+      <h3 class="review-modal-title" data-i18n="blog.review.modal.title">Share Your Experience</h3>
+      <p class="review-modal-sub" data-i18n="blog.review.modal.sub">Your review helps other homeowners make the right choice.</p>
+      <div class="review-stars" id="review-stars">
+        <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+      </div>
+      <input type="text" id="rv-name" data-i18n-placeholder="blog.review.modal.name" placeholder="Your name" autocomplete="name" />
+      <textarea id="rv-msg" rows="4" data-i18n-placeholder="blog.review.modal.msg" placeholder="Tell us about your project…"></textarea>
+      <button class="blog-review-btn" id="rv-submit" data-i18n="blog.review.modal.submit">Submit Review</button>
+      <p class="rv-success" id="rv-success" data-i18n="blog.review.modal.success">Thank you! Your review has been submitted for approval.</p>
+    </div>
+  </div>
+
   <!-- Contact -->
   <section class="contact section" id="contact">
     <div class="container">

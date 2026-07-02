@@ -90,6 +90,19 @@ const translations = {
     'contact.success.title': 'Inquiry Sent!',
     'contact.success.text': 'We\'ll be in touch within 24 hours to discuss your project.',
 
+    // Blog
+    'blog.label': 'Our Stories',
+    'blog.title': 'From the Blog',
+    'blog.read': 'Read more →',
+    'blog.review.invite': 'Worked with us? We\'d love to hear about it.',
+    'blog.review.btn': '⭐ Leave a Review',
+    'blog.review.modal.title': 'Share Your Experience',
+    'blog.review.modal.sub': 'Your review helps other homeowners make the right choice.',
+    'blog.review.modal.name': 'Your name',
+    'blog.review.modal.msg': 'Tell us about your project…',
+    'blog.review.modal.submit': 'Submit Review',
+    'blog.review.modal.success': 'Thank you! Your review has been submitted for approval.',
+
     // Footer
     'footer.copy': '© 2026 South Florida Patio. All rights reserved.',
 
@@ -275,6 +288,19 @@ const translations = {
     'contact.step3.message': 'Mensaje',
     'contact.success.title': '¡Solicitud Enviada!',
     'contact.success.text': 'Nos pondremos en contacto en menos de 24 horas.',
+
+    // Blog
+    'blog.label': 'Nuestras Historias',
+    'blog.title': 'Del Blog',
+    'blog.read': 'Leer más →',
+    'blog.review.invite': '¿Trabajaste con nosotros? Nos encantaría saber tu experiencia.',
+    'blog.review.btn': '⭐ Deja tu Opinión',
+    'blog.review.modal.title': 'Cuéntanos tu Experiencia',
+    'blog.review.modal.sub': 'Tu reseña ayuda a otros dueños de casa a tomar la decisión correcta.',
+    'blog.review.modal.name': 'Tu nombre',
+    'blog.review.modal.msg': 'Cuéntanos sobre tu proyecto…',
+    'blog.review.modal.submit': 'Enviar Reseña',
+    'blog.review.modal.success': '¡Gracias! Tu reseña fue enviada y está pendiente de aprobación.',
 
     // Footer
     'footer.copy': '© 2026 South Florida Patio. Todos los derechos reservados.',
