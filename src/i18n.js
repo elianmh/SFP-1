@@ -8,6 +8,8 @@ const translations = {
     'nav.store': 'Patio Shopping',
     'nav.areas': 'Service Areas',
     'nav.faq': 'FAQ',
+    'nav.home': 'Home',
+    'nav.blog': 'Blog',
 
     // Hero
     'hero.welcome': 'Welcome to',
@@ -107,6 +109,28 @@ const translations = {
     'blog.review.modal.msg': 'Tell us about your project…',
     'blog.review.modal.submit': 'Submit Review',
     'blog.review.modal.success': 'Thank you! Your review has been submitted for approval.',
+    'blog.subtitle': 'Project showcases, outdoor living tips, and stories from South Florida homeowners who transformed their backyards.',
+    'blog.empty': 'No posts published yet. Check back soon!',
+    'blog.badge.client': 'Client Story',
+    'blog.by': 'by',
+    'blog.review.form.email': 'Email (optional)',
+    'blog.review.form.rating': 'Rating',
+    'blog.review.form.required': 'Name and review are required.',
+    'blog.review.form.submitting': 'Submitting…',
+    'blog.review.form.failed': 'Submission failed.',
+    'blog.review.form.connection_error': 'Connection error.',
+    'blog.story.title': '✍️ Share Your Story',
+    'blog.story.text': 'Have a great experience with your South Florida Patio project? Share it with our community.',
+    'blog.story.btn': '+ Submit Your Story',
+    'blog.story.hide': '− Hide Form',
+    'blog.story.email': 'Email *',
+    'blog.story.post_title': 'Post title *',
+    'blog.story.content': 'Tell your story…',
+    'blog.story.submit': 'Submit Post',
+    'blog.story.required': 'All fields are required.',
+    'blog.story.success': 'Submitted for review!',
+    'blog.reviews.title': '💬 Client Reviews',
+    'blog.reviews.empty': 'No reviews yet. Be the first!',
 
     // Footer
     'footer.copy': '© 2026 South Florida Patio. All rights reserved.',
@@ -202,7 +226,17 @@ const translations = {
     'process.03': '2D floor plan + 3D renders per your package',
     'process.04': 'Adjustments within included rounds',
     'process.05': 'Dossier: plans, renders, and materials',
-    'process.06': 'Your dossier goes straight to engineers'
+    'process.06': 'Your dossier goes straight to engineers',
+
+    // FAQ Page
+    'faq.label': 'Help & Answers',
+    'faq.title': 'Frequently Asked Questions',
+    'faq.subtitle': 'Everything you need to know about pergolas, permits, materials, and our process.',
+    'faq.search.placeholder': 'Search a question…',
+    'faq.empty': 'No questions found for your search.',
+    'faq.cta.title': 'Still have questions?',
+    'faq.cta.text': 'Our team is ready to help with anything not covered here.',
+    'faq.cta.btn': 'Contact Us'
   },
   es: {
     // Nav
@@ -213,6 +247,8 @@ const translations = {
     'nav.store': 'Catálogo',
     'nav.areas': 'Zonas de Servicio',
     'nav.faq': 'Preguntas Frecuentes',
+    'nav.home': 'Inicio',
+    'nav.blog': 'Blog',
 
     // Hero
     'hero.welcome': 'Bienvenido a',
@@ -312,6 +348,28 @@ const translations = {
     'blog.review.modal.msg': 'Cuéntanos sobre tu proyecto…',
     'blog.review.modal.submit': 'Enviar Reseña',
     'blog.review.modal.success': '¡Gracias! Tu reseña fue enviada y está pendiente de aprobación.',
+    'blog.subtitle': 'Proyectos destacados, tips de vida al aire libre e historias de dueños de casa en el sur de Florida que transformaron su patio.',
+    'blog.empty': '¡Aún no hay publicaciones! Vuelve pronto.',
+    'blog.badge.client': 'Historia de Cliente',
+    'blog.by': 'por',
+    'blog.review.form.email': 'Correo (opcional)',
+    'blog.review.form.rating': 'Calificación',
+    'blog.review.form.required': 'El nombre y la reseña son obligatorios.',
+    'blog.review.form.submitting': 'Enviando…',
+    'blog.review.form.failed': 'No se pudo enviar.',
+    'blog.review.form.connection_error': 'Error de conexión.',
+    'blog.story.title': '✍️ Comparte tu Historia',
+    'blog.story.text': '¿Tuviste una gran experiencia con tu proyecto de South Florida Patio? Compártela con nuestra comunidad.',
+    'blog.story.btn': '+ Comparte tu Historia',
+    'blog.story.hide': '− Ocultar Formulario',
+    'blog.story.email': 'Correo *',
+    'blog.story.post_title': 'Título de la publicación *',
+    'blog.story.content': 'Cuéntanos tu historia…',
+    'blog.story.submit': 'Enviar Publicación',
+    'blog.story.required': 'Todos los campos son obligatorios.',
+    'blog.story.success': '¡Enviado para revisión!',
+    'blog.reviews.title': '💬 Opiniones de Clientes',
+    'blog.reviews.empty': '¡Aún no hay reseñas! Sé el primero.',
 
     // Footer
     'footer.copy': '© 2026 South Florida Patio. Todos los derechos reservados.',
@@ -407,7 +465,17 @@ const translations = {
     'process.03': 'Plano 2D + renders 3D según tu paquete',
     'process.04': 'Ajustes dentro de las rondas incluidas',
     'process.05': 'Dossier: planos, renders y materiales',
-    'process.06': 'Tu dossier va directo a engineers / contractor'
+    'process.06': 'Tu dossier va directo a engineers / contractor',
+
+    // FAQ Page
+    'faq.label': 'Ayuda y Respuestas',
+    'faq.title': 'Preguntas Frecuentes',
+    'faq.subtitle': 'Todo lo que necesitas saber sobre pérgolas, permisos, materiales y nuestro proceso.',
+    'faq.search.placeholder': 'Busca una pregunta…',
+    'faq.empty': 'No se encontraron preguntas para tu búsqueda.',
+    'faq.cta.title': '¿Aún tienes dudas?',
+    'faq.cta.text': 'Nuestro equipo está listo para ayudarte con lo que no esté aquí.',
+    'faq.cta.btn': 'Contáctanos'
   }
 };
 
@@ -425,6 +493,9 @@ export function toggleLang() {
   
   // Update document language
   document.documentElement.lang = currentLang;
+
+  // Let pages with dynamic (DB-backed) content re-fetch in the new language
+  window.dispatchEvent(new CustomEvent('sfp:langchange', { detail: { lang: currentLang } }));
 }
 
 export function t(key) {

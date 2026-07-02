@@ -14,15 +14,16 @@ function makeSlug(title) {
 }
 
 // ── Public: get published posts ───────────────────────────
-router.get('/posts', async (_req, res) => {
+router.get('/posts', async (req, res) => {
   try {
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
     const result = await query(`
-      SELECT id, title, slug, excerpt, author_name, type, cover_image, published_at, created_at
+      SELECT id, title, slug, excerpt, author_name, type, cover_image, language, published_at, created_at
       FROM blog_posts
-      WHERE status = 'published'
+      WHERE status = 'published' AND language = $1
       ORDER BY published_at DESC NULLS LAST, created_at DESC
       LIMIT 50
-    `);
+    `, [lang]);
     res.json({ posts: result.rows });
   } catch (err) {
     console.error('[Blog] get posts error:', err.message);
@@ -57,20 +58,21 @@ router.get('/posts/:slug', async (req, res) => {
 // ── Public: submit a client blog post ────────────────────
 router.post('/posts', async (req, res) => {
   try {
-    const { title, content, excerpt, author_name, author_email } = req.body;
+    const { title, content, excerpt, author_name, author_email, language } = req.body;
     if (!title?.trim() || !content?.trim() || !author_name?.trim()) {
       return res.status(400).json({ error: 'Title, content, and your name are required.' });
     }
     if (!author_email?.trim()) {
       return res.status(400).json({ error: 'Email is required to submit a post.' });
     }
+    const lang = language === 'es' ? 'es' : 'en';
 
     const slug = makeSlug(title.trim());
     await query(
-      `INSERT INTO blog_posts (title, slug, content, excerpt, author_name, author_email, type, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'client', 'draft')`,
+      `INSERT INTO blog_posts (title, slug, content, excerpt, author_name, author_email, type, status, language)
+       VALUES ($1, $2, $3, $4, $5, $6, 'client', 'draft', $7)`,
       [title.trim(), slug, content.trim(), excerpt?.trim() || null,
-       author_name.trim(), author_email.trim()]
+       author_name.trim(), author_email.trim(), lang]
     );
 
     res.json({ ok: true, message: 'Your post has been submitted for review. Thank you!' });
@@ -81,13 +83,14 @@ router.post('/posts', async (req, res) => {
 });
 
 // ── Public: get approved reviews ─────────────────────────
-router.get('/reviews', async (_req, res) => {
+router.get('/reviews', async (req, res) => {
   try {
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
     const result = await query(`
-      SELECT id, name, rating, content, created_at, post_id
-      FROM site_reviews WHERE status = 'approved'
+      SELECT id, name, rating, content, created_at, post_id, language
+      FROM site_reviews WHERE status = 'approved' AND language = $1
       ORDER BY created_at DESC LIMIT 30
-    `);
+    `, [lang]);
     res.json({ reviews: result.rows });
   } catch (err) {
     console.error('[Blog] get reviews error:', err.message);
@@ -98,17 +101,18 @@ router.get('/reviews', async (_req, res) => {
 // ── Public: submit a review ───────────────────────────────
 router.post('/reviews', async (req, res) => {
   try {
-    const { name, email, rating, content, post_id } = req.body;
+    const { name, email, rating, content, post_id, language } = req.body;
     if (!name?.trim() || !content?.trim()) {
       return res.status(400).json({ error: 'Name and review content are required.' });
     }
     const r = parseInt(rating) || 5;
     if (r < 1 || r > 5) return res.status(400).json({ error: 'Rating must be between 1 and 5.' });
+    const lang = language === 'es' ? 'es' : 'en';
 
     await query(
-      `INSERT INTO site_reviews (name, email, rating, content, post_id, status)
-       VALUES ($1, $2, $3, $4, $5, 'pending')`,
-      [name.trim(), email?.trim() || null, r, content.trim(), post_id || null]
+      `INSERT INTO site_reviews (name, email, rating, content, post_id, status, language)
+       VALUES ($1, $2, $3, $4, $5, 'pending', $6)`,
+      [name.trim(), email?.trim() || null, r, content.trim(), post_id || null, lang]
     );
 
     res.json({ ok: true, message: 'Thank you for your review! It will appear after moderation.' });
@@ -127,7 +131,7 @@ router.get('/admin/posts', requireAuth, requireAdmin, async (_req, res) => {
   try {
     const result = await query(`
       SELECT id, title, slug, excerpt, author_name, author_email, type, status,
-             cover_image, created_at, published_at
+             cover_image, language, created_at, published_at
       FROM blog_posts ORDER BY created_at DESC LIMIT 200
     `);
     res.json({ posts: result.rows });
@@ -140,23 +144,23 @@ router.get('/admin/posts', requireAuth, requireAdmin, async (_req, res) => {
 // ── Admin: create a post ──────────────────────────────────
 router.post('/admin/posts', requireAuth, requireAdmin, async (req, res) => {
   try {
-    const { title, content, excerpt, cover_image, status } = req.body;
+    const { title, content, excerpt, cover_image, status, language } = req.body;
     if (!title?.trim() || !content?.trim()) {
       return res.status(400).json({ error: 'Title and content are required.' });
     }
 
     const slug = makeSlug(title.trim());
     const postStatus = status === 'published' ? 'published' : 'draft';
-    const publishedAt = postStatus === 'published' ? 'NOW()' : 'NULL';
+    const postLang = language === 'es' ? 'es' : 'en';
 
     const result = await query(
       `INSERT INTO blog_posts
-         (title, slug, content, excerpt, cover_image, author_name, type, status, published_at)
-       VALUES ($1, $2, $3, $4, $5, 'Admin', 'admin', $6,
+         (title, slug, content, excerpt, cover_image, author_name, type, status, language, published_at)
+       VALUES ($1, $2, $3, $4, $5, 'Admin', 'admin', $6, $7,
                ${postStatus === 'published' ? 'NOW()' : 'NULL'})
        RETURNING id, slug`,
       [title.trim(), slug, content.trim(), excerpt?.trim() || null,
-       cover_image?.trim() || null, postStatus]
+       cover_image?.trim() || null, postStatus, postLang]
     );
 
     res.json({ ok: true, post: result.rows[0] });
@@ -170,10 +174,11 @@ router.post('/admin/posts', requireAuth, requireAdmin, async (req, res) => {
 router.put('/admin/posts/:id', requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, content, excerpt, cover_image, status } = req.body;
+    const { title, content, excerpt, cover_image, status, language } = req.body;
 
     const allowed = ['draft', 'published', 'hidden'];
     const postStatus = allowed.includes(status) ? status : 'draft';
+    const postLang = language === 'en' || language === 'es' ? language : null;
 
     await query(
       `UPDATE blog_posts
@@ -182,12 +187,13 @@ router.put('/admin/posts/:id', requireAuth, requireAdmin, async (req, res) => {
            excerpt = COALESCE($3, excerpt),
            cover_image = COALESCE($4, cover_image),
            status = $5,
+           language = COALESCE($6, language),
            published_at = CASE WHEN $5 = 'published' AND published_at IS NULL THEN NOW() ELSE published_at END,
            updated_at = NOW()
-       WHERE id = $6`,
+       WHERE id = $7`,
       [title?.trim() || null, content?.trim() || null,
        excerpt?.trim() || null, cover_image?.trim() || null,
-       postStatus, id]
+       postStatus, postLang, id]
     );
 
     res.json({ ok: true });

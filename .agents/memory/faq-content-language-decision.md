@@ -1,10 +1,10 @@
 ---
 name: FAQ content language decision
-description: Why FAQ table/content is single-language (Spanish) instead of bilingual columns like other content types.
+description: FAQ table is bilingual via a `language` column (per-row EN/ES), same pattern as blog_posts/site_reviews. Superseded the earlier single-language decision.
 ---
 
-FAQ content (question/answer) is stored as single-language Spanish text in the `faqs` table, unlike some other site content that uses bilingual columns or `[data-legal-lang]` blocks.
+FAQ content is bilingual: `faqs` (and `blog_posts`, `site_reviews`) each have a `language` VARCHAR(5) column; public GET routes accept `?lang=en|es` and filter by it. Admin CRUD stores/edits the `language` field per row via a `<select>` in the modal.
 
-**Why:** The user's request and source SEO brief were Spanish-only; admin-managed FAQ CRUD content was treated as single-language by default since no bilingual requirement was stated. This was an implicit choice, not explicitly confirmed with the user.
+**Why:** User demanded full bilingual EN/ES support across all pages including blog/reviews/FAQ. Per-row `language` column matches the existing convention already used for contacts/inquiries, so no new pattern was introduced.
 
-**How to apply:** If the user later asks for English FAQ support, don't assume a bilingual-columns migration path — check current admin patterns (blog posts, etc.) for the established convention first, and confirm with the user whether they want per-row language variants or a separate localized table.
+**How to apply:** Default language differs by content type — FAQs default to `'es'`, blog posts/reviews default to `'en'`. Reviews (user-generated) are never machine-translated; they're tagged at submission time and filtered by the current toggle. Frontend toggle (`src/i18n.js` `toggleLang()`) dispatches a `sfp:langchange` CustomEvent that DB-backed pages listen for to refetch content in the new language.

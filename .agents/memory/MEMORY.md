@@ -3,4 +3,5 @@
 - [Programmatic city SEO pages](programmatic-seo-city-pages.md) — site is static multi-page Vite (no SPA router); local-SEO city pages are plain static HTML, no SSR needed.
 - [On-page SEO conventions](onpage-seo-conventions.md) — per-page canonical/meta/OG tags, noindex for private pages, static LocalBusiness JSON-LD vs dynamic seo.js, sr-only H1 pattern.
 - [Legal pages bilingual pattern](legal-pages-pattern.md) — standalone privacy.html/terms.html use `[data-legal-lang]` blocks + `html[data-active-lang]` CSS, not i18n.js keys, for long-form legal text.
-- [FAQ content language decision](faq-content-language-decision.md) — FAQ table is single-language (Spanish), not bilingual columns; implicit choice, unconfirmed with user.
+- [FAQ content language decision](faq-content-language-decision.md) — faqs/blog_posts/site_reviews use a per-row `language` column, filtered via `?lang=en|es`; defaults differ by type.
+- [Seed migration guard pattern](seed-migration-guard-pattern.md) — guard new-dimension seed backfills (e.g. per-language) independently, not with one "table empty" check, or new rows silently never insert.

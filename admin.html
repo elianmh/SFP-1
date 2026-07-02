@@ -815,13 +815,22 @@
         <div class="field"><label>Cover Image URL</label><input id="bp-cover" placeholder="https://…" /></div>
       </div>
       <div class="field full"><label>Content *</label><textarea id="bp-content" rows="9" class="blog-content-area" placeholder="Write your blog post here…"></textarea></div>
-      <div class="field">
-        <label>Status</label>
-        <select id="bp-status">
-          <option value="draft">Draft (not visible publicly)</option>
-          <option value="published">Published (visible on /blog)</option>
-          <option value="hidden">Hidden</option>
-        </select>
+      <div class="form-row">
+        <div class="field">
+          <label>Status</label>
+          <select id="bp-status">
+            <option value="draft">Draft (not visible publicly)</option>
+            <option value="published">Published (visible on /blog)</option>
+            <option value="hidden">Hidden</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Language</label>
+          <select id="bp-language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
       </div>
     </div>
     <div class="modal-foot">
@@ -845,12 +854,21 @@
         <div class="field"><label>Categoría</label><input id="faq-category" list="faq-category-list" placeholder="Costos y Presupuesto" /><datalist id="faq-category-list"></datalist></div>
         <div class="field"><label>Orden</label><input id="faq-order" type="number" value="0" /></div>
       </div>
-      <div class="field">
-        <label>Estado</label>
-        <select id="faq-status">
-          <option value="published">Publicada (visible en /faq)</option>
-          <option value="hidden">Oculta</option>
-        </select>
+      <div class="form-row">
+        <div class="field">
+          <label>Estado</label>
+          <select id="faq-status">
+            <option value="published">Publicada (visible en /faq)</option>
+            <option value="hidden">Oculta</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Idioma</label>
+          <select id="faq-language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
       </div>
     </div>
     <div class="modal-foot">
@@ -1641,6 +1659,7 @@ function openBlogPost(id) {
   document.getElementById('bp-cover').value   = p?.cover_image || '';
   document.getElementById('bp-content').value = p?.content     || '';
   document.getElementById('bp-status').value  = p?.status      || 'draft';
+  document.getElementById('bp-language').value = p?.language   || 'en';
   document.getElementById('blog-post-modal').classList.add('open');
 }
 
@@ -1653,6 +1672,7 @@ document.getElementById('blog-post-save').addEventListener('click', async () => 
     excerpt:     document.getElementById('bp-excerpt').value.trim() || null,
     cover_image: document.getElementById('bp-cover').value.trim()   || null,
     status:      document.getElementById('bp-status').value,
+    language:    document.getElementById('bp-language').value,
   };
   const btn = document.getElementById('blog-post-save');
   btn.textContent = 'Saving…'; btn.disabled = true;
@@ -1740,6 +1760,7 @@ function openFaq(id) {
   document.getElementById('faq-category').value = f?.category || '';
   document.getElementById('faq-order').value    = f?.sort_order ?? 0;
   document.getElementById('faq-status').value   = f?.status   || 'published';
+  document.getElementById('faq-language').value = f?.language || 'es';
   document.getElementById('faq-modal').classList.add('open');
 }
 
@@ -1752,6 +1773,7 @@ document.getElementById('faq-save').addEventListener('click', async () => {
     category:   document.getElementById('faq-category').value.trim() || 'General',
     sort_order: Number(document.getElementById('faq-order').value) || 0,
     status:     document.getElementById('faq-status').value,
+    language:   document.getElementById('faq-language').value,
   };
   const btn = document.getElementById('faq-save');
   btn.textContent = 'Guardando…'; btn.disabled = true;

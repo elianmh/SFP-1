@@ -381,11 +381,13 @@ export async function runMigrations() {
       type         VARCHAR(20)   DEFAULT 'admin',
       status       VARCHAR(20)   DEFAULT 'draft',
       cover_image  TEXT,
+      language     VARCHAR(5)    DEFAULT 'en',
       created_at   TIMESTAMPTZ   DEFAULT NOW(),
       updated_at   TIMESTAMPTZ   DEFAULT NOW(),
       published_at TIMESTAMPTZ
     );
   `);
+  await query(`ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS language VARCHAR(5) DEFAULT 'en';`);
   await query(`CREATE INDEX IF NOT EXISTS idx_blog_posts_status ON blog_posts(status, published_at DESC);`);
 
   // ── site_reviews ──────────────────────────────────────────
@@ -398,9 +400,11 @@ export async function runMigrations() {
       content    TEXT         NOT NULL,
       status     VARCHAR(20)  DEFAULT 'pending',
       post_id    INTEGER      REFERENCES blog_posts(id) ON DELETE SET NULL,
+      language   VARCHAR(5)   DEFAULT 'en',
       created_at TIMESTAMPTZ  DEFAULT NOW()
     );
   `);
+  await query(`ALTER TABLE site_reviews ADD COLUMN IF NOT EXISTS language VARCHAR(5) DEFAULT 'en';`);
   await query(`CREATE INDEX IF NOT EXISTS idx_site_reviews_status ON site_reviews(status, created_at DESC);`);
 
   // ── site_settings — generic key/value store for site-wide toggles ──
@@ -421,15 +425,21 @@ export async function runMigrations() {
       category   VARCHAR(100) DEFAULT 'General',
       sort_order INTEGER      DEFAULT 0,
       status     VARCHAR(20)  DEFAULT 'published',
+      language   VARCHAR(5)   DEFAULT 'es',
       created_at TIMESTAMPTZ  DEFAULT NOW(),
       updated_at TIMESTAMPTZ  DEFAULT NOW()
     );
   `);
-  await query(`CREATE INDEX IF NOT EXISTS idx_faqs_status ON faqs(status, category, sort_order);`);
+  await query(`ALTER TABLE faqs ADD COLUMN IF NOT EXISTS language VARCHAR(5) DEFAULT 'es';`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_faqs_status ON faqs(status, language, category, sort_order);`);
 
-  // Seed default FAQs on first run only (table empty)
-  const faqCount = await query(`SELECT COUNT(*)::int AS n FROM faqs`);
-  if (faqCount.rows[0].n === 0) {
+  // Seed default FAQs (Spanish + English) — run each language independently
+  // so an English seed can backfill an existing Spanish-only install.
+  const faqEsCount = await query(`SELECT COUNT(*)::int AS n FROM faqs WHERE language = 'es'`);
+  const faqEnCount = await query(`SELECT COUNT(*)::int AS n FROM faqs WHERE language = 'en'`);
+  const needsEs = faqEsCount.rows[0].n === 0;
+  const needsEn = faqEnCount.rows[0].n === 0;
+  if (needsEs || needsEn) {
     const seedFaqs = [
       ['Costos y Presupuesto', '¿Cuánto cuesta instalar una pérgola de aluminio en Florida?', 'El costo varía según tamaño, materiales y ubicación, pero la mayoría de nuestros proyectos residenciales de pérgolas de aluminio comienzan alrededor de unos pocos miles de dólares y aumentan según personalización, tamaño y extras como iluminación LED o paneles louvered motorizados. Solicita una cotización gratuita para un número exacto basado en tu propiedad.'],
       ['Costos y Presupuesto', '¿Es normal el precio que me cotizaron?', 'El precio por pie cuadrado en Florida varía según el tipo de estructura (fija, louvered/motorizada, insulada), los materiales y la complejidad del terreno. Si tienes dudas sobre una cotización, contáctanos y con gusto revisamos el detalle contigo sin compromiso.'],
@@ -479,15 +489,93 @@ export async function runMigrations() {
       ['Tienda Patio Shopping', '¿Hacen envíos o solo entrega/instalación local?', 'Ofrecemos tanto envío de productos como entrega e instalación local, dependiendo del producto y tu ubicación.'],
       ['Tienda Patio Shopping', '¿Cobran impuesto de venta (sales tax)?', 'Sí, aplicamos el impuesto de venta correspondiente según la ley de Florida en todas las compras realizadas a través de la tienda.'],
     ];
+
+    // English translations — same order/pairing as seedFaqs above
+    const categoryEn = {
+      'Costos y Presupuesto': 'Costs & Budget',
+      'Permisos y HOA': 'Permits & HOA',
+      'Materiales y Tipos': 'Materials & Types',
+      'Clima y Resistencia': 'Climate & Durability',
+      'Diseño e Instalación': 'Design & Installation',
+      'Proceso y Tiempos': 'Process & Timeline',
+      'Garantía y Confianza': 'Warranty & Trust',
+      'Área de Servicio': 'Service Area',
+      'Tienda Patio Shopping': 'Patio Shopping Store',
+    };
+    const seedFaqsEn = [
+      ['How much does it cost to install an aluminum pergola in Florida?', 'Cost varies by size, materials, and location, but most of our residential aluminum pergola projects start around a few thousand dollars and increase with customization, size, and extras like LED lighting or motorized louvered panels. Request a free quote for an exact number based on your property.'],
+      ['Is the price I was quoted normal?', 'Price per square foot in Florida varies by structure type (fixed, louvered/motorized, insulated), materials, and site complexity. If you have questions about a quote, contact us and we\'ll gladly review the details with you, no obligation.'],
+      ['What\'s the price difference between a wood pergola and an aluminum one?', 'Aluminum usually has a similar or slightly higher upfront cost than wood, but requires much less long-term maintenance — it doesn\'t rot, doesn\'t attract termites, and holds up better against Florida\'s coastal humidity and weather, lowering the total cost of ownership over time.'],
+      ['Do you offer financing?', 'We don\'t currently offer in-house financing, but we can point you toward third-party options for outdoor renovation projects. Ask us about it when you request your quote.'],
+      ['What\'s included in each design package (Essential/Signature/Master Plan)? Is it just design, or construction too?', 'Our design packages (Essential, Signature, and Master Plan) are conceptual: they include 2D floor plans, 3D renders, a mood board, and a reference material list. They do not include construction or permitting unless explicitly stated in a separate signed proposal. For construction, we connect you with our network of contractors and engineers.'],
+      ['How much does long-term maintenance cost?', 'Aluminum structures require minimal maintenance — usually just a wash with soap and water a couple times a year. No painting, sealing, or termite treatment needed like with wood.'],
+      ['Do I need a permit to build a pergola in Florida?', 'In most Florida counties and cities, a building permit is required for permanent pergolas, especially if anchored to a concrete slab or attached to the home. Requirements vary by jurisdiction — we help confirm what applies to your property.'],
+      ['What\'s the difference between an "attached" pergola and a "freestanding" one?', 'A pergola is considered "attached" when at least 20% of its perimeter touches or connects to the main structure of the house; this generally triggers stricter permit and engineering requirements than a "freestanding" pergola, which is installed separate from the home.'],
+      ['Is there a size limit for freestanding pergolas?', 'Yes, many Florida jurisdictions allow freestanding structures up to about 200 square feet without certain additional permit requirements on single-family homes, but this varies by city and county — we confirm this as part of your proposal.'],
+      ['Can my HOA require design changes even if the county already approved it?', 'Yes. County/city approval and your HOA (homeowners association) approval are independent processes. Your HOA may have its own aesthetic or height rules, even if the design already complies with local building code.'],
+      ['Do you handle the permit for me?', 'Yes, we can help coordinate the permitting process together with our network of licensed engineers and contractors, depending on your project\'s scope.'],
+      ['How long does the permit process and construction take?', 'Permit timelines vary from 2 to 8 weeks depending on the city and project complexity; construction itself typically takes 1 to 3 weeks once the permit is approved. We provide a specific timeline in your proposal.'],
+      ['Do I need plans signed and sealed by an engineer?', 'Most permits for pergolas and permanent outdoor structures in Florida require plans sealed by a licensed engineer, especially in high-wind zones. Our network of engineers can provide these plans as part of the process.'],
+      ['Will a pre-built gazebo or pergola pass city inspection?', 'Not always. Many prefabricated or online-purchased structures don\'t automatically meet Florida\'s wind and engineering codes. Before buying and installing a structure from our "Patio Shopping" store, we recommend confirming your city\'s permit requirements.'],
+      ['What\'s the difference between aluminum, wood, and vinyl?', 'Aluminum is lightweight, corrosion-resistant, requires little maintenance, and holds up best in Florida\'s humid, salty climate. Wood offers a warm look but requires regular sealing, painting, and termite/moisture treatment. Vinyl is affordable but can discolor and become brittle under intense sun.'],
+      ['What is a louvered or motorized (bioclimatic) pergola?', 'It\'s a pergola with adjustable panels or louvers that open and close (manually or via motor/remote) to control sunlight, ventilation, and rain protection, adapting to weather in real time.'],
+      ['What is an insulated pergola, and how is it different from an open one?', 'An insulated pergola has a solid roof with an insulating core that fully blocks sun and rain, functioning almost like an enclosed extension of the house. An open or louvered pergola allows more light and air through.'],
+      ['Do you offer a solar pergola option?', 'Yes, we offer solar pergolas that integrate photovoltaic panels into the roof structure, generating energy while providing shade — an increasingly popular option in Florida.'],
+      ['Does aluminum rust in salty coastal air?', 'Architectural-grade aluminum with a powder-coat finish is highly corrosion-resistant, even in coastal areas with salt air, unlike untreated steel or iron.'],
+      ['Can I choose a wood-look finish?', 'Yes, we offer aluminum finishes with texture and color that mimic the look of natural wood, combining wood\'s warm aesthetic with aluminum\'s durability.'],
+      ['What\'s the difference between a pergola and a gazebo?', 'A pergola generally has an open or adjustable-louver roof and is usually attached to the home or installed as a standalone structure; a gazebo is typically a freestanding structure with a solid, enclosed roof, often octagonal or circular in shape.'],
+      ['Do aluminum pergolas withstand hurricanes?', 'Yes, our aluminum structures are designed and installed in compliance with Florida building codes for high-wind zones, with certified engineering based on your property\'s location and exposure.'],
+      ['What wind speed (mph) rating are they certified for?', 'The exact certification depends on your project\'s specific design, location, and engineering plans; many of our structures are certified for wind speeds of 150+ mph under Florida code. We confirm the exact rating in your engineering proposal.'],
+      ['Does it leak when it rains?', 'Insulated pergolas and quality motorized louvered systems are designed with drainage systems that prevent leaks when closed. Open pergolas, by design, allow rain to pass between the slats.'],
+      ['Do I need to do anything before a storm?', 'Motorized louvered structures should be closed or secured per manufacturer recommendations before a hurricane. We provide specific care instructions based on the model installed.'],
+      ['Does it work for a small or irregularly shaped patio?', 'Yes, we design every project to fit your space, including small, irregular, or access-restricted patios.'],
+      ['Does it include integrated LED lighting?', 'Integrated LED lighting is available as an option on most of our pergola models and can be added to your proposal.'],
+      ['Can I add mosquito screens or retractable curtains?', 'Yes, we offer mosquito screens, retractable curtains, and side panels as optional accessories for added privacy and insect protection.'],
+      ['Do you also build outdoor kitchens and gazebos?', 'Yes, in addition to pergolas we design outdoor kitchens and luxury gazebos, tailored to your property\'s style and needs.'],
+      ['Can it be controlled with an app or remote control?', 'Motorized louvered pergolas usually include a remote control, and many models offer optional mobile app or home automation compatibility.'],
+      ['Does it anchor onto pavers, or do I need a concrete slab?', 'It depends on the structure\'s design and size; some can anchor onto reinforced pavers, while larger or high-wind-certified structures usually require a concrete slab or footings of a specific depth, determined by the project engineer.'],
+      ['Do you install pergolas bought online or from another brand?', 'We evaluate case by case. We can offer installation for some third-party structures, but we recommend reviewing together whether the product meets Florida\'s wind and engineering codes before you buy.'],
+      ['How long does the whole process take, from quote to installation?', 'The full process — from the initial quote, through design and permitting, to installation — typically takes 4 to 10 weeks, depending on project complexity and your city\'s permit timelines.'],
+      ['What\'s the design process like (2D plans, 3D renders)?', 'We start with a 2D schematic plan of your space, followed by photorealistic 3D renders of the proposal, a materials mood board, and a reference material list — all included in your design package.'],
+      ['How many revision rounds does each package include?', 'The Essential package includes 1 revision round; Signature and Master Plan include additional rounds — see full details on the Packages page.'],
+      ['Do I need to be home during installation?', 'It\'s not strictly necessary to be present the whole time, but we recommend being available at the start and end of installation to review the work with the team.'],
+      ['What warranty do materials and installation carry?', 'We offer warranty coverage on materials (per manufacturer specs) and on installation quality. Exact terms are detailed in your construction contract.'],
+      ['How do you clean and maintain an aluminum pergola?', 'Just wash it with mild soap and water a couple times a year, and periodically check hardware and moving mechanisms (on motorized models) — no painting or sealing required.'],
+      ['What happens if I\'m not satisfied with the result?', 'We include revision rounds in every design package to make sure the result meets your expectations before moving into construction. See our refund policy in the Terms and Conditions.'],
+      ['Are you licensed and insured?', 'Yes, we work with Florida-licensed contractors and engineers, and carry liability insurance. We\'re happy to share this information when we send your proposal.'],
+      ['Is it worth the investment? Does it increase my home\'s resale value?', 'Well-designed outdoor spaces — like pergolas and outdoor kitchens — are consistently cited by real estate agents as upgrades that boost a Florida property\'s appeal and resale value.'],
+      ['What cities do you serve?', 'We serve Miami-Dade and the surrounding South Florida area. Visit our Service Areas page for the full list of cities.'],
+      ['Do you cover Broward and Palm Beach in addition to Miami-Dade?', 'Yes, we take on projects in Miami-Dade, Broward, and Palm Beach — contact us to confirm coverage at your exact address.'],
+      ['Do you install products (grills, accessories) you sell in the store?', 'Yes, we offer installation for many of the products available in our Patio Shopping store. Check each product page or contact us to confirm installation availability.'],
+      ['Do store products come with a warranty?', 'Yes, store products carry the applicable manufacturer warranty. We never store your payment information — all payments are processed securely through Stripe.'],
+      ['Do you ship, or only offer local delivery/installation?', 'We offer both product shipping and local delivery/installation, depending on the product and your location.'],
+      ['Do you charge sales tax?', 'Yes, we apply the applicable sales tax under Florida law on all purchases made through the store.'],
+    ];
+
     let order = 0;
-    for (const [category, question, answer] of seedFaqs) {
-      await query(
-        `INSERT INTO faqs (question, answer, category, sort_order, status) VALUES ($1, $2, $3, $4, 'published')`,
-        [question, answer, category, order]
-      );
-      order += 1;
+    if (needsEs) {
+      for (const [category, question, answer] of seedFaqs) {
+        await query(
+          `INSERT INTO faqs (question, answer, category, sort_order, status, language) VALUES ($1, $2, $3, $4, 'published', 'es')`,
+          [question, answer, category, order]
+        );
+        order += 1;
+      }
+      console.log(`[DB] Seeded ${seedFaqs.length} default FAQs in Spanish.`);
     }
-    console.log(`[DB] Seeded ${seedFaqs.length} default FAQs.`);
+    if (needsEn) {
+      order = 0;
+      for (let i = 0; i < seedFaqs.length; i++) {
+        const [category] = seedFaqs[i];
+        const [question, answer] = seedFaqsEn[i];
+        await query(
+          `INSERT INTO faqs (question, answer, category, sort_order, status, language) VALUES ($1, $2, $3, $4, 'published', 'en')`,
+          [question, answer, categoryEn[category] || category, order]
+        );
+        order += 1;
+      }
+      console.log(`[DB] Seeded ${seedFaqs.length} default FAQs in English.`);
+    }
   }
 
   console.log('[DB] Migrations complete ✓');
