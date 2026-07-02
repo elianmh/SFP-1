@@ -41,6 +41,24 @@ const uploadReviewPhoto = makeUploader(REVIEW_IMAGES_PATH, 'review');
 
 const router = Router();
 
+function normalizeImageUrl(url) {
+  if (!url || typeof url !== 'string') return url;
+  const trimmed = url.trim();
+  if (!trimmed) return trimmed;
+
+  // Google Drive share links don't work directly as <img src>.
+  // Convert common Drive URL formats into a direct-image URL.
+  const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/)
+    || trimmed.match(/drive\.google\.com\/open\?id=([^&]+)/)
+    || trimmed.match(/drive\.google\.com\/uc\?(?:export=[^&]+&)?id=([^&]+)/);
+  if (driveFileMatch) {
+    const fileId = driveFileMatch[1];
+    return `https://lh3.googleusercontent.com/d/${fileId}`;
+  }
+
+  return trimmed;
+}
+
 function makeSlug(title) {
   return title.toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
@@ -224,7 +242,7 @@ router.post('/admin/posts', requireAuth, requireAdmin, async (req, res) => {
                ${postStatus === 'published' ? 'NOW()' : 'NULL'})
        RETURNING id, slug`,
       [title.trim(), slug, content.trim(), excerpt?.trim() || null,
-       cover_image?.trim() || null, postStatus, postLang]
+       normalizeImageUrl(cover_image) || null, postStatus, postLang]
     );
 
     res.json({ ok: true, post: result.rows[0] });
@@ -256,7 +274,7 @@ router.put('/admin/posts/:id', requireAuth, requireAdmin, async (req, res) => {
            updated_at = NOW()
        WHERE id = $7`,
       [title?.trim() || null, content?.trim() || null,
-       excerpt?.trim() || null, cover_image?.trim() || null,
+       excerpt?.trim() || null, normalizeImageUrl(cover_image),
        postStatus, postLang, id]
     );
 
