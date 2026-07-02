@@ -6,6 +6,7 @@ const translations = {
     'nav.engineering': 'Engineering',
     'nav.contact': 'Contact',
     'nav.store': 'Patio Shopping',
+    'nav.areas': 'Service Areas',
 
     // Hero
     'hero.welcome': 'Welcome to',
@@ -207,6 +208,7 @@ const translations = {
     'nav.engineering': 'Ingeniería',
     'nav.contact': 'Contacto',
     'nav.store': 'Catálogo',
+    'nav.areas': 'Zonas de Servicio',
 
     // Hero
     'hero.welcome': 'Bienvenido a',

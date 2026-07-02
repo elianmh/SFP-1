@@ -93,8 +93,19 @@ app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
 app.get('/blog',   htmlAlias('blog.html'));
+app.get('/areas',  htmlAlias('areas.html'));
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
+
+// ── Local SEO city landing pages: /areas/<city> → /areas/<city>.html ──
+app.get('/areas/:slug', (req, res, next) => {
+  const slug = req.params.slug;
+  if (!/^[a-z0-9-]+$/.test(slug)) return next();
+  const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+  res.sendFile(join(base, 'areas', `${slug}.html`), (err) => {
+    if (err) next();
+  });
+});
 
 // ── Production: serve Vite dist ──────────────────────────
 if (isProd) {

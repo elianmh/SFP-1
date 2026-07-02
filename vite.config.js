@@ -1,4 +1,9 @@
 import { defineConfig } from 'vite';
+import { SERVICE_AREAS } from './src/data/serviceAreas.js';
+
+const areaInputs = Object.fromEntries(
+  SERVICE_AREAS.map((a) => [`area-${a.slug}`, `areas/${a.slug}.html`])
+);
 
 export default defineConfig({
   server: {
@@ -26,6 +31,8 @@ export default defineConfig({
         admin:    'admin.html',
         portal:   'portal.html',
         setup:    'setup.html',
+        areas:    'areas.html',
+        ...areaInputs,
       },
     },
   },
