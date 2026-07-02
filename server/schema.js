@@ -403,5 +403,14 @@ export async function runMigrations() {
   `);
   await query(`CREATE INDEX IF NOT EXISTS idx_site_reviews_status ON site_reviews(status, created_at DESC);`);
 
+  // ── site_settings — generic key/value store for site-wide toggles ──
+  await query(`
+    CREATE TABLE IF NOT EXISTS site_settings (
+      key        VARCHAR(100) PRIMARY KEY,
+      value      JSONB        NOT NULL DEFAULT '{}',
+      updated_at TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+
   console.log('[DB] Migrations complete ✓');
 }
