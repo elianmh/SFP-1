@@ -15,6 +15,7 @@ const translations = {
     'hero.cta1': 'Request a Quote',
     'hero.cta2': 'View Packages',
     'hero.scroll': 'Scroll to explore',
+    'hero.video_credit': 'Stock video for illustrative purposes only',
 
     // Tagline
     'tagline.label': 'Our Promise',
@@ -217,6 +218,7 @@ const translations = {
     'hero.cta1': 'Solicitar Cotización',
     'hero.cta2': 'Ver Paquetes',
     'hero.scroll': 'Desliza para explorar',
+    'hero.video_credit': 'Video de stock, solo con fines ilustrativos',
 
     // Tagline
     'tagline.label': 'Nuestra Promesa',

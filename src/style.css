@@ -93,6 +93,18 @@ ul, ol { list-style: none; }
   opacity: 1;
 }
 
+.video-credit {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 1;
+  font-family: var(--font-body, sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
 .video-overlay {
   position: absolute;
   inset: 0;
