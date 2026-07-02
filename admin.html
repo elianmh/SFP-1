@@ -352,29 +352,29 @@
 <div class="sidebar-overlay" id="sidebar-overlay"></div>
 <aside class="sidebar" id="sidebar">
   <a href="/index.html" class="sidebar-logo">SOUTH FLORIDA PATIO</a>
-  <div class="sidebar-label">Dashboard</div>
-  <button class="nav-item active" data-tab="analytics"><span class="ico">📊</span> Analytics</button>
-  <div class="sidebar-label">Store</div>
-  <button class="nav-item" data-tab="products"><span class="ico">🛍</span> Products</button>
-  <div class="sidebar-label">CRM</div>
-  <button class="nav-item" data-tab="clients"><span class="ico">👥</span> Clients</button>
-  <button class="nav-item" data-tab="inquiries"><span class="ico">📋</span> Inquiries</button>
-  <button class="nav-item" data-tab="orders"><span class="ico">📦</span> Orders</button>
-  <button class="nav-item" data-tab="chat"><span class="ico">💬</span> Chat Inbox</button>
-  <div class="sidebar-label">Marketing</div>
-  <button class="nav-item" data-tab="reviews"><span class="ico">⭐</span> Reviews</button>
-  <button class="nav-item" data-tab="users"><span class="ico">🔑</span> Users</button>
-  <div class="sidebar-label">Contenido</div>
-  <button class="nav-item" data-tab="blog"><span class="ico">📝</span> Blog</button>
-  <button class="nav-item" data-tab="site-reviews"><span class="ico">💫</span> Reviews del Sitio</button>
-  <button class="nav-item" data-tab="faq"><span class="ico">❓</span> FAQ</button>
-  <div class="sidebar-label">Diseño</div>
-  <button class="nav-item" data-tab="palette"><span class="ico">🎨</span> Paleta</button>
+  <div class="sidebar-label" data-i18n="admin.nav.dashboard">Dashboard</div>
+  <button class="nav-item active" data-tab="analytics"><span class="ico">📊</span> <span data-i18n="admin.nav.analytics">Analytics</span></button>
+  <div class="sidebar-label" data-i18n="admin.nav.store">Store</div>
+  <button class="nav-item" data-tab="products"><span class="ico">🛍</span> <span data-i18n="admin.nav.products">Products</span></button>
+  <div class="sidebar-label" data-i18n="admin.nav.crm">CRM</div>
+  <button class="nav-item" data-tab="clients"><span class="ico">👥</span> <span data-i18n="admin.nav.clients">Clients</span></button>
+  <button class="nav-item" data-tab="inquiries"><span class="ico">📋</span> <span data-i18n="admin.nav.inquiries">Inquiries</span></button>
+  <button class="nav-item" data-tab="orders"><span class="ico">📦</span> <span data-i18n="admin.nav.orders">Orders</span></button>
+  <button class="nav-item" data-tab="chat"><span class="ico">💬</span> <span data-i18n="admin.nav.chat">Chat Inbox</span></button>
+  <div class="sidebar-label" data-i18n="admin.nav.marketing">Marketing</div>
+  <button class="nav-item" data-tab="reviews"><span class="ico">⭐</span> <span data-i18n="admin.nav.reviews">Reviews</span></button>
+  <button class="nav-item" data-tab="users"><span class="ico">🔑</span> <span data-i18n="admin.nav.users">Users</span></button>
+  <div class="sidebar-label" data-i18n="admin.nav.content">Contenido</div>
+  <button class="nav-item" data-tab="blog"><span class="ico">📝</span> <span data-i18n="admin.nav.blog">Blog</span></button>
+  <button class="nav-item" data-tab="site-reviews"><span class="ico">💫</span> <span data-i18n="admin.nav.site_reviews">Reviews del Sitio</span></button>
+  <button class="nav-item" data-tab="faq"><span class="ico">❓</span> <span data-i18n="admin.nav.faq">FAQ</span></button>
+  <div class="sidebar-label" data-i18n="admin.nav.design">Diseño</div>
+  <button class="nav-item" data-tab="palette"><span class="ico">🎨</span> <span data-i18n="admin.nav.palette">Paleta</span></button>
 
   <div class="sidebar-footer">
     <div class="sidebar-user" id="admin-name">—</div>
-    <div class="sidebar-role">Administrator</div>
-    <button class="btn-logout" id="logout-btn">Sign Out</button>
+    <div class="sidebar-role" data-i18n="admin.role">Administrator</div>
+    <button class="btn-logout" id="logout-btn" data-i18n="admin.signout">Sign Out</button>
   </div>
 </aside>
 
@@ -386,10 +386,11 @@
           <span></span><span></span><span></span>
         </div>
       </button>
-      <span class="topbar-title" id="topbar-title">Analytics</span>
+      <span class="topbar-title" id="topbar-title" data-i18n="admin.nav.analytics">Analytics</span>
     </div>
     <div style="display:flex;gap:10px;align-items:center;" class="topbar-right-btn">
-      <a href="/store.html" class="btn btn-outline btn-sm" target="_blank">View Store →</a>
+      <button class="btn btn-outline btn-sm" id="admin-lang-toggle" type="button">ES</button>
+      <a href="/store.html" class="btn btn-outline btn-sm" target="_blank" data-i18n="admin.view_store">View Store →</a>
     </div>
   </div>
 
@@ -407,11 +408,11 @@
       </div>
       <div class="analytics-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
         <div class="table-wrap">
-          <div class="table-header"><span class="table-title">Pipeline</span></div>
+          <div class="table-header"><span class="table-title" data-i18n="admin.analytics.pipeline">Pipeline</span></div>
           <div style="padding:20px;" id="pipeline-chart"></div>
         </div>
         <div class="table-wrap">
-          <div class="table-header"><span class="table-title">Top Pages</span></div>
+          <div class="table-header"><span class="table-title" data-i18n="admin.analytics.top_pages">Top Pages</span></div>
           <div id="top-pages" style="padding:0 20px 10px;"></div>
         </div>
       </div>
@@ -420,10 +421,10 @@
     <!-- PRODUCTS -->
     <div class="tab-panel" id="tab-products">
       <div class="table-wrap" style="margin-bottom:20px;padding:18px">
-        <span class="table-title" style="display:block;margin-bottom:14px">Store Banner</span>
+        <span class="table-title" style="display:block;margin-bottom:14px" data-i18n="admin.products.banner_title">Store Banner</span>
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:14px">
           <input type="checkbox" id="store-banner-toggle" style="width:16px;height:16px;accent-color:var(--accent)" />
-          <span style="font-size:0.85rem;color:var(--text)">Show "Coming Soon / Sample Catalog" banner on the Patio Shopping page</span>
+          <span style="font-size:0.85rem;color:var(--text)" data-i18n="admin.products.banner_toggle">Show "Coming Soon / Sample Catalog" banner on the Patio Shopping page</span>
         </label>
         <div class="form-row" style="margin-bottom:12px">
           <div class="field">
@@ -435,13 +436,13 @@
             <input id="store-banner-text-es" placeholder="Este es un catálogo de muestra. La compra en línea aún no está activa." />
           </div>
         </div>
-        <button class="btn btn-gold btn-sm" id="save-store-banner-btn">Save Banner Settings</button>
+        <button class="btn btn-gold btn-sm" id="save-store-banner-btn" data-i18n="admin.products.save_banner">Save Banner Settings</button>
         <span id="store-banner-msg" style="font-size:0.8rem;color:var(--muted);margin-left:10px"></span>
       </div>
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Products (<span id="prod-count">0</span>)</span>
-          <button class="btn btn-gold btn-sm" id="add-product-btn">+ Add Product</button>
+          <span class="table-title"><span data-i18n="admin.products.title">Products</span> (<span id="prod-count">0</span>)</span>
+          <button class="btn btn-gold btn-sm" id="add-product-btn" data-i18n="admin.products.add">+ Add Product</button>
         </div>
         <table>
           <thead><tr><th>Image</th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
@@ -454,8 +455,8 @@
     <div class="tab-panel" id="tab-clients">
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Clients (<span id="client-count">0</span>)</span>
-          <input class="search-bar" id="client-search" placeholder="Search name or email…" />
+          <span class="table-title"><span data-i18n="admin.clients.title">Clients</span> (<span id="client-count">0</span>)</span>
+          <input class="search-bar" id="client-search" data-i18n="admin.clients.search" placeholder="Search name or email…" />
         </div>
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>Pipeline</th><th>Score</th><th>Orders</th><th>LTV</th><th>Last Activity</th><th></th></tr></thead>
@@ -468,26 +469,26 @@
     <!-- INQUIRIES -->
     <div class="tab-panel" id="tab-inquiries">
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px">
-        <div class="stat-card"><div class="stat-value" id="inq-total">0</div><div class="stat-label">Total</div></div>
-        <div class="stat-card"><div class="stat-value" id="inq-new">0</div><div class="stat-label">New</div></div>
-        <div class="stat-card"><div class="stat-value" id="inq-contacted">0</div><div class="stat-label">Contacted</div></div>
-        <div class="stat-card"><div class="stat-value" id="inq-qualified">0</div><div class="stat-label">Qualified</div></div>
-        <div class="stat-card"><div class="stat-value" id="inq-won">0</div><div class="stat-label">Won</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-total">0</div><div class="stat-label" data-i18n="admin.common.total">Total</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-new">0</div><div class="stat-label" data-i18n="admin.common.new">New</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-contacted">0</div><div class="stat-label" data-i18n="admin.inquiries.contacted">Contacted</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-qualified">0</div><div class="stat-label" data-i18n="admin.inquiries.qualified">Qualified</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-won">0</div><div class="stat-label" data-i18n="admin.inquiries.won">Won</div></div>
       </div>
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Inquiries from Landing Page (<span id="inq-count">0</span>)</span>
+          <span class="table-title"><span data-i18n="admin.inquiries.title">Inquiries from Landing Page</span> (<span id="inq-count">0</span>)</span>
           <div style="display:flex;gap:8px;align-items:center">
             <select id="inq-status-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
-              <option value="">All</option>
-              <option value="new">New</option>
-              <option value="contacted">Contacted</option>
-              <option value="qualified">Qualified</option>
-              <option value="proposal_sent">Proposal Sent</option>
-              <option value="closed_won">Won ✓</option>
-              <option value="closed_lost">Lost ✗</option>
+              <option value="" data-i18n-opt="admin.common.all">All</option>
+              <option value="new" data-i18n-opt="admin.common.new">New</option>
+              <option value="contacted" data-i18n-opt="admin.inquiries.contacted">Contacted</option>
+              <option value="qualified" data-i18n-opt="admin.inquiries.qualified">Qualified</option>
+              <option value="proposal_sent" data-i18n-opt="admin.inquiries.proposal_sent">Proposal Sent</option>
+              <option value="closed_won" data-i18n-opt="admin.inquiries.won_check">Won ✓</option>
+              <option value="closed_lost" data-i18n-opt="admin.inquiries.lost_x">Lost ✗</option>
             </select>
-            <input class="search-bar" id="inq-search" placeholder="Search name or email…" style="width:200px" />
+            <input class="search-bar" id="inq-search" data-i18n="admin.clients.search" placeholder="Search name or email…" style="width:200px" />
           </div>
         </div>
         <table>
@@ -501,16 +502,16 @@
     <div class="tab-panel" id="tab-orders">
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Orders (<span id="order-count">0</span>)</span>
+          <span class="table-title"><span data-i18n="admin.orders.title">Orders</span> (<span id="order-count">0</span>)</span>
           <select id="order-status-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
-            <option value="">All statuses</option>
-            <option value="pending">Pending</option>
-            <option value="pending_payment">Pending Payment</option>
-            <option value="confirmed">Confirmed</option>
-            <option value="processing">Processing</option>
-            <option value="shipped">Shipped</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="" data-i18n-opt="admin.orders.all_statuses">All statuses</option>
+            <option value="pending" data-i18n-opt="admin.orders.pending">Pending</option>
+            <option value="pending_payment" data-i18n-opt="admin.orders.pending_payment">Pending Payment</option>
+            <option value="confirmed" data-i18n-opt="admin.orders.confirmed">Confirmed</option>
+            <option value="processing" data-i18n-opt="admin.orders.processing">Processing</option>
+            <option value="shipped" data-i18n-opt="admin.orders.shipped">Shipped</option>
+            <option value="delivered" data-i18n-opt="admin.orders.delivered">Delivered</option>
+            <option value="cancelled" data-i18n-opt="admin.orders.cancelled">Cancelled</option>
           </select>
         </div>
         <table>
@@ -524,16 +525,16 @@
     <div class="tab-panel" id="tab-reviews">
       <div id="reviews-connect" style="display:none;">
         <div class="table-wrap" style="padding:40px;text-align:center;">
-          <p style="font-size:1.1rem;margin-bottom:8px;">Connect Google Business Profile</p>
-          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px;">Manage and reply to your Google Reviews directly from this dashboard.</p>
-          <button class="btn btn-gold" id="google-connect-btn">Connect with Google</button>
+          <p style="font-size:1.1rem;margin-bottom:8px;" data-i18n="admin.reviews.connect_title">Connect Google Business Profile</p>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px;" data-i18n="admin.reviews.connect_sub">Manage and reply to your Google Reviews directly from this dashboard.</p>
+          <button class="btn btn-gold" id="google-connect-btn" data-i18n="admin.reviews.connect_btn">Connect with Google</button>
           <p style="margin-top:12px;font-size:0.75rem;color:var(--muted);" id="google-config-msg"></p>
         </div>
       </div>
       <div id="reviews-panel" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
           <span style="font-size:0.85rem;color:var(--muted);" id="reviews-count"></span>
-          <button class="btn btn-outline btn-sm" id="google-disconnect-btn">Disconnect Google</button>
+          <button class="btn btn-outline btn-sm" id="google-disconnect-btn" data-i18n="admin.reviews.disconnect_btn">Disconnect Google</button>
         </div>
         <div id="reviews-list"></div>
       </div>
@@ -543,8 +544,8 @@
     <div class="tab-panel" id="tab-users">
       <div class="table-wrap" style="margin-bottom:24px;">
         <div class="table-header">
-          <span class="table-title">Portal Users</span>
-          <button class="btn btn-gold btn-sm" id="create-user-btn">+ Create User</button>
+          <span class="table-title" data-i18n="admin.users.title">Portal Users</span>
+          <button class="btn btn-gold btn-sm" id="create-user-btn" data-i18n="admin.users.create">+ Create User</button>
         </div>
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Google Login</th><th>Created</th><th>Actions</th></tr></thead>
@@ -557,8 +558,8 @@
     <div class="tab-panel" id="tab-palette">
       <div class="section-header" style="margin-bottom:24px;">
         <div>
-          <div class="section-title">Paleta de Colores del Sitio</div>
-          <div class="section-sub">Elige la combinación que mejor representa la marca. Se aplica al visitar el sitio.</div>
+          <div class="section-title" data-i18n="admin.palette.title">Paleta de Colores del Sitio</div>
+          <div class="section-sub" data-i18n="admin.palette.sub">Elige la combinación que mejor representa la marca. Se aplica al visitar el sitio.</div>
         </div>
       </div>
       <div class="palette-grid" id="palette-grid"></div>
@@ -587,15 +588,15 @@
     <div class="tab-panel" id="tab-blog">
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Posts (<span id="blog-count">0</span>)</span>
+          <span class="table-title"><span data-i18n="admin.blog.title">Posts</span> (<span id="blog-count">0</span>)</span>
           <div style="display:flex;gap:8px;align-items:center;">
             <select id="blog-status-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
-              <option value="">All statuses</option>
-              <option value="published">Published</option>
-              <option value="draft">Draft</option>
-              <option value="hidden">Hidden</option>
+              <option value="" data-i18n-opt="admin.orders.all_statuses">All statuses</option>
+              <option value="published" data-i18n-opt="admin.blog.published">Published</option>
+              <option value="draft" data-i18n-opt="admin.blog.draft">Draft</option>
+              <option value="hidden" data-i18n-opt="admin.blog.hidden">Hidden</option>
             </select>
-            <button class="btn btn-gold btn-sm" id="add-post-btn">+ New Post</button>
+            <button class="btn btn-gold btn-sm" id="add-post-btn" data-i18n="admin.blog.add">+ New Post</button>
           </div>
         </div>
         <table>
@@ -614,12 +615,12 @@
       </div>
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Site Reviews</span>
+          <span class="table-title" data-i18n="admin.site_reviews.title">Site Reviews</span>
           <select id="sr-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
-            <option value="">All</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="hidden">Hidden</option>
+            <option value="" data-i18n-opt="admin.common.all">All</option>
+            <option value="pending" data-i18n-opt="admin.site_reviews.pending">Pending</option>
+            <option value="approved" data-i18n-opt="admin.site_reviews.approved">Approved</option>
+            <option value="hidden" data-i18n-opt="admin.blog.hidden">Hidden</option>
           </select>
         </div>
         <table>
@@ -633,16 +634,16 @@
     <div class="tab-panel" id="tab-faq">
       <div class="table-wrap">
         <div class="table-header">
-          <span class="table-title">Preguntas Frecuentes (<span id="faq-count">0</span>)</span>
+          <span class="table-title"><span data-i18n="admin.faq.title">Preguntas Frecuentes</span> (<span id="faq-count">0</span>)</span>
           <div style="display:flex;gap:8px;align-items:center;">
             <select id="faq-category-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
-              <option value="">Todas las categorías</option>
+              <option value="" data-i18n-opt="admin.faq.all_categories">Todas las categorías</option>
             </select>
-            <button class="btn btn-gold btn-sm" id="add-faq-btn">+ Nueva Pregunta</button>
+            <button class="btn btn-gold btn-sm" id="add-faq-btn" data-i18n="admin.faq.add">+ Nueva Pregunta</button>
           </div>
         </div>
         <table>
-          <thead><tr><th>Pregunta</th><th>Categoría</th><th>Idioma</th><th>Orden</th><th>Estado</th><th>Actions</th></tr></thead>
+          <thead><tr><th data-i18n="admin.faq.col_question">Pregunta</th><th data-i18n="admin.faq.col_category">Categoría</th><th data-i18n="admin.faq.col_lang">Idioma</th><th data-i18n="admin.faq.col_order">Orden</th><th data-i18n="admin.faq.col_status">Estado</th><th data-i18n="admin.common.actions">Actions</th></tr></thead>
           <tbody id="faq-tbody"></tbody>
         </table>
       </div>
@@ -892,6 +893,20 @@
 </div>
 
 <div id="toast"></div>
+
+<script type="module">
+  import { initI18n, toggleLang, getLang, t, applyTranslations } from '/src/i18n.js';
+  initI18n({ storageKey: 'sfp_admin_lang', defaultLang: 'en' });
+  window.AdminI18n = { getLang, t, applyTranslations };
+
+  const langBtn = document.getElementById('admin-lang-toggle');
+  function syncLangBtn() { langBtn.textContent = getLang() === 'en' ? 'ES' : 'EN'; }
+  syncLangBtn();
+  langBtn.addEventListener('click', () => {
+    toggleLang();
+    syncLangBtn();
+  });
+</script>
 
 <script>
 // Vite proxies /api → :3001 in dev; same origin in production
@@ -1786,7 +1801,9 @@ const loadFaq = loadSafe(async function() {
 
 function renderFaqs() {
   const filter = document.getElementById('faq-category-filter').value;
-  const faqs   = filter ? _faqs.filter(f => (f.category || 'General') === filter) : _faqs;
+  const adminLang = window.AdminI18n ? window.AdminI18n.getLang() : 'es';
+  let faqs = filter ? _faqs.filter(f => (f.category || 'General') === filter) : _faqs;
+  faqs = faqs.filter(f => (f.language || 'es') === adminLang);
   const tbody  = document.getElementById('faq-tbody');
   if (!faqs.length) {
     tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">❓</div><p>No hay preguntas todavía. Haz clic en "+ Nueva Pregunta".</p></div></td></tr>';
@@ -1812,6 +1829,7 @@ function renderFaqs() {
 }
 
 document.getElementById('faq-category-filter').addEventListener('change', renderFaqs);
+window.addEventListener('sfp:langchange', renderFaqs);
 document.getElementById('add-faq-btn').addEventListener('click', () => openFaq(null));
 document.getElementById('faq-modal-close').addEventListener('click', () => document.getElementById('faq-modal').classList.remove('open'));
 document.getElementById('faq-cancel').addEventListener('click',      () => document.getElementById('faq-modal').classList.remove('open'));

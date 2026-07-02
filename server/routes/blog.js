@@ -120,14 +120,16 @@ router.post('/posts', async (req, res) => {
 });
 
 // ── Public: get approved reviews ─────────────────────────
+// Note: reviews are testimonials, not translatable content — they are shown
+// regardless of the site's active language (an EN review still shows on the
+// Spanish site and vice versa).
 router.get('/reviews', async (req, res) => {
   try {
-    const lang = req.query.lang === 'es' ? 'es' : 'en';
     const result = await query(`
       SELECT id, name, rating, content, created_at, post_id, language, photos
-      FROM site_reviews WHERE status = 'approved' AND language = $1
+      FROM site_reviews WHERE status = 'approved'
       ORDER BY created_at DESC LIMIT 30
-    `, [lang]);
+    `);
     res.json({ reviews: result.rows });
   } catch (err) {
     console.error('[Blog] get reviews error:', err.message);

@@ -113,6 +113,11 @@ const translations = {
     'blog.empty': 'No posts published yet. Check back soon!',
     'blog.badge.client': 'Client Story',
     'blog.by': 'by',
+    'reviews.summary.count': 'reviews',
+    'reviews.sort.label': 'Sort by',
+    'reviews.sort.recent': 'Most recent',
+    'reviews.sort.high': 'Highest rated first',
+    'reviews.sort.low': 'Lowest rated first',
     'blog.review.form.email': 'Email (optional)',
     'blog.review.form.rating': 'Rating',
     'blog.review.form.required': 'Name and review are required.',
@@ -244,7 +249,83 @@ const translations = {
     'faq.empty': 'No questions found for your search.',
     'faq.cta.title': 'Still have questions?',
     'faq.cta.text': 'Our team is ready to help with anything not covered here.',
-    'faq.cta.btn': 'Contact Us'
+    'faq.cta.btn': 'Contact Us',
+
+    // Admin Panel
+    'admin.nav.dashboard': 'Dashboard',
+    'admin.nav.analytics': 'Analytics',
+    'admin.nav.store': 'Store',
+    'admin.nav.products': 'Products',
+    'admin.nav.crm': 'CRM',
+    'admin.nav.clients': 'Clients',
+    'admin.nav.inquiries': 'Inquiries',
+    'admin.nav.orders': 'Orders',
+    'admin.nav.chat': 'Chat Inbox',
+    'admin.nav.marketing': 'Marketing',
+    'admin.nav.reviews': 'Reviews',
+    'admin.nav.users': 'Users',
+    'admin.nav.content': 'Content',
+    'admin.nav.blog': 'Blog',
+    'admin.nav.site_reviews': 'Site Reviews',
+    'admin.nav.faq': 'FAQ',
+    'admin.nav.design': 'Design',
+    'admin.nav.palette': 'Palette',
+    'admin.role': 'Administrator',
+    'admin.signout': 'Sign Out',
+    'admin.view_store': 'View Store →',
+    'admin.common.total': 'Total',
+    'admin.common.new': 'New',
+    'admin.common.all': 'All',
+    'admin.common.actions': 'Actions',
+    'admin.analytics.pipeline': 'Pipeline',
+    'admin.analytics.top_pages': 'Top Pages',
+    'admin.products.banner_title': 'Store Banner',
+    'admin.products.banner_toggle': 'Show "Coming Soon / Sample Catalog" banner on the Patio Shopping page',
+    'admin.products.save_banner': 'Save Banner Settings',
+    'admin.products.title': 'Products',
+    'admin.products.add': '+ Add Product',
+    'admin.clients.title': 'Clients',
+    'admin.clients.search': 'Search name or email…',
+    'admin.inquiries.title': 'Inquiries from Landing Page',
+    'admin.inquiries.contacted': 'Contacted',
+    'admin.inquiries.qualified': 'Qualified',
+    'admin.inquiries.won': 'Won',
+    'admin.inquiries.proposal_sent': 'Proposal Sent',
+    'admin.inquiries.won_check': 'Won ✓',
+    'admin.inquiries.lost_x': 'Lost ✗',
+    'admin.orders.title': 'Orders',
+    'admin.orders.all_statuses': 'All statuses',
+    'admin.orders.pending': 'Pending',
+    'admin.orders.pending_payment': 'Pending Payment',
+    'admin.orders.confirmed': 'Confirmed',
+    'admin.orders.processing': 'Processing',
+    'admin.orders.shipped': 'Shipped',
+    'admin.orders.delivered': 'Delivered',
+    'admin.orders.cancelled': 'Cancelled',
+    'admin.reviews.connect_title': 'Connect Google Business Profile',
+    'admin.reviews.connect_sub': 'Manage and reply to your Google Reviews directly from this dashboard.',
+    'admin.reviews.connect_btn': 'Connect with Google',
+    'admin.reviews.disconnect_btn': 'Disconnect Google',
+    'admin.users.title': 'Portal Users',
+    'admin.users.create': '+ Create User',
+    'admin.blog.title': 'Posts',
+    'admin.blog.add': '+ New Post',
+    'admin.blog.published': 'Published',
+    'admin.blog.draft': 'Draft',
+    'admin.blog.hidden': 'Hidden',
+    'admin.site_reviews.title': 'Site Reviews',
+    'admin.site_reviews.pending': 'Pending',
+    'admin.site_reviews.approved': 'Approved',
+    'admin.faq.title': 'Frequently Asked Questions',
+    'admin.faq.all_categories': 'All categories',
+    'admin.faq.add': '+ New Question',
+    'admin.faq.col_question': 'Question',
+    'admin.faq.col_category': 'Category',
+    'admin.faq.col_lang': 'Language',
+    'admin.faq.col_order': 'Order',
+    'admin.faq.col_status': 'Status',
+    'admin.palette.title': 'Site Color Palette',
+    'admin.palette.sub': 'Choose the combination that best represents the brand. Applies when visiting the site.'
   },
   es: {
     // Nav
@@ -360,6 +441,11 @@ const translations = {
     'blog.empty': '¡Aún no hay publicaciones! Vuelve pronto.',
     'blog.badge.client': 'Historia de Cliente',
     'blog.by': 'por',
+    'reviews.summary.count': 'reseñas',
+    'reviews.sort.label': 'Ordenar por',
+    'reviews.sort.recent': 'Más recientes',
+    'reviews.sort.high': 'Mejor calificadas primero',
+    'reviews.sort.low': 'Peor calificadas primero',
     'blog.review.form.email': 'Correo (opcional)',
     'blog.review.form.rating': 'Calificación',
     'blog.review.form.required': 'El nombre y la reseña son obligatorios.',
@@ -491,27 +577,109 @@ const translations = {
     'faq.empty': 'No se encontraron preguntas para tu búsqueda.',
     'faq.cta.title': '¿Aún tienes dudas?',
     'faq.cta.text': 'Nuestro equipo está listo para ayudarte con lo que no esté aquí.',
-    'faq.cta.btn': 'Contáctanos'
+    'faq.cta.btn': 'Contáctanos',
+
+    // Admin Panel
+    'admin.nav.dashboard': 'Panel',
+    'admin.nav.analytics': 'Analítica',
+    'admin.nav.store': 'Tienda',
+    'admin.nav.products': 'Productos',
+    'admin.nav.crm': 'CRM',
+    'admin.nav.clients': 'Clientes',
+    'admin.nav.inquiries': 'Consultas',
+    'admin.nav.orders': 'Pedidos',
+    'admin.nav.chat': 'Bandeja de Chat',
+    'admin.nav.marketing': 'Marketing',
+    'admin.nav.reviews': 'Reseñas',
+    'admin.nav.users': 'Usuarios',
+    'admin.nav.content': 'Contenido',
+    'admin.nav.blog': 'Blog',
+    'admin.nav.site_reviews': 'Reviews del Sitio',
+    'admin.nav.faq': 'FAQ',
+    'admin.nav.design': 'Diseño',
+    'admin.nav.palette': 'Paleta',
+    'admin.role': 'Administrador',
+    'admin.signout': 'Cerrar Sesión',
+    'admin.view_store': 'Ver Tienda →',
+    'admin.common.total': 'Total',
+    'admin.common.new': 'Nuevo',
+    'admin.common.all': 'Todos',
+    'admin.common.actions': 'Acciones',
+    'admin.analytics.pipeline': 'Embudo',
+    'admin.analytics.top_pages': 'Páginas Principales',
+    'admin.products.banner_title': 'Banner de la Tienda',
+    'admin.products.banner_toggle': 'Mostrar banner "Próximamente / Catálogo de Muestra" en la página de Compras',
+    'admin.products.save_banner': 'Guardar Configuración del Banner',
+    'admin.products.title': 'Productos',
+    'admin.products.add': '+ Agregar Producto',
+    'admin.clients.title': 'Clientes',
+    'admin.clients.search': 'Buscar nombre o correo…',
+    'admin.inquiries.title': 'Consultas desde la Página Principal',
+    'admin.inquiries.contacted': 'Contactado',
+    'admin.inquiries.qualified': 'Calificado',
+    'admin.inquiries.won': 'Ganado',
+    'admin.inquiries.proposal_sent': 'Propuesta Enviada',
+    'admin.inquiries.won_check': 'Ganado ✓',
+    'admin.inquiries.lost_x': 'Perdido ✗',
+    'admin.orders.title': 'Pedidos',
+    'admin.orders.all_statuses': 'Todos los estados',
+    'admin.orders.pending': 'Pendiente',
+    'admin.orders.pending_payment': 'Pago Pendiente',
+    'admin.orders.confirmed': 'Confirmado',
+    'admin.orders.processing': 'Procesando',
+    'admin.orders.shipped': 'Enviado',
+    'admin.orders.delivered': 'Entregado',
+    'admin.orders.cancelled': 'Cancelado',
+    'admin.reviews.connect_title': 'Conectar Perfil de Negocio de Google',
+    'admin.reviews.connect_sub': 'Administra y responde tus Reseñas de Google directamente desde este panel.',
+    'admin.reviews.connect_btn': 'Conectar con Google',
+    'admin.reviews.disconnect_btn': 'Desconectar Google',
+    'admin.users.title': 'Usuarios del Portal',
+    'admin.users.create': '+ Crear Usuario',
+    'admin.blog.title': 'Publicaciones',
+    'admin.blog.add': '+ Nueva Publicación',
+    'admin.blog.published': 'Publicada',
+    'admin.blog.draft': 'Borrador',
+    'admin.blog.hidden': 'Oculta',
+    'admin.site_reviews.title': 'Reviews del Sitio',
+    'admin.site_reviews.pending': 'Pendiente',
+    'admin.site_reviews.approved': 'Aprobada',
+    'admin.faq.title': 'Preguntas Frecuentes',
+    'admin.faq.all_categories': 'Todas las categorías',
+    'admin.faq.add': '+ Nueva Pregunta',
+    'admin.faq.col_question': 'Pregunta',
+    'admin.faq.col_category': 'Categoría',
+    'admin.faq.col_lang': 'Idioma',
+    'admin.faq.col_order': 'Orden',
+    'admin.faq.col_status': 'Estado',
+    'admin.palette.title': 'Paleta de Colores del Sitio',
+    'admin.palette.sub': 'Elige la combinación que mejor representa la marca. Se aplica al visitar el sitio.'
   }
 };
 
-let currentLang = localStorage.getItem('sfp_lang') || 'en';
+let storageKey = 'sfp_lang';
+let currentLang = localStorage.getItem(storageKey) || 'en';
 
 export function getLang() {
   return currentLang;
 }
 
-export function toggleLang() {
-  currentLang = currentLang === 'en' ? 'es' : 'en';
-  localStorage.setItem('sfp_lang', currentLang);
+export function setLang(lang) {
+  if (lang !== 'en' && lang !== 'es') return;
+  currentLang = lang;
+  localStorage.setItem(storageKey, currentLang);
   applyTranslations();
   updateLangButtons();
-  
+
   // Update document language
   document.documentElement.lang = currentLang;
 
   // Let pages with dynamic (DB-backed) content re-fetch in the new language
   window.dispatchEvent(new CustomEvent('sfp:langchange', { detail: { lang: currentLang } }));
+}
+
+export function toggleLang() {
+  setLang(currentLang === 'en' ? 'es' : 'en');
 }
 
 export function t(key) {
@@ -546,7 +714,12 @@ function updateLangButtons() {
   });
 }
 
-export function initI18n() {
+export function initI18n(opts = {}) {
+  if (opts.storageKey) {
+    storageKey = opts.storageKey;
+    currentLang = localStorage.getItem(storageKey) || opts.defaultLang || 'en';
+  }
+
   // Listen to lang toggle clicks
   document.addEventListener('click', (e) => {
     if (e.target.closest('.lang-toggle')) {

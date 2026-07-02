@@ -2,7 +2,7 @@
    SOUTH FLORIDA PATIO — V2 JavaScript Engine
    ═══════════════════════════════════════════════════════════════ */
 
-import { initI18n } from './i18n.js';
+import { initI18n, t } from './i18n.js';
 import { initCart } from './cart.js';
 import { initChat } from './chat.js';
 import { initSEO } from './seo.js';
@@ -422,6 +422,58 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('review-stars').addEventListener('mouseleave', () => setStars(_reviewRating));
     setStars(5);
   }
+
+  /* ─── 9b. REVIEWS SUMMARY BANNER ─────────────────────────── */
+  (async function initReviewsSummary() {
+    const wrap  = document.getElementById('reviews-summary');
+    const toggle = document.getElementById('reviews-summary-toggle');
+    const sortSel = document.getElementById('reviews-sort');
+    if (!wrap) return;
+
+    let allReviews = [];
+
+    function starStr(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+
+    function renderList() {
+      const list = document.getElementById('reviews-summary-list');
+      const sorted = allReviews.slice();
+      if (sortSel.value === 'high') sorted.sort((a, b) => b.rating - a.rating);
+      else if (sortSel.value === 'low') sorted.sort((a, b) => a.rating - b.rating);
+      else sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      list.innerHTML = sorted.map(r => {
+        const photos = Array.isArray(r.photos) && r.photos.length
+          ? '<div class="review-bubble-photos">' + r.photos.map(p => '<img src="' + p + '" alt="review photo" loading="lazy" />').join('') + '</div>'
+          : '';
+        const name = (r.name || '').replace(/</g, '&lt;');
+        const text = (r.content || '').replace(/</g, '&lt;');
+        return '<div class="review-bubble">' +
+          '<div class="review-bubble-head"><span class="review-bubble-name">' + name + '</span>' +
+          '<span class="review-bubble-stars">' + starStr(r.rating || 5) + '</span></div>' +
+          '<div class="review-bubble-text">' + text + '</div>' + photos +
+          '</div>';
+      }).join('');
+    }
+
+    try {
+      const res = await fetch('/api/blog/reviews');
+      const data = await res.json();
+      allReviews = Array.isArray(data.reviews) ? data.reviews : [];
+      if (!allReviews.length) return;
+
+      const avg = allReviews.reduce((s, r) => s + (r.rating || 0), 0) / allReviews.length;
+      document.getElementById('reviews-summary-score').textContent = avg.toFixed(1);
+      document.getElementById('reviews-summary-stars').textContent = starStr(Math.round(avg));
+      const countLabel = t('reviews.summary.count');
+      document.getElementById('reviews-summary-count').textContent = allReviews.length + ' ' + countLabel;
+
+      renderList();
+      wrap.style.display = 'block';
+
+      toggle.addEventListener('click', () => wrap.classList.toggle('open'));
+      sortSel.addEventListener('change', renderList);
+    } catch (_) { /* silently ignore — banner is optional */ }
+  })();
 
   const rvSubmit = document.getElementById('rv-submit');
   if (rvSubmit) {

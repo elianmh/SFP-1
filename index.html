@@ -300,6 +300,25 @@
       <h2 class="section-title" data-i18n="blog.title">From the Blog</h2>
       <div class="blog-grid" id="blog-grid"></div>
       <div class="blog-review-cta">
+        <div class="reviews-summary" id="reviews-summary" style="display:none;">
+          <button class="reviews-summary-toggle" id="reviews-summary-toggle" type="button">
+            <span class="reviews-summary-score" id="reviews-summary-score">0.0</span>
+            <span class="reviews-summary-stars" id="reviews-summary-stars"></span>
+            <span class="reviews-summary-count" id="reviews-summary-count"></span>
+            <span class="reviews-summary-chevron">▾</span>
+          </button>
+          <div class="reviews-summary-panel" id="reviews-summary-panel">
+            <div class="reviews-summary-sort">
+              <label for="reviews-sort" data-i18n="reviews.sort.label">Sort by</label>
+              <select id="reviews-sort">
+                <option value="recent" data-i18n="reviews.sort.recent">Most recent</option>
+                <option value="high" data-i18n="reviews.sort.high">Highest rated first</option>
+                <option value="low" data-i18n="reviews.sort.low">Lowest rated first</option>
+              </select>
+            </div>
+            <div class="reviews-summary-list" id="reviews-summary-list"></div>
+          </div>
+        </div>
         <p class="blog-review-invite" data-i18n="blog.review.invite">Worked with us? We'd love to hear about it.</p>
         <button class="blog-review-btn" id="open-review-modal" data-i18n="blog.review.btn">⭐ Leave a Review</button>
       </div>

@@ -264,10 +264,25 @@ async function loadFaqs() {
     }
     document.getElementById('faq-search').value = '';
     renderFaqs(_allFaqs);
-    injectSchema(_allFaqs);
+    injectBilingualSchema();
   } catch {
     document.getElementById('faq-loading').style.display = 'none';
     document.getElementById('faq-empty').style.display = 'block';
+  }
+}
+
+// SEO/AI schema always includes BOTH languages, regardless of which language
+// the visitor is currently viewing — the visible page content stays in the
+// active language, but crawlers/AI see the full bilingual FAQ set.
+async function injectBilingualSchema() {
+  try {
+    const otherLang = getLang() === 'es' ? 'en' : 'es';
+    const res = await fetch('/api/faq?lang=' + otherLang);
+    const data = await res.json();
+    const otherFaqs = data.faqs || [];
+    injectSchema(_allFaqs.concat(otherFaqs));
+  } catch {
+    injectSchema(_allFaqs);
   }
 }
 
