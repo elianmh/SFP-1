@@ -50,9 +50,20 @@
     .blog-nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
     .blog-nav-links a:hover { color: #fff; }
     .btn-cta-nav {
-      background: var(--color-gold, #FD9A32);
-      color: #000; padding: 8px 18px; border-radius: 8px;
-      font-weight: 600; font-size: 0.82rem; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--color-gold, #dfb76c);
+      color: var(--color-bg-primary, #0c0e0e);
+      padding: 10px 22px;
+      border-radius: var(--radius-sm, 6px);
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 600; font-size: 12px; letter-spacing: 1.2px;
+      text-transform: uppercase; text-decoration: none; border: none;
+      transition: all 0.3s ease;
+    }
+    .btn-cta-nav:hover {
+      background: var(--color-gold-hover, #edc97e);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(223, 183, 108, 0.3);
     }
     .lang-toggle {
       background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
