@@ -357,6 +357,7 @@
   <button class="nav-item" data-tab="products"><span class="ico">🛍</span> Products</button>
   <div class="sidebar-label">CRM</div>
   <button class="nav-item" data-tab="clients"><span class="ico">👥</span> Clients</button>
+  <button class="nav-item" data-tab="inquiries"><span class="ico">📋</span> Inquiries</button>
   <button class="nav-item" data-tab="orders"><span class="ico">📦</span> Orders</button>
   <button class="nav-item" data-tab="chat"><span class="ico">💬</span> Chat Inbox</button>
   <div class="sidebar-label">Marketing</div>
@@ -441,6 +442,38 @@
         </table>
       </div>
       <div class="client-detail" id="client-detail"></div>
+    </div>
+
+    <!-- INQUIRIES -->
+    <div class="tab-panel" id="tab-inquiries">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px">
+        <div class="stat-card"><div class="stat-value" id="inq-total">0</div><div class="stat-label">Total</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-new">0</div><div class="stat-label">New</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-contacted">0</div><div class="stat-label">Contacted</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-qualified">0</div><div class="stat-label">Qualified</div></div>
+        <div class="stat-card"><div class="stat-value" id="inq-won">0</div><div class="stat-label">Won</div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">Inquiries from Landing Page (<span id="inq-count">0</span>)</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="inq-status-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+              <option value="">All</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="qualified">Qualified</option>
+              <option value="proposal_sent">Proposal Sent</option>
+              <option value="closed_won">Won ✓</option>
+              <option value="closed_lost">Lost ✗</option>
+            </select>
+            <input class="search-bar" id="inq-search" placeholder="Search name or email…" style="width:200px" />
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email / Phone</th><th>Package</th><th>Budget</th><th>Timeline</th><th>Date</th><th>Status</th><th></th></tr></thead>
+          <tbody id="inq-tbody"></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- ORDERS -->
@@ -829,8 +862,9 @@ document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
 function loadTab(tab) {
   if (tab === 'analytics')     loadAnalytics();
   else if (tab === 'products') loadProducts();
-  else if (tab === 'clients')  loadClients();
-  else if (tab === 'orders')   loadOrders();
+  else if (tab === 'clients')    loadClients();
+  else if (tab === 'inquiries')  loadInquiries();
+  else if (tab === 'orders')     loadOrders();
   else if (tab === 'reviews')  loadReviews();
   else if (tab === 'users')    loadUsers();
   else if (tab === 'chat')     loadChat();
@@ -1094,6 +1128,74 @@ async function saveClientNotes(id) {
   const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({notes}) });
   if (r.ok) toast('Notes saved.'); else { const d = await safeJson(r); toast('Failed to save notes.' + (d?.error ? ' ' + d.error : '')); }
 }
+
+// ── INQUIRIES ──────────────────────────────────────────────
+let _inquiries = [];
+
+const loadInquiries = loadSafe(async function() {
+  const statusFilter = document.getElementById('inq-status-filter').value;
+  const url = '/api/inquiries/admin' + (statusFilter ? '?status=' + encodeURIComponent(statusFilter) : '');
+  const res  = await authFetch(url);
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load inquiries.'); return; }
+  _inquiries = data.inquiries || [];
+  document.getElementById('inq-count').textContent = data.total ?? _inquiries.length;
+  document.getElementById('inq-total').textContent     = data.total ?? _inquiries.length;
+  document.getElementById('inq-new').textContent       = _inquiries.filter(i => i.status === 'new').length;
+  document.getElementById('inq-contacted').textContent = _inquiries.filter(i => i.status === 'contacted').length;
+  document.getElementById('inq-qualified').textContent = _inquiries.filter(i => i.status === 'qualified').length;
+  document.getElementById('inq-won').textContent       = _inquiries.filter(i => i.status === 'closed_won').length;
+  renderInquiries();
+});
+
+function renderInquiries() {
+  const q = (document.getElementById('inq-search').value || '').toLowerCase();
+  const rows = q
+    ? _inquiries.filter(i => (i.name||'').toLowerCase().includes(q) || (i.email||'').toLowerCase().includes(q) || (i.phone||'').toLowerCase().includes(q))
+    : _inquiries;
+  const tbody = document.getElementById('inq-tbody');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="ico">📋</div><p>No inquiries yet. When someone fills the landing page form they appear here.</p></div></td></tr>';
+    return;
+  }
+  const STATUS_LABELS = { new:'New', contacted:'Contacted', qualified:'Qualified', proposal_sent:'Proposal Sent', closed_won:'Won ✓', closed_lost:'Lost ✗' };
+  const STATUS_PILLS  = { new:'pill-prospect', contacted:'pill-soon', qualified:'pill-vip', proposal_sent:'pill-active', closed_won:'pill-active', closed_lost:'pill-cancelled' };
+  tbody.innerHTML = rows.map(i =>
+    '<tr>' +
+    '<td style="font-weight:600">' + esc(i.name||'—') + '</td>' +
+    '<td style="font-size:0.8rem;color:var(--muted)">' + esc(i.email||'—') + (i.phone ? '<br><span style="color:var(--muted)">' + esc(i.phone) + '</span>' : '') + '</td>' +
+    '<td>' + esc(i.package_interest||'—') + '</td>' +
+    '<td style="font-size:0.82rem">' + esc(i.budget_range||'—') + '</td>' +
+    '<td style="font-size:0.82rem">' + esc(i.timeline||'—') + '</td>' +
+    '<td style="font-size:0.78rem;color:var(--muted);white-space:nowrap">' + new Date(i.created_at).toLocaleDateString() + '</td>' +
+    '<td><span class="pill ' + (STATUS_PILLS[i.status]||'pill-prospect') + '">' + esc(STATUS_LABELS[i.status]||i.status) + '</span></td>' +
+    '<td>' +
+      '<select class="inq-status-sel" data-id="' + esc(i.id) + '" style="font-size:0.78rem;border:1px solid var(--border);border-radius:6px;padding:4px 6px;background:#fff;outline:none;cursor:pointer">' +
+        ['new','contacted','qualified','proposal_sent','closed_won','closed_lost'].map(s =>
+          '<option value="' + s + '"' + (i.status === s ? ' selected' : '') + '>' + (STATUS_LABELS[s]) + '</option>'
+        ).join('') +
+      '</select>' +
+    '</td>' +
+    '</tr>'
+  ).join('');
+  tbody.querySelectorAll('.inq-status-sel').forEach(sel => {
+    sel.addEventListener('change', async function() {
+      const id  = this.dataset.id;
+      const val = this.value;
+      const r = await authFetch('/api/inquiries/' + id + '/status', { method: 'PATCH', body: JSON.stringify({ status: val }) });
+      if (r.ok) { toast('Status updated.'); loadInquiries(); }
+      else { toast('Failed to update status.'); loadInquiries(); }
+    });
+  });
+}
+
+document.getElementById('inq-status-filter').addEventListener('change', loadInquiries);
+
+let _inqSearchTimer;
+document.getElementById('inq-search').addEventListener('input', e => {
+  clearTimeout(_inqSearchTimer);
+  _inqSearchTimer = setTimeout(renderInquiries, 300);
+});
 
 // ── ORDERS ─────────────────────────────────────────────────
 const loadOrders = loadSafe(async function() {
