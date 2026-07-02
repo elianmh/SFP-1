@@ -400,6 +400,36 @@ ul, ol { list-style: none; }
   margin-top: 8px;
 }
 
+.hero-quicklinks {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-quicklink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: rgba(var(--color-bg-primary-rgb), 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.hero-quicklink:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+  background: rgba(var(--color-bg-primary-rgb), 0.55);
+}
+
 /* 6. Feature Cards (.scene-features-grid) */
 .scene-features-grid {
   display: grid;
