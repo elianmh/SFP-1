@@ -1,3 +1,4 @@
 - [Admin panel JS bugs](admin-js-bugs.md) — three pre-existing syntax/TDZ errors that killed all admin JS; pattern to watch for in future admin.html edits.
 - [Public vs admin settings routes](site-settings-pattern.md) — site-wide toggles need a public read-only endpoint separate from the admin CRUD router.
 - [Programmatic city SEO pages](programmatic-seo-city-pages.md) — site is static multi-page Vite (no SPA router); local-SEO city pages are plain static HTML, no SSR needed.
+- [On-page SEO conventions](onpage-seo-conventions.md) — per-page canonical/meta/OG tags, noindex for private pages, static LocalBusiness JSON-LD vs dynamic seo.js, sr-only H1 pattern.
