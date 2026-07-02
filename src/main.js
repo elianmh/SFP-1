@@ -258,6 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
         message:          (fd.get('c-message')  || '').trim(),
         language:         document.documentElement.lang || 'en',
         source:           'contact_form',
+        tc_accepted:      true,
+        tc_version:       '1.1',
       };
 
       try {

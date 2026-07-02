@@ -87,6 +87,8 @@ const footer = () => `  <footer class="site-footer">
         <a href="/index.html#portfolio">Portfolio</a>
         <a href="/areas.html">Service Areas</a>
         <a href="/index.html#contact">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
         <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
@@ -271,7 +273,7 @@ for (const area of SERVICE_AREAS) {
 writeFileSync(join(root, 'areas.html'), hubPageHTML());
 
 function sitemapXML() {
-  const staticPages = ['/', '/packages.html', '/store.html', '/areas.html'];
+  const staticPages = ['/', '/packages.html', '/store.html', '/areas.html', '/privacy.html', '/terms.html'];
   const areaPages = SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`);
   const urls = [...staticPages, ...areaPages]
     .map((p) => `  <url><loc>https://southfloridapatio.com${p}</loc></url>`)

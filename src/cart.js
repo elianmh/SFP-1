@@ -64,7 +64,7 @@ function injectCartHTML() {
           <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
             <input type="checkbox" id="tc-checkbox" style="margin-top: 3px;" />
             <span style="font-size: 12px; color: var(--color-text-muted); line-height: 1.6;">
-              I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and authorize this charge.
+              I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>, and authorize this charge.
             </span>
           </label>
         </div>
@@ -118,8 +118,13 @@ function injectCartHTML() {
           <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">11. Governing Law</h3>
           <p>These terms are governed by the laws of the State of Florida, United States. Any disputes shall be resolved in the courts of Miami-Dade County, Florida.</p>
 
-          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">12. Contact</h3>
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">12. Your Data</h3>
+          <p>We do not sell your personal information. We use it to process your order, communicate with you about it, and — unless you opt out — send you marketing communications. See our full <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline;">Privacy Policy</a> for details.</p>
+
+          <h3 style="color: var(--color-gold); font-size: 14px; margin: 20px 0 8px;">13. Contact</h3>
           <p>For questions, cancellations, or disputes: thesouthfloridapatio.com</p>
+
+          <p style="margin-top: 20px;">For the complete, up-to-date Terms &amp; Conditions covering website use and quote requests, see our <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline;">full Terms &amp; Conditions page</a>.</p>
         </div>
         <button id="accept-tc-btn" class="btn btn-gold" style="width: 100%; margin-top: 20px; flex-shrink: 0;">I Accept / Acepto</button>
       </div>
