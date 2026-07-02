@@ -405,6 +405,7 @@ export async function runMigrations() {
     );
   `);
   await query(`ALTER TABLE site_reviews ADD COLUMN IF NOT EXISTS language VARCHAR(5) DEFAULT 'en';`);
+  await query(`ALTER TABLE site_reviews ADD COLUMN IF NOT EXISTS photos JSONB DEFAULT '[]'::jsonb;`);
   await query(`CREATE INDEX IF NOT EXISTS idx_site_reviews_status ON site_reviews(status, created_at DESC);`);
 
   // ── site_settings — generic key/value store for site-wide toggles ──

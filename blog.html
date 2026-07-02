@@ -138,6 +138,63 @@
       margin-bottom: 10px; line-height: 1.25;
     }
     .post-excerpt { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+    .post-readmore {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 14px; color: var(--color-gold, #FD9A32);
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      background: none; border: none; cursor: pointer; font-family: inherit; padding: 0;
+    }
+    .post-readmore:hover { text-decoration: underline; }
+
+    /* ── Post detail modal ── */
+    .post-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+      align-items: flex-start; justify-content: center;
+      padding: 40px 20px; overflow-y: auto;
+    }
+    .post-modal-overlay.open { display: flex; }
+    .post-modal {
+      background: var(--color-bg-primary, #0c0e0e);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; max-width: 720px; width: 100%;
+      overflow: hidden; position: relative;
+    }
+    .post-modal-close {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      background: rgba(0,0,0,0.6); border: none; color: #fff;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .post-modal-cover { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .post-modal-body { padding: 32px; }
+    .post-modal-title {
+      font-family: 'Clash Display', sans-serif; font-size: 1.7rem; font-weight: 700;
+      color: #fff; margin-bottom: 12px; line-height: 1.2;
+    }
+    .post-modal-content { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.75; white-space: pre-wrap; }
+    .post-modal-reviews { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* ── Review photo upload ── */
+    .rf-photo-label { font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em; }
+    .rf-photo-hint { font-size:0.72rem;color:rgba(255,255,255,0.35); }
+    .rf-photo-area {
+      border: 1px dashed rgba(255,255,255,0.2); border-radius: 8px;
+      padding: 12px; text-align: center; cursor: pointer; transition: border-color 0.2s;
+      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    }
+    .rf-photo-area:hover { border-color: var(--color-gold, #FD9A32); }
+    .rf-photo-area input { display: none; }
+    .rf-photo-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .rf-photo-thumb { position: relative; }
+    .rf-photo-thumb img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); }
+    .rf-photo-remove {
+      position: absolute; top: -6px; right: -6px; background: #dc2626; border: none;
+      color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem;
+      cursor: pointer; line-height: 18px;
+    }
+    .review-photos { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .review-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
 
     /* ── Sidebar ── */
     .blog-sidebar { display: flex; flex-direction: column; gap: 24px; }
@@ -255,6 +312,14 @@
     </div>
   </main>
 
+  <!-- Post detail modal -->
+  <div class="post-modal-overlay" id="post-modal-overlay">
+    <div class="post-modal">
+      <button class="post-modal-close" id="post-modal-close">&times;</button>
+      <div id="post-modal-inner"></div>
+    </div>
+  </div>
+
   <!-- Sidebar -->
   <aside class="blog-sidebar">
 
@@ -275,6 +340,14 @@
           </div>
         </div>
         <textarea class="rf-input rf-textarea" id="rv-content" data-i18n="blog.review.modal.msg" placeholder="Tell us about your experience with South Florida Patio…" required></textarea>
+        <div>
+          <div class="rf-photo-label" data-i18n="blog.review.photos.label">Photos (optional)</div>
+          <div class="rf-photo-area" id="rv-photo-area">
+            <input type="file" id="rv-photo-input" accept="image/*" multiple />
+            <span data-i18n="blog.review.photos.cta">📷 Click to add up to 3 photos</span>
+          </div>
+          <div class="rf-photo-preview" id="rv-photo-preview"></div>
+        </div>
         <button type="submit" class="rf-submit" data-i18n="blog.review.modal.submit">Submit Review</button>
         <div class="rf-msg" id="rv-msg"></div>
       </form>
@@ -351,20 +424,83 @@ async function loadPosts() {
       const cover = p.cover_image
         ? '<img class="post-cover" src="' + esc(p.cover_image) + '" alt="' + esc(p.title) + '" loading="lazy" />'
         : '<div class="post-cover-placeholder">🏡</div>';
-      return '<div class="post-card">' +
+      return '<div class="post-card" data-slug="' + esc(p.slug) + '">' +
         cover +
         '<div class="post-body">' +
           '<div class="post-meta">' + badge + '<span>' + esc(date) + '</span>' + (p.author_name ? '<span>' + esc(t('blog.by')) + ' ' + esc(p.author_name) + '</span>' : '') + '</div>' +
           '<div class="post-title">' + esc(p.title) + '</div>' +
           (p.excerpt ? '<div class="post-excerpt">' + esc(p.excerpt) + '</div>' : '') +
+          '<button type="button" class="post-readmore" data-slug="' + esc(p.slug) + '">' + esc(t('blog.readmore')) + ' →</button>' +
         '</div>' +
         '</div>';
     }).join('');
+    grid.querySelectorAll('.post-cover').forEach(img => {
+      img.addEventListener('error', function() {
+        const ph = document.createElement('div');
+        ph.className = 'post-cover-placeholder';
+        ph.textContent = '🏡';
+        this.replaceWith(ph);
+      }, { once: true });
+    });
+    grid.querySelectorAll('.post-readmore').forEach(btn => btn.addEventListener('click', () => openPostModal(btn.dataset.slug)));
   } catch {
     document.getElementById('posts-loading').style.display = 'none';
     document.getElementById('posts-empty').style.display = 'block';
   }
 }
+
+// ── Post detail modal ───────────────────────────────────
+async function openPostModal(slug) {
+  const overlay = document.getElementById('post-modal-overlay');
+  const inner   = document.getElementById('post-modal-inner');
+  inner.innerHTML = '<div class="post-modal-body"><div class="loading-pulse"><div class="pulse-line"></div><div class="pulse-line" style="width:70%"></div></div></div>';
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  try {
+    const res  = await fetch('/api/blog/posts/' + encodeURIComponent(slug) + '?lang=' + getLang());
+    const data = await res.json();
+    if (!res.ok || !data.post) {
+      inner.innerHTML = '<div class="post-modal-body"><p>' + esc(t('blog.detail.error')) + '</p></div>';
+      return;
+    }
+    const post   = data.post;
+    const locale = getLang() === 'es' ? 'es-ES' : 'en-US';
+    const date   = new Date(post.published_at || post.created_at).toLocaleDateString(locale, {month:'long',day:'numeric',year:'numeric'});
+    const cover  = post.cover_image
+      ? '<img class="post-modal-cover" src="' + esc(post.cover_image) + '" alt="' + esc(post.title) + '" onerror="this.remove()" />'
+      : '';
+    const reviews = (data.reviews || []).map(r => {
+      const stars  = '★'.repeat(r.rating||5) + '☆'.repeat(5-(r.rating||5));
+      const photos = Array.isArray(r.photos) && r.photos.length
+        ? '<div class="review-photos">' + r.photos.map(ph => '<img src="' + esc(ph) + '" alt="review photo" />').join('') + '</div>'
+        : '';
+      return '<div class="review-item"><div class="review-reviewer">' + esc(r.name) + '</div>' +
+        '<div class="review-stars">' + stars + '</div>' +
+        '<div class="review-text">' + esc(r.content) + '</div>' + photos + '</div>';
+    }).join('');
+    inner.innerHTML = cover +
+      '<div class="post-modal-body">' +
+        '<div class="post-modal-title">' + esc(post.title) + '</div>' +
+        '<div class="post-meta" style="margin-bottom:20px;">' + esc(date) + (post.author_name ? '<span> · ' + esc(t('blog.by')) + ' ' + esc(post.author_name) + '</span>' : '') + '</div>' +
+        '<div class="post-modal-content">' + esc(post.content || '') + '</div>' +
+        (reviews ? '<div class="post-modal-reviews"><div class="sidebar-title" style="border:none;padding:0;margin-bottom:14px;">' + esc(t('blog.reviews.title')) + '</div>' + reviews + '</div>' : '') +
+      '</div>';
+  } catch {
+    inner.innerHTML = '<div class="post-modal-body"><p>' + esc(t('blog.detail.error')) + '</p></div>';
+  }
+}
+
+function closePostModal() {
+  document.getElementById('post-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('post-modal-close').addEventListener('click', closePostModal);
+document.getElementById('post-modal-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'post-modal-overlay') closePostModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePostModal();
+});
 
 // ── Load reviews ─────────────────────────────────────────
 async function loadReviews() {
@@ -405,6 +541,36 @@ document.querySelectorAll('.star-btn').forEach(btn => {
   });
 });
 
+// ── Review photo upload ─────────────────────────────────
+let pendingReviewPhotos = [];
+
+function renderReviewPhotoPreview() {
+  const wrap = document.getElementById('rv-photo-preview');
+  wrap.innerHTML = pendingReviewPhotos.map((file, i) => {
+    const url = URL.createObjectURL(file);
+    return '<div class="rf-photo-thumb"><img src="' + url + '" /><button type="button" class="rf-photo-remove" data-i="' + i + '">&times;</button></div>';
+  }).join('');
+  wrap.querySelectorAll('.rf-photo-remove').forEach(b => b.addEventListener('click', () => {
+    pendingReviewPhotos.splice(Number(b.dataset.i), 1);
+    renderReviewPhotoPreview();
+  }));
+}
+
+document.getElementById('rv-photo-area').addEventListener('click', () => document.getElementById('rv-photo-input').click());
+document.getElementById('rv-photo-input').addEventListener('change', function() {
+  const msgEl = document.getElementById('rv-msg');
+  Array.from(this.files).forEach(file => {
+    if (pendingReviewPhotos.length >= 3) return;
+    pendingReviewPhotos.push(file);
+  });
+  if (this.files.length && pendingReviewPhotos.length >= 3) {
+    msgEl.style.color = '#f59e0b';
+    msgEl.textContent = t('blog.review.photos.max');
+  }
+  renderReviewPhotoPreview();
+  this.value = '';
+});
+
 // ── Review form ──────────────────────────────────────────
 document.getElementById('review-form').addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -417,10 +583,18 @@ document.getElementById('review-form').addEventListener('submit', async function
   const submitLabel = btn.textContent;
   btn.textContent = t('blog.review.form.submitting'); btn.disabled = true;
   try {
+    const photos = [];
+    for (const file of pendingReviewPhotos) {
+      const fd = new FormData();
+      fd.append('photo', file);
+      const upRes = await fetch('/api/blog/reviews/upload-photo', { method: 'POST', body: fd });
+      const upData = await upRes.json();
+      if (upRes.ok && upData.path) photos.push(upData.path);
+    }
     const res  = await fetch('/api/blog/reviews', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, rating: selectedRating, content, language: getLang() }),
+      body: JSON.stringify({ name, email, rating: selectedRating, content, language: getLang(), photos }),
     });
     const data = await res.json();
     if (res.ok) {
@@ -428,6 +602,8 @@ document.getElementById('review-form').addEventListener('submit', async function
       msgEl.textContent = data.message || t('blog.review.modal.success');
       this.reset();
       selectedRating = 5;
+      pendingReviewPhotos = [];
+      renderReviewPhotoPreview();
       document.querySelectorAll('.star-btn').forEach(b => b.classList.add('active'));
     } else {
       msgEl.style.color = '#f87171';

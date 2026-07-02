@@ -812,7 +812,20 @@
       <div class="field full"><label>Title *</label><input id="bp-title" placeholder="Our Latest Pergola Project in Coral Gables" /></div>
       <div class="form-row">
         <div class="field"><label>Excerpt (short summary)</label><input id="bp-excerpt" placeholder="One-line summary shown on the blog page…" /></div>
-        <div class="field"><label>Cover Image URL</label><input id="bp-cover" placeholder="https://…" /></div>
+        <div class="field">
+          <label>Cover Image</label>
+          <div class="upload-area" id="bp-upload-area" style="padding:10px;">
+            <input type="file" id="bp-img-upload" accept="image/*" />
+            <div style="font-size:1.2rem;margin-bottom:2px;">📷</div>
+            <div style="font-size:0.8rem;">Click to upload a photo</div>
+            <div class="upload-hint">PNG, JPG, WebP, GIF · Max 10MB</div>
+          </div>
+          <div id="bp-cover-preview" style="margin-top:8px;display:none;">
+            <img id="bp-cover-preview-img" style="max-width:100%;max-height:120px;border-radius:6px;display:block;" />
+            <button type="button" class="btn btn-outline btn-sm" id="bp-cover-remove" style="margin-top:6px;">Remove image</button>
+          </div>
+          <input id="bp-cover" placeholder="…or paste an image URL" style="margin-top:8px;" />
+        </div>
       </div>
       <div class="field full"><label>Content *</label><textarea id="bp-content" rows="9" class="blog-content-area" placeholder="Write your blog post here…"></textarea></div>
       <div class="form-row">
@@ -1652,6 +1665,53 @@ document.getElementById('add-post-btn').addEventListener('click', () => openBlog
 document.getElementById('blog-post-modal-close').addEventListener('click', () => document.getElementById('blog-post-modal').classList.remove('open'));
 document.getElementById('blog-post-cancel').addEventListener('click',       () => document.getElementById('blog-post-modal').classList.remove('open'));
 
+function updateBpCoverPreview(url) {
+  const wrap = document.getElementById('bp-cover-preview');
+  const img  = document.getElementById('bp-cover-preview-img');
+  if (url) {
+    img.src = url;
+    wrap.style.display = 'block';
+  } else {
+    img.src = '';
+    wrap.style.display = 'none';
+  }
+}
+
+document.getElementById('bp-upload-area').addEventListener('click', () => document.getElementById('bp-img-upload').click());
+document.getElementById('bp-img-upload').addEventListener('change', async () => {
+  const file = document.getElementById('bp-img-upload').files[0];
+  if (!file) return;
+  const uploadArea = document.getElementById('bp-upload-area');
+  uploadArea.querySelector('div').textContent = 'Uploading…';
+  try {
+    const fd = new FormData();
+    fd.append('image', file);
+    const r = await fetch('/api/blog/admin/upload-image', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: fd,
+    });
+    const data = await r.json();
+    if (r.ok && data.path) {
+      document.getElementById('bp-cover').value = data.path;
+      updateBpCoverPreview(data.path);
+      toast('Photo uploaded.');
+    } else {
+      toast(data.error || 'Upload failed.');
+    }
+  } catch {
+    toast('Upload failed. Check your connection.');
+  }
+  document.getElementById('bp-img-upload').value = '';
+});
+document.getElementById('bp-cover-remove').addEventListener('click', () => {
+  document.getElementById('bp-cover').value = '';
+  updateBpCoverPreview('');
+});
+document.getElementById('bp-cover').addEventListener('input', () => {
+  updateBpCoverPreview(document.getElementById('bp-cover').value.trim());
+});
+
 function openBlogPost(id) {
   _blogEditId = id;
   const p = id ? _blogPosts.find(x => x.id === id) : null;
@@ -1662,6 +1722,7 @@ function openBlogPost(id) {
   document.getElementById('bp-content').value = p?.content     || '';
   document.getElementById('bp-status').value  = p?.status      || 'draft';
   document.getElementById('bp-language').value = p?.language   || 'en';
+  updateBpCoverPreview(p?.cover_image || '');
   document.getElementById('blog-post-modal').classList.add('open');
 }
 
@@ -1826,11 +1887,14 @@ function renderSiteReviews() {
   }
   const stars = n => '★'.repeat(n||5) + '☆'.repeat(5-(n||5));
   const sP    = s => { const m={pending:'pill-pending',approved:'pill-active',hidden:'pill-inactive'}; return '<span class="pill ' + (m[s]||'') + '">' + esc(s) + '</span>'; };
+  const photosHtml = ps => (Array.isArray(ps) && ps.length)
+    ? '<div style="display:flex;gap:4px;margin-top:4px;">' + ps.map(p => '<img src="' + esc(p) + '" style="width:32px;height:32px;object-fit:cover;border-radius:4px;border:1px solid var(--border);" />').join('') + '</div>'
+    : '';
   tbody.innerHTML = reviews.map(r =>
     '<tr>' +
     '<td style="font-weight:500">' + esc(r.name) + '</td>' +
     '<td style="color:#f59e0b">' + stars(r.rating) + '</td>' +
-    '<td style="color:var(--muted);font-size:0.82rem;max-width:220px">' + esc((r.content||'').substring(0,72)) + (r.content?.length > 72 ? '…' : '') + '</td>' +
+    '<td style="color:var(--muted);font-size:0.82rem;max-width:220px">' + esc((r.content||'').substring(0,72)) + (r.content?.length > 72 ? '…' : '') + photosHtml(r.photos) + '</td>' +
     '<td style="font-size:0.78rem;color:var(--muted)">' + esc(r.post_title||'General') + '</td>' +
     '<td>' + sP(r.status) + '</td>' +
     '<td style="color:var(--muted);font-size:0.78rem">' + new Date(r.created_at).toLocaleDateString() + '</td>' +

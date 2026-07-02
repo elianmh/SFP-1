@@ -1,6 +1,43 @@
 import { Router } from 'express';
+import { mkdirSync } from 'fs';
+import { join, dirname, resolve } from 'path';
+import { fileURLToPath } from 'url';
+import multer from 'multer';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const BLOG_IMAGES_PATH    = resolve(join(__dirname, '../../public/images/blog'));
+const REVIEW_IMAGES_PATH  = resolve(join(__dirname, '../../public/images/reviews'));
+mkdirSync(BLOG_IMAGES_PATH, { recursive: true });
+mkdirSync(REVIEW_IMAGES_PATH, { recursive: true });
+
+const ALLOWED_MIME = {
+  'image/jpeg': 'jpg',
+  'image/png':  'png',
+  'image/webp': 'webp',
+  'image/gif':  'gif',
+};
+
+function makeUploader(destPath, prefix) {
+  return multer({
+    storage: multer.diskStorage({
+      destination: (_req, _file, cb) => cb(null, destPath),
+      filename: (_req, file, cb) => {
+        const ext = ALLOWED_MIME[file.mimetype] || 'bin';
+        cb(null, `${prefix}-${Date.now()}-${Math.round(Math.random() * 1e6)}.${ext}`);
+      },
+    }),
+    limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
+    fileFilter: (_req, file, cb) => {
+      if (ALLOWED_MIME[file.mimetype]) cb(null, true);
+      else cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.'));
+    },
+  });
+}
+
+const uploadBlogImage   = makeUploader(BLOG_IMAGES_PATH, 'post');
+const uploadReviewPhoto = makeUploader(REVIEW_IMAGES_PATH, 'review');
 
 const router = Router();
 
@@ -42,7 +79,7 @@ router.get('/posts/:slug', async (req, res) => {
     if (!result.rows.length) return res.status(404).json({ error: 'Post not found.' });
 
     const reviews = await query(
-      `SELECT id, name, rating, content, created_at
+      `SELECT id, name, rating, content, created_at, photos
        FROM site_reviews WHERE post_id = $1 AND status = 'approved'
        ORDER BY created_at DESC`,
       [result.rows[0].id]
@@ -87,7 +124,7 @@ router.get('/reviews', async (req, res) => {
   try {
     const lang = req.query.lang === 'es' ? 'es' : 'en';
     const result = await query(`
-      SELECT id, name, rating, content, created_at, post_id, language
+      SELECT id, name, rating, content, created_at, post_id, language, photos
       FROM site_reviews WHERE status = 'approved' AND language = $1
       ORDER BY created_at DESC LIMIT 30
     `, [lang]);
@@ -98,10 +135,19 @@ router.get('/reviews', async (req, res) => {
   }
 });
 
+// ── Public: upload a photo for a review (before/with submission) ──
+router.post('/reviews/upload-photo', (req, res) => {
+  uploadReviewPhoto.single('photo')(req, res, (err) => {
+    if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
+    if (!req.file) return res.status(400).json({ error: 'No photo uploaded.' });
+    res.json({ ok: true, path: `/images/reviews/${req.file.filename}` });
+  });
+});
+
 // ── Public: submit a review ───────────────────────────────
 router.post('/reviews', async (req, res) => {
   try {
-    const { name, email, rating, content, post_id, language } = req.body;
+    const { name, email, rating, content, post_id, language, photos } = req.body;
     if (!name?.trim() || !content?.trim()) {
       return res.status(400).json({ error: 'Name and review content are required.' });
     }
@@ -109,10 +155,17 @@ router.post('/reviews', async (req, res) => {
     if (r < 1 || r > 5) return res.status(400).json({ error: 'Rating must be between 1 and 5.' });
     const lang = language === 'es' ? 'es' : 'en';
 
+    let photoList = [];
+    if (Array.isArray(photos)) {
+      photoList = photos
+        .filter(p => typeof p === 'string' && p.startsWith('/images/reviews/'))
+        .slice(0, 3);
+    }
+
     await query(
-      `INSERT INTO site_reviews (name, email, rating, content, post_id, status, language)
-       VALUES ($1, $2, $3, $4, $5, 'pending', $6)`,
-      [name.trim(), email?.trim() || null, r, content.trim(), post_id || null, lang]
+      `INSERT INTO site_reviews (name, email, rating, content, post_id, status, language, photos)
+       VALUES ($1, $2, $3, $4, $5, 'pending', $6, $7::jsonb)`,
+      [name.trim(), email?.trim() || null, r, content.trim(), post_id || null, lang, JSON.stringify(photoList)]
     );
 
     res.json({ ok: true, message: 'Thank you for your review! It will appear after moderation.' });
@@ -139,6 +192,15 @@ router.get('/admin/posts', requireAuth, requireAdmin, async (_req, res) => {
     console.error('[Blog] admin posts error:', err.message);
     res.status(500).json({ error: 'Could not load posts.' });
   }
+});
+
+// ── Admin: upload a cover image for a post ────────────────
+router.post('/admin/upload-image', requireAuth, requireAdmin, (req, res) => {
+  uploadBlogImage.single('image')(req, res, (err) => {
+    if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
+    if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
+    res.json({ ok: true, path: `/images/blog/${req.file.filename}` });
+  });
 });
 
 // ── Admin: create a post ──────────────────────────────────
