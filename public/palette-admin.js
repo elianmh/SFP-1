@@ -73,6 +73,24 @@
       }
     },
     {
+      id: 'miami',
+      name: 'Miami Tropical',
+      desc: 'La paleta oficial de la marca. Deep Forest, Naranja, Goldenrod, Esmeralda y Cream.',
+      swatches: ['#fd9a32', '#f0c71d', '#009a4c', '#00380e', '#f9f3d9'],
+      vars: {
+        '--color-bg-primary':    '#00380e',
+        '--color-bg-secondary':  '#002a0a',
+        '--color-bg-card':       '#004d14',
+        '--color-gold':          '#fd9a32',
+        '--color-gold-hover':    '#f0c71d',
+        '--color-text-primary':  '#f9f3d9',
+        '--color-text-secondary':'#a8d4b0',
+        '--color-text-muted':    '#5a9468',
+        '--color-border':        'rgba(255,255,255,0.09)',
+        '--color-border-hover':  'rgba(253,154,50,0.30)',
+      }
+    },
+    {
       id: 'cream',
       name: 'Cream Garden',
       desc: 'Paleta clara y aireada. Crema con verde bosque. Elegante y diferente.',
