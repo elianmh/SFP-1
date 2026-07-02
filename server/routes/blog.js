@@ -1,0 +1,254 @@
+import { Router } from 'express';
+import { query } from '../db.js';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
+
+const router = Router();
+
+function makeSlug(title) {
+  return title.toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .slice(0, 80)
+    + '-' + Date.now().toString(36);
+}
+
+// ── Public: get published posts ───────────────────────────
+router.get('/posts', async (_req, res) => {
+  try {
+    const result = await query(`
+      SELECT id, title, slug, excerpt, author_name, type, cover_image, published_at, created_at
+      FROM blog_posts
+      WHERE status = 'published'
+      ORDER BY published_at DESC NULLS LAST, created_at DESC
+      LIMIT 50
+    `);
+    res.json({ posts: result.rows });
+  } catch (err) {
+    console.error('[Blog] get posts error:', err.message);
+    res.status(500).json({ error: 'Could not load posts.' });
+  }
+});
+
+// ── Public: get single post ───────────────────────────────
+router.get('/posts/:slug', async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const result = await query(
+      `SELECT * FROM blog_posts WHERE slug = $1 AND status = 'published'`,
+      [slug]
+    );
+    if (!result.rows.length) return res.status(404).json({ error: 'Post not found.' });
+
+    const reviews = await query(
+      `SELECT id, name, rating, content, created_at
+       FROM site_reviews WHERE post_id = $1 AND status = 'approved'
+       ORDER BY created_at DESC`,
+      [result.rows[0].id]
+    );
+
+    res.json({ post: result.rows[0], reviews: reviews.rows });
+  } catch (err) {
+    console.error('[Blog] get post error:', err.message);
+    res.status(500).json({ error: 'Could not load post.' });
+  }
+});
+
+// ── Public: submit a client blog post ────────────────────
+router.post('/posts', async (req, res) => {
+  try {
+    const { title, content, excerpt, author_name, author_email } = req.body;
+    if (!title?.trim() || !content?.trim() || !author_name?.trim()) {
+      return res.status(400).json({ error: 'Title, content, and your name are required.' });
+    }
+    if (!author_email?.trim()) {
+      return res.status(400).json({ error: 'Email is required to submit a post.' });
+    }
+
+    const slug = makeSlug(title.trim());
+    await query(
+      `INSERT INTO blog_posts (title, slug, content, excerpt, author_name, author_email, type, status)
+       VALUES ($1, $2, $3, $4, $5, $6, 'client', 'draft')`,
+      [title.trim(), slug, content.trim(), excerpt?.trim() || null,
+       author_name.trim(), author_email.trim()]
+    );
+
+    res.json({ ok: true, message: 'Your post has been submitted for review. Thank you!' });
+  } catch (err) {
+    console.error('[Blog] submit post error:', err.message);
+    res.status(500).json({ error: 'Could not submit post.' });
+  }
+});
+
+// ── Public: get approved reviews ─────────────────────────
+router.get('/reviews', async (_req, res) => {
+  try {
+    const result = await query(`
+      SELECT id, name, rating, content, created_at, post_id
+      FROM site_reviews WHERE status = 'approved'
+      ORDER BY created_at DESC LIMIT 30
+    `);
+    res.json({ reviews: result.rows });
+  } catch (err) {
+    console.error('[Blog] get reviews error:', err.message);
+    res.status(500).json({ error: 'Could not load reviews.' });
+  }
+});
+
+// ── Public: submit a review ───────────────────────────────
+router.post('/reviews', async (req, res) => {
+  try {
+    const { name, email, rating, content, post_id } = req.body;
+    if (!name?.trim() || !content?.trim()) {
+      return res.status(400).json({ error: 'Name and review content are required.' });
+    }
+    const r = parseInt(rating) || 5;
+    if (r < 1 || r > 5) return res.status(400).json({ error: 'Rating must be between 1 and 5.' });
+
+    await query(
+      `INSERT INTO site_reviews (name, email, rating, content, post_id, status)
+       VALUES ($1, $2, $3, $4, $5, 'pending')`,
+      [name.trim(), email?.trim() || null, r, content.trim(), post_id || null]
+    );
+
+    res.json({ ok: true, message: 'Thank you for your review! It will appear after moderation.' });
+  } catch (err) {
+    console.error('[Blog] submit review error:', err.message);
+    res.status(500).json({ error: 'Could not submit review.' });
+  }
+});
+
+// ═══════════════════════════════════════════════════════════
+// ADMIN ENDPOINTS
+// ═══════════════════════════════════════════════════════════
+
+// ── Admin: list all posts ─────────────────────────────────
+router.get('/admin/posts', requireAuth, requireAdmin, async (_req, res) => {
+  try {
+    const result = await query(`
+      SELECT id, title, slug, excerpt, author_name, author_email, type, status,
+             cover_image, created_at, published_at
+      FROM blog_posts ORDER BY created_at DESC LIMIT 200
+    `);
+    res.json({ posts: result.rows });
+  } catch (err) {
+    console.error('[Blog] admin posts error:', err.message);
+    res.status(500).json({ error: 'Could not load posts.' });
+  }
+});
+
+// ── Admin: create a post ──────────────────────────────────
+router.post('/admin/posts', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { title, content, excerpt, cover_image, status } = req.body;
+    if (!title?.trim() || !content?.trim()) {
+      return res.status(400).json({ error: 'Title and content are required.' });
+    }
+
+    const slug = makeSlug(title.trim());
+    const postStatus = status === 'published' ? 'published' : 'draft';
+    const publishedAt = postStatus === 'published' ? 'NOW()' : 'NULL';
+
+    const result = await query(
+      `INSERT INTO blog_posts
+         (title, slug, content, excerpt, cover_image, author_name, type, status, published_at)
+       VALUES ($1, $2, $3, $4, $5, 'Admin', 'admin', $6,
+               ${postStatus === 'published' ? 'NOW()' : 'NULL'})
+       RETURNING id, slug`,
+      [title.trim(), slug, content.trim(), excerpt?.trim() || null,
+       cover_image?.trim() || null, postStatus]
+    );
+
+    res.json({ ok: true, post: result.rows[0] });
+  } catch (err) {
+    console.error('[Blog] admin create post error:', err.message);
+    res.status(500).json({ error: 'Could not create post.' });
+  }
+});
+
+// ── Admin: update a post ──────────────────────────────────
+router.put('/admin/posts/:id', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, content, excerpt, cover_image, status } = req.body;
+
+    const allowed = ['draft', 'published', 'hidden'];
+    const postStatus = allowed.includes(status) ? status : 'draft';
+
+    await query(
+      `UPDATE blog_posts
+       SET title = COALESCE($1, title),
+           content = COALESCE($2, content),
+           excerpt = COALESCE($3, excerpt),
+           cover_image = COALESCE($4, cover_image),
+           status = $5,
+           published_at = CASE WHEN $5 = 'published' AND published_at IS NULL THEN NOW() ELSE published_at END,
+           updated_at = NOW()
+       WHERE id = $6`,
+      [title?.trim() || null, content?.trim() || null,
+       excerpt?.trim() || null, cover_image?.trim() || null,
+       postStatus, id]
+    );
+
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[Blog] admin update post error:', err.message);
+    res.status(500).json({ error: 'Could not update post.' });
+  }
+});
+
+// ── Admin: delete a post ──────────────────────────────────
+router.delete('/admin/posts/:id', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    await query(`DELETE FROM blog_posts WHERE id = $1`, [req.params.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[Blog] admin delete post error:', err.message);
+    res.status(500).json({ error: 'Could not delete post.' });
+  }
+});
+
+// ── Admin: list all site reviews ──────────────────────────
+router.get('/admin/reviews', requireAuth, requireAdmin, async (_req, res) => {
+  try {
+    const result = await query(`
+      SELECT r.*, p.title AS post_title
+      FROM site_reviews r
+      LEFT JOIN blog_posts p ON p.id = r.post_id
+      ORDER BY r.created_at DESC LIMIT 200
+    `);
+    res.json({ reviews: result.rows });
+  } catch (err) {
+    console.error('[Blog] admin reviews error:', err.message);
+    res.status(500).json({ error: 'Could not load reviews.' });
+  }
+});
+
+// ── Admin: update review status ───────────────────────────
+router.patch('/admin/reviews/:id', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    if (!['pending', 'approved', 'hidden'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid status.' });
+    }
+    await query(`UPDATE site_reviews SET status = $1 WHERE id = $2`, [status, id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[Blog] admin review patch error:', err.message);
+    res.status(500).json({ error: 'Could not update review.' });
+  }
+});
+
+// ── Admin: delete a review ────────────────────────────────
+router.delete('/admin/reviews/:id', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    await query(`DELETE FROM site_reviews WHERE id = $1`, [req.params.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[Blog] admin delete review error:', err.message);
+    res.status(500).json({ error: 'Could not delete review.' });
+  }
+});
+
+export default router;
