@@ -14,6 +14,21 @@
   <link rel="stylesheet" href="/src/style.css">
   
   <style>
+    /* ── Store Banner ── */
+    .store-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
     /* ── Store Grid ── */
     .store-grid {
       display: grid;
@@ -634,6 +649,7 @@
   <!-- Store Header + Controls -->
   <section class="section" style="padding-top: 150px; padding-bottom: 32px; text-align: center;">
     <div class="container">
+      <div id="store-banner" class="store-banner" style="display:none;"></div>
       <h1 class="scene-title" data-i18n="store.title" style="font-size: 3.5rem; margin-bottom: 10px;">Patio Shopping</h1>
       <p style="color: var(--color-text-secondary); font-size: 1.1rem;" data-i18n="store.subtitle">Exclusive High-Ticket Outdoor Appliances</p>
 
@@ -819,6 +835,24 @@
       render();
     }
 
+    // ── Store Banner ─────────────────────────────────────
+    async function loadStoreBanner() {
+      try {
+        const res = await fetch('/api/settings');
+        const data = await res.json();
+        const banner = data?.store_banner;
+        if (!banner || !banner.enabled) return;
+        const lang = document.documentElement.lang || 'en';
+        const text = (lang === 'es' ? banner.text_es : banner.text_en) || banner.text_en || banner.text_es;
+        if (!text) return;
+        const el = document.getElementById('store-banner');
+        el.textContent = `⚠ ${text}`;
+        el.style.display = 'flex';
+      } catch (err) {
+        console.error('[Store] Failed to load banner settings:', err.message);
+      }
+    }
+
     // ── Populate subcategory dropdown ──────────────────────
     function populateSubcats() {
       const subcats = [...new Set(allProducts.map(p => p.subcategory).filter(Boolean))].sort();
@@ -846,11 +880,12 @@
       const price = `$${p.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
       const subcat = p.subcategory ? `<div class="product-meta">${p.category} · ${p.subcategory}</div>` : `<div class="product-meta">${p.category}</div>`;
 
+      const img = (p.images && p.images[0]) ? p.images[0] : '';
       let actionBtn;
       if (p.status === 'coming_soon') {
         actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me</button>`;
       } else {
-        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price})">Add to Cart</button>`;
+        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price},'${img}')">Add to Cart</button>`;
       }
 
       return `
@@ -1057,6 +1092,7 @@
 
     // Boot
     loadCatalog();
+    loadStoreBanner();
 
     // ── Product Detail Drawer ──────────────────────────────
     const pdOverlay = document.getElementById('pd-overlay');
@@ -1096,7 +1132,8 @@
         actionEl.innerHTML = `<button class="btn btn-gold" style="width:100%;" onclick="window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me / Avisarme</button>`;
       } else {
         const safeName = name.replace(/'/g, "\\'");
-        actionEl.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="window.addToCart('${p.id}','${safeName}',${p.price}); closeDrawer();">Add to Cart — ${price}</button>`;
+        const drawerImg = (p.images && p.images[0]) ? p.images[0] : '';
+        actionEl.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="window.addToCart('${p.id}','${safeName}',${p.price},'${drawerImg}'); closeDrawer();">Add to Cart — ${price}</button>`;
       }
 
       // Compatible chips

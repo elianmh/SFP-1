@@ -439,4 +439,38 @@ router.post('/users/create', async (req, res) => {
   }
 });
 
+// ── GET /api/admin/settings ── read all site settings ─────
+router.get('/settings', async (_req, res) => {
+  try {
+    const result = await query(`SELECT key, value FROM site_settings`);
+    const settings = {};
+    result.rows.forEach(row => { settings[row.key] = row.value; });
+    return res.json({ settings });
+  } catch (err) {
+    console.error('[Admin] GET /settings error:', err.message);
+    return res.status(500).json({ error: 'Failed to load settings.' });
+  }
+});
+
+// ── PUT /api/admin/settings/:key ── upsert one setting ─────
+router.put('/settings/:key', async (req, res) => {
+  const { key } = req.params;
+  const value = req.body?.value ?? {};
+  if (!/^[a-z0-9_]{1,100}$/.test(key)) {
+    return res.status(400).json({ error: 'Invalid settings key.' });
+  }
+  try {
+    const result = await query(
+      `INSERT INTO site_settings (key, value, updated_at) VALUES ($1, $2, NOW())
+       ON CONFLICT (key) DO UPDATE SET value = $2, updated_at = NOW()
+       RETURNING key, value`,
+      [key, JSON.stringify(value)]
+    );
+    return res.json({ success: true, setting: result.rows[0] });
+  } catch (err) {
+    console.error('[Admin] PUT /settings/:key error:', err.message);
+    return res.status(500).json({ error: 'Failed to update setting.' });
+  }
+});
+
 export default router;

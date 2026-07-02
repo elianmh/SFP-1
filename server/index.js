@@ -51,6 +51,22 @@ app.use('/api/portal',           portalRoutes);
 app.use('/api/chat',             chatRoutes);
 app.use('/api/blog',             blogRoutes);
 
+// ── Public site settings (read-only, safe subset) ──────────
+app.get('/api/settings', async (_req, res) => {
+  try {
+    const result = await query(
+      `SELECT key, value FROM site_settings WHERE key = ANY($1)`,
+      [['store_banner']]
+    );
+    const settings = {};
+    result.rows.forEach(row => { settings[row.key] = row.value; });
+    res.json(settings);
+  } catch (err) {
+    console.error('[Settings] Failed to load public settings:', err.message);
+    res.json({});
+  }
+});
+
 // Health + status
 app.get('/api/health', (_req, res) => {
   res.json({

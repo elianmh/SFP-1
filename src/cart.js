@@ -1,4 +1,5 @@
 import { t, getLang } from './i18n.js';
+import { jsPDF } from 'jspdf';
 
 let cart = JSON.parse(localStorage.getItem('sfp_cart')) || [];
 
@@ -17,12 +18,12 @@ export function initCart() {
   updateCartUI();
 
   // Setup global add to cart function so inline onclicks work
-  window.addToCart = (id, name, price) => {
+  window.addToCart = (id, name, price, image = '') => {
     const existing = cart.find(item => item.id === id);
     if (existing) {
       existing.qty += 1;
     } else {
-      cart.push({ id, name, price, qty: 1 });
+      cart.push({ id, name, price, qty: 1, image });
     }
     saveCart();
     updateCartUI();
@@ -45,7 +46,8 @@ function injectCartHTML() {
           <span id="cart-total-amount">$0.00</span>
         </div>
         <p style="font-size: 11px; color: var(--color-text-muted); margin-bottom: 20px;" data-i18n="checkout.fees_included">All prices include processing fees</p>
-        <button id="checkout-btn" class="btn btn-gold" style="width: 100%;" data-i18n="btn.checkout">Checkout</button>
+        <button id="checkout-btn" class="btn btn-gold" style="width: 100%; margin-bottom: 10px;" data-i18n="btn.checkout">Checkout</button>
+        <button id="download-quote-btn" class="btn btn-outline" style="width: 100%;" data-i18n="btn.download_quote">Download Quote as PDF</button>
       </div>
     </div>
     <div id="cart-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: none;"></div>
@@ -142,6 +144,8 @@ function injectCartHTML() {
     document.getElementById('checkout-modal').style.display = 'flex';
   });
 
+  document.getElementById('download-quote-btn').addEventListener('click', downloadQuotePDF);
+
   document.getElementById('cancel-checkout').addEventListener('click', () => {
     document.getElementById('checkout-modal').style.display = 'none';
   });
@@ -191,13 +195,19 @@ function updateCartUI() {
       count += item.qty;
       
       const itemEl = document.createElement('div');
-      itemEl.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--color-border);';
+      itemEl.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--color-border);';
+      const thumb = item.image
+        ? `<img src="${item.image}" alt="" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; flex-shrink: 0;" />`
+        : `<div style="width: 44px; height: 44px; border-radius: 6px; background: var(--color-bg-primary); flex-shrink: 0;"></div>`;
       itemEl.innerHTML = `
-        <div>
-          <h4 style="font-family: var(--font-heading); font-size: 14px;">${item.name}</h4>
-          <span style="font-family: var(--font-mono); color: var(--color-gold); font-size: 12px;">$${item.price.toFixed(2)} x ${item.qty}</span>
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+          ${thumb}
+          <div style="min-width: 0;">
+            <h4 style="font-family: var(--font-heading); font-size: 14px;">${item.name}</h4>
+            <span style="font-family: var(--font-mono); color: var(--color-gold); font-size: 12px;">$${item.price.toFixed(2)} x ${item.qty}</span>
+          </div>
         </div>
-        <button onclick="window.removeFromCart(${index})" style="color: #d9534f; font-size: 1.2rem;">&times;</button>
+        <button onclick="window.removeFromCart(${index})" style="color: #d9534f; font-size: 1.2rem; flex-shrink: 0;">&times;</button>
       `;
       cartItemsContainer.appendChild(itemEl);
     });
@@ -269,6 +279,135 @@ async function processCheckout(method) {
     alert('Network error. Please check your connection and try again.');
   } finally {
     if (payBtn) { payBtn.disabled = false; payBtn.textContent = origTxt; }
+  }
+}
+
+// ==========================================
+// PDF QUOTE DOWNLOAD
+// ==========================================
+async function imageToDataURL(url) {
+  try {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (err) {
+    console.error('[Cart] Failed to load product image for PDF:', url, err.message);
+    return null;
+  }
+}
+
+async function downloadQuotePDF() {
+  if (cart.length === 0) return;
+
+  const btn = document.getElementById('download-quote-btn');
+  const origTxt = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '…';
+
+  try {
+    const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const marginX = 40;
+    let y = 50;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.text('South Florida Patio', marginX, y);
+    y += 22;
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Sample Catalog Quote', marginX, y);
+    y += 16;
+    doc.setFontSize(9);
+    doc.setTextColor(120);
+    doc.text(`Generated: ${new Date().toLocaleDateString()}`, marginX, y);
+    doc.text('This quote reflects sample catalog pricing and is not a final invoice.', marginX, y + 12);
+    doc.setTextColor(0);
+    y += 34;
+
+    // Table header
+    const colImg = marginX;
+    const colName = marginX + 60;
+    const colPrice = marginX + 340;
+    const colQty = marginX + 410;
+    const colSubtotal = pageWidth - marginX - 70;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text('Photo', colImg, y);
+    doc.text('Product', colName, y);
+    doc.text('Price', colPrice, y);
+    doc.text('Qty', colQty, y);
+    doc.text('Subtotal', colSubtotal, y);
+    y += 8;
+    doc.setLineWidth(0.5);
+    doc.line(marginX, y, pageWidth - marginX, y);
+    y += 14;
+    doc.setFont('helvetica', 'normal');
+
+    let total = 0;
+    for (const item of cart) {
+      const rowHeight = 50;
+      if (y + rowHeight > doc.internal.pageSize.getHeight() - 60) {
+        doc.addPage();
+        y = 50;
+      }
+
+      if (item.image) {
+        const dataUrl = await imageToDataURL(item.image);
+        if (dataUrl) {
+          try {
+            const format = dataUrl.includes('image/png') ? 'PNG' : 'JPEG';
+            doc.addImage(dataUrl, format, colImg, y - 10, 40, 40);
+          } catch (err) {
+            console.error('[Cart] Could not embed image in PDF:', err.message);
+          }
+        }
+      }
+
+      const subtotal = item.price * item.qty;
+      total += subtotal;
+
+      doc.setFontSize(10);
+      doc.text(doc.splitTextToSize(item.name, 260), colName, y);
+      doc.text(`$${item.price.toFixed(2)}`, colPrice, y);
+      doc.text(`${item.qty}`, colQty, y);
+      doc.text(`$${subtotal.toFixed(2)}`, colSubtotal, y);
+
+      y += rowHeight;
+    }
+
+    doc.setLineWidth(0.5);
+    doc.line(marginX, y, pageWidth - marginX, y);
+    y += 20;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.text(`Total: $${total.toFixed(2)}`, colSubtotal - 40, y);
+
+    y += 30;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(120);
+    doc.text(
+      doc.splitTextToSize(
+        'This is a preliminary quote based on our sample product catalog. Final pricing, availability, and taxes will be confirmed by our team before any charge is processed. Contact us at thesouthfloridapatio.com to finalize your order.',
+        pageWidth - marginX * 2
+      ),
+      marginX, y
+    );
+
+    doc.save(`SFP-Quote-${Date.now()}.pdf`);
+  } catch (err) {
+    console.error('[Cart] Failed to generate PDF quote:', err.message);
+    alert('Could not generate the PDF quote. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origTxt;
   }
 }
 

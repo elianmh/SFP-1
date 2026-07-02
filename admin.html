@@ -417,6 +417,25 @@
 
     <!-- PRODUCTS -->
     <div class="tab-panel" id="tab-products">
+      <div class="table-wrap" style="margin-bottom:20px;padding:18px">
+        <span class="table-title" style="display:block;margin-bottom:14px">Store Banner</span>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:14px">
+          <input type="checkbox" id="store-banner-toggle" style="width:16px;height:16px;accent-color:var(--accent)" />
+          <span style="font-size:0.85rem;color:var(--text)">Show "Coming Soon / Sample Catalog" banner on the Patio Shopping page</span>
+        </label>
+        <div class="form-row" style="margin-bottom:12px">
+          <div class="field">
+            <label>Banner Text (English)</label>
+            <input id="store-banner-text-en" placeholder="This is a sample catalog. Checkout is not live yet." />
+          </div>
+          <div class="field">
+            <label>Banner Text (Español)</label>
+            <input id="store-banner-text-es" placeholder="Este es un catálogo de muestra. La compra en línea aún no está activa." />
+          </div>
+        </div>
+        <button class="btn btn-gold btn-sm" id="save-store-banner-btn">Save Banner Settings</button>
+        <span id="store-banner-msg" style="font-size:0.8rem;color:var(--muted);margin-left:10px"></span>
+      </div>
       <div class="table-wrap">
         <div class="table-header">
           <span class="table-title">Products (<span id="prod-count">0</span>)</span>
@@ -930,6 +949,41 @@ const loadProducts = loadSafe(async function() {
   catSel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   if (cats.includes(current)) catSel.value = current;
   renderProducts();
+  loadStoreBanner();
+});
+
+// ── STORE BANNER SETTINGS ────────────────────────────────
+const loadStoreBanner = loadSafe(async function() {
+  const res  = await authFetch('/api/admin/settings');
+  const data = await safeJson(res);
+  const banner = data?.settings?.store_banner || {};
+  document.getElementById('store-banner-toggle').checked = !!banner.enabled;
+  document.getElementById('store-banner-text-en').value = banner.text_en || '';
+  document.getElementById('store-banner-text-es').value = banner.text_es || '';
+});
+
+document.getElementById('save-store-banner-btn').addEventListener('click', async () => {
+  const value = {
+    enabled: document.getElementById('store-banner-toggle').checked,
+    text_en: document.getElementById('store-banner-text-en').value.trim(),
+    text_es: document.getElementById('store-banner-text-es').value.trim(),
+  };
+  const msgEl = document.getElementById('store-banner-msg');
+  msgEl.textContent = 'Saving…';
+  try {
+    const res  = await authFetch('/api/admin/settings/store_banner', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value }),
+    });
+    const data = await safeJson(res);
+    if (!data || data.error) { msgEl.textContent = ''; toast('Failed to save banner settings.'); return; }
+    msgEl.textContent = 'Saved ✓';
+    setTimeout(() => { msgEl.textContent = ''; }, 2500);
+  } catch (err) {
+    msgEl.textContent = '';
+    toast('Failed to save banner settings.');
+  }
 });
 
 function renderProducts() {
