@@ -7,6 +7,7 @@ const translations = {
     'nav.contact': 'Contact',
     'nav.store': 'Patio Shopping',
     'nav.areas': 'Service Areas',
+    'nav.faq': 'FAQ',
 
     // Hero
     'hero.welcome': 'Welcome to',
@@ -211,6 +212,7 @@ const translations = {
     'nav.contact': 'Contacto',
     'nav.store': 'Catálogo',
     'nav.areas': 'Zonas de Servicio',
+    'nav.faq': 'Preguntas Frecuentes',
 
     // Hero
     'hero.welcome': 'Bienvenido a',

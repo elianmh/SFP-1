@@ -412,5 +412,83 @@ export async function runMigrations() {
     );
   `);
 
+  // ── faqs ──────────────────────────────────────────────────
+  await query(`
+    CREATE TABLE IF NOT EXISTS faqs (
+      id         SERIAL PRIMARY KEY,
+      question   TEXT         NOT NULL,
+      answer     TEXT         NOT NULL,
+      category   VARCHAR(100) DEFAULT 'General',
+      sort_order INTEGER      DEFAULT 0,
+      status     VARCHAR(20)  DEFAULT 'published',
+      created_at TIMESTAMPTZ  DEFAULT NOW(),
+      updated_at TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_faqs_status ON faqs(status, category, sort_order);`);
+
+  // Seed default FAQs on first run only (table empty)
+  const faqCount = await query(`SELECT COUNT(*)::int AS n FROM faqs`);
+  if (faqCount.rows[0].n === 0) {
+    const seedFaqs = [
+      ['Costos y Presupuesto', '¿Cuánto cuesta instalar una pérgola de aluminio en Florida?', 'El costo varía según tamaño, materiales y ubicación, pero la mayoría de nuestros proyectos residenciales de pérgolas de aluminio comienzan alrededor de unos pocos miles de dólares y aumentan según personalización, tamaño y extras como iluminación LED o paneles louvered motorizados. Solicita una cotización gratuita para un número exacto basado en tu propiedad.'],
+      ['Costos y Presupuesto', '¿Es normal el precio que me cotizaron?', 'El precio por pie cuadrado en Florida varía según el tipo de estructura (fija, louvered/motorizada, insulada), los materiales y la complejidad del terreno. Si tienes dudas sobre una cotización, contáctanos y con gusto revisamos el detalle contigo sin compromiso.'],
+      ['Costos y Presupuesto', '¿Qué diferencia de precio hay entre pérgola de madera y de aluminio?', 'El aluminio suele tener un costo inicial similar o algo mayor que la madera, pero requiere mucho menos mantenimiento a largo plazo, no se pudre, no atrae termitas y resiste mejor la humedad y el clima costero de Florida — lo que reduce el costo total de propiedad con el tiempo.'],
+      ['Costos y Presupuesto', '¿Ofrecen financiamiento?', 'Actualmente no ofrecemos financiamiento propio, pero podemos orientarte sobre opciones de terceros para proyectos de renovación exterior. Consúltanos al momento de tu cotización.'],
+      ['Costos y Presupuesto', '¿Qué incluye cada paquete de diseño (Essential/Signature/Master Plan)? ¿Es solo diseño o también construcción?', 'Nuestros paquetes de diseño (Essential, Signature y Master Plan) son conceptuales: incluyen planos 2D, renders 3D, mood board y lista de materiales referencial. No incluyen la construcción ni permisos salvo que se indique explícitamente en una propuesta firmada aparte. Para construcción te conectamos con nuestra red de contratistas e ingenieros.'],
+      ['Costos y Presupuesto', '¿Cuánto cuesta el mantenimiento a largo plazo?', 'Las estructuras de aluminio requieren un mantenimiento mínimo: normalmente basta con limpiar con agua y jabón un par de veces al año. No necesitan pintura, sellado ni tratamiento contra termitas como la madera.'],
+      ['Permisos y HOA', '¿Necesito permiso para construir una pérgola en Florida?', 'En la mayoría de los condados y ciudades de Florida sí se requiere permiso de construcción para pérgolas permanentes, especialmente si están ancladas a una losa de concreto o conectadas a la vivienda. Los requisitos varían por jurisdicción — te ayudamos a confirmar qué aplica a tu propiedad.'],
+      ['Permisos y HOA', '¿Cuál es la diferencia entre pérgola attached (pegada a la casa) y freestanding (independiente)?', 'Una pérgola se considera "attached" cuando al menos el 20% de su perímetro toca o se conecta a la estructura principal de la casa; esto generalmente implica requisitos de permiso e ingeniería más estrictos que una pérgola freestanding (independiente), que se instala separada de la vivienda.'],
+      ['Permisos y HOA', '¿Hay un límite de tamaño para pérgolas freestanding?', 'Sí, muchas jurisdicciones de Florida permiten estructuras freestanding de hasta aproximadamente 200 pies cuadrados sin ciertos requisitos adicionales de permiso en viviendas unifamiliares, pero esto varía por ciudad y condado — lo confirmamos como parte de tu propuesta.'],
+      ['Permisos y HOA', '¿Mi HOA puede exigir cambios en el diseño aunque el condado ya lo haya aprobado?', 'Sí. La aprobación del condado o ciudad y la aprobación de tu HOA (asociación de propietarios) son procesos independientes. Tu HOA puede tener sus propias reglas estéticas o de altura, incluso si el diseño ya cumple con el código de construcción local.'],
+      ['Permisos y HOA', '¿Ustedes tramitan el permiso por mí?', 'Sí, podemos ayudarte a coordinar el proceso de permisos junto con nuestra red de ingenieros y contratistas licenciados, dependiendo del alcance de tu proyecto.'],
+      ['Permisos y HOA', '¿Cuánto tarda el proceso de permiso y la construcción?', 'Los tiempos de permiso varían de 2 a 8 semanas según la ciudad y la complejidad del proyecto; la construcción en sí normalmente toma entre 1 y 3 semanas una vez aprobado el permiso. Te damos un cronograma específico en tu propuesta.'],
+      ['Permisos y HOA', '¿Necesito planos firmados y sellados por un ingeniero?', 'La mayoría de los permisos de pérgolas y estructuras exteriores permanentes en Florida requieren planos sellados por un ingeniero licenciado, especialmente en zonas de alto viento. Nuestra red de ingenieros puede proporcionar estos planos como parte del proceso.'],
+      ['Permisos y HOA', '¿Un gazebo o pérgola comprado ya armado pasa la inspección de la ciudad?', 'No siempre. Muchas estructuras prefabricadas o compradas por internet no cumplen automáticamente con los códigos de viento e ingeniería de Florida. Antes de comprar e instalar una estructura de nuestra tienda "Patio Shopping", te recomendamos confirmar los requisitos de permiso de tu ciudad.'],
+      ['Materiales y Tipos', '¿Qué diferencia hay entre aluminio, madera y vinilo?', 'El aluminio es liviano, resistente a la corrosión, no requiere mantenimiento frecuente y soporta mejor el clima húmedo y salino de Florida. La madera ofrece una estética cálida pero requiere sellado, pintura y tratamiento regular contra termitas y humedad. El vinilo es económico pero puede decolorarse y volverse quebradizo con el sol intenso.'],
+      ['Materiales y Tipos', '¿Qué es una pérgola louvered o motorizada (bioclimática)?', 'Es una pérgola con paneles o lamas ajustables que se abren y cierran (manualmente o con motor/control remoto) para regular la luz solar, la ventilación y la protección contra la lluvia, adaptándose al clima en tiempo real.'],
+      ['Materiales y Tipos', '¿Qué es una pérgola insulada y en qué se diferencia de una abierta?', 'Una pérgola insulada tiene un techo sólido con núcleo aislante que bloquea completamente el sol y la lluvia, funcionando casi como una extensión cerrada de la casa. Una pérgola abierta o louvered permite mayor paso de luz y aire.'],
+      ['Materiales y Tipos', '¿Tienen opción de pérgola solar?', 'Sí, ofrecemos pérgolas solares que integran paneles fotovoltaicos en la estructura del techo, generando energía mientras proporcionan sombra — una opción cada vez más solicitada en Florida.'],
+      ['Materiales y Tipos', '¿El aluminio se oxida con el aire salado de la costa?', 'El aluminio de calidad arquitectónica con acabado en polvo (powder coating) es altamente resistente a la corrosión, incluso en zonas costeras con aire salado, a diferencia del acero o el hierro sin tratar.'],
+      ['Materiales y Tipos', '¿Puedo elegir un acabado que imite madera?', 'Sí, ofrecemos acabados de aluminio con textura y color que imitan la apariencia de la madera natural, combinando la estética cálida de la madera con la durabilidad del aluminio.'],
+      ['Materiales y Tipos', '¿Cuál es la diferencia entre pérgola y gazebo?', 'Una pérgola generalmente tiene un techo abierto o de lamas ajustables y suele adosarse a la vivienda o instalarse independiente; un gazebo típicamente es una estructura independiente con techo sólido y cerrado, a menudo de forma octagonal o circular.'],
+      ['Clima y Resistencia', '¿Las pérgolas de aluminio resisten huracanes?', 'Sí, nuestras estructuras de aluminio se diseñan e instalan conforme a los códigos de construcción de Florida para zonas de alto viento, con ingeniería certificada según la ubicación y exposición de tu propiedad.'],
+      ['Clima y Resistencia', '¿A cuántas millas por hora (mph) de viento están certificadas?', 'La certificación exacta depende del diseño, la ubicación y los planos de ingeniería específicos de tu proyecto; muchas de nuestras estructuras se certifican para velocidades de viento de 150+ mph conforme al código de Florida. Confirmamos el rating exacto en tu propuesta de ingeniería.'],
+      ['Clima y Resistencia', '¿Hay filtraciones cuando llueve?', 'Las pérgolas insuladas y los sistemas louvered motorizados de calidad están diseñados con sistemas de drenaje que evitan filtraciones cuando están cerrados. Las pérgolas abiertas, por diseño, permiten el paso de lluvia entre las lamas.'],
+      ['Clima y Resistencia', '¿Debo hacer algo antes de una tormenta?', 'Las estructuras motorizadas louvered deben cerrarse o asegurarse según las recomendaciones del fabricante antes de un huracán. Te damos instrucciones específicas de cuidado según el modelo instalado.'],
+      ['Diseño e Instalación', '¿Se adapta a un patio pequeño o de forma irregular?', 'Sí, diseñamos cada proyecto a la medida de tu espacio, incluyendo patios pequeños, irregulares o con restricciones de acceso.'],
+      ['Diseño e Instalación', '¿Incluye iluminación LED integrada?', 'La iluminación LED integrada está disponible como opción en la mayoría de nuestros modelos de pérgola y se puede agregar a tu propuesta.'],
+      ['Diseño e Instalación', '¿Puedo agregar mosquiteros o cortinas retráctiles?', 'Sí, ofrecemos mosquiteros, cortinas retráctiles y paneles laterales como accesorios opcionales para mayor privacidad y protección contra insectos.'],
+      ['Diseño e Instalación', '¿También hacen cocinas exteriores y gazebos?', 'Sí, además de pérgolas diseñamos cocinas exteriores (outdoor kitchens) y gazebos de lujo, adaptados al estilo y necesidades de tu propiedad.'],
+      ['Diseño e Instalación', '¿Se puede controlar con una app o control remoto?', 'Las pérgolas louvered motorizadas suelen incluir control remoto, y muchos modelos ofrecen compatibilidad con apps móviles o automatización del hogar como opción.'],
+      ['Diseño e Instalación', '¿Se ancla sobre pavers o necesito una losa de concreto?', 'Depende del diseño y tamaño de la estructura; algunas se pueden anclar sobre pavers reforzados, mientras que estructuras más grandes o certificadas para viento alto suelen requerir una losa de concreto o zapatas de profundidad específica, determinada por el ingeniero del proyecto.'],
+      ['Diseño e Instalación', '¿Instalan pérgolas compradas por internet o de otra marca?', 'Evaluamos caso por caso. Podemos ofrecer instalación de algunas estructuras de terceros, pero recomendamos revisar juntos si el producto cumple con los códigos de viento e ingeniería de Florida antes de comprar.'],
+      ['Proceso y Tiempos', '¿Cuánto tarda todo el proceso, desde la cotización hasta la instalación?', 'El proceso completo —desde la cotización inicial, pasando por el diseño y permisos, hasta la instalación— típicamente toma entre 4 y 10 semanas, dependiendo de la complejidad del proyecto y los tiempos de permiso de tu ciudad.'],
+      ['Proceso y Tiempos', '¿Cómo es el proceso de diseño (planos 2D, renders 3D)?', 'Comenzamos con un plano esquemático 2D de tu espacio, seguido de renders 3D fotorrealistas de la propuesta, un mood board de materiales y una lista de materiales referencial — todo incluido en tu paquete de diseño.'],
+      ['Proceso y Tiempos', '¿Cuántas rondas de revisión incluye cada paquete?', 'El paquete Essential incluye 1 ronda de revisión; Signature y Master Plan incluyen rondas adicionales — consulta el detalle completo en la página de Paquetes.'],
+      ['Proceso y Tiempos', '¿Tengo que estar en casa durante la instalación?', 'No es estrictamente necesario estar presente todo el tiempo, pero recomendamos estar disponible al inicio y al final de la instalación para revisar el trabajo junto con el equipo.'],
+      ['Garantía y Confianza', '¿Qué garantía tienen los materiales y la instalación?', 'Ofrecemos garantía sobre materiales (según especificaciones del fabricante) y sobre la calidad de la instalación. Los términos exactos se detallan en tu contrato de construcción.'],
+      ['Garantía y Confianza', '¿Cómo se limpia y mantiene una pérgola de aluminio?', 'Basta con lavarla con agua y jabón suave un par de veces al año, revisar tornillería y mecanismos móviles (en modelos motorizados) periódicamente, sin necesidad de pintura ni sellado.'],
+      ['Garantía y Confianza', '¿Qué pasa si no quedo satisfecho con el resultado?', 'Trabajamos con rondas de revisión incluidas en cada paquete de diseño para asegurar que el resultado cumpla tus expectativas antes de avanzar a construcción. Consulta nuestra política de reembolsos en los Términos y Condiciones.'],
+      ['Garantía y Confianza', '¿Están licenciados y asegurados?', 'Sí, trabajamos con contratistas e ingenieros licenciados en Florida, y contamos con seguro de responsabilidad civil. Con gusto compartimos esta información al momento de tu propuesta.'],
+      ['Garantía y Confianza', '¿Vale la pena la inversión? ¿Aumenta el valor de reventa de mi casa?', 'Los espacios exteriores bien diseñados —como pérgolas y cocinas exteriores— son consistentemente citados por agentes inmobiliarios como mejoras que aumentan el atractivo y el valor de reventa de una propiedad en Florida.'],
+      ['Área de Servicio', '¿En qué ciudades trabajan?', 'Damos servicio en Miami-Dade y áreas circundantes del sur de Florida. Visita nuestra página de Áreas de Servicio para ver el listado completo de ciudades.'],
+      ['Área de Servicio', '¿Cubren Broward y Palm Beach además de Miami-Dade?', 'Sí, atendemos proyectos en Miami-Dade, Broward y Palm Beach — contáctanos para confirmar cobertura en tu dirección exacta.'],
+      ['Tienda Patio Shopping', '¿Ustedes instalan los productos (grills, accesorios) que venden en la tienda?', 'Sí, ofrecemos instalación para muchos de los productos disponibles en nuestra tienda Patio Shopping. Consulta la ficha de cada producto o contáctanos para confirmar disponibilidad de instalación.'],
+      ['Tienda Patio Shopping', '¿Tienen garantía los productos de la tienda?', 'Sí, los productos de la tienda cuentan con la garantía del fabricante correspondiente. Nosotros no almacenamos tu información de pago — todos los pagos se procesan de forma segura a través de Stripe.'],
+      ['Tienda Patio Shopping', '¿Hacen envíos o solo entrega/instalación local?', 'Ofrecemos tanto envío de productos como entrega e instalación local, dependiendo del producto y tu ubicación.'],
+      ['Tienda Patio Shopping', '¿Cobran impuesto de venta (sales tax)?', 'Sí, aplicamos el impuesto de venta correspondiente según la ley de Florida en todas las compras realizadas a través de la tienda.'],
+    ];
+    let order = 0;
+    for (const [category, question, answer] of seedFaqs) {
+      await query(
+        `INSERT INTO faqs (question, answer, category, sort_order, status) VALUES ($1, $2, $3, $4, 'published')`,
+        [question, answer, category, order]
+      );
+      order += 1;
+    }
+    console.log(`[DB] Seeded ${seedFaqs.length} default FAQs.`);
+  }
+
   console.log('[DB] Migrations complete ✓');
 }

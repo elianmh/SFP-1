@@ -367,6 +367,7 @@
   <div class="sidebar-label">Contenido</div>
   <button class="nav-item" data-tab="blog"><span class="ico">📝</span> Blog</button>
   <button class="nav-item" data-tab="site-reviews"><span class="ico">💫</span> Reviews del Sitio</button>
+  <button class="nav-item" data-tab="faq"><span class="ico">❓</span> FAQ</button>
   <div class="sidebar-label">Diseño</div>
   <button class="nav-item" data-tab="palette"><span class="ico">🎨</span> Paleta</button>
 
@@ -628,6 +629,25 @@
       </div>
     </div>
 
+    <!-- FAQ -->
+    <div class="tab-panel" id="tab-faq">
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">Preguntas Frecuentes (<span id="faq-count">0</span>)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="faq-category-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+              <option value="">Todas las categorías</option>
+            </select>
+            <button class="btn btn-gold btn-sm" id="add-faq-btn">+ Nueva Pregunta</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Pregunta</th><th>Categoría</th><th>Orden</th><th>Estado</th><th>Actions</th></tr></thead>
+          <tbody id="faq-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 </main>
 
@@ -811,6 +831,35 @@
   </div>
 </div>
 
+<!-- FAQ Modal -->
+<div class="modal-overlay" id="faq-modal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-head">
+      <span class="modal-title" id="faq-modal-title">Nueva Pregunta</span>
+      <button class="modal-close" id="faq-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field full"><label>Pregunta *</label><input id="faq-question" placeholder="¿Cuánto cuesta instalar una pérgola de aluminio en Florida?" /></div>
+      <div class="field full"><label>Respuesta *</label><textarea id="faq-answer" rows="6" class="blog-content-area" placeholder="Escribe la respuesta aquí…"></textarea></div>
+      <div class="form-row">
+        <div class="field"><label>Categoría</label><input id="faq-category" list="faq-category-list" placeholder="Costos y Presupuesto" /><datalist id="faq-category-list"></datalist></div>
+        <div class="field"><label>Orden</label><input id="faq-order" type="number" value="0" /></div>
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select id="faq-status">
+          <option value="published">Publicada (visible en /faq)</option>
+          <option value="hidden">Oculta</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="faq-cancel">Cancelar</button>
+      <button class="btn btn-gold" id="faq-save">Guardar Pregunta</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -890,6 +939,7 @@ function loadTab(tab) {
   else if (tab === 'chat')     loadChat();
   else if (tab === 'blog')     loadBlog();
   else if (tab === 'site-reviews') loadSiteReviews();
+  else if (tab === 'faq')      loadFaq();
 }
 // ── ANALYTICS ─────────────────────────────────────────────
 const loadAnalytics = loadSafe(async function() {
@@ -1625,6 +1675,105 @@ async function deleteBlogPost(id) {
   const r = await authFetch('/api/blog/admin/posts/' + id, { method: 'DELETE' });
   if (r.ok) { toast('Post deleted.'); loadBlog(); }
   else toast('Failed to delete post.');
+}
+
+// ── FAQ ──────────────────────────────────────────────────
+let _faqs      = [];
+let _faqEditId = null;
+
+const loadFaq = loadSafe(async function() {
+  const res  = await authFetch('/api/faq/admin');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load FAQs.'); return; }
+  _faqs = data.faqs || [];
+  document.getElementById('faq-count').textContent = _faqs.length;
+
+  const catSel = document.getElementById('faq-category-filter');
+  const current = catSel.value;
+  const cats = [...new Set(_faqs.map(f => f.category || 'General'))].sort();
+  catSel.innerHTML = '<option value="">Todas las categorías</option>' +
+    cats.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+  catSel.value = cats.includes(current) ? current : '';
+
+  const catList = document.getElementById('faq-category-list');
+  catList.innerHTML = cats.map(c => '<option value="' + esc(c) + '"></option>').join('');
+
+  renderFaqs();
+});
+
+function renderFaqs() {
+  const filter = document.getElementById('faq-category-filter').value;
+  const faqs   = filter ? _faqs.filter(f => (f.category || 'General') === filter) : _faqs;
+  const tbody  = document.getElementById('faq-tbody');
+  if (!faqs.length) {
+    tbody.innerHTML = '<tr><td colspan="5"><div class="empty"><div class="ico">❓</div><p>No hay preguntas todavía. Haz clic en "+ Nueva Pregunta".</p></div></td></tr>';
+    return;
+  }
+  const sP = s => '<span class="pill ' + (s === 'published' ? 'pill-active' : 'pill-inactive') + '">' + (s === 'published' ? 'Publicada' : 'Oculta') + '</span>';
+  tbody.innerHTML = faqs.map(f =>
+    '<tr>' +
+    '<td style="font-weight:500;max-width:340px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + esc(f.question) + '</td>' +
+    '<td style="color:var(--muted);font-size:0.82rem">' + esc(f.category || 'General') + '</td>' +
+    '<td style="color:var(--muted);font-size:0.82rem">' + esc(f.sort_order ?? 0) + '</td>' +
+    '<td>' + sP(f.status) + '</td>' +
+    '<td><div class="action-btns">' +
+      '<button class="btn btn-outline btn-sm btn-icon faq-edit-btn" data-id="' + esc(f.id) + '" title="Edit">✏️</button>' +
+      '<button class="btn btn-danger btn-sm btn-icon faq-del-btn" data-id="' + esc(f.id) + '" title="Delete">🗑</button>' +
+    '</div></td>' +
+    '</tr>'
+  ).join('');
+  tbody.querySelectorAll('.faq-edit-btn').forEach(btn => btn.addEventListener('click', () => openFaq(Number(btn.dataset.id))));
+  tbody.querySelectorAll('.faq-del-btn').forEach(btn  => btn.addEventListener('click', () => deleteFaq(Number(btn.dataset.id))));
+}
+
+document.getElementById('faq-category-filter').addEventListener('change', renderFaqs);
+document.getElementById('add-faq-btn').addEventListener('click', () => openFaq(null));
+document.getElementById('faq-modal-close').addEventListener('click', () => document.getElementById('faq-modal').classList.remove('open'));
+document.getElementById('faq-cancel').addEventListener('click',      () => document.getElementById('faq-modal').classList.remove('open'));
+
+function openFaq(id) {
+  _faqEditId = id;
+  const f = id ? _faqs.find(x => x.id === id) : null;
+  document.getElementById('faq-modal-title').textContent = f ? 'Editar Pregunta' : 'Nueva Pregunta';
+  document.getElementById('faq-question').value = f?.question || '';
+  document.getElementById('faq-answer').value   = f?.answer   || '';
+  document.getElementById('faq-category').value = f?.category || '';
+  document.getElementById('faq-order').value    = f?.sort_order ?? 0;
+  document.getElementById('faq-status').value   = f?.status   || 'published';
+  document.getElementById('faq-modal').classList.add('open');
+}
+
+document.getElementById('faq-save').addEventListener('click', async () => {
+  const question = document.getElementById('faq-question').value.trim();
+  const answer   = document.getElementById('faq-answer').value.trim();
+  if (!question || !answer) { toast('La pregunta y la respuesta son obligatorias.'); return; }
+  const body = {
+    question, answer,
+    category:   document.getElementById('faq-category').value.trim() || 'General',
+    sort_order: Number(document.getElementById('faq-order').value) || 0,
+    status:     document.getElementById('faq-status').value,
+  };
+  const btn = document.getElementById('faq-save');
+  btn.textContent = 'Guardando…'; btn.disabled = true;
+  const url    = _faqEditId ? '/api/faq/admin/' + _faqEditId : '/api/faq/admin';
+  const method = _faqEditId ? 'PUT' : 'POST';
+  const r = await authFetch(url, { method, body: JSON.stringify(body) });
+  if (r.ok) {
+    document.getElementById('faq-modal').classList.remove('open');
+    toast(_faqEditId ? 'Pregunta actualizada.' : 'Pregunta creada.');
+    loadFaq();
+  } else {
+    const d = await safeJson(r);
+    toast('Error: ' + (d?.error || 'No se pudo guardar.'));
+  }
+  btn.textContent = 'Guardar Pregunta'; btn.disabled = false;
+});
+
+async function deleteFaq(id) {
+  if (!confirm('¿Eliminar esta pregunta permanentemente?')) return;
+  const r = await authFetch('/api/faq/admin/' + id, { method: 'DELETE' });
+  if (r.ok) { toast('Pregunta eliminada.'); loadFaq(); }
+  else toast('No se pudo eliminar la pregunta.');
 }
 
 // ── SITE REVIEWS ──────────────────────────────────────────

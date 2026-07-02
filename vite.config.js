@@ -28,6 +28,7 @@ export default defineConfig({
         packages: 'packages.html',
         store:    'store.html',
         blog:     'blog.html',
+        faq:      'faq.html',
         login:    'login.html',
         admin:    'admin.html',
         portal:   'portal.html',

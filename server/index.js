@@ -14,6 +14,7 @@ import trackingRoutes from './routes/tracking.js';
 import portalRoutes   from './routes/portal.js';
 import chatRoutes     from './routes/chat.js';
 import blogRoutes     from './routes/blog.js';
+import faqRoutes      from './routes/faq.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -50,6 +51,7 @@ app.use('/api/track',            trackingRoutes);
 app.use('/api/portal',           portalRoutes);
 app.use('/api/chat',             chatRoutes);
 app.use('/api/blog',             blogRoutes);
+app.use('/api/faq',              faqRoutes);
 
 // ── Public site settings (read-only, safe subset) ──────────
 app.get('/api/settings', async (_req, res) => {
@@ -93,6 +95,7 @@ app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
 app.get('/blog',   htmlAlias('blog.html'));
+app.get('/faq',    htmlAlias('faq.html'));
 app.get('/areas',  htmlAlias('areas.html'));
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
