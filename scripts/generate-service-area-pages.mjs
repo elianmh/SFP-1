@@ -19,6 +19,7 @@ const head = (title, description, canonicalPath) => `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
+  <meta name="keywords" content="aluminum pergola, metal pergola, modern pergola, aluminum patio, aluminum terrace, metal terrace, pérgola de aluminio, pérgola metálica, pérgola moderna, terraza de aluminio, terraza metálica, patio de aluminio" />
   <link rel="canonical" href="https://southfloridapatio.com${canonicalPath}" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
@@ -143,8 +144,8 @@ function otherAreasLinks(current) {
 }
 
 function cityPageHTML(area) {
-  const title = `Custom Pergolas, Outdoor Kitchens & Patios in ${area.name}, FL | South Florida Patio`;
-  const description = `South Florida Patio designs and installs bioclimatic pergolas, outdoor kitchens and gazebos for homeowners in ${area.name}, FL (zip ${area.zip}) — about ${area.distanceMi} miles from our Miami design studio.`;
+  const title = `Aluminum & Metal Pergolas, Outdoor Kitchens in ${area.name}, FL | South Florida Patio`;
+  const description = `South Florida Patio designs and installs custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for homeowners in ${area.name}, FL (zip ${area.zip}) — about ${area.distanceMi} miles from our Miami design studio.`;
   const schema = JSON.stringify(localBusinessSchema(area));
 
   return `${head(title, description, `/areas/${area.slug}.html`)}
@@ -156,9 +157,9 @@ ${header(true)}
   <section class="section" style="padding-top: 150px; padding-bottom: 60px; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/hero-luxury.png') center/cover no-repeat;">
     <div class="container text-center">
       <span class="section-label">Serving ${area.name}, FL ${area.zip}</span>
-      <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px; color: #fff;">Outdoor Kitchens &amp; Pergolas in ${area.name}, FL</h1>
+      <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px; color: #fff;">Aluminum &amp; Metal Pergolas, Outdoor Kitchens in ${area.name}, FL</h1>
       <p style="max-width: 700px; margin: 0 auto 30px; color: rgba(255,255,255,0.85); font-family: var(--font-body);">
-        Custom bioclimatic pergolas, outdoor kitchens and luxury gazebos, engineered for the Florida sun and installed
+        Custom aluminum pergolas, metal pergolas, modern outdoor kitchens and luxury gazebos, engineered for the Florida sun and installed
         by the same team that serves our home base just ${area.distanceMi} miles away.
       </p>
       <div class="scene-cta" style="justify-content: center;">
@@ -228,8 +229,8 @@ ${scripts()}`;
 }
 
 function hubPageHTML() {
-  const title = 'Service Areas | South Florida Patio — Pergolas, Outdoor Kitchens & Patios Near Miami';
-  const description = `South Florida Patio designs and builds custom pergolas, outdoor kitchens and gazebos across ${SERVICE_AREAS.length} cities near our Miami studio, including ${SERVICE_AREAS.slice(0, 3).map(a => a.name).join(', ')} and more.`;
+  const title = 'Service Areas | South Florida Patio — Aluminum & Metal Pergolas Near Miami';
+  const description = `South Florida Patio designs and builds custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos across ${SERVICE_AREAS.length} cities near our Miami studio, including ${SERVICE_AREAS.slice(0, 3).map(a => a.name).join(', ')} and more.`;
 
   const cards = SERVICE_AREAS.map((a) => `
         <a href="/areas/${a.slug}.html" style="display:block; padding: 24px; border: 1px solid var(--color-border); border-radius: 12px; text-decoration: none; color: inherit;">
