@@ -564,6 +564,17 @@ ul, ol { list-style: none; }
   background: var(--color-bg-secondary);
 }
 
+.packages-disclaimer {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted, var(--color-text-secondary));
+  max-width: 560px;
+  margin-top: -8px;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
 .packages-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

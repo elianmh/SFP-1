@@ -41,6 +41,7 @@ const translations = {
     // Packages
     'packages.label': 'Design Packages',
     'packages.title': 'Choose Your Outdoor Experience',
+    'packages.disclaimer': 'Pricing shown is for design services only. Construction is quoted separately after your design is finalized.',
     'packages.oasis.name': 'Essential',
     'packages.oasis.desc': 'The clarity you need to get started. 2D Plan & Renders.',
     'packages.oasis.price': 'From $350',
@@ -240,6 +241,7 @@ const translations = {
     // Packages
     'packages.label': 'Paquetes de Diseño',
     'packages.title': 'Elige Tu Experiencia',
+    'packages.disclaimer': 'El precio mostrado es solo por el servicio de diseño. La construcción se cotiza por separado una vez finalizado el diseño.',
     'packages.oasis.name': 'Essential',
     'packages.oasis.desc': 'La claridad que necesitas para arrancar. Planos 2D y Renders.',
     'packages.oasis.price': 'Desde $350',
