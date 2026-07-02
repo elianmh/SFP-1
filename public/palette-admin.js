@@ -16,6 +16,7 @@
         '--color-text-muted':    '#5a6a5f',
         '--color-border':        'rgba(255,255,255,0.08)',
         '--color-border-hover':  'rgba(255,255,255,0.15)',
+        '--color-overlay-rgb':   '10, 12, 12',
       }
     },
     {
@@ -34,6 +35,7 @@
         '--color-text-muted':    '#4a6b52',
         '--color-border':        'rgba(255,255,255,0.08)',
         '--color-border-hover':  'rgba(255,255,255,0.15)',
+        '--color-overlay-rgb':   '4, 13, 6',
       }
     },
     {
@@ -52,6 +54,7 @@
         '--color-text-muted':    '#3a6648',
         '--color-border':        'rgba(255,255,255,0.08)',
         '--color-border-hover':  'rgba(255,255,255,0.15)',
+        '--color-overlay-rgb':   '5, 14, 8',
       }
     },
     {
@@ -70,6 +73,7 @@
         '--color-text-muted':    '#6e6642',
         '--color-border':        'rgba(255,255,255,0.08)',
         '--color-border-hover':  'rgba(255,255,255,0.16)',
+        '--color-overlay-rgb':   '13, 12, 8',
       }
     },
     {
@@ -88,6 +92,7 @@
         '--color-text-muted':    '#5a9468',
         '--color-border':        'rgba(255,255,255,0.09)',
         '--color-border-hover':  'rgba(253,154,50,0.30)',
+        '--color-overlay-rgb':   '0, 30, 8',
       }
     },
     {
@@ -106,6 +111,7 @@
         '--color-text-muted':    '#7a8870',
         '--color-border':        'rgba(0,0,0,0.10)',
         '--color-border-hover':  'rgba(0,0,0,0.20)',
+        '--color-overlay-rgb':   '10, 20, 16',
       }
     },
     {
@@ -124,6 +130,7 @@
         '--color-text-muted':    '#7a8870',
         '--color-border':        'rgba(0,0,0,0.10)',
         '--color-border-hover':  'rgba(0,0,0,0.20)',
+        '--color-overlay-rgb':   '10, 20, 16',
       }
     },
   ];

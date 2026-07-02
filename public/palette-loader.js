@@ -13,6 +13,7 @@
       '--color-border-hover':   'rgba(255,255,255,0.15)',
       '--color-bg-primary-rgb': '12, 14, 14',
       '--color-gold-rgb':       '223, 183, 108',
+      '--color-overlay-rgb':    '10, 12, 12',
     },
     deepforest: {
       '--color-bg-primary':     '#040d06',
@@ -27,6 +28,7 @@
       '--color-border-hover':   'rgba(255,255,255,0.15)',
       '--color-bg-primary-rgb': '4, 13, 6',
       '--color-gold-rgb':       '253, 154, 50',
+      '--color-overlay-rgb':    '4, 13, 6',
     },
     emerald: {
       '--color-bg-primary':     '#050e08',
@@ -41,6 +43,7 @@
       '--color-border-hover':   'rgba(255,255,255,0.15)',
       '--color-bg-primary-rgb': '5, 14, 8',
       '--color-gold-rgb':       '0, 154, 76',
+      '--color-overlay-rgb':    '5, 14, 8',
     },
     sunset: {
       '--color-bg-primary':     '#0d0c08',
@@ -55,6 +58,7 @@
       '--color-border-hover':   'rgba(255,255,255,0.16)',
       '--color-bg-primary-rgb': '13, 12, 8',
       '--color-gold-rgb':       '240, 199, 29',
+      '--color-overlay-rgb':    '13, 12, 8',
     },
     miami: {
       '--color-bg-primary':     '#00380e',
@@ -69,6 +73,7 @@
       '--color-border-hover':   'rgba(253,154,50,0.30)',
       '--color-bg-primary-rgb': '0, 56, 14',
       '--color-gold-rgb':       '253, 154, 50',
+      '--color-overlay-rgb':    '0, 30, 8',
     },
     cream: {
       '--color-bg-primary':     '#fffef2',
@@ -83,6 +88,7 @@
       '--color-border-hover':   'rgba(0,0,0,0.20)',
       '--color-bg-primary-rgb': '255, 254, 242',
       '--color-gold-rgb':       '243, 172, 133',
+      '--color-overlay-rgb':    '10, 20, 16',
     },
     heritage: {
       '--color-bg-primary':     '#fffef2',
@@ -97,6 +103,7 @@
       '--color-border-hover':   'rgba(0,0,0,0.20)',
       '--color-bg-primary-rgb': '255, 254, 242',
       '--color-gold-rgb':       '244, 146, 58',
+      '--color-overlay-rgb':    '10, 20, 16',
     },
   };
 
