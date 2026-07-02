@@ -599,7 +599,7 @@
           </div>
         </div>
         <table>
-          <thead><tr><th>Title</th><th>Author</th><th>Type</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Title</th><th>Author</th><th>Type</th><th>Lang</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
           <tbody id="blog-tbody"></tbody>
         </table>
       </div>
@@ -642,7 +642,7 @@
           </div>
         </div>
         <table>
-          <thead><tr><th>Pregunta</th><th>Categoría</th><th>Orden</th><th>Estado</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Pregunta</th><th>Categoría</th><th>Idioma</th><th>Orden</th><th>Estado</th><th>Actions</th></tr></thead>
           <tbody id="faq-tbody"></tbody>
         </table>
       </div>
@@ -1623,16 +1623,18 @@ function renderBlogPosts() {
   const posts  = filter ? _blogPosts.filter(p => p.status === filter) : _blogPosts;
   const tbody  = document.getElementById('blog-tbody');
   if (!posts.length) {
-    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">📝</div><p>No posts yet. Click "+ New Post".</p></div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="ico">📝</div><p>No posts yet. Click "+ New Post".</p></div></td></tr>';
     return;
   }
   const sP = s => { const m={draft:'pill-soon',published:'pill-active',hidden:'pill-inactive'}; return '<span class="pill ' + (m[s]||'pill-soon') + '">' + esc(s) + '</span>'; };
   const tP = t => t === 'admin' ? '<span class="pill pill-vip">Admin</span>' : '<span class="pill pill-prospect">Client</span>';
+  const lP = l => '<span class="pill ' + (l === 'es' ? 'pill-prospect' : 'pill-active') + '">' + esc((l || 'en').toUpperCase()) + '</span>';
   tbody.innerHTML = posts.map(p =>
     '<tr>' +
     '<td style="font-weight:500;max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + esc(p.title) + '</td>' +
     '<td style="color:var(--muted);font-size:0.82rem">' + esc(p.author_name||'—') + '</td>' +
     '<td>' + tP(p.type) + '</td>' +
+    '<td>' + lP(p.language) + '</td>' +
     '<td>' + sP(p.status) + '</td>' +
     '<td style="color:var(--muted);font-size:0.78rem">' + new Date(p.created_at).toLocaleDateString() + '</td>' +
     '<td><div class="action-btns">' +
@@ -1726,14 +1728,16 @@ function renderFaqs() {
   const faqs   = filter ? _faqs.filter(f => (f.category || 'General') === filter) : _faqs;
   const tbody  = document.getElementById('faq-tbody');
   if (!faqs.length) {
-    tbody.innerHTML = '<tr><td colspan="5"><div class="empty"><div class="ico">❓</div><p>No hay preguntas todavía. Haz clic en "+ Nueva Pregunta".</p></div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">❓</div><p>No hay preguntas todavía. Haz clic en "+ Nueva Pregunta".</p></div></td></tr>';
     return;
   }
   const sP = s => '<span class="pill ' + (s === 'published' ? 'pill-active' : 'pill-inactive') + '">' + (s === 'published' ? 'Publicada' : 'Oculta') + '</span>';
+  const lP = l => '<span class="pill ' + (l === 'en' ? 'pill-active' : 'pill-prospect') + '">' + esc((l || 'es').toUpperCase()) + '</span>';
   tbody.innerHTML = faqs.map(f =>
     '<tr>' +
     '<td style="font-weight:500;max-width:340px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + esc(f.question) + '</td>' +
     '<td style="color:var(--muted);font-size:0.82rem">' + esc(f.category || 'General') + '</td>' +
+    '<td>' + lP(f.language) + '</td>' +
     '<td style="color:var(--muted);font-size:0.82rem">' + esc(f.sort_order ?? 0) + '</td>' +
     '<td>' + sP(f.status) + '</td>' +
     '<td><div class="action-btns">' +

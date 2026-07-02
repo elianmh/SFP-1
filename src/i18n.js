@@ -134,6 +134,9 @@ const translations = {
 
     // Footer
     'footer.copy': '© 2026 South Florida Patio. All rights reserved.',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms &amp; Conditions',
+    'faq.empty.none': 'No FAQs published yet.',
 
     // Cart / E-commerce
     'btn.add_to_cart': 'Add to Cart',
@@ -373,6 +376,9 @@ const translations = {
 
     // Footer
     'footer.copy': '© 2026 South Florida Patio. Todos los derechos reservados.',
+    'footer.privacy': 'Política de Privacidad',
+    'footer.terms': 'Términos y Condiciones',
+    'faq.empty.none': 'Todavía no hay preguntas frecuentes publicadas.',
 
     // Cart / E-commerce
     'btn.add_to_cart': 'Agregar al carrito',
