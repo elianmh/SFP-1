@@ -2,7 +2,7 @@
 // service area (local SEO). Run with: node scripts/generate-service-area-pages.mjs
 // Output: /areas/<slug>.html  +  /areas.html (hub/index page)
 
-import { writeFileSync, mkdirSync } from 'fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { SERVICE_AREAS, BUSINESS } from '../src/data/serviceAreas.js';
@@ -276,7 +276,12 @@ writeFileSync(join(root, 'areas.html'), hubPageHTML());
 function sitemapXML() {
   const staticPages = ['/', '/packages.html', '/store.html', '/areas.html', '/privacy.html', '/terms.html', '/blog.html', '/faq.html'];
   const areaPages = SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`);
-  const urls = [...staticPages, ...areaPages]
+  let productPages = [];
+  try {
+    const catalog = JSON.parse(readFileSync(join(root, 'public', 'api', 'catalog.json'), 'utf-8'));
+    productPages = catalog.products.map((p) => `/store/${p.id.toLowerCase()}.html`);
+  } catch (_) { /* catalog not available — skip product URLs */ }
+  const urls = [...staticPages, ...areaPages, ...productPages]
     .map((p) => `  <url><loc>https://southfloridapatio.com${p}</loc></url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

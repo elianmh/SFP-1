@@ -5,7 +5,6 @@
 import { initI18n, t } from './i18n.js';
 import { initCart } from './cart.js';
 import { initChat } from './chat.js';
-import { initSEO } from './seo.js';
 
 initI18n();
 // initCart() is handled by DOMContentLoaded inside cart.js or here.

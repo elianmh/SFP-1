@@ -1,8 +1,14 @@
 import { defineConfig } from 'vite';
+import { readFileSync } from 'fs';
 import { SERVICE_AREAS } from './src/data/serviceAreas.js';
 
 const areaInputs = Object.fromEntries(
   SERVICE_AREAS.map((a) => [`area-${a.slug}`, `areas/${a.slug}.html`])
+);
+
+const catalog = JSON.parse(readFileSync('./public/api/catalog.json', 'utf-8'));
+const productInputs = Object.fromEntries(
+  catalog.products.map((p) => [`product-${p.id.toLowerCase()}`, `store/${p.id.toLowerCase()}.html`])
 );
 
 export default defineConfig({
@@ -37,6 +43,7 @@ export default defineConfig({
         privacy:  'privacy.html',
         terms:    'terms.html',
         ...areaInputs,
+        ...productInputs,
       },
     },
   },

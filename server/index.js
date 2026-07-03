@@ -110,6 +110,16 @@ app.get('/areas/:slug', (req, res, next) => {
   });
 });
 
+// ── Crawlable product detail pages: /store/<sku> → /store/<sku>.html ──
+app.get('/store/:slug', (req, res, next) => {
+  const slug = req.params.slug;
+  if (!/^[a-z0-9-]+$/.test(slug)) return next();
+  const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+  res.sendFile(join(base, 'store', `${slug}.html`), (err) => {
+    if (err) next();
+  });
+});
+
 // ── Production: serve Vite dist ──────────────────────────
 if (isProd) {
   const dist = join(__dirname, '..', 'dist');

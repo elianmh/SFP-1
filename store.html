@@ -901,13 +901,14 @@
       const img = (p.images && p.images[0]) ? p.images[0] : '';
       let actionBtn;
       if (p.status === 'coming_soon') {
-        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me</button>`;
+        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me</button>`;
       } else {
-        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price},'${img}')">Add to Cart</button>`;
+        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price},'${img}')">Add to Cart</button>`;
       }
 
       return `
-        <div class="product-card"
+        <a class="product-card"
+          href="/store/${p.id.toLowerCase()}.html"
           data-id="${p.id}"
           data-name="${name.toLowerCase()}"
           data-category="${p.category}"
@@ -933,7 +934,7 @@
           <h3 class="product-title">${name}</h3>
           <span class="product-price">${price}</span>
           ${actionBtn}
-        </div>`;
+        </a>`;
     }
 
     // ── Filter + Sort ─────────────────────────────────────
@@ -1160,7 +1161,7 @@
             <div class="pd-section-label">Compatible With</div>
             <div class="pd-compat">
               ${p.compatible_with.map(sku =>
-                `<span class="pd-compat-chip" title="Find ${sku}" onclick="window.searchBySku('${sku}')">${sku}</span>`
+                `<a class="pd-compat-chip" href="/store/${sku.toLowerCase()}.html" title="View ${sku}">${sku}</a>`
               ).join('')}
             </div>
           </div>`
@@ -1258,6 +1259,7 @@
       if (btn) return; // let the button handle itself
       const card = e.target.closest('.product-card');
       if (!card) return;
+      e.preventDefault(); // keep drawer UX for real users; the href stays crawlable for search engines
       openDrawer(card.dataset.id);
     });
 

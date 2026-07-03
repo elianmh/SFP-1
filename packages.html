@@ -26,6 +26,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Outdoor Design",
+      "name": "Essential Design Package",
+      "description": "The clarity you need to get started. 2D Plan & Renders.",
+      "provider": { "@type": "HomeAndConstructionBusiness", "name": "South Florida Patio" },
+      "url": "https://southfloridapatio.com/packages.html#pkg-essential",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": 350,
+        "highPrice": 450
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Outdoor Design",
+      "name": "Signature Design Package",
+      "description": "Your complete vision, ready to build. Full renders & specs.",
+      "provider": { "@type": "HomeAndConstructionBusiness", "name": "South Florida Patio" },
+      "url": "https://southfloridapatio.com/packages.html#pkg-signature",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": 550,
+        "highPrice": 750
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Outdoor Design",
+      "name": "Master Plan Design Package",
+      "description": "The full experience. Your outdoor, no compromises.",
+      "provider": { "@type": "HomeAndConstructionBusiness", "name": "South Florida Patio" },
+      "url": "https://southfloridapatio.com/packages.html#pkg-master-plan",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": 800,
+        "highPrice": 1000
+      }
+    }
+  ]
+  </script>
 </head>
 <body class="page-packages">
 
@@ -61,7 +111,7 @@
       <div class="packages-grid" style="grid-template-columns: 1fr; gap: 40px; max-width: 900px; margin: 0 auto;">
         
         <!-- Essential -->
-        <div class="pkg-detail-card" style="border: 1px solid var(--color-border); padding: 40px; border-radius: 20px; background: rgba(200, 184, 154, 0.05);">
+        <div class="pkg-detail-card" id="pkg-essential" style="border: 1px solid var(--color-border); padding: 40px; border-radius: 20px; background: rgba(200, 184, 154, 0.05);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
             <div>
               <h2 style="font-family: var(--font-display); font-size: 2.5rem; color: #C8B89A;" data-i18n="packages.oasis.name">Essential</h2>
@@ -86,7 +136,7 @@
         </div>
 
         <!-- Signature -->
-        <div class="pkg-detail-card" style="border: 1px solid var(--color-border); padding: 40px; border-radius: 20px; background: rgba(58, 125, 68, 0.05);">
+        <div class="pkg-detail-card" id="pkg-signature" style="border: 1px solid var(--color-border); padding: 40px; border-radius: 20px; background: rgba(58, 125, 68, 0.05);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
             <div>
               <h2 style="font-family: var(--font-display); font-size: 2.5rem; color: #3A7D44;" data-i18n="packages.escape.name">Signature</h2>
@@ -111,7 +161,7 @@
         </div>
 
         <!-- Master Plan -->
-        <div class="pkg-detail-card" style="border: 1px solid var(--color-border); padding: 40px; border-radius: 20px; background: rgba(27, 58, 92, 0.15);">
+        <div class="pkg-detail-card" id="pkg-master-plan" style="border: 1px solid var(--color-border); padding: 40px; border-radius: 20px; background: rgba(27, 58, 92, 0.15);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
             <div>
               <h2 style="font-family: var(--font-display); font-size: 2.5rem; color: #4b8aca;" data-i18n="packages.resort.name">Master Plan</h2>
