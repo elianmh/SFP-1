@@ -128,18 +128,39 @@
     },
   };
 
-  var key     = localStorage.getItem('sfp_palette') || 'heritage';
-  var palette = PALETTES[key] || PALETTES.clasico;
-  var root    = document.documentElement;
-  for (var k in palette) { root.style.setProperty(k, palette[k]); }
-  root.setAttribute('data-palette', key);
+  var root = document.documentElement;
+
+  function apply(key) {
+    var palette = PALETTES[key] || PALETTES.heritage;
+    for (var k in palette) { root.style.setProperty(k, palette[k]); }
+    root.setAttribute('data-palette', key);
+  }
+
+  // 1. Paint immediately from the locally cached value (avoids a flash of
+  //    the wrong theme while we confirm the live value with the server).
+  var cached = localStorage.getItem('sfp_palette') || 'heritage';
+  apply(cached);
 
   window.__SFP_PALETTES = PALETTES;
   window.__SFP_applyPalette = function (name) {
-    var p = PALETTES[name];
-    if (!p) return;
-    for (var k in p) { root.style.setProperty(k, p[k]); }
-    root.setAttribute('data-palette', name);
+    if (!PALETTES[name]) return;
+    apply(name);
     localStorage.setItem('sfp_palette', name);
   };
+
+  // 2. Confirm with the server — the theme the admin sets in the dashboard
+  //    is the single source of truth for every visitor, live. If it differs
+  //    from what we had cached, re-apply and update the cache.
+  fetch('/api/settings')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var live = data && data.theme && data.theme.name;
+      if (live && PALETTES[live] && live !== cached) {
+        apply(live);
+      }
+      if (live && PALETTES[live]) {
+        localStorage.setItem('sfp_palette', live);
+      }
+    })
+    .catch(function () { /* keep the cached/local theme on error */ });
 })();

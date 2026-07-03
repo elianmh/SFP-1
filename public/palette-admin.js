@@ -137,8 +137,31 @@
     },
   ];
 
+  // Server is the single source of truth: whatever the admin sets here is
+  // stored in site_settings and read live by every visitor's browser via
+  // /api/settings (see palette-loader.js). localStorage is only used as a
+  // fast local cache while the server value loads.
+  var currentPaletteId = localStorage.getItem('sfp_palette') || 'heritage';
+  var settingsLoaded    = false;
+
   function getCurrentPalette() {
-    return localStorage.getItem('sfp_palette') || 'heritage';
+    return currentPaletteId;
+  }
+
+  function loadCurrentPaletteFromServer() {
+    if (typeof authFetch !== 'function') return;
+    authFetch('/api/admin/settings')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var live = data && data.settings && data.settings.theme && data.settings.theme.name;
+        if (live) {
+          currentPaletteId = live;
+          localStorage.setItem('sfp_palette', live);
+        }
+        settingsLoaded = true;
+        renderCards();
+      })
+      .catch(function () { settingsLoaded = true; });
   }
 
   function applyPalette(id) {
@@ -147,9 +170,27 @@
       if (PALETTES[i].id === id) { pal = PALETTES[i]; break; }
     }
     if (!pal) return;
+
+    var prevId = currentPaletteId;
+    currentPaletteId = id;
     localStorage.setItem('sfp_palette', id);
     renderCards();
-    if (typeof toast === 'function') toast('Paleta "' + pal.name + '" aplicada. Abre el sitio para verla.');
+
+    if (typeof authFetch !== 'function') return;
+    authFetch('/api/admin/settings/theme', {
+      method: 'PUT',
+      body: JSON.stringify({ value: { name: id } }),
+    })
+      .then(function (r) { if (!r.ok) throw new Error('failed'); return r.json(); })
+      .then(function () {
+        if (typeof toast === 'function') toast('Paleta "' + pal.name + '" aplicada para todos los visitantes, en vivo.');
+      })
+      .catch(function () {
+        currentPaletteId = prevId;
+        localStorage.setItem('sfp_palette', prevId);
+        renderCards();
+        if (typeof toast === 'function') toast('No se pudo guardar la paleta. Intenta de nuevo.');
+      });
   }
 
   function renderCards() {
@@ -253,7 +294,10 @@
     for (var i = 0; i < navBtns.length; i++) {
       (function(btn) {
         btn.addEventListener('click', function() {
-          if (btn.dataset.tab === 'palette') setTimeout(renderCards, 80);
+          if (btn.dataset.tab === 'palette') {
+            if (!settingsLoaded) loadCurrentPaletteFromServer();
+            setTimeout(renderCards, 80);
+          }
         });
       })(navBtns[i]);
     }

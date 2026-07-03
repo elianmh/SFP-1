@@ -63,7 +63,7 @@ app.get('/api/settings', async (_req, res) => {
   try {
     const result = await query(
       `SELECT key, value FROM site_settings WHERE key = ANY($1)`,
-      [['store_banner']]
+      [['store_banner', 'theme']]
     );
     const settings = {};
     result.rows.forEach(row => { settings[row.key] = row.value; });
