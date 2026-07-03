@@ -1211,7 +1211,13 @@ ul, ol { list-style: none; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 809px) {
+@media (max-width: 1024px) {
+  /* Collapses to the hamburger well before the inline nav runs out of
+     room — with 6 links + phone + language toggle + login button, longer
+     labels (e.g. Spanish "FINANCIAMIENTO"/"PORTAFOLIO") started crowding
+     together with no breathing room between ~810–1024px. Raising the
+     breakpoint keeps every header element comfortably spaced regardless
+     of language. */
   .main-nav { display: none; }
   .mobile-menu-btn { display: flex; }
   .site-header { padding: 16px 20px; }
