@@ -1,10 +1,13 @@
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcrypt';
+import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { runMigrations } from './schema.js';
 import { query } from './db.js';
+import { renderBlogPostPage } from './lib/blogPostPage.js';
+import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
 import authRoutes     from './routes/auth.js';
@@ -97,8 +100,71 @@ app.get('/portal', htmlAlias('portal.html'));
 app.get('/blog',   htmlAlias('blog.html'));
 app.get('/faq',    htmlAlias('faq.html'));
 app.get('/areas',  htmlAlias('areas.html'));
+
+// ── Standalone crawlable article pages: /blog/<slug> ──────
+// Published blog posts get their own self-canonical, real HTML page with
+// per-post title/description/OG/Twitter/JSON-LD metadata, instead of only
+// existing behind a client-rendered modal on /blog.html.
+app.get('/blog/:slug', async (req, res, next) => {
+  const { slug } = req.params;
+  if (!/^[a-z0-9-]+$/.test(slug)) return next();
+  try {
+    const result = await query(
+      `SELECT * FROM blog_posts WHERE slug = $1 AND status = 'published'`,
+      [slug]
+    );
+    if (!result.rows.length) return next();
+    const post = result.rows[0];
+
+    const reviewsResult = await query(
+      `SELECT name, rating, content FROM site_reviews
+       WHERE post_id = $1 AND status = 'approved' ORDER BY created_at DESC`,
+      [post.id]
+    );
+
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    const template = readFileSync(join(base, 'blog.html'), 'utf8');
+    const lang = post.language === 'es' ? 'es' : 'en';
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderBlogPostPage(template, post, reviewsResult.rows, lang));
+  } catch (err) {
+    console.error('[Server] Failed to render blog post page:', err.message);
+    next();
+  }
+});
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
+
+// ── Dynamic sitemap: static pages + service areas + published blog posts ──
+app.get('/sitemap.xml', async (_req, res) => {
+  try {
+    const staticPages = [
+      '/', '/packages.html', '/store.html', '/areas.html',
+      '/privacy.html', '/terms.html', '/blog.html', '/faq.html',
+    ];
+    const areaPages = SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`);
+    let productPages = [];
+    try {
+      const catalog = JSON.parse(readFileSync(join(__dirname, '..', 'public', 'api', 'catalog.json'), 'utf-8'));
+      productPages = catalog.products.map((p) => `/store/${p.id.toLowerCase()}.html`);
+    } catch (_) { /* catalog not available — skip product URLs */ }
+    const postsResult = await query(
+      `SELECT slug FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC NULLS LAST`
+    );
+    const blogPages = postsResult.rows.map((r) => `/blog/${r.slug}`);
+    const urls = [...staticPages, ...areaPages, ...productPages, ...blogPages]
+      .map((p) => `  <url><loc>https://southfloridapatio.com${p}</loc></url>`)
+      .join('\n');
+    res.type('application/xml').send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+    );
+  } catch (err) {
+    console.error('[Sitemap] Failed to generate:', err.message);
+    res.status(500).type('application/xml').send(
+      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n'
+    );
+  }
+});
 
 // ── Local SEO city landing pages: /areas/<city> → /areas/<city>.html ──
 app.get('/areas/:slug', (req, res, next) => {

@@ -146,34 +146,16 @@
     }
     .post-readmore:hover { text-decoration: underline; }
 
-    /* ── Post detail modal ── */
-    .post-modal-overlay {
-      display: none; position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
-      align-items: flex-start; justify-content: center;
-      padding: 40px 20px; overflow-y: auto;
+    /* ── Standalone article page (server-rendered /blog/<slug>) ── */
+    .post-article-cover { width: 100%; height: 320px; object-fit: cover; display: block; border-radius: 14px 14px 0 0; }
+    .post-article-content { font-size: 0.95rem; color: var(--color-text-secondary, rgba(255,255,255,0.75)); line-height: 1.75; white-space: pre-wrap; }
+    .post-article-reviews { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border, rgba(255,255,255,0.08)); }
+    .post-back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-bottom: 20px; color: var(--color-gold, #FD9A32);
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
     }
-    .post-modal-overlay.open { display: flex; }
-    .post-modal {
-      background: var(--color-bg-primary, #0c0e0e);
-      border: 1px solid var(--color-border, rgba(255,255,255,0.1));
-      border-radius: 16px; max-width: 720px; width: 100%;
-      overflow: hidden; position: relative;
-    }
-    .post-modal-close {
-      position: absolute; top: 14px; right: 14px; z-index: 2;
-      background: rgba(0,0,0,0.6); border: none; color: #fff;
-      width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .post-modal-cover { width: 100%; height: 280px; object-fit: cover; display: block; }
-    .post-modal-body { padding: 32px; }
-    .post-modal-title {
-      font-family: 'Clash Display', sans-serif; font-size: 1.7rem; font-weight: 700;
-      color: var(--color-text-primary, #fff); margin-bottom: 12px; line-height: 1.2;
-    }
-    .post-modal-content { font-size: 0.95rem; color: var(--color-text-secondary, rgba(255,255,255,0.75)); line-height: 1.75; white-space: pre-wrap; }
-    .post-modal-reviews { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border, rgba(255,255,255,0.08)); }
+    .post-back-link:hover { text-decoration: underline; }
 
     /* ── Review photo upload ── */
     .rf-photo-label { font-size:0.75rem;color:var(--color-text-secondary, rgba(255,255,255,0.4));text-transform:uppercase;letter-spacing:0.1em; }
@@ -329,14 +311,6 @@
     </div>
   </main>
 
-  <!-- Post detail modal -->
-  <div class="post-modal-overlay" id="post-modal-overlay">
-    <div class="post-modal">
-      <button class="post-modal-close" id="post-modal-close">&times;</button>
-      <div id="post-modal-inner"></div>
-    </div>
-  </div>
-
   <!-- Review photo lightbox -->
   <div class="photo-lightbox-overlay" id="photo-lightbox-overlay">
     <button class="photo-lightbox-close" id="photo-lightbox-close">&times;</button>
@@ -424,6 +398,7 @@ function esc(s) {
 
 // ── Load posts ───────────────────────────────────────────
 async function loadPosts() {
+  if (!document.getElementById('posts-grid')) return; // not on the archive view (e.g. a standalone /blog/<slug> page)
   document.getElementById('posts-loading').style.display = 'flex';
   document.getElementById('posts-grid').style.display = 'none';
   document.getElementById('posts-empty').style.display = 'none';
@@ -453,7 +428,7 @@ async function loadPosts() {
           '<div class="post-meta">' + badge + '<span>' + esc(date) + '</span>' + (p.author_name ? '<span>' + esc(t('blog.by')) + ' ' + esc(p.author_name) + '</span>' : '') + '</div>' +
           '<div class="post-title">' + esc(p.title) + '</div>' +
           (p.excerpt ? '<div class="post-excerpt">' + esc(p.excerpt) + '</div>' : '') +
-          '<button type="button" class="post-readmore" data-slug="' + esc(p.slug) + '">' + esc(t('blog.readmore')) + ' →</button>' +
+          '<a class="post-readmore" href="/blog/' + esc(p.slug) + '">' + esc(t('blog.readmore')) + ' →</a>' +
         '</div>' +
         '</div>';
     }).join('');
@@ -465,69 +440,22 @@ async function loadPosts() {
         this.replaceWith(ph);
       }, { once: true });
     });
-    grid.querySelectorAll('.post-readmore').forEach(btn => btn.addEventListener('click', () => openPostModal(btn.dataset.slug)));
   } catch {
     document.getElementById('posts-loading').style.display = 'none';
     document.getElementById('posts-empty').style.display = 'block';
   }
 }
 
-// If we arrived here with ?post=slug (e.g. from the homepage "Read more"
-// link), open that post's modal automatically once it's loaded.
-(function openPostFromUrl() {
+// Backward compatibility: old shareable links used ?post=<slug> to open a
+// modal on this archive page. Redirect those to the post's real crawlable
+// URL at /blog/<slug>.
+(function redirectLegacyPostParam() {
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('post');
   if (slug) {
-    window.addEventListener('load', () => openPostModal(slug), { once: true });
+    window.location.replace('/blog/' + encodeURIComponent(slug));
   }
 })();
-
-// ── Post detail modal ───────────────────────────────────
-async function openPostModal(slug) {
-  const overlay = document.getElementById('post-modal-overlay');
-  const inner   = document.getElementById('post-modal-inner');
-  inner.innerHTML = '<div class="post-modal-body"><div class="loading-pulse"><div class="pulse-line"></div><div class="pulse-line" style="width:70%"></div></div></div>';
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  try {
-    const res  = await fetch('/api/blog/posts/' + encodeURIComponent(slug) + '?lang=' + getLang());
-    const data = await res.json();
-    if (!res.ok || !data.post) {
-      inner.innerHTML = '<div class="post-modal-body"><p>' + esc(t('blog.detail.error')) + '</p></div>';
-      return;
-    }
-    const post   = data.post;
-    const locale = getLang() === 'es' ? 'es-ES' : 'en-US';
-    const date   = new Date(post.published_at || post.created_at).toLocaleDateString(locale, {month:'long',day:'numeric',year:'numeric'});
-    const cover  = post.cover_image
-      ? '<img class="post-modal-cover" src="' + esc(post.cover_image) + '" alt="' + esc(post.title) + '" onerror="this.remove()" />'
-      : '';
-    const reviews = (data.reviews || []).map(r => {
-      const stars  = '★'.repeat(r.rating||5) + '☆'.repeat(5-(r.rating||5));
-      const photos = Array.isArray(r.photos) && r.photos.length
-        ? '<div class="review-photos">' + r.photos.map(ph => '<img src="' + esc(ph) + '" alt="review photo" />').join('') + '</div>'
-        : '';
-      return '<div class="review-item"><div class="review-reviewer">' + esc(r.name) + '</div>' +
-        '<div class="review-stars">' + stars + '</div>' +
-        '<div class="review-text">' + esc(r.content) + '</div>' + photos + '</div>';
-    }).join('');
-    inner.innerHTML = cover +
-      '<div class="post-modal-body">' +
-        '<div class="post-modal-title">' + esc(post.title) + '</div>' +
-        '<div class="post-meta" style="margin-bottom:20px;">' + esc(date) + (post.author_name ? '<span> · ' + esc(t('blog.by')) + ' ' + esc(post.author_name) + '</span>' : '') + '</div>' +
-        '<div class="post-modal-content">' + esc(post.content || '') + '</div>' +
-        (reviews ? '<div class="post-modal-reviews"><div class="sidebar-title" style="border:none;padding:0;margin-bottom:14px;">' + esc(t('blog.reviews.title')) + '</div>' + reviews + '</div>' : '') +
-      '</div>';
-  } catch {
-    inner.innerHTML = '<div class="post-modal-body"><p>' + esc(t('blog.detail.error')) + '</p></div>';
-  }
-}
-
-function closePostModal() {
-  document.getElementById('post-modal-overlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('post-modal-close').addEventListener('click', closePostModal);
 
 // ── Review photo lightbox ────────────────────────────────
 function openPhotoLightbox(src) {
@@ -549,13 +477,6 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closePhotoLightbox();
-});
-
-document.getElementById('post-modal-overlay').addEventListener('click', (e) => {
-  if (e.target.id === 'post-modal-overlay') closePostModal();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closePostModal();
 });
 
 // ── Load reviews ─────────────────────────────────────────

@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ? '<img class="blog-card-img" src="' + p.cover_image + '" alt="' + safeTitle + '" loading="lazy" />'
           : '<div class="blog-card-img-placeholder">🌿</div>';
         const safeSlug = encodeURIComponent(p.slug || '');
-        return '<a class="blog-card" href="/blog.html?post=' + safeSlug + '">' +
+        return '<a class="blog-card" href="/blog/' + safeSlug + '">' +
           imgHtml +
           '<div class="blog-card-body">' +
             '<div class="blog-card-date">' + date + '</div>' +
