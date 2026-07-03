@@ -343,8 +343,18 @@ ul, ol { list-style: none; }
   padding-bottom: 24px;
 }
 
+/* Brand name + tagline are pulled out of the bottom-anchored flex stack and
+   pinned near the top of the hero (just below the fixed header), landing in
+   the gap of sky above the pergola roofline in the background video. The
+   CTA buttons/quicklinks below are unaffected and stay bottom-anchored. */
 .hero-brand {
-  margin-bottom: 28px;
+  position: absolute;
+  top: 128px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  margin-bottom: 0;
 }
 
 .hero-title {
