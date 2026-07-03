@@ -66,6 +66,26 @@ function cardHTML(p, lang) {
 }
 
 const GRID_RE = /<div class="store-grid" id="store-grid">[\s\S]*?<\/div>\n(\s*)<div class="empty-state" id="empty-state">/;
+const HEAD_CLOSE_RE = /<\/head>/;
+
+function itemListSchema(products) {
+  const itemListElement = products.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `https://southfloridapatio.com/store/${p.id.toLowerCase()}.html`,
+    name: p.name_en,
+  }));
+  const schema = {
+    '@context': 'https://schema.org/',
+    '@type': 'ItemList',
+    name: 'South Florida Patio Store Catalog',
+    numberOfItems: products.length,
+    itemListElement,
+  };
+  // JSON.stringify output cannot contain "</" that would prematurely close
+  // the <script> tag if a product name ever included it.
+  return JSON.stringify(schema).replace(/<\/script/gi, '<\\/script');
+}
 
 export function renderStorePage(template, products, lang = 'en') {
   const cardsHtml = products.map((p) => cardHTML(p, lang)).join('\n      ');
@@ -74,9 +94,14 @@ export function renderStorePage(template, products, lang = 'en') {
   // String.replace's special `$1`/`$&`/etc. backreference patterns, which
   // would otherwise silently corrupt any price whose text happens to
   // contain "$" followed by a digit.
-  return template.replace(GRID_RE, (_match, indent) =>
+  let html = template.replace(GRID_RE, (_match, indent) =>
     `<div class="store-grid" id="store-grid">
       ${cardsHtml}
       </div>\n${indent}<div class="empty-state" id="empty-state" style="display:none;">`
   );
+  html = html.replace(
+    HEAD_CLOSE_RE,
+    () => `  <script type="application/ld+json">${itemListSchema(products)}</script>\n</head>`
+  );
+  return html;
 }
