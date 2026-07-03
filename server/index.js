@@ -250,7 +250,10 @@ function renderStoreRoute(req, res, next) {
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
     const template = readFileSync(join(base, 'store.html'), 'utf8');
     const withLangHead = renderPageWithLang(template, 'store', lang);
-    const catalog = JSON.parse(readFileSync(join(base, 'public', 'api', 'catalog.json'), 'utf-8'));
+    const catalogPath = isProd
+      ? join(base, 'api', 'catalog.json')
+      : join(base, 'public', 'api', 'catalog.json');
+    const catalog = JSON.parse(readFileSync(catalogPath, 'utf-8'));
     res.set('Content-Type', 'text/html; charset=utf-8');
     res.send(renderStorePage(withLangHead, catalog.products || [], lang));
   } catch (err) {
@@ -276,7 +279,8 @@ app.get('/sitemap.xml', async (_req, res) => {
     const areaPages = SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`);
     let productPages = [];
     try {
-      const catalog = JSON.parse(readFileSync(join(__dirname, '..', 'public', 'api', 'catalog.json'), 'utf-8'));
+      const catalogBase = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..', 'public');
+      const catalog = JSON.parse(readFileSync(join(catalogBase, 'api', 'catalog.json'), 'utf-8'));
       productPages = catalog.products.map((p) => `/store/${p.id.toLowerCase()}.html`);
     } catch (_) { /* catalog not available — skip product URLs */ }
     const postsResult = await query(
