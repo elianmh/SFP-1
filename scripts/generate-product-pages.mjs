@@ -60,34 +60,50 @@ const availabilitySchema = (status) => {
   return 'https://schema.org/OutOfStock';
 };
 
-const head = (title, description, canonicalPath, image) => `<!DOCTYPE html>
+const absoluteUrl = (url) => {
+  if (!url) return 'https://southfloridapatio.com/og-image.png';
+  if (/^https?:\/\//i.test(url)) return url;
+  return `https://southfloridapatio.com${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
+const head = (title, description, canonicalPath, image) => {
+  const canonicalUrl = `https://southfloridapatio.com${canonicalPath}`;
+  const absImage = absoluteUrl(image);
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escAttr(title)}</title>
   <meta name="description" content="${escAttr(description)}" />
-  <link rel="canonical" href="https://southfloridapatio.com${canonicalPath}" />
+  <link rel="canonical" href="${canonicalUrl}" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
 
   <meta property="og:title" content="${escAttr(title)}" />
   <meta property="og:description" content="${escAttr(description)}" />
-  <meta property="og:image" content="${escAttr(image)}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:image" content="${escAttr(absImage)}" />
   <meta property="og:type" content="product" />
   <meta property="og:site_name" content="South Florida Patio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escAttr(title)}" />
   <meta name="twitter:description" content="${escAttr(description)}" />
-  <meta name="twitter:image" content="${escAttr(image)}" />
+  <meta name="twitter:image" content="${escAttr(absImage)}" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
+  </noscript>
   <script src="/palette-loader.js"></script>
   <link rel="stylesheet" href="/src/style.css">
 </head>`;
+};
 
 const header = () => `  <header class="site-header" id="site-header">
     <div class="header-inner">

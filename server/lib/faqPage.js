@@ -69,9 +69,28 @@ export function renderFaqPage(template, faqs, lang = 'en') {
     /<meta property="og:title" content="[^"]*" \/>/,
     `<meta property="og:title" content="${attrEsc(meta.title)}" />`
   );
+  if (html.includes('property="og:url"')) {
+    html = html.replace(
+      /<meta property="og:url" content="[^"]*"\s*\/?>/,
+      `<meta property="og:url" content="${attrEsc(canonicalUrl)}" />`
+    );
+  } else {
+    html = html.replace(
+      /<meta property="og:title" content="[^"]*"\s*\/?>/,
+      (match) => `${match}\n  <meta property="og:url" content="${attrEsc(canonicalUrl)}" />`
+    );
+  }
   html = html.replace(
     /<meta property="og:description" content="[^"]*" \/>/,
     `<meta property="og:description" content="${attrEsc(meta.ogDescription)}" />`
+  );
+  html = html.replace(
+    /<meta property="og:image" content="\/([^"]*)"\s*\/?>/,
+    `<meta property="og:image" content="${SITE}/$1" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:image" content="\/([^"]*)"\s*\/?>/,
+    `<meta name="twitter:image" content="${SITE}/$1" />`
   );
   html = html.replace(
     /<meta name="twitter:title" content="[^"]*" \/>/,

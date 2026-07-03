@@ -41,6 +41,27 @@ export function renderPageWithLang(template, pageKey, lang = 'en') {
     /<link rel="canonical" href="[^"]*"\s*\/?>/,
     `<link rel="canonical" href="${attrEsc(canonicalUrl)}" />\n  <link rel="alternate" hreflang="en" href="${attrEsc(altEn)}" />\n  <link rel="alternate" hreflang="es" href="${attrEsc(altEs)}" />\n  <link rel="alternate" hreflang="x-default" href="${attrEsc(altEn)}" />`
   );
+  // og:url must track the language-specific canonical (default vs ?lang=es)
+  // so social scrapers consolidate shares against the correct variant.
+  if (html.includes('property="og:url"')) {
+    html = html.replace(
+      /<meta property="og:url" content="[^"]*"\s*\/?>/,
+      `<meta property="og:url" content="${attrEsc(canonicalUrl)}" />`
+    );
+  } else {
+    html = html.replace(
+      /<meta property="og:title" content="[^"]*"\s*\/?>/,
+      (match) => `${match}\n  <meta property="og:url" content="${attrEsc(canonicalUrl)}" />`
+    );
+  }
+  html = html.replace(
+    /<meta property="og:image" content="\/([^"]*)"\s*\/?>/,
+    `<meta property="og:image" content="${SITE}/$1" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:image" content="\/([^"]*)"\s*\/?>/,
+    `<meta name="twitter:image" content="${SITE}/$1" />`
+  );
   if (meta.ogTitle || meta.title) {
     html = html.replace(
       /<meta property="og:title" content="[^"]*"\s*\/?>/,
