@@ -369,6 +369,21 @@
       right: 0;
     }
 
+    /* Chat button gets nudged aside (no color animation) when the product
+       drawer opens, as if shoved by the panel, so it stays visible without
+       overlapping the drawer's Add to Cart button. This overrides the
+       always-on "breathing" animation from chat.js while the drawer is
+       open, and reverts to it automatically once the class is removed. */
+    @keyframes chatDrawerNudge {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      30%  { transform: translate(calc(-1 * var(--chat-push-x, 60px) - 10px), -4px) rotate(-6deg); }
+      55%  { transform: translate(calc(-1 * var(--chat-push-x, 60px) + 4px), 2px) rotate(3deg); }
+      100% { transform: translate(calc(-1 * var(--chat-push-x, 60px)), 0) rotate(0deg); }
+    }
+    #chat-toggle-btn.chat-drawer-pushed {
+      animation: chatDrawerNudge 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+
     /* Drawer top bar */
     .pd-topbar {
       display: flex;
@@ -1243,12 +1258,25 @@
       pdOverlay.classList.add('open');
       pdDrawer.classList.add('open');
       document.body.style.overflow = 'hidden';
+      const chatBtn = document.getElementById('chat-toggle-btn');
+      if (chatBtn) {
+        // Push the button clear of the drawer's left edge (drawer width
+        // varies by viewport, up to 540px), plus a visible margin gap,
+        // so it never sits on top of the drawer's Add to Cart button.
+        const drawerWidth = pdDrawer.getBoundingClientRect().width;
+        const gapFromDrawerEdge = 24;
+        const btnRightOffset = 22; // matches #chat-toggle-btn's `right` value
+        const pushX = drawerWidth + gapFromDrawerEdge - btnRightOffset;
+        chatBtn.style.setProperty('--chat-push-x', pushX + 'px');
+        chatBtn.classList.add('chat-drawer-pushed');
+      }
     }
 
     function closeDrawer() {
       pdOverlay.classList.remove('open');
       pdDrawer.classList.remove('open');
       document.body.style.overflow = '';
+      document.getElementById('chat-toggle-btn')?.classList.remove('chat-drawer-pushed');
     }
 
     pdClose.addEventListener('click', closeDrawer);
