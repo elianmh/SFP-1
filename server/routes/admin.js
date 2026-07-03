@@ -578,9 +578,16 @@ router.patch('/orders/:id/status', async (req, res) => {
 });
 
 // ── GET /api/admin/analytics ──────────────────────────────
+const PERIOD_INTERVALS = { day: '1 day', week: '7 days', month: '30 days', year: '365 days' };
+const CLOSED_STAGES = ['client', 'vip_client'];
+
 router.get('/analytics', async (req, res) => {
+  const period = PERIOD_INTERVALS[req.query.period] ? req.query.period : 'all';
+  const interval = PERIOD_INTERVALS[period] || null;
+  const periodClause = interval ? `WHERE created_at > NOW() - INTERVAL '${interval}'` : '';
   try {
-    const [views, inqMonth, inqTotal, ordMonth, ordTotal, rev, pipeline, topPages] = await Promise.all([
+    const [views, inqMonth, inqTotal, ordMonth, ordTotal, rev, pipeline, topPages,
+           periodViews, periodInquiries, periodOrders, periodRevenue, periodContacts] = await Promise.all([
       query(`SELECT COUNT(*) FROM page_views`),
       query(`SELECT COUNT(*) FROM inquiries WHERE created_at > NOW() - INTERVAL '30 days'`),
       query(`SELECT COUNT(*) FROM inquiries`),
@@ -589,7 +596,22 @@ router.get('/analytics', async (req, res) => {
       query(`SELECT COALESCE(SUM(total),0) AS revenue FROM orders WHERE status IN ('confirmed','processing','shipped','delivered')`),
       query(`SELECT pipeline_stage, COUNT(*) AS count FROM contacts GROUP BY pipeline_stage ORDER BY count DESC`),
       query(`SELECT path, COUNT(*) AS views FROM page_views GROUP BY path ORDER BY views DESC LIMIT 10`),
+      query(`SELECT COUNT(*) FROM page_views ${periodClause}`),
+      query(`SELECT COUNT(*) FROM inquiries ${periodClause}`),
+      query(`SELECT COUNT(*) FROM orders ${periodClause}`),
+      query(`SELECT COALESCE(SUM(total),0) AS revenue FROM orders ${interval ? `WHERE created_at > NOW() - INTERVAL '${interval}' AND` : 'WHERE'} status IN ('confirmed','processing','shipped','delivered')`),
+      query(`SELECT pipeline_stage, COUNT(*) AS count FROM contacts ${periodClause} GROUP BY pipeline_stage`),
     ]);
+
+    let contacted = 0, failed = 0, closed = 0;
+    periodContacts.rows.forEach(r => {
+      const n = Number(r.count);
+      contacted += n;
+      if (r.pipeline_stage === 'not_interested') failed += n;
+      else if (CLOSED_STAGES.includes(r.pipeline_stage)) closed += n;
+    });
+    const active = contacted - failed - closed;
+
     return res.json({
       page_views:       Number(views.rows[0].count),
       inquiries_month:  Number(inqMonth.rows[0].count),
@@ -599,6 +621,14 @@ router.get('/analytics', async (req, res) => {
       revenue:          Number(rev.rows[0].revenue),
       pipeline:         pipeline.rows,
       top_pages:        topPages.rows,
+      period,
+      period_stats: {
+        page_views: Number(periodViews.rows[0].count),
+        inquiries:  Number(periodInquiries.rows[0].count),
+        orders:     Number(periodOrders.rows[0].count),
+        revenue:    Number(periodRevenue.rows[0].revenue),
+      },
+      funnel: { contacted, failed, active, closed },
     });
   } catch (err) {
     console.error('[Admin] GET /analytics error:', err.message);
@@ -662,11 +692,12 @@ router.delete('/expenses/:id', async (req, res) => {
 // ── GET /api/admin/finance/summary ── revenue vs spend + rough CAC ──
 router.get('/finance/summary', async (req, res) => {
   try {
-    const [revenue, byCategory, totalExpenses, newClients30d] = await Promise.all([
+    const [revenue, byCategory, totalExpenses, newClients30d, contractTotals] = await Promise.all([
       query(`SELECT COALESCE(SUM(total),0) AS revenue FROM orders WHERE status IN ('confirmed','processing','shipped','delivered')`),
       query(`SELECT category, COALESCE(SUM(amount),0) AS total FROM expenses GROUP BY category`),
       query(`SELECT COALESCE(SUM(amount),0) AS total FROM expenses`),
       query(`SELECT COUNT(*) FROM contacts WHERE pipeline_stage IN ('client','vip_client') AND last_activity_at > NOW() - INTERVAL '30 days'`),
+      query(`SELECT COALESCE(SUM(project_cost),0) AS investment, COALESCE(SUM(estimated_profit),0) AS est_profit FROM contacts`),
     ]);
     const categoryTotals = { advertising: 0, agency: 0, subscriptions: 0, payments: 0, other: 0 };
     byCategory.rows.forEach(r => { categoryTotals[r.category] = Number(r.total); });
@@ -674,6 +705,8 @@ router.get('/finance/summary', async (req, res) => {
     const totalExp = Number(totalExpenses.rows[0].total);
     const clients30d = Number(newClients30d.rows[0].count);
     const adSpend = categoryTotals.advertising;
+    const totalInvestment    = Number(contractTotals.rows[0].investment);
+    const totalEstimatedProfit = Number(contractTotals.rows[0].est_profit);
     return res.json({
       revenue: rev,
       total_expenses: totalExp,
@@ -681,6 +714,8 @@ router.get('/finance/summary', async (req, res) => {
       by_category: categoryTotals,
       estimated_cac: clients30d > 0 ? Math.round((adSpend / clients30d) * 100) / 100 : null,
       new_clients_30d: clients30d,
+      total_investment: totalInvestment,
+      total_estimated_profit: totalEstimatedProfit,
     });
   } catch (err) {
     console.error('[Admin] GET /finance/summary error:', err.message);

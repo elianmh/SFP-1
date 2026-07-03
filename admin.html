@@ -446,6 +446,30 @@
         <div class="stat-card"><div class="stat-label">Total Clients</div><div class="stat-value" id="s-contacts">—</div></div>
         <div class="stat-card"><div class="stat-label">Total Inquiries</div><div class="stat-value" id="s-inq-t">—</div></div>
       </div>
+
+      <div class="table-wrap" style="margin-bottom:20px">
+        <div class="table-header">
+          <span class="table-title">Embudo de Clientes</span>
+          <select id="funnel-period" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+            <option value="all">Todo</option>
+            <option value="day">Hoy</option>
+            <option value="week">Esta Semana</option>
+            <option value="month">Este Mes</option>
+            <option value="year">Este Año</option>
+          </select>
+        </div>
+        <div class="stats-grid" style="padding:16px 20px">
+          <div class="stat-card"><div class="stat-label">Contactados</div><div class="stat-value" id="f-contacted">—</div></div>
+          <div class="stat-card"><div class="stat-label">Fallidos (No Interesados)</div><div class="stat-value" id="f-failed">—</div></div>
+          <div class="stat-card"><div class="stat-label">Activos</div><div class="stat-value" id="f-active">—</div></div>
+          <div class="stat-card"><div class="stat-label">Cerrados (Clientes)</div><div class="stat-value" id="f-closed">—</div></div>
+          <div class="stat-card"><div class="stat-label">Page Views (filtro)</div><div class="stat-value" id="f-views">—</div></div>
+          <div class="stat-card"><div class="stat-label">Consultas (filtro)</div><div class="stat-value" id="f-inq">—</div></div>
+          <div class="stat-card"><div class="stat-label">Pedidos (filtro)</div><div class="stat-value" id="f-ord">—</div></div>
+          <div class="stat-card"><div class="stat-label">Ingresos (filtro)</div><div class="stat-value" id="f-rev">—</div></div>
+        </div>
+      </div>
+
       <div class="analytics-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
         <div class="table-wrap">
           <div class="table-header"><span class="table-title" data-i18n="admin.analytics.pipeline">Pipeline</span></div>
@@ -710,6 +734,8 @@
         <div class="stat-card"><div class="stat-label">Agencia + Suscripciones</div><div class="stat-value" id="fin-overhead">$0.00</div></div>
         <div class="stat-card"><div class="stat-label">Ganancia Neta</div><div class="stat-value" id="fin-net-profit">$0.00</div></div>
         <div class="stat-card"><div class="stat-label">CAC Estimado (30d)</div><div class="stat-value" id="fin-cac">$0.00</div></div>
+        <div class="stat-card"><div class="stat-label">Inversión Total (Contratos)</div><div class="stat-value" id="fin-investment">$0.00</div></div>
+        <div class="stat-card"><div class="stat-label">Ganancia Estimada (Contratos)</div><div class="stat-value" id="fin-est-profit">$0.00</div></div>
       </div>
 
       <div class="table-wrap">
@@ -1115,10 +1141,23 @@ function loadTab(tab) {
   else if (tab === 'finance')  loadFinance();
 }
 // ── ANALYTICS ─────────────────────────────────────────────
+document.getElementById('funnel-period').addEventListener('change', () => loadAnalytics());
 const loadAnalytics = loadSafe(async function() {
-  const res  = await authFetch('/api/admin/analytics');
+  const period = document.getElementById('funnel-period') ? document.getElementById('funnel-period').value : 'all';
+  const res  = await authFetch(`/api/admin/analytics?period=${encodeURIComponent(period)}`);
   const data = await safeJson(res);
   if (!data || data.error) { toast('Analytics unavailable.'); return; }
+
+  const f = data.funnel || {};
+  document.getElementById('f-contacted').textContent = (f.contacted ?? 0).toLocaleString();
+  document.getElementById('f-failed').textContent    = (f.failed ?? 0).toLocaleString();
+  document.getElementById('f-active').textContent    = (f.active ?? 0).toLocaleString();
+  document.getElementById('f-closed').textContent    = (f.closed ?? 0).toLocaleString();
+  const ps = data.period_stats || {};
+  document.getElementById('f-views').textContent = (ps.page_views ?? 0).toLocaleString();
+  document.getElementById('f-inq').textContent   = (ps.inquiries ?? 0).toLocaleString();
+  document.getElementById('f-ord').textContent   = (ps.orders ?? 0).toLocaleString();
+  document.getElementById('f-rev').textContent   = '$' + (ps.revenue || 0).toLocaleString('en-US', { minimumFractionDigits: 0 });
 
   document.getElementById('s-views').textContent    = (data.page_views ?? 0).toLocaleString();
   document.getElementById('s-inq-m').textContent    = (data.inquiries_month ?? 0).toLocaleString();
@@ -1408,11 +1447,13 @@ function eventTitle(e) {
   }
 }
 
+let _clientCache = null;
 const loadClientDetail = loadSafe(async function(id) {
   const res  = await authFetch(`/api/admin/clients/${id}`);
   const data = await safeJson(res);
   if (!data || data.error) { toast('Failed to load client details.'); return; }
   const c = data.client;
+  _clientCache = c;
   const stages = data.project_stages || Object.keys(PROJECT_STAGE_LABELS);
   const currentIdx = Math.max(0, stages.indexOf(c.project_stage || 'new_lead'));
   const det = document.getElementById('client-detail');
@@ -1622,7 +1663,23 @@ async function deleteClientActivity(id, evtId) {
 }
 
 async function setProjectStage(id, stage) {
-  const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({ project_stage: stage }) });
+  const body = { project_stage: stage };
+  if (stage === 'contract_signed') {
+    const c = _clientCache && _clientCache.id === id ? _clientCache : null;
+    const currentCost   = c && c.project_cost   != null ? c.project_cost   : '';
+    const currentProfit = c && c.estimated_profit != null ? c.estimated_profit : '';
+    const costInput = prompt('¿Cuál es la inversión estimada del contrato? (monto en $)', currentCost);
+    if (costInput === null) return;
+    const profitInput = prompt('¿Cuánto estimas ganar (ganancia estimada) en este contrato? (monto en $)', currentProfit);
+    if (profitInput === null) return;
+    const cost   = Number(costInput);
+    const profit = Number(profitInput);
+    if (costInput.trim() !== '' && (isNaN(cost) || cost < 0))     { toast('Monto de inversión inválido.'); return; }
+    if (profitInput.trim() !== '' && (isNaN(profit) || profit < 0)) { toast('Monto de ganancia inválido.'); return; }
+    if (costInput.trim() !== '')   body.project_cost = cost;
+    if (profitInput.trim() !== '') body.estimated_profit = profit;
+  }
+  const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify(body) });
   if (r.ok) { toast('Project stage updated.'); loadClientDetail(id); loadClients(document.getElementById('client-search').value); }
   else { const d = await safeJson(r); toast('Failed to update stage.' + (d?.error ? ' ' + d.error : '')); }
 }
@@ -2490,6 +2547,8 @@ async function loadFinanceSummary() {
   document.getElementById('fin-overhead').textContent   = fmt((byCat.agency||0) + (byCat.subscriptions||0));
   document.getElementById('fin-net-profit').textContent = fmt(data.net_profit);
   document.getElementById('fin-cac').textContent        = data.estimated_cac != null ? fmt(data.estimated_cac) : '—';
+  document.getElementById('fin-investment').textContent  = fmt(data.total_investment);
+  document.getElementById('fin-est-profit').textContent  = fmt(data.total_estimated_profit);
 }
 
 const loadExpenses = loadSafe(async function() {
