@@ -115,6 +115,7 @@
       <a href="/#portfolio" class="mobile-nav-link" data-i18n="nav.portfolio">Portfolio</a>
       <a href="/store.html" class="mobile-nav-link" data-i18n="nav.store">Patio Shopping</a>
       <a href="/#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+      <a href="/login.html" class="mobile-nav-link mobile-nav-login" id="mobile-nav-login-link">Client Login</a>
     </nav>
   </div>
 
@@ -494,9 +495,14 @@
       // Auth-aware nav link
       const u = JSON.parse(localStorage.getItem('sfp_user') || 'null');
       const link = document.getElementById('nav-login-link');
+      const mobileLink = document.getElementById('mobile-nav-login-link');
       if (u && link) {
         link.textContent = u.role === 'admin' ? 'Admin Panel' : 'My Portal';
         link.href = u.role === 'admin' ? '/admin.html' : '/portal.html';
+      }
+      if (u && mobileLink) {
+        mobileLink.textContent = u.role === 'admin' ? 'Admin Panel' : 'My Portal';
+        mobileLink.href = u.role === 'admin' ? '/admin.html' : '/portal.html';
       }
     })();
   </script>

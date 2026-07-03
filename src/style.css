@@ -305,6 +305,12 @@ ul, ol { list-style: none; }
   color: var(--color-text-secondary);
 }
 
+.mobile-nav-login {
+  font-size: 18px;
+  color: var(--color-gold);
+  margin-top: 4px;
+}
+
 /* 4. Scroll Scenes (.scroll-scene) */
 .scroll-scene {
   position: relative;
@@ -1168,14 +1174,22 @@ ul, ol { list-style: none; }
   .site-header { padding: 16px 20px; }
   .site-header.header-scrolled { padding: 12px 20px; }
 
-  /* Mobile header keeps only: logo, phone, language toggle, admin/login —
-     everything else (Packages/Portfolio/Store/Contact nav links) lives in
-     the hamburger dropdown (.mobile-menu-overlay) instead of crowding the
-     header next to the logo. */
-  .header-actions { gap: 10px; }
-  .header-phone { font-size: 12px; white-space: nowrap; }
+  /* Mobile header keeps only: logo (left), phone (centered), language
+     toggle + hamburger (right corner). The login/admin-panel link moves
+     into the hamburger dropdown (.mobile-menu-overlay) instead of sitting
+     in the header, along with the rest of the nav links. */
+  .header-inner { position: relative; justify-content: flex-start; }
+  .header-actions { gap: 10px; margin-left: auto; }
+  .btn-client-login { display: none; }
+  .header-phone {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    white-space: nowrap;
+  }
   .lang-toggle { padding: 5px 10px; font-size: 11px; }
-  .btn-client-login { padding: 6px 12px; font-size: 12px; }
 
   .scene-title { font-size: clamp(2rem, 8vw, 3rem); }
   .scene-big-text { font-size: clamp(1.8rem, 6vw, 2.5rem); }
