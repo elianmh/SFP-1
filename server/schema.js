@@ -146,6 +146,8 @@ export async function runMigrations() {
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS zip_code         VARCHAR(20)`,
     // new_lead → contacted → quote_sent → contract_signed → in_production → installation → completed → warranty
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS project_stage    VARCHAR(50)   DEFAULT 'new_lead'`,
+    // Set when pipeline_stage = 'not_interested' — the reason the client is being archived.
+    `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS not_interested_reason TEXT`,
   ];
   for (const col of newCols) {
     await query(col);
@@ -254,6 +256,19 @@ export async function runMigrations() {
         v_stage := 'prospect';
       ELSE
         v_stage := 'lead';
+      END IF;
+
+      -- Don't auto-reclassify a contact the admin manually marked "not interested" —
+      -- new inquiries/orders shouldn't silently pull them back into the pipeline.
+      IF (SELECT pipeline_stage FROM contacts WHERE id = p_contact_id) = 'not_interested' THEN
+        UPDATE contacts SET
+          lead_score       = v_score,
+          total_inquiries  = v_inquiries,
+          total_orders     = v_orders_total,
+          ltv              = v_ltv,
+          last_activity_at = NOW()
+        WHERE id = p_contact_id;
+        RETURN;
       END IF;
 
       -- ── Update contact ──────────────────────────────────

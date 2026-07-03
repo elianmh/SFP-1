@@ -315,13 +315,54 @@ router.post('/clients/:id/events', async (req, res) => {
   }
 });
 
+// ── PATCH /api/admin/clients/:id/events/:eventId ── edit a logged activity ──
+const EDITABLE_EVENT_TYPES = ['call_logged', 'email_sent', 'note_added'];
+router.patch('/clients/:id/events/:eventId', async (req, res) => {
+  const { note } = req.body;
+  if (!note || !note.trim()) return res.status(400).json({ error: 'A note/description is required.' });
+  try {
+    const evt = await query(
+      `SELECT * FROM contact_events WHERE id = $1 AND contact_id = $2`,
+      [req.params.eventId, req.params.id]
+    );
+    if (!evt.rows.length) return res.status(404).json({ error: 'Activity entry not found.' });
+    if (!EDITABLE_EVENT_TYPES.includes(evt.rows[0].event_type)) {
+      return res.status(400).json({ error: 'This type of activity entry cannot be edited.' });
+    }
+    const result = await query(
+      `UPDATE contact_events SET event_data = jsonb_set(event_data, '{note}', to_jsonb($1::text)) WHERE id = $2 RETURNING *`,
+      [note.trim(), req.params.eventId]
+    );
+    return res.json({ success: true, event: result.rows[0] });
+  } catch (err) {
+    console.error('[Admin] PATCH /clients/:id/events/:eventId error:', err.message);
+    return res.status(500).json({ error: 'Failed to update activity entry.' });
+  }
+});
+
+// ── DELETE /api/admin/clients/:id/events/:eventId ── remove a logged activity ──
+router.delete('/clients/:id/events/:eventId', async (req, res) => {
+  try {
+    const result = await query(
+      `DELETE FROM contact_events WHERE id = $1 AND contact_id = $2 RETURNING id`,
+      [req.params.eventId, req.params.id]
+    );
+    if (!result.rows.length) return res.status(404).json({ error: 'Activity entry not found.' });
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('[Admin] DELETE /clients/:id/events/:eventId error:', err.message);
+    return res.status(500).json({ error: 'Failed to delete activity entry.' });
+  }
+});
+
 // ── GET /api/admin/clients ────────────────────────────────
 router.get('/clients', async (req, res) => {
-  const { stage, limit = 100, offset = 0, search } = req.query;
+  const { stage, exclude_stage, limit = 100, offset = 0, search } = req.query;
   try {
     const conditions = [];
     const params = [];
     if (stage)  { conditions.push(`pipeline_stage = $${params.length+1}`); params.push(stage); }
+    if (exclude_stage) { conditions.push(`(pipeline_stage IS DISTINCT FROM $${params.length+1})`); params.push(exclude_stage); }
     if (search) {
       params.push(`%${search}%`);
       conditions.push(`(name ILIKE $${params.length} OR email ILIKE $${params.length})`);
@@ -363,19 +404,36 @@ router.get('/clients/:id', async (req, res) => {
   }
 });
 
-// ── PATCH /api/admin/clients/:id ── update client notes/tags/stage
+// ── PATCH /api/admin/clients/:id ── update client notes/tags/stage/name
+const PIPELINE_STAGES = ['lead', 'prospect', 'proposal_sent', 'client', 'vip_client', 'inactive', 'not_interested'];
 router.patch('/clients/:id', async (req, res) => {
-  const { notes, tags, pipeline_stage, project_stage } = req.body;
+  const { notes, tags, pipeline_stage, project_stage, name, phone, not_interested_reason } = req.body;
   if (project_stage !== undefined && !PROJECT_STAGES.includes(project_stage)) {
     return res.status(400).json({ error: 'Invalid project stage.' });
+  }
+  if (pipeline_stage !== undefined && !PIPELINE_STAGES.includes(pipeline_stage)) {
+    return res.status(400).json({ error: 'Invalid pipeline stage.' });
+  }
+  if (pipeline_stage === 'not_interested' && (!not_interested_reason || !not_interested_reason.trim())) {
+    return res.status(400).json({ error: 'A reason is required to mark a client as not interested.' });
+  }
+  if (name !== undefined && !name.trim()) {
+    return res.status(400).json({ error: 'Name cannot be empty.' });
   }
   try {
     const sets = [];
     const params = [];
     if (notes !== undefined) { params.push(notes); sets.push(`notes = $${params.length}`); }
     if (tags  !== undefined) { params.push(tags);  sets.push(`tags  = $${params.length}`); }
+    if (name  !== undefined) { params.push(name.trim()); sets.push(`name = $${params.length}`); }
+    if (phone !== undefined) { params.push(phone.trim() || null); sets.push(`phone = $${params.length}`); }
     if (pipeline_stage !== undefined) { params.push(pipeline_stage); sets.push(`pipeline_stage = $${params.length}`); }
     if (project_stage  !== undefined) { params.push(project_stage);  sets.push(`project_stage = $${params.length}`); }
+    if (pipeline_stage === 'not_interested') {
+      params.push(not_interested_reason.trim()); sets.push(`not_interested_reason = $${params.length}`);
+    } else if (pipeline_stage !== undefined) {
+      sets.push(`not_interested_reason = NULL`);
+    }
     if (!sets.length) return res.status(400).json({ error: 'Nothing to update.' });
     sets.push(`last_activity_at = NOW()`);
     params.push(req.params.id);
@@ -387,8 +445,26 @@ router.patch('/clients/:id', async (req, res) => {
         [req.params.id, JSON.stringify({ project_stage })]
       );
     }
+    if (name !== undefined) {
+      await query(
+        `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'note_added', $2)`,
+        [req.params.id, JSON.stringify({ note: `Name updated to "${name.trim()}"` })]
+      );
+    }
+    if (pipeline_stage === 'not_interested') {
+      await query(
+        `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'marked_not_interested', $2)`,
+        [req.params.id, JSON.stringify({ reason: not_interested_reason.trim() })]
+      );
+    } else if (pipeline_stage !== undefined) {
+      await query(
+        `INSERT INTO contact_events (contact_id, event_type, event_data) VALUES ($1, 'stage_changed', $2)`,
+        [req.params.id, JSON.stringify({ pipeline_stage })]
+      );
+    }
     return res.json({ success: true, client: result.rows[0] });
   } catch (err) {
+    console.error('[Admin] PATCH /clients/:id error:', err.message);
     return res.status(500).json({ error: 'Failed to update client.' });
   }
 });

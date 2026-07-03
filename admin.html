@@ -481,6 +481,16 @@
         <div class="table-header">
           <span class="table-title"><span data-i18n="admin.clients.title">Clients</span> (<span id="client-count">0</span>)</span>
           <div style="display:flex;gap:8px;align-items:center">
+            <select id="client-stage-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+              <option value="">All (active)</option>
+              <option value="lead">Lead</option>
+              <option value="prospect">Prospect</option>
+              <option value="proposal_sent">Proposal Sent</option>
+              <option value="client">Client</option>
+              <option value="vip_client">VIP Client</option>
+              <option value="inactive">Inactive</option>
+              <option value="not_interested">🚫 Not Interested</option>
+            </select>
             <input class="search-bar" id="client-search" data-i18n="admin.clients.search" placeholder="Search name or email…" />
             <button class="btn btn-gold btn-sm" id="add-client-btn">+ Add Client</button>
           </div>
@@ -1259,12 +1269,17 @@ async function deleteProduct(id) {
 
 // ── CLIENTS ────────────────────────────────────────────────
 const loadClients = loadSafe(async function(search='') {
-  const url = search ? `/api/admin/clients?search=${encodeURIComponent(search)}` : '/api/admin/clients';
+  const stageFilter = document.getElementById('client-stage-filter').value;
+  const params = new URLSearchParams();
+  if (search) params.set('search', search);
+  if (stageFilter) params.set('stage', stageFilter);
+  else params.set('exclude_stage', 'not_interested');
+  const url = `/api/admin/clients?${params.toString()}`;
   const res  = await authFetch(url);
   const data = await safeJson(res);
   if (!data || data.error) { toast('Failed to load clients.'); return; }
   document.getElementById('client-count').textContent = data.total || 0;
-  const stageClass = { lead:'pill-lead', prospect:'pill-prospect', proposal_sent:'pill-proposal', client:'pill-client', vip_client:'pill-vip', inactive:'pill-inactive' };
+  const stageClass = { lead:'pill-lead', prospect:'pill-prospect', proposal_sent:'pill-proposal', client:'pill-client', vip_client:'pill-vip', inactive:'pill-inactive', not_interested:'pill-inactive' };
   const ctbody = document.getElementById('clients-tbody');
   if (!(data.clients||[]).length) {
     ctbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">👥</div><p>${search ? 'No clients match your search.' : 'No clients yet.'}</p></div></td></tr>`;
@@ -1274,7 +1289,7 @@ const loadClients = loadSafe(async function(search='') {
     <tr>
       <td style="font-weight:500">${esc(c.name||'—')}</td>
       <td style="color:var(--muted);font-size:0.82rem">${esc(c.email)}</td>
-      <td><span class="pill ${esc(stageClass[c.pipeline_stage]||'')}">${esc(c.pipeline_stage||'—')}</span></td>
+      <td><span class="pill ${esc(stageClass[c.pipeline_stage]||'')}">${esc(c.pipeline_stage==='not_interested' ? '🚫 Not Interested' : (c.pipeline_stage||'—'))}</span></td>
       <td style="font-weight:600;color:var(--text)">${esc(c.lead_score||0)}</td>
       <td>${esc(c.total_orders||0)}</td>
       <td style="font-family:monospace">$${Number(c.ltv||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
@@ -1289,6 +1304,9 @@ document.getElementById('client-search').addEventListener('input', e => {
   clearTimeout(_clientSearchTimer);
   _clientSearchTimer = setTimeout(() => loadClients(e.target.value), 350);
 });
+document.getElementById('client-stage-filter').addEventListener('change', () => {
+  loadClients(document.getElementById('client-search').value);
+});
 
 const PROJECT_STAGE_LABELS = {
   new_lead: 'New Lead', contacted: 'Contacted', quote_sent: 'Quote Sent',
@@ -1299,6 +1317,11 @@ const EVENT_ICONS = {
   inquiry_submitted: '📝', order_placed: '🛒', order_confirmed: '✅', stage_changed: '📊',
   project_stage_changed: '🌳', email_sent: '✉️', call_logged: '📞', note_added: '🗒️',
   document_added: '📄', portal_login_created: '🔑', ad_click: '📣', page_view: '👁️',
+  marked_not_interested: '🚫',
+};
+const PIPELINE_STAGE_LABELS = {
+  lead: 'Lead', prospect: 'Prospect', proposal_sent: 'Proposal Sent',
+  client: 'Client', vip_client: 'VIP Client', inactive: 'Inactive', not_interested: 'Not Interested',
 };
 function eventTitle(e) {
   const d = e.event_data || {};
@@ -1307,12 +1330,13 @@ function eventTitle(e) {
     case 'order_placed': return `Placed an order`;
     case 'order_confirmed': return `Order confirmed`;
     case 'project_stage_changed': return `Project stage set to "${esc(PROJECT_STAGE_LABELS[d.project_stage]||d.project_stage)}"`;
-    case 'stage_changed': return `Pipeline stage changed`;
+    case 'stage_changed': return `Pipeline stage changed to "${esc(PIPELINE_STAGE_LABELS[d.pipeline_stage]||d.pipeline_stage)}"`;
     case 'email_sent': return `Email sent: ${esc(d.note||'')}`;
     case 'call_logged': return `Call logged: ${esc(d.note||'')}`;
     case 'note_added': return esc(d.note || 'Note added');
     case 'document_added': return `Document uploaded: ${esc(d.name||'')} (${esc(d.type||'other')})`;
     case 'portal_login_created': return `Portal login created (${esc(d.email||'')})`;
+    case 'marked_not_interested': return `Marked as not interested: ${esc(d.reason||'')}`;
     default: return esc(e.event_type.replace(/_/g,' '));
   }
 }
@@ -1328,14 +1352,26 @@ const loadClientDetail = loadSafe(async function(id) {
   det.style.display = 'block';
   det.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-      <div>
-        <h3 style="font-size:1.1rem;margin-bottom:4px">${esc(c.name||c.email)}</h3>
+      <div style="flex:1;min-width:200px">
+        <div style="display:flex;align-items:center;gap:8px" id="det-name-view-${esc(id)}">
+          <h3 style="font-size:1.1rem;margin-bottom:4px">${esc(c.name||c.email)}</h3>
+          <button class="btn btn-outline btn-sm" id="det-name-edit-btn" title="Edit name" style="padding:2px 8px">✏️</button>
+        </div>
+        <div style="display:none;align-items:center;gap:8px;margin-bottom:4px" id="det-name-edit-${esc(id)}">
+          <input type="text" id="det-name-input-${esc(id)}" value="${esc(c.name||'')}" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:0.95rem;font-weight:600" />
+          <button class="btn btn-gold btn-sm" id="det-name-save-btn">Save</button>
+          <button class="btn btn-outline btn-sm" id="det-name-cancel-btn">Cancel</button>
+        </div>
         <p style="color:var(--muted);font-size:0.85rem">${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ''}${c.zip_code ? ` · ${esc(c.zip_code)}` : ''}</p>
+        ${c.pipeline_stage === 'not_interested' ? `<p style="color:#b91c1c;font-size:0.83rem;margin-top:4px">🚫 Not interested — ${esc(c.not_interested_reason||'no reason given')}</p>` : ''}
       </div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${data.portal_user
           ? `<span class="pill pill-client">🔑 Has Portal Login</span>`
           : `<button class="btn btn-outline btn-sm" id="det-create-login-btn">Create Portal Login</button>`}
+        ${c.pipeline_stage === 'not_interested'
+          ? `<button class="btn btn-outline btn-sm" id="det-reinstate-btn">Reactivate Client</button>`
+          : `<button class="btn btn-outline btn-sm" id="det-not-interested-btn" style="color:#b91c1c;border-color:#b91c1c">🚫 Mark Not Interested</button>`}
         <button class="btn btn-outline btn-sm" id="det-close-btn">✕ Close</button>
       </div>
     </div>
@@ -1398,6 +1434,12 @@ const loadClientDetail = loadSafe(async function(id) {
             <div class="timeline-title">${eventTitle(e)}</div>
             <div class="timeline-date">${new Date(e.created_at).toLocaleString()}</div>
           </div>
+          <div style="display:flex;gap:4px;align-items:flex-start">
+            ${['call_logged','email_sent','note_added'].includes(e.event_type)
+              ? `<button class="btn btn-outline btn-sm det-evt-edit" data-evt="${esc(e.id)}" title="Edit" style="padding:2px 7px">✏️</button>`
+              : ''}
+            <button class="btn btn-outline btn-sm det-evt-del" data-evt="${esc(e.id)}" title="Delete" style="padding:2px 7px">🗑️</button>
+          </div>
         </div>`).join('') : '<p style="color:var(--muted);font-size:0.83rem">No activity recorded yet.</p>'}
     </div>
 
@@ -1417,10 +1459,70 @@ const loadClientDetail = loadSafe(async function(id) {
   });
   det.querySelector('#det-doc-upload-btn').addEventListener('click', () => uploadClientDocument(id));
   det.querySelector('#det-evt-add-btn').addEventListener('click', () => logClientActivity(id));
+  det.querySelectorAll('.det-evt-edit').forEach(btn => {
+    btn.addEventListener('click', () => editClientActivity(id, btn.dataset.evt));
+  });
+  det.querySelectorAll('.det-evt-del').forEach(btn => {
+    btn.addEventListener('click', () => deleteClientActivity(id, btn.dataset.evt));
+  });
+  det.querySelector('#det-name-edit-btn').addEventListener('click', () => {
+    det.querySelector(`#det-name-view-${id}`).style.display = 'none';
+    det.querySelector(`#det-name-edit-${id}`).style.display = 'flex';
+    det.querySelector(`#det-name-input-${id}`).focus();
+  });
+  det.querySelector('#det-name-cancel-btn').addEventListener('click', () => {
+    det.querySelector(`#det-name-view-${id}`).style.display = 'flex';
+    det.querySelector(`#det-name-edit-${id}`).style.display = 'none';
+  });
+  det.querySelector('#det-name-save-btn').addEventListener('click', () => saveClientName(id));
+  const notInterestedBtn = det.querySelector('#det-not-interested-btn');
+  if (notInterestedBtn) notInterestedBtn.addEventListener('click', () => markClientNotInterested(id));
+  const reinstateBtn = det.querySelector('#det-reinstate-btn');
+  if (reinstateBtn) reinstateBtn.addEventListener('click', () => reinstateClient(id));
   // Populate notes safely via textContent after rendering
   const notesEl = det.querySelector(`#client-notes-${id}`);
   if (notesEl) notesEl.value = c.notes || '';
 });
+
+async function saveClientName(id) {
+  const name = document.getElementById(`det-name-input-${id}`).value.trim();
+  if (!name) { toast('Name cannot be empty.'); return; }
+  const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({ name }) });
+  if (r.ok) { toast('Name updated.'); loadClientDetail(id); loadClients(document.getElementById('client-search').value); }
+  else { const d = await safeJson(r); toast('Failed to update name.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function markClientNotInterested(id) {
+  const reason = prompt('¿Por qué este cliente no está interesado? (razón)');
+  if (reason === null) return;
+  if (!reason.trim()) { toast('Please provide a reason.'); return; }
+  const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({ pipeline_stage: 'not_interested', not_interested_reason: reason.trim() }) });
+  if (r.ok) { toast('Client marked as not interested.'); loadClientDetail(id); loadClients(document.getElementById('client-search').value); }
+  else { const d = await safeJson(r); toast('Failed to update client.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function reinstateClient(id) {
+  if (!confirm('Reactivate this client and move them back into the active pipeline?')) return;
+  const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({ pipeline_stage: 'lead' }) });
+  if (r.ok) { toast('Client reactivated.'); loadClientDetail(id); loadClients(document.getElementById('client-search').value); }
+  else { const d = await safeJson(r); toast('Failed to reactivate client.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function editClientActivity(id, evtId) {
+  const note = prompt('Edit activity details:');
+  if (note === null) return;
+  if (!note.trim()) { toast('Details cannot be empty.'); return; }
+  const r = await authFetch(`/api/admin/clients/${id}/events/${evtId}`, { method:'PATCH', body: JSON.stringify({ note: note.trim() }) });
+  if (r.ok) { toast('Activity updated.'); loadClientDetail(id); }
+  else { const d = await safeJson(r); toast('Failed to update activity.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function deleteClientActivity(id, evtId) {
+  if (!confirm('Delete this activity entry?')) return;
+  const r = await authFetch(`/api/admin/clients/${id}/events/${evtId}`, { method:'DELETE' });
+  if (r.ok) { toast('Activity deleted.'); loadClientDetail(id); }
+  else { const d = await safeJson(r); toast('Failed to delete activity.' + (d?.error ? ' ' + d.error : '')); }
+}
 
 async function setProjectStage(id, stage) {
   const r = await authFetch(`/api/admin/clients/${id}`, { method:'PATCH', body: JSON.stringify({ project_stage: stage }) });
