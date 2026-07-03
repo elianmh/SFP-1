@@ -4,7 +4,12 @@
 
 import { initI18n, t } from './i18n.js';
 import { initCart } from './cart.js';
-import { initChat } from './chat.js';
+// NOTE: the old custom chat.js floating widget is intentionally disabled —
+// it rendered its own button in the same bottom-right corner as the
+// LeadConnector chat widget script tag now injected on every page, so the
+// two icons stacked/overlapped. The LeadConnector widget replaces it.
+// The chat.js code + its /api/chat backend route are left in place in case
+// this needs to be re-enabled later.
 
 initI18n();
 // initCart() is handled by DOMContentLoaded inside cart.js or here.
