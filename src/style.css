@@ -408,6 +408,17 @@ ul, ol { list-style: none; }
   display: block;
 }
 
+/* .scene-title (e.g. "Let's Design Your Outdoor Space") always sits over
+   the dark scrolling scene video, same as .scene-big-text/.scene-blockquote
+   below. It has no explicit color of its own, so it was inheriting body's
+   --color-text-primary, which some palettes (heritage, cream) tune dark for
+   their light body sections — making it unreadable here. Hardcode white to
+   match its sibling overlay-text elements. */
+.scene-title {
+  color: #ffffff;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+}
+
 .scene-big-text {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 3.5rem);
