@@ -230,6 +230,32 @@ function scripts() {
 `;
 }
 
+// Mirrors the ItemList pattern already used for the store catalog
+// (server/lib/storePage.js) — the statewide /areas.html hub renders a grid
+// of city links but previously shipped no structured data at all, leaving
+// crawlers to infer the hub-to-city relationship purely from raw anchors.
+function areaHubCollectionSchema(lang) {
+  const isEs = lang === 'es';
+  const itemListElement = SERVICE_AREAS.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `https://southfloridapatio.com/areas/${a.slug}.html${isEs ? '?lang=es' : ''}`,
+    name: `${a.name}, FL`,
+  }));
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: isEs ? 'Áreas de Servicio | South Florida Patio' : 'Service Areas | South Florida Patio',
+    url: `https://southfloridapatio.com/areas.html${isEs ? '?lang=es' : ''}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: SERVICE_AREAS.length,
+      itemListElement,
+    },
+  };
+  return JSON.stringify(schema).replace(/<\/script/gi, '<\\/script');
+}
+
 function localBusinessSchema(area) {
   return {
     '@context': 'https://schema.org',
@@ -425,6 +451,8 @@ export function renderAreaHubPage(lang = 'en') {
   return `${head(title, description, '/areas.html', lang)}
 <body class="page-service-area">
 ${header(t)}
+
+  <script type="application/ld+json">${areaHubCollectionSchema(lang)}</script>
 
   <section class="section" style="padding-top: 150px; padding-bottom: 60px; text-align: center; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.png') center/cover no-repeat;">
     <div class="container">

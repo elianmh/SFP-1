@@ -9,6 +9,7 @@
 // of every visitor and every bot always seeing the single default-English
 // head baked into the static file.
 import { PAGE_META } from '../../src/seoMeta.js';
+import { SERVICE_AREAS } from '../../src/data/serviceAreas.js';
 
 function attrEsc(s) {
   return String(s == null ? '' : s)
@@ -18,6 +19,24 @@ function attrEsc(s) {
 }
 
 const SITE = 'https://southfloridapatio.com';
+
+// The homepage's HomeAndConstructionBusiness JSON-LD block ships a
+// hand-written `areaServed` array in the static index.html file. That list
+// previously covered only 5 Miami-Dade cities while the indexable
+// service-area system (src/data/serviceAreas.js + /areas.html +
+// /areas/:slug.html) publishes 20 statewide Florida cities, so crawlers saw
+// conflicting location signals for the same business entity. Regenerating
+// the array here from SERVICE_AREAS keeps the homepage schema in lockstep
+// with whatever cities actually have indexable service-area pages, instead
+// of requiring a second manual edit every time that list changes.
+const AREA_SERVED_RE = /("areaServed"\s*:\s*)\[[\s\S]*?\]/;
+function injectAreaServed(html) {
+  if (!AREA_SERVED_RE.test(html)) return html;
+  const entries = SERVICE_AREAS
+    .map((a) => `      { "@type": "City", "name": "${a.name}, ${a.state || 'FL'}" }`)
+    .join(',\n');
+  return html.replace(AREA_SERVED_RE, `$1[\n${entries}\n    ]`);
+}
 
 export function renderPageWithLang(template, pageKey, lang = 'en') {
   const page = PAGE_META[pageKey];
@@ -91,6 +110,8 @@ export function renderPageWithLang(template, pageKey, lang = 'en') {
     '</head>',
     `  <meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_US'}" />\n</head>`
   );
+
+  html = injectAreaServed(html);
 
   return html;
 }

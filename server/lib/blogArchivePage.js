@@ -38,6 +38,34 @@ const STRINGS = {
 // text may be server-translated by renderBodyI18n before this runs) avoids
 // depending on what tag happens to follow #posts-empty in the template.
 const POSTS_BLOCK_RE = /<div id="posts-loading" class="loading-pulse"[^>]*>[\s\S]*?<div id="posts-empty" class="empty-state"[^>]*>[\s\S]*?<p data-i18n="blog\.empty">[\s\S]*?<\/p>\s*<\/div>/;
+const HEAD_CLOSE_RE = /<\/head>/;
+
+// Mirrors the ItemList pattern already used for the store catalog
+// (server/lib/storePage.js) — gives the blog archive the same explicit,
+// machine-readable collection model instead of leaving crawlers to infer
+// the page's post links purely from raw HTML anchors.
+function collectionSchema(posts, lang) {
+  const itemListElement = posts.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `https://southfloridapatio.com/blog/${p.slug}`,
+    name: p.title,
+  }));
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: lang === 'es' ? 'Blog de South Florida Patio' : 'South Florida Patio Blog',
+    url: lang === 'es' ? 'https://southfloridapatio.com/blog.html?lang=es' : 'https://southfloridapatio.com/blog.html',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement,
+    },
+  };
+  // JSON.stringify output cannot contain "</" that would prematurely close
+  // the <script> tag if a post title ever included it.
+  return JSON.stringify(schema).replace(/<\/script/gi, '<\\/script');
+}
 
 export function renderBlogArchivePage(template, posts, lang = 'en') {
   const strings = STRINGS[lang] || STRINGS.en;
@@ -90,5 +118,10 @@ export function renderBlogArchivePage(template, posts, lang = 'en') {
   // Passed as a function (not a plain string) so literal `$` sequences in
   // post titles/excerpts (e.g. "$5,000 renovation") are never misinterpreted
   // as String.replace's special `$1`/`$&`/etc. backreference patterns.
-  return template.replace(POSTS_BLOCK_RE, () => replacement);
+  let html = template.replace(POSTS_BLOCK_RE, () => replacement);
+  html = html.replace(
+    HEAD_CLOSE_RE,
+    () => `  <script type="application/ld+json">${collectionSchema(posts, lang)}</script>\n</head>`
+  );
+  return html;
 }

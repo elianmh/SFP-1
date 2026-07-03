@@ -208,6 +208,19 @@ function productSchema(p) {
   };
 }
 
+function breadcrumbSchema(p) {
+  const url = `https://southfloridapatio.com/store/${slugFor(p.id)}.html`;
+  return {
+    '@context': 'https://schema.org/',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Patio Shopping', item: 'https://southfloridapatio.com/store.html' },
+      { '@type': 'ListItem', position: 2, name: p.category, item: 'https://southfloridapatio.com/store.html' },
+      { '@type': 'ListItem', position: 3, name: p.name_en, item: url },
+    ],
+  };
+}
+
 function relatedProducts(p) {
   return PRODUCTS
     .filter((o) => o.id !== p.id && o.category === p.category)
@@ -259,6 +272,7 @@ function productPageHTML(p) {
     : p.description_en;
   const mainImage = (p.images && p.images[0]) ? p.images[0] : '/og-image.png';
   const schema = JSON.stringify(productSchema(p));
+  const breadcrumbLdJson = JSON.stringify(breadcrumbSchema(p));
   const gallery = (p.images || [])
     .map((img) => `<img src="${img}" alt="${escAttr(p.name_en)}" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:12px;" />`)
     .join('\n        ');
@@ -272,6 +286,7 @@ function productPageHTML(p) {
 ${header()}
 
   <script type="application/ld+json">${schema}</script>
+  <script type="application/ld+json">${breadcrumbLdJson}</script>
 
   <section class="section" style="padding-top: 150px; padding-bottom: 60px;">
     <div class="container">
