@@ -27,7 +27,17 @@ const STRINGS = {
   es: { clientBadge: 'Historia de Cliente', by: 'por', readmore: 'Leer más', empty: '¡Aún no hay publicaciones! Vuelve pronto.' },
 };
 
-const POSTS_BLOCK_RE = /<div id="posts-loading" class="loading-pulse">[\s\S]*?<div id="posts-empty" class="empty-state" style="display:none;">[\s\S]*?<\/div>\n(\s*)<\/div>/;
+// Anchored on the *known, literal* start (posts-loading) and end (the
+// `data-i18n="blog.empty"` paragraph's own closing tags) of the block being
+// replaced. A previous version of this regex ended on a bare `</div>\n(\s*)
+// </div>` sequence, which — since blog.html's #posts-empty is followed by
+// `</main>` rather than another `</div>` — actually matched all the way past
+// the sidebar's review form to the *first* unrelated double-`</div>` further
+// down the page, silently deleting everything in between whenever the posts
+// list was empty. Ending on the blog.empty paragraph itself (whose inner
+// text may be server-translated by renderBodyI18n before this runs) avoids
+// depending on what tag happens to follow #posts-empty in the template.
+const POSTS_BLOCK_RE = /<div id="posts-loading" class="loading-pulse"[^>]*>[\s\S]*?<div id="posts-empty" class="empty-state"[^>]*>[\s\S]*?<p data-i18n="blog\.empty">[\s\S]*?<\/p>\s*<\/div>/;
 
 export function renderBlogArchivePage(template, posts, lang = 'en') {
   const strings = STRINGS[lang] || STRINGS.en;

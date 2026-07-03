@@ -11,6 +11,7 @@ import { renderBlogArchivePage } from './lib/blogArchivePage.js';
 import { renderFaqPage } from './lib/faqPage.js';
 import { renderPageWithLang } from './lib/pageSeo.js';
 import { renderStorePage } from './lib/storePage.js';
+import { renderBodyI18n } from './lib/bodyI18n.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
@@ -192,8 +193,9 @@ async function renderBlogArchiveRoute(req, res) {
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
     const template = readFileSync(join(base, 'blog.html'), 'utf8');
     const withLangHead = renderPageWithLang(template, 'blog', lang);
+    const withBodyLang = renderBodyI18n(withLangHead, lang);
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderBlogArchivePage(withLangHead, result.rows, lang));
+    res.send(renderBlogArchivePage(withBodyLang, result.rows, lang));
   } catch (err) {
     console.error('[Server] Failed to render blog archive page:', err.message);
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
@@ -226,8 +228,19 @@ function renderStaticLangPage(urlPath) {
       const lang = req.query.lang === 'es' ? 'es' : 'en';
       const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
       const template = readFileSync(join(base, STATIC_LANG_PAGES[urlPath]), 'utf8');
+      const withLangHead = renderPageWithLang(template, STATIC_LANG_KEYS[urlPath], lang);
+      let out = renderBodyI18n(withLangHead, lang);
+      // privacy.html/terms.html ship both languages' text as parallel
+      // `[data-legal-lang]` blocks toggled by a `data-active-lang` attribute
+      // on <html> — that attribute is normally only set by client JS after
+      // reading localStorage, so an `?lang=es` crawler/bot would otherwise
+      // see the English block on first paint. Set it server-side so the
+      // correct block is visible immediately, matching the requested lang.
+      if ((urlPath === '/privacy.html' || urlPath === '/terms.html') && lang === 'es') {
+        out = out.replace('<html lang="es">', '<html lang="es" data-active-lang="es">');
+      }
       res.set('Content-Type', 'text/html; charset=utf-8');
-      res.send(renderPageWithLang(template, STATIC_LANG_KEYS[urlPath], lang));
+      res.send(out);
     } catch (err) {
       console.error(`[Server] Failed to render ${urlPath}:`, err.message);
       next();
@@ -250,12 +263,13 @@ function renderStoreRoute(req, res, next) {
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
     const template = readFileSync(join(base, 'store.html'), 'utf8');
     const withLangHead = renderPageWithLang(template, 'store', lang);
+    const withBodyLang = renderBodyI18n(withLangHead, lang);
     const catalogPath = isProd
       ? join(base, 'api', 'catalog.json')
       : join(base, 'public', 'api', 'catalog.json');
     const catalog = JSON.parse(readFileSync(catalogPath, 'utf-8'));
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderStorePage(withLangHead, catalog.products || [], lang));
+    res.send(renderStorePage(withBodyLang, catalog.products || [], lang));
   } catch (err) {
     console.error('[Server] Failed to render /store.html:', err.message);
     next();

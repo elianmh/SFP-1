@@ -1,4 +1,4 @@
-const translations = {
+export const translations = {
   en: {
     // Nav
     'nav.packages': 'Packages',
@@ -658,7 +658,11 @@ const translations = {
 };
 
 let storageKey = 'sfp_lang';
-let currentLang = localStorage.getItem(storageKey) || 'en';
+// Guarded so this module can also be imported server-side (see
+// server/lib/bodyI18n.js) to reuse the same translation strings when
+// pre-rendering the Spanish body HTML for `?lang=es` — `localStorage`
+// doesn't exist in Node.
+let currentLang = (typeof localStorage !== 'undefined' && localStorage.getItem(storageKey)) || 'en';
 let pageMeta = null;
 
 export function getLang() {
