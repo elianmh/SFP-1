@@ -334,27 +334,28 @@ ul, ol { list-style: none; }
 /* Hero brand wordmark — kept out of the visual center so the pergola/
    video behind it stays visible; the graphic logo now lives only in the
    fixed header (see .logo-img). */
+/* Brand name + tagline sit right below the fixed header (in the gap of sky
+   above the pergola roofline), while the CTA buttons/quicklinks stay
+   anchored to the bottom exactly as before. Using normal flow + margin-top:
+   auto (not absolute positioning) so the layout self-adjusts and the two
+   groups never overlap, no matter how tall the header or brand text get on
+   phones/tablets. */
 .scene-content-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
   min-height: 82vh;
+  padding-top: 100px;
   padding-bottom: 24px;
 }
 
-/* Brand name + tagline are pulled out of the bottom-anchored flex stack and
-   pinned near the top of the hero (just below the fixed header), landing in
-   the gap of sky above the pergola roofline in the background video. The
-   CTA buttons/quicklinks below are unaffected and stay bottom-anchored. */
 .hero-brand {
-  position: absolute;
-  top: 128px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 92vw;
   margin-bottom: 0;
+}
+
+.scene-content-hero .scene-cta {
+  margin-top: auto;
+  padding-top: 24px;
 }
 
 .hero-title {
@@ -1171,6 +1172,13 @@ ul, ol { list-style: none; }
   .scene-title { font-size: clamp(2rem, 8vw, 3rem); }
   .scene-big-text { font-size: clamp(1.8rem, 6vw, 2.5rem); }
   .scene-blockquote { font-size: clamp(1.2rem, 4vw, 1.5rem); }
+
+  /* Header is shorter on tablet/phone (smaller padding, no nav links), so
+     the brand block can sit closer to the top; sizes shrink too so it
+     never runs into the CTA buttons below on short screens. */
+  .scene-content-hero { padding-top: 76px; min-height: 80vh; }
+  .hero-title { font-size: clamp(1.3rem, 5.6vw, 1.8rem); letter-spacing: 2.5px; }
+  .hero-subtitle { font-size: 11px; letter-spacing: 2px; }
   
   .packages-grid { grid-template-columns: 1fr; }
   .highlights-grid { grid-template-columns: 1fr; }
@@ -1192,8 +1200,11 @@ ul, ol { list-style: none; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .scene-cta { flex-direction: column; width: 100%; }
   .scene-cta .btn { width: 100%; }
-  .scene-content-hero { min-height: 78vh; padding-bottom: 12px; }
-  .hero-brand { margin-bottom: 20px; }
+  .scene-content-hero { min-height: 78vh; padding-top: 66px; padding-bottom: 12px; }
+  .hero-brand { margin-bottom: 0; }
+  .hero-title { font-size: clamp(1.15rem, 6.4vw, 1.5rem); letter-spacing: 1.5px; }
+  .hero-subtitle { font-size: 10px; letter-spacing: 1.5px; }
+  .hero-quicklinks { margin-top: 16px; margin-bottom: 24px; }
   .feature-card { padding: 24px; }
   .contact-card { padding: 24px 16px; }
   .section-title { font-size: 2rem; }
