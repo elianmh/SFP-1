@@ -12,6 +12,7 @@ import { renderFaqPage } from './lib/faqPage.js';
 import { renderPageWithLang } from './lib/pageSeo.js';
 import { renderStorePage } from './lib/storePage.js';
 import { renderBodyI18n } from './lib/bodyI18n.js';
+import { renderAreaPage, renderAreaHubPage } from './lib/areaPage.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
@@ -122,9 +123,28 @@ const redirectTo = (path) => (req, res) => {
   const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   res.redirect(301, path + query);
 };
-app.get('/areas', redirectTo('/areas.html'));
 app.get('/faq',   redirectTo('/faq.html'));
 app.get('/blog',  redirectTo('/blog.html'));
+
+// ── Service-area pages: server-render per city + language ─────────────
+// /areas.html is the hub listing all 20 major-Florida-city service areas;
+// /areas/<slug>.html is the per-city landing page. Both are rendered per
+// request from src/data/serviceAreas.js (single bilingual data source)
+// instead of shipping 20+1 pre-generated English-only static files, so
+// ?lang=es works the same way it does for /store.html and /blog.html.
+app.get('/areas.html', (req, res) => {
+  const lang = req.query.lang === 'es' ? 'es' : 'en';
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(renderAreaHubPage(lang));
+});
+app.get('/areas', redirectTo('/areas.html'));
+app.get('/areas/:slug.html', (req, res, next) => {
+  const area = SERVICE_AREAS.find((a) => a.slug === req.params.slug);
+  if (!area) return next();
+  const lang = req.query.lang === 'es' ? 'es' : 'en';
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(renderAreaPage(area, lang));
+});
 
 // ── Standalone crawlable article pages: /blog/<slug> ──────
 // Published blog posts get their own self-canonical, real HTML page with
@@ -299,9 +319,11 @@ app.get('/sitemap.xml', async (_req, res) => {
     // STATIC_LANG_PAGES / renderFaqRoute above) get bilingual hreflang
     // annotations pointing search engines at both language targets;
     // everything else is listed as a single language-neutral URL.
-    const bilingualPages = ['/', '/packages.html', '/store.html', '/privacy.html', '/terms.html', '/blog.html', '/faq.html'];
-    const monolingualPages = ['/areas.html'];
-    const areaPages = SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`);
+    const bilingualPages = [
+      '/', '/packages.html', '/store.html', '/privacy.html', '/terms.html', '/blog.html', '/faq.html',
+      '/areas.html', ...SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`),
+    ];
+    const monolingualPages = [];
     let productPages = [];
     try {
       const catalogBase = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..', 'public');
@@ -331,7 +353,7 @@ app.get('/sitemap.xml', async (_req, res) => {
         `  </url>`
       );
     });
-    const plainUrls = [...monolingualPages, ...areaPages, ...productPages, ...blogPages]
+    const plainUrls = [...monolingualPages, ...productPages, ...blogPages]
       .map((p) => `  <url><loc>${SITE}${p}</loc></url>`);
     const urls = [...bilingualUrls, ...plainUrls].join('\n');
     res.type('application/xml').send(
@@ -352,10 +374,9 @@ app.get('/sitemap.xml', async (_req, res) => {
 app.get('/areas/:slug', (req, res, next) => {
   const slug = req.params.slug;
   if (!/^[a-z0-9-]+$/.test(slug)) return next();
-  const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
-  const filePath = join(base, 'areas', `${slug}.html`);
-  if (!existsSync(filePath)) return next();
-  res.redirect(301, `/areas/${slug}.html`);
+  if (!SERVICE_AREAS.some((a) => a.slug === slug)) return next();
+  const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  res.redirect(301, `/areas/${slug}.html${query}`);
 });
 
 // ── Crawlable product detail pages: /store/<sku>[.html] → /store/<sku>.html ──
