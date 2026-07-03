@@ -1,40 +1,49 @@
-// Simple transactional email sender using the Resend API.
+// Transactional email sender using SMTP (Hostinger custom-domain mailbox).
 // Configure via env vars:
-//   RESEND_API_KEY — secret, required to actually send anything
-//   EMAIL_FROM     — verified sending address on your custom domain (e.g. orders@yourdomain.com)
-//   EMAIL_TO       — where admin order notifications go (falls back to ADMIN_EMAIL)
-// If RESEND_API_KEY is not set, emails are skipped with a console log — the
+//   EMAIL_HOST     — SMTP host, e.g. smtp.hostinger.com (defaults to smtp.hostinger.com)
+//   EMAIL_PORT     — SMTP port, e.g. 465 (SSL) or 587 (TLS) (defaults to 465)
+//   EMAIL_USER     — full mailbox address on your domain, e.g. orders@yourdomain.com
+//   EMAIL_PASSWORD — secret, the mailbox password
+//   EMAIL_TO       — where admin order notifications go (falls back to EMAIL_USER, then ADMIN_EMAIL)
+// If EMAIL_USER / EMAIL_PASSWORD are not set, emails are skipped with a console log — the
 // rest of the order flow (saving to DB, showing in admin) still works fine.
 
+import nodemailer from 'nodemailer';
+
+let transporter = null;
+
 function isConfigured() {
-  return !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+  return !!(process.env.EMAIL_USER && process.env.EMAIL_PASSWORD);
+}
+
+function getTransporter() {
+  if (transporter) return transporter;
+  const port = Number(process.env.EMAIL_PORT || 465);
+  transporter = nodemailer.createTransport({
+    host: process.env.EMAIL_HOST || 'smtp.hostinger.com',
+    port,
+    secure: port === 465,
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASSWORD,
+    },
+  });
+  return transporter;
 }
 
 async function sendEmail({ to, subject, html }) {
   if (!isConfigured()) {
-    console.log(`[Email] Skipped "${subject}" to ${to} — RESEND_API_KEY / EMAIL_FROM not configured yet.`);
+    console.log(`[Email] Skipped "${subject}" to ${to} — EMAIL_USER / EMAIL_PASSWORD not configured yet.`);
     return { skipped: true };
   }
   try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: process.env.EMAIL_FROM,
-        to: [to],
-        subject,
-        html,
-      }),
+    const info = await getTransporter().sendMail({
+      from: `"The South Florida Patio" <${process.env.EMAIL_USER}>`,
+      to,
+      subject,
+      html,
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      console.error('[Email] Resend API error:', res.status, data);
-      return { error: data };
-    }
-    return { success: true, id: data.id };
+    return { success: true, id: info.messageId };
   } catch (err) {
     console.error('[Email] Send failed:', err.message);
     return { error: err.message };
@@ -84,7 +93,7 @@ export async function sendOrderConfirmationEmail(order) {
 
 // ── Admin notification — sent to the business owner ───────
 export async function sendOrderAdminNotification(order) {
-  const to = process.env.EMAIL_TO || process.env.ADMIN_EMAIL;
+  const to = process.env.EMAIL_TO || process.env.EMAIL_USER || process.env.ADMIN_EMAIL;
   if (!to) return { skipped: true };
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#222;">
