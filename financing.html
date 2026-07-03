@@ -31,6 +31,137 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css">
+
+  <style>
+    .fin-card {
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 40px;
+      background: rgba(200, 184, 154, 0.05);
+    }
+    .fin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .fin-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .fin-field { margin-bottom: 24px; }
+    .fin-field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text-primary);
+      margin-bottom: 10px;
+    }
+    .fin-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--color-gold);
+    }
+    .fin-range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+    .fin-field input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-card, transparent);
+      color: var(--color-text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+    }
+    .fin-apr-badge {
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .fin-apr-badge .fin-apr-label { font-size: 12px; color: var(--color-text-muted); margin-bottom: 2px; }
+    .fin-apr-badge .fin-apr-value { font-size: 1.2rem; font-weight: 700; font-family: var(--font-mono); }
+    .fin-warning {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: rgba(217, 119, 6, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #92620a;
+      margin-bottom: 20px;
+    }
+    .fin-error {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: rgba(220, 38, 38, 0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #b91c1c;
+      margin-top: 14px;
+    }
+    .fin-result { border-top: 1px solid var(--color-border); margin-top: 24px; padding-top: 20px; display: none; }
+    .fin-result.visible { display: block; }
+    .fin-result-note {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: rgba(217, 119, 6, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #92620a;
+      margin-bottom: 14px;
+    }
+    .fin-result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.03);
+      margin-bottom: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+    .fin-result-row.highlight { background: rgba(200, 184, 154, 0.15); }
+    .fin-result-row .fin-result-value { font-weight: 700; font-size: 1.05rem; font-family: var(--font-mono); }
+    .fin-tier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .fin-tier-row .fin-tier-range { font-family: var(--font-mono); font-size: 12px; }
+    .fin-tier-row .fin-tier-label { color: var(--color-text-muted); font-size: 12px; }
+    .fin-tier-row .fin-tier-apr { font-weight: 700; font-size: 12px; }
+    .fin-benefit { display: flex; gap: 16px; margin-bottom: 20px; }
+    .fin-benefit-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(200, 184, 154, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-gold); font-size: 18px;
+    }
+    .fin-benefit h3 { font-family: var(--font-body); font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--color-text-primary); }
+    .fin-benefit p { font-family: var(--font-body); font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  </style>
 </head>
 <body class="page-financing">
 
@@ -59,20 +190,124 @@
       <span class="section-label" data-i18n="financing.label">Financing available</span>
       <h1 class="scene-title" data-i18n="financing.title" style="font-size: 3rem; margin-bottom: 20px;">Financing Options</h1>
       <p style="max-width: 600px; margin: 0 auto; color: var(--color-text-secondary); font-family: var(--font-body);" data-i18n="financing.subtitle">Make your outdoor space a reality today. Apply with our financing partner in minutes.</p>
+      <div style="margin-top: 30px;">
+        <a href="https://your.acornfinance.com/calculator-cv-0006?d=INS-INVOICE&loanAmount=9510&utm_content=INS-MiPxyUY0br&utm_medium=INS-O2bnUzlUTF&utm_source=Customer" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="display: inline-block; padding: 16px 40px; font-size: 1.05rem;" data-i18n="financing.cta">Apply with Acorn Finance</a>
+      </div>
     </div>
   </section>
 
-  <!-- CTA Card -->
+  <!-- Calculator + Tiers/Benefits -->
   <section class="section pt-0">
-    <div class="container" style="max-width: 700px;">
-      <div style="border: 1px solid var(--color-border); border-radius: 20px; padding: 50px 40px; text-align: center; background: rgba(200, 184, 154, 0.05);">
-        <h2 style="font-family: var(--font-display); font-size: 1.75rem; margin-bottom: 16px;" data-i18n="financing.body_title">Flexible financing through Acorn Finance</h2>
-        <p style="font-family: var(--font-body); color: var(--color-text-secondary); margin-bottom: 32px;" data-i18n="financing.body_text">We&rsquo;ve partnered with Acorn Finance to give you a simple way to explore financing for your project. Submitting an application takes just a few minutes and does not affect your credit score.</p>
-        <a href="https://your.acornfinance.com/calculator-cv-0006?d=INS-INVOICE&loanAmount=9510&utm_content=INS-MiPxyUY0br&utm_medium=INS-O2bnUzlUTF&utm_source=Customer" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="display: inline-block; padding: 16px 40px; font-size: 1.05rem;" data-i18n="financing.cta">Apply with Acorn Finance</a>
+    <div class="container">
+      <div class="fin-grid">
+
+        <!-- Calculator -->
+        <div class="fin-card">
+          <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 12px;" data-i18n="financing.calc.title">Monthly Payment Simulator</h2>
+          <div class="fin-warning">
+            <span data-i18n="financing.calc.disclaimer">This calculator is an approximate estimate only. Actual loan amounts, rates, and terms are determined directly with the financing provider (Acorn Finance). This simulator does not constitute an official credit offer.</span>
+          </div>
+
+          <div class="fin-field">
+            <label>
+              <span><span data-i18n="financing.calc.scoreLabel">Credit score</span>: <span id="fin-score-value">700</span></span>
+              <span id="fin-tier-label" style="font-weight: 600;"></span>
+            </label>
+            <input type="range" id="fin-credit-score" min="500" max="850" step="10" value="700" />
+            <div class="fin-range-ticks">
+              <span>500</span><span>580</span><span>640</span><span>700</span><span>740</span><span>780</span><span>850</span>
+            </div>
+            <div class="fin-apr-badge" id="fin-apr-badge">
+              <div>
+                <p class="fin-apr-label" data-i18n="financing.calc.aprEstimateLabel">Estimated APR (Acorn Finance)</p>
+                <p class="fin-apr-value" id="fin-apr-value">13.5% – 18.5%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fin-field">
+            <label for="fin-amount" data-i18n="financing.calc.amountLabel">Project amount ($)</label>
+            <input type="number" id="fin-amount" value="20000" min="1000" step="500" />
+          </div>
+
+          <div class="fin-field">
+            <label for="fin-years" data-i18n="financing.calc.termLabel">Term (years)</label>
+            <input type="number" id="fin-years" value="7" min="1" max="12" step="1" />
+          </div>
+
+          <button type="button" class="btn btn-gold" id="fin-calculate-btn" style="width: 100%; text-align: center;" data-i18n="financing.calc.calculateBtn">Calculate estimate</button>
+
+          <div class="fin-error" id="fin-low-score-warning" style="display: none;">
+            <span data-i18n="financing.calc.lowScoreWarning">With a score below 580, qualifying with Acorn Finance may be difficult. Contact us to explore other options.</span>
+          </div>
+
+          <div class="fin-result" id="fin-result">
+            <div class="fin-result-note">
+              <span id="fin-result-note-text"></span>
+            </div>
+            <div class="fin-result-row highlight">
+              <span data-i18n="financing.calc.monthlyPayment">Approx. monthly payment</span>
+              <span class="fin-result-value" id="fin-result-monthly">$0.00</span>
+            </div>
+            <div class="fin-result-row">
+              <span data-i18n="financing.calc.totalPaid">Total paid</span>
+              <span class="fin-result-value" id="fin-result-total">$0.00</span>
+            </div>
+            <div class="fin-result-row">
+              <span data-i18n="financing.calc.totalInterest">Total interest</span>
+              <span class="fin-result-value" id="fin-result-interest">$0.00</span>
+            </div>
+            <a href="https://your.acornfinance.com/calculator-cv-0006?d=INS-INVOICE&loanAmount=9510&utm_content=INS-MiPxyUY0br&utm_medium=INS-O2bnUzlUTF&utm_source=Customer" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; text-align: center; display: block; margin-top: 10px;" data-i18n="financing.calc.seeOptionsBtn">See my real options at Acorn Finance</a>
+          </div>
+        </div>
+
+        <!-- Apply + Tiers + Benefits -->
+        <div>
+          <!-- Ready to apply -->
+          <div class="fin-card" style="margin-bottom: 30px;">
+            <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 10px;" data-i18n="financing.ready.title">Ready to apply?</h2>
+            <p style="font-family: var(--font-body); color: var(--color-text-secondary); margin-bottom: 24px; font-size: 14px;" data-i18n="financing.ready.text">Apply with Acorn Finance — soft credit check, no impact to your score to see your options.</p>
+            <a href="https://your.acornfinance.com/calculator-cv-0006?d=INS-INVOICE&loanAmount=9510&utm_content=INS-MiPxyUY0br&utm_medium=INS-O2bnUzlUTF&utm_source=Customer" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%; text-align: center; display: block;" data-i18n="financing.cta">Apply with Acorn Finance</a>
+          </div>
+
+          <!-- Credit tier table -->
+          <div style="margin-bottom: 30px;">
+            <h2 style="font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: 14px;" data-i18n="financing.tiers.title">Estimated rates by score (Acorn Finance)</h2>
+            <div id="fin-tier-table"></div>
+            <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-text-muted); margin-top: 10px;" data-i18n="financing.tiers.note">Rates based on Acorn Finance partner lenders (Best Egg, Upgrade, LightStream, and others). Actual rates depend on history, amount, and term.</p>
+          </div>
+
+          <!-- Benefits -->
+          <div>
+            <h2 style="font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: 18px;" data-i18n="financing.benefits.title">Why finance with us?</h2>
+            <div class="fin-benefit">
+              <div class="fin-benefit-icon">%</div>
+              <div>
+                <h3 data-i18n="financing.benefits.b1.title">Rates from 6.99%</h3>
+                <p data-i18n="financing.benefits.b1.desc">For customers with excellent credit through Acorn Finance.</p>
+              </div>
+            </div>
+            <div class="fin-benefit">
+              <div class="fin-benefit-icon">&#128197;</div>
+              <div>
+                <h3 data-i18n="financing.benefits.b2.title">Terms up to 12 years</h3>
+                <p data-i18n="financing.benefits.b2.desc">Choose the term that best fits your monthly budget.</p>
+              </div>
+            </div>
+            <div class="fin-benefit">
+              <div class="fin-benefit-icon">&#10003;</div>
+              <div>
+                <h3 data-i18n="financing.benefits.b3.title">No prepayment penalty</h3>
+                <p data-i18n="financing.benefits.b3.desc">Pay off your loan early at no extra cost.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Disclaimer -->
-      <div style="margin-top: 30px; padding: 24px 30px; border-radius: 12px; background: rgba(0,0,0,0.03); border: 1px solid var(--color-border);">
+      <div style="margin-top: 40px; padding: 24px 30px; border-radius: 12px; background: rgba(0,0,0,0.03); border: 1px solid var(--color-border);">
         <p style="font-family: var(--font-body); font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--color-text-primary);" data-i18n="financing.disclaimer_title">Please note</p>
         <p style="font-family: var(--font-body); font-size: 13px; color: var(--color-text-muted); line-height: 1.6;" data-i18n="financing.disclaimer_text">This page is only a general representation of financing as an option. It is not a quote or an offer. Actual rates, terms, and loan amounts are determined directly by the financing provider, Acorn Finance, based on the information you submit. Once you submit an application, all further steps — review, approval, and terms — are handled entirely by Acorn Finance.</p>
       </div>
@@ -94,6 +329,7 @@
 
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/cart.js"></script>
+  <script type="module" src="/src/financing.js"></script>
   <script>
     (function() {
       fetch(`/api/track/pageview`, {

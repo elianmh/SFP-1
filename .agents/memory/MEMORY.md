@@ -11,3 +11,4 @@
 - ["Not interested" pipeline stage pattern](not-interested-pipeline-stage.md) — manual CRM stage overrides need a guard in `classify_contact()` or auto-scoring silently revives archived clients.
 - [Hero text color over video background](hero-video-text-color.md) — text on the hero video must use a hardcoded light color, not `--color-text-primary`, since some palettes (e.g. heritage) tune that variable dark for light body sections.
 - [New bilingual static page checklist](new-bilingual-page-checklist.md) — a new server-SSR'd static page needs registration in vite.config.js dev proxy too, or `?lang=es` silently serves untranslated English in dev.
+- [Adapting a shared React reference component](reference-react-component-adaptation.md) — treat pasted React/shadcn snippets as a data/copy/logic spec to rebuild in vanilla JS, not code to paste in.
