@@ -1,0 +1,516 @@
+import { useState, useCallback } from "react";
+import { SEOHead } from '@/components/SEOHead';
+import {
+  DollarSign,
+  Calculator,
+  ExternalLink,
+  Info,
+  TrendingDown,
+  Calendar,
+  Percent,
+  CreditCard,
+  CheckCircle,
+  AlertTriangle,
+  XCircle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { FooterCompact } from "@/components/FooterCompact";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { BRANDING } from "@shared/branding";
+
+// TODO: move to VITE_ACORN_FINANCE_URL env var so it can be changed without redeploying
+const ACORN_LINK = import.meta.env.VITE_ACORN_FINANCE_URL
+  || `https://your.acornfinance.com/calculator-cv-0006?d=INS-INVOICE&loanAmount=9510&utm_content=INS-MiPxyUY0br&utm_medium=INS-O2bnUzlUTF&utm_source=Customer&docSource=Estimate&docUser=Customer&cname=${encodeURIComponent(BRANDING.name)}&ctry=US&dmsg=1&returnUrl=https://app.invoicesimple.com/v/MiPxyUY0br`;
+
+function formatUSD(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+type CreditTier = {
+  label: string;
+  labelEn: string;
+  aprMin: number;
+  aprMax: number;
+  aprMid: number;
+  color: string;
+  bgClass: string;
+  textClass: string;
+  Icon: typeof CheckCircle;
+  qualifies: boolean;
+};
+
+function getCreditTier(score: number): CreditTier {
+  if (score >= 780)
+    return {
+      label: "Excelente",
+      labelEn: "Excellent",
+      aprMin: 6.99,
+      aprMax: 9.99,
+      aprMid: 8.0,
+      color: "#16a34a",
+      bgClass: "bg-green-500/10",
+      textClass: "text-green-600 dark:text-green-400",
+      Icon: CheckCircle,
+      qualifies: true,
+    };
+  if (score >= 740)
+    return {
+      label: "Muy Bueno",
+      labelEn: "Very Good",
+      aprMin: 9.99,
+      aprMax: 13.5,
+      aprMid: 11.5,
+      color: "#059669",
+      bgClass: "bg-emerald-500/10",
+      textClass: "text-emerald-600 dark:text-emerald-400",
+      Icon: CheckCircle,
+      qualifies: true,
+    };
+  if (score >= 700)
+    return {
+      label: "Bueno",
+      labelEn: "Good",
+      aprMin: 13.5,
+      aprMax: 18.5,
+      aprMid: 15.5,
+      color: "#2563eb",
+      bgClass: "bg-blue-500/10",
+      textClass: "text-blue-600 dark:text-blue-400",
+      Icon: CheckCircle,
+      qualifies: true,
+    };
+  if (score >= 670)
+    return {
+      label: "Bueno / Regular",
+      labelEn: "Good / Fair",
+      aprMin: 18.5,
+      aprMax: 23.0,
+      aprMid: 20.0,
+      color: "#0891b2",
+      bgClass: "bg-cyan-500/10",
+      textClass: "text-cyan-600 dark:text-cyan-400",
+      Icon: CheckCircle,
+      qualifies: true,
+    };
+  if (score >= 640)
+    return {
+      label: "Regular",
+      labelEn: "Fair",
+      aprMin: 23.0,
+      aprMax: 28.5,
+      aprMid: 25.0,
+      color: "#d97706",
+      bgClass: "bg-amber-500/10",
+      textClass: "text-amber-600 dark:text-amber-400",
+      Icon: AlertTriangle,
+      qualifies: true,
+    };
+  if (score >= 610)
+    return {
+      label: "Regular / Bajo",
+      labelEn: "Fair / Poor",
+      aprMin: 28.5,
+      aprMax: 33.0,
+      aprMid: 30.0,
+      color: "#ea580c",
+      bgClass: "bg-orange-500/10",
+      textClass: "text-orange-600 dark:text-orange-400",
+      Icon: AlertTriangle,
+      qualifies: true,
+    };
+  if (score >= 580)
+    return {
+      label: "Bajo",
+      labelEn: "Poor",
+      aprMin: 33.0,
+      aprMax: 35.99,
+      aprMid: 34.5,
+      color: "#dc2626",
+      bgClass: "bg-red-500/10",
+      textClass: "text-red-600 dark:text-red-400",
+      Icon: AlertTriangle,
+      qualifies: true,
+    };
+  return {
+    label: "Muy Bajo / No califica",
+    labelEn: "Very Poor / May not qualify",
+    aprMin: 35.99,
+    aprMax: 35.99,
+    aprMid: 35.99,
+    color: "#7f1d1d",
+    bgClass: "bg-red-900/10",
+    textClass: "text-red-700 dark:text-red-400",
+    Icon: XCircle,
+    qualifies: false,
+  };
+}
+
+export default function FinanciamientoPage() {
+  const { language } = useLanguage();
+
+  const [amount, setAmount] = useState("20000");
+  const [creditScore, setCreditScore] = useState(700);
+  const [years, setYears] = useState("7");
+  const [result, setResult] = useState<{
+    monthly: number;
+    total: number;
+    interest: number;
+    aprUsed: number;
+  } | null>(null);
+
+  const tier = getCreditTier(creditScore);
+
+  const calculate = useCallback(() => {
+    const P = parseFloat(amount);
+    const n = parseFloat(years) * 12;
+    const r = tier.aprMid / 100 / 12;
+
+    if (isNaN(P) || isNaN(n) || P <= 0 || n <= 0 || !tier.qualifies) return;
+
+    const monthly = r === 0 ? P / n : (P * r) / (1 - Math.pow(1 + r, -n));
+    const total = monthly * n;
+    const interest = total - P;
+    setResult({ monthly, total, interest, aprUsed: tier.aprMid });
+  }, [amount, years, tier]);
+
+  const isEs = language === "es";
+
+  const scoreLabel = isEs
+    ? `Puntaje de crédito: ${creditScore}`
+    : `Credit score: ${creditScore}`;
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <SEOHead
+        title={language === 'es' ? 'Financiamiento para Pérgolas' : 'Pergola Financing Options'}
+        description={language === 'es'
+          ? 'Opciones de financiamiento flexibles para tu pérgola personalizada. Pagos mensuales accesibles, aprobación rápida. Kissimmee y Orlando, FL.'
+          : 'Flexible financing options for your custom pergola. Affordable monthly payments, quick approval. Kissimmee and Orlando, FL.'}
+        canonical="/financiamiento"
+      />
+      <div className="h-16" />
+
+      {/* Hero */}
+      <section className="relative py-20 px-4 bg-gradient-to-br from-primary/10 via-background to-background overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 70% 50%, hsl(var(--primary)) 0%, transparent 60%)",
+          }}
+        />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <DollarSign className="w-4 h-4" />
+            {isEs ? "Financiamiento disponible" : "Financing available"}
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+            {isEs ? "Opciones de Financiamiento" : "Financing Options"}
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            {isEs
+              ? "Haz realidad tu espacio exterior hoy. Ingresa tu puntaje de crédito, ve cuánto te puede tocar de tasa, y aplica en minutos."
+              : "Make your outdoor space a reality today. Enter your credit score, see your estimated rate, and apply in minutes."}
+          </p>
+          <div className="mt-8">
+            <a href={ACORN_LINK} target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="gap-2" data-testid="button-apply-hero">
+                {isEs ? "Aplicar con Acorn Finance" : "Apply with Acorn Finance"}
+                <ExternalLink className="w-4 h-4" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Main content */}
+      <section className="py-16 px-4">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+
+          {/* Calculator */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Calculator className="w-5 h-5 text-primary" />
+                {isEs ? "Simulador de Pago Mensual" : "Monthly Payment Simulator"}
+              </CardTitle>
+              <div className="flex items-start gap-2 text-xs bg-amber-500/10 border border-amber-500/30 rounded-md p-3 mt-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                <span className="text-amber-800 dark:text-amber-300 font-medium leading-relaxed">
+                  {isEs
+                    ? "Esta calculadora es solo un estimado aproximado. Los valores, tasas y condiciones reales del préstamo se determinan directamente con el proveedor del financiamiento (Acorn Finance). Este simulador no constituye una oferta oficial de crédito."
+                    : "This calculator is an approximate estimate only. Actual loan amounts, rates, and terms are determined directly with the financing provider (Acorn Finance). This simulator does not constitute an official credit offer."}
+                </span>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6">
+
+              {/* Credit score slider */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="credit-score-input" className="flex items-center gap-2">
+                    <CreditCard className="w-4 h-4" />
+                    {scoreLabel}
+                  </Label>
+                  <span className={`text-sm font-semibold ${tier.textClass}`}>
+                    {isEs ? tier.label : tier.labelEn}
+                  </span>
+                </div>
+                <Slider
+                  min={500}
+                  max={850}
+                  step={10}
+                  value={[creditScore]}
+                  onValueChange={([v]) => { setCreditScore(v); setResult(null); }}
+                  data-testid="slider-credit-score"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>500</span>
+                  <span>580</span>
+                  <span>640</span>
+                  <span>700</span>
+                  <span>740</span>
+                  <span>780</span>
+                  <span>850</span>
+                </div>
+
+                {/* APR estimate badge */}
+                <div className={`rounded-md px-4 py-3 flex items-center justify-between ${tier.bgClass}`}>
+                  <div>
+                    <p className="text-xs text-muted-foreground mb-0.5">
+                      {isEs ? "APR estimado (Acorn Finance)" : "Estimated APR (Acorn Finance)"}
+                    </p>
+                    {tier.qualifies ? (
+                      <p className={`text-lg font-bold ${tier.textClass}`}>
+                        {tier.aprMin.toFixed(2)}% – {tier.aprMax.toFixed(2)}%
+                      </p>
+                    ) : (
+                      <p className={`text-sm font-semibold ${tier.textClass}`}>
+                        {isEs ? "Puede que no califique" : "May not qualify"}
+                      </p>
+                    )}
+                  </div>
+                  <tier.Icon className={`w-6 h-6 ${tier.textClass}`} />
+                </div>
+              </div>
+
+              {/* Loan amount */}
+              <div className="space-y-2">
+                <Label htmlFor="fin-amount">
+                  {isEs ? "Monto del proyecto ($)" : "Project amount ($)"}
+                </Label>
+                <div className="relative">
+                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="fin-amount"
+                    type="number"
+                    value={amount}
+                    onChange={(e) => { setAmount(e.target.value); setResult(null); }}
+                    className="pl-9"
+                    min="1000"
+                    step="500"
+                    data-testid="input-fin-amount"
+                  />
+                </div>
+              </div>
+
+              {/* Term */}
+              <div className="space-y-2">
+                <Label htmlFor="fin-years">
+                  {isEs ? "Plazo (años)" : "Term (years)"}
+                </Label>
+                <div className="relative">
+                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="fin-years"
+                    type="number"
+                    value={years}
+                    onChange={(e) => { setYears(e.target.value); setResult(null); }}
+                    className="pl-9"
+                    min="1"
+                    max="12"
+                    step="1"
+                    data-testid="input-fin-years"
+                  />
+                </div>
+              </div>
+
+              <Button
+                className="w-full"
+                onClick={calculate}
+                disabled={!tier.qualifies}
+                data-testid="button-calculate"
+              >
+                <Calculator className="w-4 h-4 mr-2" />
+                {isEs ? "Calcular estimado" : "Calculate estimate"}
+              </Button>
+
+              {!tier.qualifies && (
+                <div className="flex items-start gap-2 text-xs text-red-600 dark:text-red-400 bg-red-500/10 rounded-md p-3">
+                  <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>
+                    {isEs
+                      ? "Con un puntaje menor a 580, puede ser difícil calificar con Acorn Finance. Te recomendamos llamarnos para explorar otras opciones."
+                      : "With a score below 580, qualifying with Acorn Finance may be difficult. Contact us to explore other options."}
+                  </span>
+                </div>
+              )}
+
+              {result && (
+                <div className="space-y-3 border-t pt-4">
+                  <div className="flex items-start gap-2 text-xs bg-amber-500/10 border border-amber-500/30 rounded-md p-3">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                    <span className="text-amber-800 dark:text-amber-300 leading-relaxed">
+                      {isEs
+                        ? `Estimado usando APR de ${result.aprUsed.toFixed(2)}% (punto medio de tu rango de crédito). Los valores reales se confirman directamente con Acorn Finance.`
+                        : `Estimated using ${result.aprUsed.toFixed(2)}% APR (midpoint of your credit range). Actual values are confirmed directly with Acorn Finance.`}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 px-3 bg-primary/10 rounded-md">
+                    <span className="text-sm font-medium">
+                      {isEs ? "Pago mensual aprox." : "Approx. monthly payment"}
+                    </span>
+                    <span
+                      className="text-xl font-bold text-primary"
+                      data-testid="text-monthly-payment"
+                    >
+                      {formatUSD(result.monthly)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 px-3 bg-muted/50 rounded-md">
+                    <span className="text-sm text-muted-foreground">
+                      {isEs ? "Total pagado" : "Total paid"}
+                    </span>
+                    <span className="font-semibold" data-testid="text-total-payment">
+                      {formatUSD(result.total)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 px-3 bg-muted/50 rounded-md">
+                    <span className="text-sm text-muted-foreground">
+                      {isEs ? "Interés total" : "Total interest"}
+                    </span>
+                    <span className="font-semibold text-muted-foreground" data-testid="text-total-interest">
+                      {formatUSD(result.interest)}
+                    </span>
+                  </div>
+                  <a href={ACORN_LINK} target="_blank" rel="noopener noreferrer" className="block">
+                    <Button variant="outline" className="w-full gap-2 mt-1" data-testid="button-apply-after-calc">
+                      {isEs ? "Ver mis opciones reales en Acorn Finance" : "See my real options at Acorn Finance"}
+                      <ExternalLink className="w-4 h-4" />
+                    </Button>
+                  </a>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Apply + Credit tiers + Benefits */}
+          <div className="space-y-8">
+            {/* Apply CTA */}
+            <Card className="border-primary/20 bg-primary/5">
+              <CardContent className="pt-6">
+                <h2 className="text-xl font-bold mb-2">
+                  {isEs ? "¿Listo para aplicar?" : "Ready to apply?"}
+                </h2>
+                <p className="text-muted-foreground text-sm mb-6">
+                  {isEs
+                    ? "Aplica con Acorn Finance — verificación suave de crédito, sin afectar tu score para ver las opciones."
+                    : "Apply with Acorn Finance — soft credit check, no impact to your score to see your options."}
+                </p>
+                <a href={ACORN_LINK} target="_blank" rel="noopener noreferrer" className="block">
+                  <Button className="w-full gap-2" size="lg" data-testid="button-apply-acorn">
+                    {isEs ? "Aplicar con Acorn Finance" : "Apply with Acorn Finance"}
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
+                </a>
+              </CardContent>
+            </Card>
+
+            {/* Credit tier reference table */}
+            <div>
+              <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-primary" />
+                {isEs ? "Tasas estimadas por puntaje (Acorn Finance)" : "Estimated rates by score (Acorn Finance)"}
+              </h2>
+              <div className="space-y-2">
+                {[
+                  { range: "780 – 850", tier: isEs ? "Excelente" : "Excellent", apr: "6.99% – 10%", cls: "text-green-600 dark:text-green-400", bg: "bg-green-500/10" },
+                  { range: "740 – 779", tier: isEs ? "Muy Bueno" : "Very Good", apr: "10% – 13.5%", cls: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-500/10" },
+                  { range: "700 – 739", tier: isEs ? "Bueno" : "Good", apr: "13.5% – 18.5%", cls: "text-blue-600 dark:text-blue-400", bg: "bg-blue-500/10" },
+                  { range: "670 – 699", tier: isEs ? "Bueno / Regular" : "Good / Fair", apr: "18.5% – 23%", cls: "text-cyan-600 dark:text-cyan-400", bg: "bg-cyan-500/10" },
+                  { range: "640 – 669", tier: isEs ? "Regular" : "Fair", apr: "23% – 28.5%", cls: "text-amber-600 dark:text-amber-400", bg: "bg-amber-500/10" },
+                  { range: "610 – 639", tier: isEs ? "Regular / Bajo" : "Fair / Poor", apr: "28.5% – 33%", cls: "text-orange-600 dark:text-orange-400", bg: "bg-orange-500/10" },
+                  { range: "580 – 609", tier: isEs ? "Bajo" : "Poor", apr: "33% – 35.99%", cls: "text-red-600 dark:text-red-400", bg: "bg-red-500/10" },
+                  { range: "< 580", tier: isEs ? "No califica" : "May not qualify", apr: "—", cls: "text-red-700 dark:text-red-400", bg: "bg-red-900/10" },
+                ].map((row) => (
+                  <div
+                    key={row.range}
+                    className={`flex items-center justify-between px-3 py-2 rounded-md text-sm ${row.bg}`}
+                  >
+                    <span className="font-mono font-medium text-xs">{row.range}</span>
+                    <span className="text-muted-foreground text-xs">{row.tier}</span>
+                    <span className={`font-semibold text-xs ${row.cls}`}>{row.apr}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-2 flex items-start gap-1">
+                <Info className="w-3 h-3 shrink-0 mt-0.5" />
+                {isEs
+                  ? "Tasas basadas en prestamistas asociados a Acorn Finance (Best Egg, Upgrade, LightStream y otros). Las tasas reales dependen de historial, monto y plazo."
+                  : "Rates based on Acorn Finance partner lenders (Best Egg, Upgrade, LightStream, and others). Actual rates depend on history, amount, and term."}
+              </p>
+            </div>
+
+            {/* Benefits */}
+            <div>
+              <h2 className="text-base font-semibold mb-4">
+                {isEs ? "¿Por qué financiar con nosotros?" : "Why finance with us?"}
+              </h2>
+              <div className="space-y-4">
+                {[
+                  {
+                    Icon: TrendingDown,
+                    title: isEs ? "Tasas desde 6.99%" : "Rates from 6.99%",
+                    desc: isEs ? "Para clientes con excelente crédito a través de Acorn Finance." : "For customers with excellent credit through Acorn Finance.",
+                  },
+                  {
+                    Icon: Calendar,
+                    title: isEs ? "Plazos hasta 12 años" : "Terms up to 12 years",
+                    desc: isEs ? "Elige el plazo que mejor se adapte a tu presupuesto mensual." : "Choose the term that best fits your monthly budget.",
+                  },
+                  {
+                    Icon: Percent,
+                    title: isEs ? "Sin penalidad de prepago" : "No prepayment penalty",
+                    desc: isEs ? "Paga tu préstamo antes de tiempo sin costos adicionales." : "Pay off your loan early at no extra cost.",
+                  },
+                ].map((b, i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
+                      <b.Icon className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">{b.title}</p>
+                      <p className="text-sm text-muted-foreground">{b.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="flex-1" />
+      <FooterCompact />
+    </div>
+  );
+}

@@ -94,6 +94,21 @@ export const PAGE_META = {
       ogDescription: 'Tips de vida al aire libre, proyectos destacados e inspiración de diseño de South Florida Patio.',
     },
   },
+  financing: {
+    path: '/financing.html',
+    en: {
+      title: 'Financing Options | Acorn Finance | South Florida Patio',
+      description: 'Make your outdoor space a reality today. Apply with our financing partner, Acorn Finance, in minutes. Rates and terms determined by Acorn Finance.',
+      ogTitle: 'Financing Options | South Florida Patio',
+      ogDescription: 'Apply for financing on your pergola, outdoor kitchen or gazebo project through our partner, Acorn Finance.',
+    },
+    es: {
+      title: 'Opciones de Financiamiento | Acorn Finance | South Florida Patio',
+      description: 'Haz realidad tu espacio exterior hoy. Aplica con nuestro socio de financiamiento, Acorn Finance, en minutos. Tasas y términos determinados por Acorn Finance.',
+      ogTitle: 'Opciones de Financiamiento | South Florida Patio',
+      ogDescription: 'Aplica para financiamiento en tu proyecto de pérgola, cocina exterior o gazebo a través de nuestro socio, Acorn Finance.',
+    },
+  },
   faq: {
     path: '/faq.html',
     en: {

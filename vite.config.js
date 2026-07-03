@@ -47,6 +47,7 @@ export default defineConfig({
       '^/privacy\\.html':  { target: 'http://localhost:3001', changeOrigin: true },
       '^/terms\\.html':    { target: 'http://localhost:3001', changeOrigin: true },
       '^/faq\\.html':      { target: 'http://localhost:3001', changeOrigin: true },
+      '^/financing\\.html':{ target: 'http://localhost:3001', changeOrigin: true },
     },
   },
   build: {
@@ -63,6 +64,7 @@ export default defineConfig({
         setup:    'setup.html',
         privacy:  'privacy.html',
         terms:    'terms.html',
+        financing:'financing.html',
         notFound: '404.html',
         ...productInputs,
       },

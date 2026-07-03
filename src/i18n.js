@@ -10,6 +10,17 @@ export const translations = {
     'nav.faq': 'FAQ',
     'nav.home': 'Home',
     'nav.blog': 'Blog',
+    'nav.financing': 'Financing',
+
+    // Financing page
+    'financing.label': 'Financing available',
+    'financing.title': 'Financing Options',
+    'financing.subtitle': 'Make your outdoor space a reality today. Apply with our financing partner in minutes.',
+    'financing.cta': 'Apply with Acorn Finance',
+    'financing.body_title': 'Flexible financing through Acorn Finance',
+    'financing.body_text': 'We\u2019ve partnered with Acorn Finance to give you a simple way to explore financing for your project. Submitting an application takes just a few minutes and does not affect your credit score.',
+    'financing.disclaimer_title': 'Please note',
+    'financing.disclaimer_text': 'This page is only a general representation of financing as an option. It is not a quote or an offer. Actual rates, terms, and loan amounts are determined directly by the financing provider, Acorn Finance, based on the information you submit. Once you submit an application, all further steps \u2014 review, approval, and terms \u2014 are handled entirely by Acorn Finance.',
 
     // Hero
     'hero.welcome': 'Welcome to',
@@ -338,6 +349,17 @@ export const translations = {
     'nav.faq': 'Preguntas Frecuentes',
     'nav.home': 'Inicio',
     'nav.blog': 'Blog',
+    'nav.financing': 'Financiamiento',
+
+    // Financing page
+    'financing.label': 'Financiamiento disponible',
+    'financing.title': 'Opciones de Financiamiento',
+    'financing.subtitle': 'Haz realidad tu espacio exterior hoy. Aplica con nuestro socio de financiamiento en minutos.',
+    'financing.cta': 'Aplicar con Acorn Finance',
+    'financing.body_title': 'Financiamiento flexible a través de Acorn Finance',
+    'financing.body_text': 'Nos hemos asociado con Acorn Finance para ofrecerte una forma simple de explorar financiamiento para tu proyecto. Enviar una solicitud toma solo unos minutos y no afecta tu puntaje de crédito.',
+    'financing.disclaimer_title': 'Ten en cuenta',
+    'financing.disclaimer_text': 'Esta página es solo una representación general del financiamiento como opción. No es una cotización ni una oferta. Las tasas, términos y montos reales del préstamo los determina directamente el proveedor de financiamiento, Acorn Finance, según la información que envíes. Una vez que envías la solicitud, todos los pasos siguientes — revisión, aprobación y términos — los maneja completamente Acorn Finance.',
 
     // Hero
     'hero.welcome': 'Bienvenido a',

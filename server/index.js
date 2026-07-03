@@ -246,12 +246,14 @@ const STATIC_LANG_PAGES = {
   '/packages.html':'packages.html',
   '/privacy.html': 'privacy.html',
   '/terms.html':   'terms.html',
+  '/financing.html':'financing.html',
 };
 const STATIC_LANG_KEYS = {
   '/':             'index',
   '/packages.html':'packages',
   '/privacy.html': 'privacy',
   '/terms.html':   'terms',
+  '/financing.html':'financing',
 };
 function renderStaticLangPage(urlPath) {
   return (req, res, next) => {
@@ -320,7 +322,7 @@ app.get('/sitemap.xml', async (_req, res) => {
     // annotations pointing search engines at both language targets;
     // everything else is listed as a single language-neutral URL.
     const bilingualPages = [
-      '/', '/packages.html', '/store.html', '/privacy.html', '/terms.html', '/blog.html', '/faq.html',
+      '/', '/packages.html', '/store.html', '/privacy.html', '/terms.html', '/financing.html', '/blog.html', '/faq.html',
       '/areas.html', ...SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`),
     ];
     const monolingualPages = [];

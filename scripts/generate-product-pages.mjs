@@ -73,6 +73,7 @@ const header = () => `  <header class="site-header" id="site-header">
         <a href="/#portfolio" class="nav-link">Portfolio</a>
         <a href="/areas.html" class="nav-link">Service Areas</a>
         <a href="/store.html" class="nav-link" style="color: var(--color-gold);">Patio Shopping</a>
+        <a href="/financing.html" class="nav-link">Financing</a>
         <a href="/#contact" class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
@@ -91,6 +92,7 @@ const header = () => `  <header class="site-header" id="site-header">
       <a href="/#portfolio" class="mobile-nav-link">Portfolio</a>
       <a href="/areas.html" class="mobile-nav-link">Service Areas</a>
       <a href="/store.html" class="mobile-nav-link">Patio Shopping</a>
+      <a href="/financing.html" class="mobile-nav-link">Financing</a>
       <a href="/#contact" class="mobile-nav-link">Contact</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
     </nav>
