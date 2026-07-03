@@ -779,4 +779,10 @@ export function initI18n(opts = {}) {
   applyTranslations();
   updateLangButtons();
   document.documentElement.lang = currentLang;
+
+  // Re-apply any page metadata registered via setPageMeta() (which may have
+  // run earlier, before the URL-param language was resolved here, e.g. a
+  // ?lang=es page visited with stale localStorage=en) so title/description/
+  // OG/Twitter tags always end up matching the language actually rendered.
+  applyPageMeta();
 }
