@@ -31,9 +31,34 @@ function formatDate(dateStr, lang) {
   return d.toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
+// Localized chrome strings for the article wrapper. Search engines and AI
+// crawlers use the document language, surrounding UI, and social metadata
+// to classify content — if a Spanish post's body text sits inside English
+// labels ("Client Story", "By", "Back to all stories"), that mismatch
+// weakens language targeting even though the content itself isn't blocked.
+const STRINGS = {
+  en: {
+    titleSuffix: 'South Florida Patio Blog',
+    adminLabel:  'South Florida Patio',
+    clientLabel: 'Client Story',
+    by:          'By',
+    backLink:    '\u2190 Back to all stories',
+    reviewsTitle: 'Client Reviews',
+  },
+  es: {
+    titleSuffix: 'Blog de South Florida Patio',
+    adminLabel:  'South Florida Patio',
+    clientLabel: 'Historia de Cliente',
+    by:          'Por',
+    backLink:    '\u2190 Volver a todas las historias',
+    reviewsTitle: 'Reseñas de Clientes',
+  },
+};
+
 export function renderBlogPostPage(template, post, reviews, lang = 'en') {
+  const strings     = STRINGS[lang] || STRINGS.en;
   const canonical   = `https://southfloridapatio.com/blog/${post.slug}`;
-  const title       = `${post.title} | South Florida Patio Blog`;
+  const title       = `${post.title} | ${strings.titleSuffix}`;
   const description = truncate(post.excerpt || post.content || '', 160);
   const image       = absoluteUrl(post.cover_image);
   const publishedAt = post.published_at || post.created_at;
@@ -43,6 +68,7 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
 
   let html = template;
 
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   html = html.replace(
     /<meta name="description" content="[^"]*" \/>/,
@@ -81,8 +107,11 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
     `<meta name="twitter:image" content="${image}" />`
   );
 
+  const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
+  html = html.replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, '');
   const articleMeta = [
     `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:locale" content="${ogLocale}" />`,
     `<meta property="article:published_time" content="${new Date(publishedAt).toISOString()}" />`,
     `<meta property="article:modified_time" content="${new Date(modifiedAt).toISOString()}" />`,
     post.author_name ? `<meta property="article:author" content="${attrEsc(post.author_name)}" />` : '',
@@ -115,9 +144,9 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
     /<!-- Hero -->[\s\S]*?<!-- Main layout -->/,
     `<!-- Hero -->
 <div class="blog-hero">
-  <div class="blog-hero-label">${post.type === 'admin' ? 'South Florida Patio' : 'Client Story'}</div>
+  <div class="blog-hero-label">${post.type === 'admin' ? esc(strings.adminLabel) : esc(strings.clientLabel)}</div>
   <h1>${esc(post.title)}</h1>
-  <p>${esc(dateHuman)}${post.author_name ? ' · ' + esc('By ' + post.author_name) : ''}</p>
+  <p>${esc(dateHuman)}${post.author_name ? ' · ' + esc(strings.by + ' ' + post.author_name) : ''}</p>
 </div>
 
 <!-- Main layout -->`
@@ -129,7 +158,7 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
 
   const reviewsHtml = reviews.length
     ? `<div class="post-article-reviews">
-        <div class="sidebar-title" style="border:none;padding:0;margin-bottom:14px;">Client Reviews</div>
+        <div class="sidebar-title" style="border:none;padding:0;margin-bottom:14px;">${esc(strings.reviewsTitle)}</div>
         ${reviews.map((r) => {
           const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
           return `<div class="review-item">
@@ -142,7 +171,7 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
     : '';
 
   const articleHtml = `<main>
-    <a href="/blog" class="post-back-link">&larr; Back to all stories</a>
+    <a href="/blog" class="post-back-link">${esc(strings.backLink)}</a>
     <article class="post-card" style="padding:0;">
       ${coverHtml}
       <div class="post-body">

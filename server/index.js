@@ -7,6 +7,7 @@ import { dirname, join } from 'path';
 import { runMigrations } from './schema.js';
 import { query } from './db.js';
 import { renderBlogPostPage } from './lib/blogPostPage.js';
+import { renderBlogArchivePage } from './lib/blogArchivePage.js';
 import { renderFaqPage } from './lib/faqPage.js';
 import { renderPageWithLang } from './lib/pageSeo.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
@@ -108,7 +109,6 @@ const htmlAlias = (file) => (_req, res) => {
 app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
-app.get('/blog',   htmlAlias('blog.html'));
 app.get('/areas',  htmlAlias('areas.html'));
 
 // ── Standalone crawlable article pages: /blog/<slug> ──────
@@ -171,6 +171,37 @@ async function renderFaqRoute(req, res) {
 app.get('/faq',      renderFaqRoute);
 app.get('/faq.html', renderFaqRoute);
 
+// ── Blog archive: server-render the published post list (per language)
+// directly into the initial HTML for /blog.html and /blog.html?lang=es, so
+// crawlers get real `<a href="/blog/<slug>">` article links and copy
+// without waiting on the client-side fetch in loadPosts(). The client
+// script still runs afterward for progressive enhancement (e.g. refreshing
+// the list on a language toggle without a full page reload).
+async function renderBlogArchiveRoute(req, res) {
+  try {
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
+    const result = await query(
+      `SELECT id, title, slug, excerpt, author_name, type, cover_image, language, published_at, created_at
+       FROM blog_posts
+       WHERE status = 'published' AND language = $1
+       ORDER BY published_at DESC NULLS LAST, created_at DESC
+       LIMIT 50`,
+      [lang]
+    );
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    const template = readFileSync(join(base, 'blog.html'), 'utf8');
+    const withLangHead = renderPageWithLang(template, 'blog', lang);
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderBlogArchivePage(withLangHead, result.rows, lang));
+  } catch (err) {
+    console.error('[Server] Failed to render blog archive page:', err.message);
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    res.sendFile(join(base, 'blog.html'));
+  }
+}
+app.get('/blog',      renderBlogArchiveRoute);
+app.get('/blog.html', renderBlogArchiveRoute);
+
 // ── Mostly-static bilingual pages: server-render a language-matched head
 // (lang/title/description/canonical/hreflang/OG/Twitter) for both the
 // default English URL and its `?lang=es` variant, so each language has its
@@ -182,7 +213,6 @@ const STATIC_LANG_PAGES = {
   '/store.html':   'store.html',
   '/privacy.html': 'privacy.html',
   '/terms.html':   'terms.html',
-  '/blog.html':    'blog.html',
 };
 const STATIC_LANG_KEYS = {
   '/':             'index',
@@ -190,7 +220,6 @@ const STATIC_LANG_KEYS = {
   '/store.html':   'store',
   '/privacy.html': 'privacy',
   '/terms.html':   'terms',
-  '/blog.html':    'blog',
 };
 function renderStaticLangPage(urlPath) {
   return (req, res, next) => {

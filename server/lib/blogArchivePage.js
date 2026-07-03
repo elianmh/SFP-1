@@ -1,0 +1,81 @@
+// Server-renders the published post list into the initial HTML for the
+// blog archive (/blog.html, /blog.html?lang=es). Search engines and
+// non-rendering AI crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.) only
+// ever see the first HTML response — they never run loadPosts() in
+// blog.html's client script — so the loading skeleton + empty #posts-grid
+// that ship by default leave them with no post titles, excerpts, or
+// /blog/<slug> links to follow. This renderer swaps that shell for real
+// article cards before the response goes out, while leaving the client
+// script in place so it can still progressively re-fetch/refresh the list.
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function formatDate(dateStr, lang) {
+  const d = new Date(dateStr);
+  const locale = lang === 'es' ? 'es-ES' : 'en-US';
+  return d.toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+// Mirrors the client-side i18n strings used by loadPosts() in blog.html
+// (src/i18n.js: blog.badge.client / blog.by / blog.readmore / blog.empty).
+const STRINGS = {
+  en: { clientBadge: 'Client Story', by: 'by', readmore: 'Read more', empty: 'No posts published yet. Check back soon!' },
+  es: { clientBadge: 'Historia de Cliente', by: 'por', readmore: 'Leer más', empty: '¡Aún no hay publicaciones! Vuelve pronto.' },
+};
+
+const POSTS_BLOCK_RE = /<div id="posts-loading" class="loading-pulse">[\s\S]*?<div id="posts-empty" class="empty-state" style="display:none;">[\s\S]*?<\/div>\n(\s*)<\/div>/;
+
+export function renderBlogArchivePage(template, posts, lang = 'en') {
+  const strings = STRINGS[lang] || STRINGS.en;
+
+  const cardsHtml = posts.map((p) => {
+    const badge = p.type === 'admin'
+      ? '<span class="post-type-badge badge-admin">South Florida Patio</span>'
+      : `<span class="post-type-badge badge-client">${esc(strings.clientBadge)}</span>`;
+    const date = formatDate(p.published_at || p.created_at, lang);
+    const cover = p.cover_image
+      ? `<img class="post-cover" src="${esc(p.cover_image)}" alt="${esc(p.title)}" loading="lazy" />`
+      : '<div class="post-cover-placeholder">🏡</div>';
+    return `<div class="post-card" data-slug="${esc(p.slug)}">
+      ${cover}
+      <div class="post-body">
+        <div class="post-meta">${badge}<span>${esc(date)}</span>${p.author_name ? `<span>${esc(strings.by)} ${esc(p.author_name)}</span>` : ''}</div>
+        <div class="post-title">${esc(p.title)}</div>
+        ${p.excerpt ? `<div class="post-excerpt">${esc(p.excerpt)}</div>` : ''}
+        <a class="post-readmore" href="/blog/${esc(p.slug)}">${esc(strings.readmore)} &rarr;</a>
+      </div>
+    </div>`;
+  }).join('\n    ');
+
+  const replacement = posts.length
+    ? `<div id="posts-loading" class="loading-pulse" style="display:none;">
+      <div class="pulse-line" style="width:60%"></div>
+      <div class="pulse-line" style="width:100%;height:180px;border-radius:14px;"></div>
+      <div class="pulse-line" style="width:80%"></div>
+      <div class="pulse-line" style="width:100%;height:180px;border-radius:14px;"></div>
+    </div>
+    <div id="posts-grid" class="posts-grid" style="display:flex;">
+    ${cardsHtml}
+    </div>
+    <div id="posts-empty" class="empty-state" style="display:none;">
+      <div class="ico">📝</div>
+      <p data-i18n="blog.empty">${esc(strings.empty)}</p>
+    </div>`
+    : `<div id="posts-loading" class="loading-pulse" style="display:none;">
+      <div class="pulse-line" style="width:60%"></div>
+      <div class="pulse-line" style="width:100%;height:180px;border-radius:14px;"></div>
+      <div class="pulse-line" style="width:80%"></div>
+      <div class="pulse-line" style="width:100%;height:180px;border-radius:14px;"></div>
+    </div>
+    <div id="posts-grid" class="posts-grid" style="display:none;"></div>
+    <div id="posts-empty" class="empty-state" style="display:block;">
+      <div class="ico">📝</div>
+      <p data-i18n="blog.empty">${esc(strings.empty)}</p>
+    </div>`;
+
+  return template.replace(POSTS_BLOCK_RE, replacement);
+}
