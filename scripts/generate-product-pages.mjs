@@ -97,6 +97,7 @@ const header = () => `  <header class="site-header" id="site-header">
         <a href="/#portfolio" class="nav-link">Portfolio</a>
         <a href="/areas.html" class="nav-link">Service Areas</a>
         <a href="/store.html" class="nav-link" style="color: var(--color-gold);">Patio Shopping</a>
+        <a href="/blog.html" class="nav-link">Blog</a>
         <a href="/financing.html" class="nav-link">Financing</a>
         <a href="/#contact" class="nav-link">Contact</a>
       </nav>
@@ -116,6 +117,7 @@ const header = () => `  <header class="site-header" id="site-header">
       <a href="/#portfolio" class="mobile-nav-link">Portfolio</a>
       <a href="/areas.html" class="mobile-nav-link">Service Areas</a>
       <a href="/store.html" class="mobile-nav-link">Patio Shopping</a>
+      <a href="/blog.html" class="mobile-nav-link">Blog</a>
       <a href="/financing.html" class="mobile-nav-link">Financing</a>
       <a href="/#contact" class="mobile-nav-link">Contact</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
@@ -137,6 +139,7 @@ const footer = () => `  <footer class="site-footer">
         <a href="/areas.html">Service Areas</a>
         <a href="/store.html">Patio Shopping</a>
         <a href="/faq.html">FAQ</a>
+        <a href="/blog.html">Blog</a>
         <a href="/#contact">Contact</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms &amp; Conditions</a>

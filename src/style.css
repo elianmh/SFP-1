@@ -1327,6 +1327,11 @@ ul, ol { list-style: none; }
   letter-spacing: 0.06em; font-weight: 600;
 }
 
+.blog-viewall {
+  text-align: center;
+  margin-top: var(--space-lg);
+}
+
 .blog-review-cta {
   margin-top: 72px; text-align: center;
   padding: 52px 32px;

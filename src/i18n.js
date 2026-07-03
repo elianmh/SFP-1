@@ -60,8 +60,8 @@ export const translations = {
 
     // Hero
     'hero.welcome': 'Welcome to',
-    'hero.title': 'South Florida<br>Patio',
-    'hero.tagline': 'Bioclimatic Architecture · Est. Florida',
+    'hero.title': 'Aluminum &amp; Metal Pergolas in Miami',
+    'hero.tagline': 'South Florida Patio &middot; Bioclimatic Architecture',
     'hero.cta1': 'Request a Quote',
     'hero.cta2': 'View Packages',
     'hero.scroll': 'Scroll to explore',
@@ -92,6 +92,7 @@ export const translations = {
 
     // Packages
     'packages.label': 'Design Packages',
+    'packages.pageTitle': 'Design Packages &amp; Pricing',
     'packages.title': 'Choose Your Outdoor Experience',
     'packages.disclaimer': 'Pricing shown is for design services only. Construction is quoted separately after your design is finalized.',
     'packages.oasis.name': 'Essential',
@@ -147,6 +148,7 @@ export const translations = {
     // Blog
     'blog.label': 'Our Stories',
     'blog.title': 'From the Blog',
+    'blog.viewall': 'View all articles',
     'blog.read': 'Read more →',
     'blog.review.invite': 'Worked with us? We\'d love to hear about it.',
     'blog.review.btn': '⭐ Leave a Review',
@@ -216,7 +218,8 @@ export const translations = {
 
     // Store Page
     'store.title': 'Patio Shopping',
-    'store.subtitle': 'Exclusive High-Ticket Outdoor Appliances',
+    'store.pageTitle': 'Outdoor Kitchen Appliances &amp; Grills',
+    'store.subtitle': 'Patio Shopping &middot; Exclusive High-Ticket Outdoor Appliances',
 
     // Store Filters
     'store.filter.btn': 'Filters',
@@ -435,8 +438,8 @@ export const translations = {
 
     // Hero
     'hero.welcome': 'Bienvenido a',
-    'hero.title': 'South Florida<br>Patio',
-    'hero.tagline': 'Arquitectura Bioclimática · Est. Florida',
+    'hero.title': 'Pérgolas de Aluminio y Metal en Miami',
+    'hero.tagline': 'South Florida Patio &middot; Arquitectura Bioclimática',
     'hero.cta1': 'Solicitar Cotización',
     'hero.cta2': 'Ver Paquetes',
     'hero.scroll': 'Desliza para explorar',
@@ -467,6 +470,7 @@ export const translations = {
 
     // Packages
     'packages.label': 'Paquetes de Diseño',
+    'packages.pageTitle': 'Paquetes de Diseño y Precios',
     'packages.title': 'Elige Tu Experiencia',
     'packages.disclaimer': 'El precio mostrado es solo por el servicio de diseño. La construcción se cotiza por separado una vez finalizado el diseño.',
     'packages.oasis.name': 'Essential',
@@ -522,6 +526,7 @@ export const translations = {
     // Blog
     'blog.label': 'Nuestras Historias',
     'blog.title': 'Del Blog',
+    'blog.viewall': 'Ver todos los artículos',
     'blog.read': 'Leer más →',
     'blog.review.invite': '¿Trabajaste con nosotros? Nos encantaría saber tu experiencia.',
     'blog.review.btn': '⭐ Deja tu Opinión',
@@ -591,7 +596,8 @@ export const translations = {
 
     // Store Page
     'store.title': 'Catálogo Exclusivo',
-    'store.subtitle': 'Equipos Outdoor de Alta Gama',
+    'store.pageTitle': 'Electrodomésticos y Parrillas para Exterior',
+    'store.subtitle': 'Catálogo Exclusivo &middot; Equipos Outdoor de Alta Gama',
 
     // Store Filters
     'store.filter.btn': 'Filtros',

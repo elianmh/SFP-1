@@ -20,7 +20,7 @@ function esc(s) {
 const STRINGS = {
   en: {
     navPackages: 'Packages', navPortfolio: 'Portfolio', navAreas: 'Service Areas',
-    navStore: 'Patio Shopping', navFinancing: 'Financing', navContact: 'Contact', navFaq: 'FAQ',
+    navStore: 'Patio Shopping', navBlog: 'Blog', navFinancing: 'Financing', navContact: 'Contact', navFaq: 'FAQ',
     login: 'Client Login', quote: 'Request a Quote', viewPackages: 'View Packages',
     whyChoose: 'Why', homeownersChoose: 'Homeowners Choose Us',
     studioNote1: 'Our design studio sits at',
@@ -51,7 +51,7 @@ const STRINGS = {
   },
   es: {
     navPackages: 'Paquetes', navPortfolio: 'Portafolio', navAreas: '\u00c1reas de Servicio',
-    navStore: 'Tienda de Patios', navFinancing: 'Financiamiento', navContact: 'Contacto', navFaq: 'Preguntas Frecuentes',
+    navStore: 'Tienda de Patios', navBlog: 'Blog', navFinancing: 'Financiamiento', navContact: 'Contacto', navFaq: 'Preguntas Frecuentes',
     login: 'Acceso Clientes', quote: 'Solicitar Cotizaci\u00f3n', viewPackages: 'Ver Paquetes',
     whyChoose: 'Por Qu\u00e9 los Propietarios de', homeownersChoose: 'Nos Eligen',
     studioNote1: 'Nuestro estudio de diseño está en',
@@ -148,6 +148,7 @@ function header(t) {
         <a href="/#portfolio" class="nav-link">${t.navPortfolio}</a>
         <a href="/areas.html" class="nav-link" style="color: var(--color-gold);">${t.navAreas}</a>
         <a href="/store.html" class="nav-link">${t.navStore}</a>
+        <a href="/blog.html" class="nav-link">${t.navBlog}</a>
         <a href="/financing.html" class="nav-link">${t.navFinancing}</a>
         <a href="/#contact" class="nav-link">${t.navContact}</a>
       </nav>
@@ -167,6 +168,7 @@ function header(t) {
       <a href="/#portfolio" class="mobile-nav-link">${t.navPortfolio}</a>
       <a href="/areas.html" class="mobile-nav-link">${t.navAreas}</a>
       <a href="/store.html" class="mobile-nav-link">${t.navStore}</a>
+      <a href="/blog.html" class="mobile-nav-link">${t.navBlog}</a>
       <a href="/financing.html" class="mobile-nav-link">${t.navFinancing}</a>
       <a href="/#contact" class="mobile-nav-link">${t.navContact}</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
@@ -189,6 +191,7 @@ function footer(t) {
         <a href="/#portfolio">${t.navPortfolio}</a>
         <a href="/areas.html">${t.navAreas}</a>
         <a href="/faq.html">${t.navFaq}</a>
+        <a href="/blog.html">${t.navBlog}</a>
         <a href="/#contact">${t.navContact}</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms &amp; Conditions</a>
