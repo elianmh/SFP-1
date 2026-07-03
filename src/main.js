@@ -69,10 +69,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const progress = totalCinematicHeight > 0 ? clampedScroll / totalCinematicHeight : 0;
     
     if (videoOverlay) {
-      const baseOpacity = 0.3;
-      const maxOpacity = 0.7;
-      const rgb = getComputedStyle(document.documentElement).getPropertyValue('--color-bg-primary-rgb').trim() || '12, 14, 14';
-      videoOverlay.style.background = `rgba(${rgb}, ${baseOpacity + (maxOpacity - baseOpacity) * progress})`;
+      const isHeritage = document.documentElement.getAttribute('data-palette') === 'heritage';
+      if (isHeritage) {
+        // Heritage keeps the video clean — no scroll-driven color wash.
+        videoOverlay.style.background = 'transparent';
+      } else {
+        const baseOpacity = 0.3;
+        const maxOpacity = 0.7;
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--color-bg-primary-rgb').trim() || '12, 14, 14';
+        videoOverlay.style.background = `rgba(${rgb}, ${baseOpacity + (maxOpacity - baseOpacity) * progress})`;
+      }
     }
   }
 
