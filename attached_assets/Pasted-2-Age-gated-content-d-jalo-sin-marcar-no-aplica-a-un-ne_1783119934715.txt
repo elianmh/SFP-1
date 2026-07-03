@@ -1,0 +1,19 @@
+2. Age-gated content: déjalo sin marcar — no aplica a un negocio de pérgolas/patios.
+3. Copy & install widget code: dale a "Copy code" y pega ese <script> en tu sitio de Replit, justo antes de la etiqueta </body> (en el archivo HTML principal o en el layout que se cargue en todas las páginas). Esto hace que aparezca el chat widget de la vista previa a la derecha, donde el visitante da su consentimiento antes de que se le pueda enviar SMS.
+4. Website compliance check — cuidado con esta casilla: dice que solo el widget puede recolectar números de teléfono para opt-in de SMS en esa página. Vi que tu sitio ya tiene un formulario de cotización ("Let's Design Your Outdoor Space") que también pide teléfono y tiene un checkbox de consentimiento ("consent to be contacted about my inquiry"). Si ese formulario también implica autorización para SMS de marketing, marcar esta casilla sería inexacto y podría causarte problemas si un carrier lo audita después.
+Antes de marcar la casilla, decide una de estas dos opciones:
+
+Quita o ajusta el lenguaje de consentimiento SMS del formulario de cotización (déjalo solo como "contact me", sin mencionar SMS/mensajes automatizados), dejando el widget como el único punto de opt-in para SMS, o
+Si necesitas que ambos formularios puedan generar consentimiento SMS, probablemente no debas marcar esta casilla tal cual — conviene revisar la política exacta del carrier antes de continuar.
+
+¿Quieres que revise el texto exacto de tu formulario de cotización para confirmar si genera conflicto?si revizalo y dime como deba ser si osiSearched the webSearched the webYa lo revisé. El texto exacto en tu formulario de cotización es:
+
+"I have read and agree to the Terms & Conditions and Privacy Policy, and consent to be contacted about my inquiry."
+
+Esto es ambiguo — no menciona textos/SMS explícitamente, pero tampoco lo excluye, y el formulario sí pide el número de teléfono. Un carrier auditando la casilla de "solo el widget recolecta consentimiento SMS" puede interpretar esto como un segundo punto de opt-in, lo cual haría falsa esa declaración.
+Recomendación: deja este formulario del sitio limitado explícitamente a contacto por llamada/email (no SMS), para que el chat widget sea el único punto real de opt-in para textos. Cambia el texto a algo así:
+
+"I have read and agree to the Terms & Conditions and Privacy Policy, and consent to be contacted by phone call or email about my inquiry."
+
+Con "by phone call or email" en vez de "contacted" genérico, queda claro que ese formulario NO autoriza SMS, y entonces sí puedes marcar honestamente la casilla de "only the chat widget collects phone numbers for SMS opt-in".
+Ese texto está en el código de tu sitio (Replit) dentro del componente del formulario de cotización — probablemente en el HTML/JSX donde aparece el checkbox de Terms & Conditions, cerca del texto "consent to be contacted about my inquiry". Búscalo y cámbialo ahí, luego vuelve a publicar el sitio.

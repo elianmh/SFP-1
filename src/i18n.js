@@ -141,7 +141,7 @@ export const translations = {
     'contact.step3.timeline': 'Timeline',
     'contact.step3.package_custom': 'Custom / Not Sure',
     'contact.step3.message': 'Message',
-    'contact.step3.tc_html': 'I have read and agree to the <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>, and consent to be contacted about my inquiry.',
+    'contact.step3.tc_html': 'I have read and agree to the <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>, and consent to be contacted by phone call or email about my inquiry.',
     'contact.success.title': 'Inquiry Sent!',
     'contact.success.text': 'We\'ll be in touch within 24 hours to discuss your project.',
 
@@ -519,7 +519,7 @@ export const translations = {
     'contact.step3.timeline': 'Tiempo Estimado',
     'contact.step3.package_custom': 'Personalizado / No estoy seguro',
     'contact.step3.message': 'Mensaje',
-    'contact.step3.tc_html': 'He leído y acepto los <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Términos y Condiciones</a> y la <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Política de Privacidad</a>, y autorizo que me contacten sobre mi solicitud.',
+    'contact.step3.tc_html': 'He leído y acepto los <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Términos y Condiciones</a> y la <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Política de Privacidad</a>, y autorizo que me contacten por llamada telefónica o correo electrónico sobre mi solicitud.',
     'contact.success.title': '¡Solicitud Enviada!',
     'contact.success.text': 'Nos pondremos en contacto en menos de 24 horas.',
 
