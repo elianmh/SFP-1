@@ -146,6 +146,20 @@
       z-index: 200; display: none; align-items: center; justify-content: center;
     }
     .modal-overlay.open { display: flex; }
+    .photo-lightbox-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      z-index: 500; display: none; align-items: center; justify-content: center;
+      padding: 40px 20px;
+    }
+    .photo-lightbox-overlay.open { display: flex; }
+    .photo-lightbox-overlay img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .photo-lightbox-close {
+      position: absolute; top: 18px; right: 22px; z-index: 2;
+      background: rgba(255,255,255,0.15); border: none; color: #fff;
+      width: 38px; height: 38px; border-radius: 50%; font-size: 1.3rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-lightbox-close:hover { background: rgba(255,255,255,0.25); }
     .modal {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       width: 100%; max-width: 620px; margin: 16px; max-height: 90vh;
@@ -912,6 +926,12 @@
       <button class="btn btn-gold" id="blog-post-save">Save Post</button>
     </div>
   </div>
+</div>
+
+<!-- Review photo lightbox -->
+<div class="photo-lightbox-overlay" id="photo-lightbox-overlay">
+  <button class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Close">&times;</button>
+  <img id="photo-lightbox-img" src="" alt="Review photo" />
 </div>
 
 <!-- FAQ Modal -->
@@ -2238,7 +2258,7 @@ function renderSiteReviews() {
   const stars = n => '★'.repeat(n||5) + '☆'.repeat(5-(n||5));
   const sP    = s => { const m={pending:'pill-pending',approved:'pill-active',hidden:'pill-inactive'}; return '<span class="pill ' + (m[s]||'') + '">' + esc(s) + '</span>'; };
   const photosHtml = ps => (Array.isArray(ps) && ps.length)
-    ? '<div style="display:flex;gap:4px;margin-top:4px;">' + ps.map(p => '<img src="' + esc(p) + '" style="width:32px;height:32px;object-fit:cover;border-radius:4px;border:1px solid var(--border);" />').join('') + '</div>'
+    ? '<div style="display:flex;gap:4px;margin-top:4px;">' + ps.map(p => '<img src="' + esc(p) + '" class="sr-photo-thumb" style="width:32px;height:32px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:pointer;" />').join('') + '</div>'
     : '';
   tbody.innerHTML = reviews.map(r =>
     '<tr>' +
@@ -2258,9 +2278,24 @@ function renderSiteReviews() {
   tbody.querySelectorAll('.sr-approve').forEach(btn => btn.addEventListener('click', () => updateSiteReview(Number(btn.dataset.id), 'approved')));
   tbody.querySelectorAll('.sr-hide').forEach(btn    => btn.addEventListener('click', () => updateSiteReview(Number(btn.dataset.id), 'hidden')));
   tbody.querySelectorAll('.sr-del').forEach(btn     => btn.addEventListener('click', () => deleteSiteReview(Number(btn.dataset.id))));
+  tbody.querySelectorAll('.sr-photo-thumb').forEach(img => img.addEventListener('click', () => openAdminPhotoLightbox(img.src)));
 }
 
 document.getElementById('sr-filter').addEventListener('change', renderSiteReviews);
+
+function openAdminPhotoLightbox(src) {
+  document.getElementById('photo-lightbox-img').src = src;
+  document.getElementById('photo-lightbox-overlay').classList.add('open');
+}
+function closeAdminPhotoLightbox() {
+  document.getElementById('photo-lightbox-overlay').classList.remove('open');
+  document.getElementById('photo-lightbox-img').src = '';
+}
+document.getElementById('photo-lightbox-close').addEventListener('click', closeAdminPhotoLightbox);
+document.getElementById('photo-lightbox-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'photo-lightbox-overlay') closeAdminPhotoLightbox();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAdminPhotoLightbox(); });
 
 async function updateSiteReview(id, status) {
   const r = await authFetch('/api/blog/admin/reviews/' + id, { method:'PATCH', body: JSON.stringify({status}) });

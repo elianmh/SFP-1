@@ -423,6 +423,31 @@ document.addEventListener('DOMContentLoaded', () => {
     setStars(5);
   }
 
+  /* ─── 9a-2. REVIEW PHOTO LIGHTBOX ────────────────────────── */
+  (function initPhotoLightbox() {
+    const overlay = document.getElementById('photo-lightbox-overlay');
+    const img = document.getElementById('photo-lightbox-img');
+    const closeBtn = document.getElementById('photo-lightbox-close');
+    if (!overlay || !img) return;
+
+    function open(src) {
+      img.src = src;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      overlay.classList.remove('open');
+      img.src = '';
+      document.body.style.overflow = '';
+    }
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('.review-bubble-photos img')) open(e.target.src);
+    });
+  })();
+
   /* ─── 9b. REVIEWS SUMMARY BANNER ─────────────────────────── */
   (async function initReviewsSummary() {
     const wrap  = document.getElementById('reviews-summary');

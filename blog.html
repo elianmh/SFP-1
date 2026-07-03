@@ -194,7 +194,24 @@
       cursor: pointer; line-height: 18px;
     }
     .review-photos { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .review-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border, rgba(255,255,255,0.1)); cursor: pointer; }
+    .review-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border, rgba(255,255,255,0.1)); cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+    .review-photos img:hover { transform: scale(1.05); border-color: var(--color-gold, #FD9A32); }
+
+    /* ── Photo lightbox ── */
+    .photo-lightbox-overlay {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,0.88); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 40px 20px;
+    }
+    .photo-lightbox-overlay.open { display: flex; }
+    .photo-lightbox-overlay img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .photo-lightbox-close {
+      position: absolute; top: 18px; right: 22px; z-index: 2;
+      background: rgba(255,255,255,0.1); border: none; color: #fff;
+      width: 38px; height: 38px; border-radius: 50%; font-size: 1.3rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-lightbox-close:hover { background: rgba(255,255,255,0.2); }
 
     /* ── Sidebar ── */
     .blog-sidebar { display: flex; flex-direction: column; gap: 24px; }
@@ -318,6 +335,12 @@
       <button class="post-modal-close" id="post-modal-close">&times;</button>
       <div id="post-modal-inner"></div>
     </div>
+  </div>
+
+  <!-- Review photo lightbox -->
+  <div class="photo-lightbox-overlay" id="photo-lightbox-overlay">
+    <button class="photo-lightbox-close" id="photo-lightbox-close">&times;</button>
+    <img id="photo-lightbox-img" src="" alt="Review photo" />
   </div>
 
   <!-- Sidebar -->
@@ -505,6 +528,29 @@ function closePostModal() {
   document.body.style.overflow = '';
 }
 document.getElementById('post-modal-close').addEventListener('click', closePostModal);
+
+// ── Review photo lightbox ────────────────────────────────
+function openPhotoLightbox(src) {
+  document.getElementById('photo-lightbox-img').src = src;
+  document.getElementById('photo-lightbox-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePhotoLightbox() {
+  document.getElementById('photo-lightbox-overlay').classList.remove('open');
+  document.getElementById('photo-lightbox-img').src = '';
+  document.body.style.overflow = '';
+}
+document.getElementById('photo-lightbox-close').addEventListener('click', closePhotoLightbox);
+document.getElementById('photo-lightbox-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'photo-lightbox-overlay') closePhotoLightbox();
+});
+document.addEventListener('click', (e) => {
+  if (e.target.matches('.review-photos img')) openPhotoLightbox(e.target.src);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePhotoLightbox();
+});
+
 document.getElementById('post-modal-overlay').addEventListener('click', (e) => {
   if (e.target.id === 'post-modal-overlay') closePostModal();
 });
