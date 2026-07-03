@@ -383,7 +383,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const imgHtml = p.cover_image
           ? '<img class="blog-card-img" src="' + p.cover_image + '" alt="' + safeTitle + '" loading="lazy" />'
           : '<div class="blog-card-img-placeholder">🌿</div>';
-        return '<article class="blog-card">' +
+        const safeSlug = encodeURIComponent(p.slug || '');
+        return '<a class="blog-card" href="/blog.html?post=' + safeSlug + '">' +
           imgHtml +
           '<div class="blog-card-body">' +
             '<div class="blog-card-date">' + date + '</div>' +
@@ -391,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
             (safeExcerpt ? '<p class="blog-card-excerpt">' + safeExcerpt + '</p>' : '') +
             '<span class="blog-card-read">' + readLabel + '</span>' +
           '</div>' +
-        '</article>';
+        '</a>';
       }).join('');
 
       grid.querySelectorAll('.blog-card').forEach(c => revealObserver.observe(c));

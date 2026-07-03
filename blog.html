@@ -449,6 +449,16 @@ async function loadPosts() {
   }
 }
 
+// If we arrived here with ?post=slug (e.g. from the homepage "Read more"
+// link), open that post's modal automatically once it's loaded.
+(function openPostFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('post');
+  if (slug) {
+    window.addEventListener('load', () => openPostModal(slug), { once: true });
+  }
+})();
+
 // ── Post detail modal ───────────────────────────────────
 async function openPostModal(slug) {
   const overlay = document.getElementById('post-modal-overlay');
