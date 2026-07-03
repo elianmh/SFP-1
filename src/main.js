@@ -325,35 +325,6 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  /* ─── HERO LOGO — 3D tilt tracking mouse ────────────────────────────────── */
-  const logoWrap = document.getElementById('logo-spotlight');
-  const logoImg  = logoWrap?.querySelector('.scene-logo-white');
-  if (logoWrap && logoImg) {
-    let tRX = 0, tRY = 0, cRX = 0, cRY = 0, rafId = null;
-    const MAX = 6; // max tilt degrees — subtle
-
-    function lerp(a, b, t) { return a + (b - a) * t; }
-
-    function tick() {
-      cRX = lerp(cRX, tRX, 0.04);
-      cRY = lerp(cRY, tRY, 0.04);
-      logoImg.style.transform = `rotateX(${cRX}deg) rotateY(${cRY}deg)`;
-      rafId = requestAnimationFrame(tick);
-    }
-    rafId = requestAnimationFrame(tick);
-
-    window.addEventListener('mousemove', (e) => {
-      const rect = logoWrap.getBoundingClientRect();
-      const cx   = rect.left + rect.width  / 2;
-      const cy   = rect.top  + rect.height / 2;
-      tRY =  ((e.clientX - cx) / window.innerWidth)  * MAX * 2;
-      tRX = -((e.clientY - cy) / window.innerHeight) * MAX * 2;
-    });
-
-    // Return to neutral when mouse leaves the page
-    document.addEventListener('mouseleave', () => { tRX = 0; tRY = 0; });
-  }
-
   /* ─── 8. BLOG POSTS ─────────────────────────────────────── */
   (async function loadBlogSection() {
     try {

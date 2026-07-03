@@ -145,18 +145,21 @@ ul, ol { list-style: none; }
 }
 
 .logo {
-  font-family: var(--font-display);
-  font-size: 18px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  font-weight: 600;
-  transition: color var(--duration-fast) ease;
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.logo-img {
+  display: block;
+  height: 42px;
+  width: auto;
 }
 
 .logo:hover {
-  color: var(--color-gold);
+  opacity: 0.85;
+  transform: scale(1.03);
 }
 
 .main-nav {
@@ -328,21 +331,45 @@ ul, ol { list-style: none; }
 }
 
 /* 5. Scene Typography */
-/* Hero logo — 3D tilt on mouse */
-.scene-logo-wrap {
-  width: clamp(260px, 38vw, 520px);
-  max-width: 90vw;
-  margin-bottom: 24px;
-  perspective: 900px;
+/* Hero brand wordmark — kept out of the visual center so the pergola/
+   video behind it stays visible; the graphic logo now lives only in the
+   fixed header (see .logo-img). */
+.scene-content-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 82vh;
+  padding-bottom: 24px;
 }
-.scene-logo {
-  width: 100%;
+
+.hero-brand {
+  margin-bottom: 28px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  /* Hardcoded light color (not --color-text-primary): the hero always sits
+     over the dark video background regardless of palette, while
+     --color-text-primary is tuned per-palette for light body sections
+     (e.g. "heritage" sets it to dark green, which would be unreadable here). */
+  color: #ffffff;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.55);
+  margin: 0 0 10px;
+}
+
+.hero-subtitle {
   display: block;
-  filter: drop-shadow(0 8px 40px rgba(0,0,0,0.55));
-  will-change: transform;
-  transform-origin: center center;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  text-shadow: 0 2px 16px rgba(0,0,0,0.5);
 }
-.scene-logo-gold { display: none; }
 
 .scene-tagline {
   font-family: var(--font-ui);
@@ -520,7 +547,6 @@ ul, ol { list-style: none; }
 /* Heritage theme: the header keeps a dark translucent backdrop even though
    the rest of the page is light, so its text needs to stay white/light for
    contrast instead of using the light-theme text colors. */
-[data-palette="heritage"] .logo,
 [data-palette="heritage"] .nav-link,
 [data-palette="heritage"] .header-phone,
 [data-palette="heritage"] .lang-toggle {
@@ -531,7 +557,6 @@ ul, ol { list-style: none; }
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-[data-palette="heritage"] .logo:hover,
 [data-palette="heritage"] .nav-link:hover,
 [data-palette="heritage"] .header-phone:hover,
 [data-palette="heritage"] .lang-toggle:hover {
@@ -1157,6 +1182,8 @@ ul, ol { list-style: none; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .scene-cta { flex-direction: column; width: 100%; }
   .scene-cta .btn { width: 100%; }
+  .scene-content-hero { min-height: 78vh; padding-bottom: 12px; }
+  .hero-brand { margin-bottom: 20px; }
   .feature-card { padding: 24px; }
   .contact-card { padding: 24px 16px; }
   .section-title { font-size: 2rem; }
