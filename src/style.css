@@ -577,7 +577,8 @@ ul, ol { list-style: none; }
    contrast instead of using the light-theme text colors. */
 [data-palette="heritage"] .nav-link,
 [data-palette="heritage"] .header-phone,
-[data-palette="heritage"] .lang-toggle {
+[data-palette="heritage"] .lang-toggle,
+[data-palette="heritage"] .logo {
   color: #ffffff;
 }
 
