@@ -51,8 +51,8 @@ export function initChat() {
 
 function injectChatUI() {
   const html = `
-    <button id="chat-toggle-btn" style="position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:#111;border:none;box-shadow:0 4px 18px rgba(0,0,0,0.28);z-index:9999;display:flex;align-items:center;justify-content:center;transition:transform 0.25s ease;" aria-label="Open chat">
-      <img src="/images/chat-icon.png" alt="" width="28" height="28" style="pointer-events:none;" />
+    <button id="chat-toggle-btn" style="position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:transparent;border:none;box-shadow:none;z-index:9999;display:flex;align-items:center;justify-content:center;transition:transform 0.25s ease;" aria-label="Open chat">
+      <img src="/images/chat-icon.png" alt="" width="52" height="52" style="pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35));" />
     </button>
 
     <div id="ai-chat-window" style="position:fixed;bottom:92px;right:22px;width:340px;max-width:calc(100vw - 32px);background:var(--color-bg-card,#fff);border:1px solid var(--color-border,#e5e7eb);border-radius:14px;display:none;flex-direction:column;z-index:9999;box-shadow:0 12px 36px rgba(0,0,0,0.18);overflow:hidden;">
