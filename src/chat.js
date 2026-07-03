@@ -51,6 +51,21 @@ export function initChat() {
 
 function injectChatUI() {
   const html = `
+    <style>
+      /* Subtle, always-on "breathing" motion so the chat button stays
+         noticeable without being distracting — active on every page,
+         independent of any modal/drawer state. */
+      @keyframes chatBreathe {
+        0%, 100% { transform: scale(1); }
+        50%      { transform: scale(1.07); }
+      }
+      #chat-toggle-btn {
+        animation: chatBreathe 2.8s ease-in-out infinite;
+      }
+      #chat-toggle-btn:hover {
+        animation-play-state: paused;
+      }
+    </style>
     <button id="chat-toggle-btn" style="position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:transparent;border:none;box-shadow:none;z-index:9999;display:flex;align-items:center;justify-content:center;transition:transform 0.25s ease;" aria-label="Open chat">
       <img src="/images/chat-icon.png" alt="" width="52" height="52" style="pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35));" />
     </button>
