@@ -139,23 +139,56 @@ function localBusinessSchema(area) {
   };
 }
 
-function otherAreasLinks(current) {
-  return SERVICE_AREAS
-    .filter((a) => a.slug !== current.slug)
+function faqSchema(area) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: area.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  };
+}
+
+function nearbyAreasLinks(current) {
+  return current.nearby
+    .map((slug) => SERVICE_AREAS.find((a) => a.slug === slug))
+    .filter(Boolean)
     .map((a) => `<a href="/areas/${a.slug}.html" class="nav-link" style="display:inline-block;margin:4px 10px 4px 0;">${a.name}</a>`)
     .join('\n            ');
+}
+
+function neighborhoodsList(area) {
+  return area.neighborhoods.map((n) => `<li style="margin-bottom: 6px;">${n}</li>`).join('\n        ');
+}
+
+function faqBlock(area) {
+  return area.faqs
+    .map(
+      (f) => `      <div style="margin-bottom: 20px;">
+        <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 8px;">${f.q}</h3>
+        <p style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.7;">${f.a}</p>
+      </div>`
+    )
+    .join('\n');
 }
 
 function cityPageHTML(area) {
   const title = `Aluminum & Metal Pergolas, Outdoor Kitchens in ${area.name}, FL | South Florida Patio`;
   const description = `South Florida Patio designs and installs custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for homeowners in ${area.name}, FL (zip ${area.zip}) — about ${area.distanceMi} miles from our Miami design studio.`;
   const schema = JSON.stringify(localBusinessSchema(area));
+  const faqLdJson = JSON.stringify(faqSchema(area));
 
   return `${head(title, description, `/areas/${area.slug}.html`)}
 <body class="page-service-area">
 ${header(true)}
 
   <script type="application/ld+json">${schema}</script>
+  <script type="application/ld+json">${faqLdJson}</script>
 
   <section class="section" style="padding-top: 150px; padding-bottom: 60px; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.png') center/cover no-repeat;">
     <div class="container text-center">
@@ -183,10 +216,26 @@ ${header(true)}
         ${area.distanceMi} miles from ${area.name}, near ${area.landmark}. That proximity means faster site visits,
         local permitting knowledge, and a crew that already knows the neighborhood.
       </p>
+      <p style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.8;">
+        ${area.localNote}
+      </p>
     </div>
   </section>
 
   <section class="section" style="background: var(--color-bg-secondary);">
+    <div class="container" style="max-width: 800px;">
+      <h2 class="section-title">Neighborhoods We Serve in ${area.name}</h2>
+      <ul style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.8; padding-left: 20px;">
+        ${neighborhoodsList(area)}
+      </ul>
+      <p style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.8; margin-top: 16px;">
+        Curious what a project actually looks like nearby? Browse our <a href="/#portfolio" style="color: var(--color-gold);">completed portfolio</a>
+        for real installs, or see answers to common questions on our <a href="/faq.html" style="color: var(--color-gold);">FAQ page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
     <div class="container text-center">
       <h2 class="section-title">Design Packages Available in ${area.name}</h2>
       <div class="packages-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 30px;">
@@ -210,12 +259,22 @@ ${header(true)}
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" style="background: var(--color-bg-secondary);">
+    <div class="container" style="max-width: 800px;">
+      <h2 class="section-title">${area.name} FAQs</h2>
+${faqBlock(area)}
+    </div>
+  </section>
+
+  <section class="section pt-0">
     <div class="container">
-      <h2 class="section-title text-center">Other Areas We Serve Near ${area.name}</h2>
+      <h2 class="section-title text-center">Nearby Areas We Also Serve</h2>
       <div style="max-width: 900px; margin: 20px auto 0; text-align: center;">
-            ${otherAreasLinks(area)}
+            ${nearbyAreasLinks(area)}
       </div>
+      <p class="text-center" style="margin-top: 16px;">
+        <a href="/areas.html" class="nav-link">See all ${SERVICE_AREAS.length} service areas &rarr;</a>
+      </p>
     </div>
   </section>
 

@@ -2,7 +2,11 @@
 // Distances are real great-circle miles from the business address:
 // 2310 NW 107 ST, Miami, FL 33167 (geocoded centroid of zip 33167).
 // Each entry carries unique, verifiable local facts (not just a swapped
-// city name) so every generated page has real information gain.
+// city name) so every generated page has real information gain: a
+// landmark, 2 named sub-neighborhoods/corridors, a locally-specific note
+// (architecture, lot size, permitting jurisdiction, etc.), 2 unique FAQ
+// entries, and a short list of genuinely nearby areas (real geographic
+// adjacency, not just "every other area in the dataset").
 
 export const BUSINESS = {
   name: 'South Florida Patio',
@@ -22,6 +26,13 @@ export const SERVICE_AREAS = [
     distanceMi: 0.9,
     landmark: 'Westview Little League Park and the NW 27th Avenue corridor',
     blurb: 'Westview is practically next door to our shop — most quote requests here get a same-week site visit.',
+    neighborhoods: ['the NW 27th Avenue commercial corridor', 'the streets around Westview Elementary'],
+    localNote: 'Most homes here sit on classic 1950s–60s Miami-Dade lots — modest footprints where a compact aluminum pergola or a single-zone outdoor kitchen makes the biggest visual impact without crowding the yard.',
+    faqs: [
+      { q: 'How fast can you start a project in Westview?', a: 'Because Westview is less than a mile from our design studio, most quote requests here get a same-week site visit and a faster overall timeline than areas further out.' },
+      { q: 'Do Westview homes need a permit for a pergola?', a: 'As an unincorporated Miami-Dade County community, structural additions in Westview are permitted through Miami-Dade County rather than a separate city hall — our engineering referral network handles that paperwork for you.' },
+    ],
+    nearby: ['pinewood', 'gladeview', 'west-little-river'],
   },
   {
     slug: 'pinewood',
@@ -30,6 +41,13 @@ export const SERVICE_AREAS = [
     distanceMi: 1.4,
     landmark: 'the Pinewood Estates neighborhood along NW 22nd Avenue',
     blurb: 'Pinewood shares our own zip code (33167), so we know the lot sizes and HOA rules here better than anyone.',
+    neighborhoods: ['Pinewood Estates', 'the NW 22nd Avenue corridor'],
+    localNote: 'Sharing our own 33167 zip code means we already know the typical lot depth and setback patterns here from firsthand project experience, not just a map.',
+    faqs: [
+      { q: 'Is Pinewood in your normal service radius?', a: 'Yes — Pinewood is one of our closest service areas at just 1.4 miles from our studio, so scheduling flexibility here is usually excellent.' },
+      { q: 'What patio styles are most popular in Pinewood?', a: 'Given the neighborhood\u2019s classic single-family lots, compact aluminum pergolas and modest outdoor-kitchen additions are the most requested designs.' },
+    ],
+    nearby: ['westview', 'gladeview', 'opa-locka'],
   },
   {
     slug: 'opa-locka',
@@ -38,6 +56,13 @@ export const SERVICE_AREAS = [
     distanceMi: 1.7,
     landmark: 'the Moorish-style Opa-locka City Hall and the Hialeah-Opa-locka Executive Airport',
     blurb: 'From the Moorish domes downtown to the quiet residential blocks near the airport, we build patios and pergolas across Opa-locka.',
+    neighborhoods: ['the historic Moorish Revival district downtown', 'the residential blocks near the Executive Airport'],
+    localNote: 'Opa-locka\u2019s mix of historic Moorish-style architecture downtown and quieter airport-adjacent residential streets means we tailor pergola and gazebo styling to match each block\u2019s character instead of using one template citywide.',
+    faqs: [
+      { q: 'Do you work near the Opa-locka Executive Airport?', a: 'Yes, we regularly install patios and pergolas in the residential streets near the airport, in addition to the historic downtown district.' },
+      { q: 'Does Opa-locka have its own permitting process?', a: 'Yes — Opa-locka is an incorporated city with its own building department, and our team is familiar with their inspection process from past local projects.' },
+    ],
+    nearby: ['pinewood', 'gladeview', 'miami-gardens'],
   },
   {
     slug: 'west-little-river',
@@ -46,6 +71,13 @@ export const SERVICE_AREAS = [
     distanceMi: 2.1,
     landmark: 'the Little River Canal and NW 79th Street business strip',
     blurb: 'West Little River\'s classic 1950s single-family lots are a great fit for our compact outdoor-kitchen packages.',
+    neighborhoods: ['the Little River Canal frontage streets', 'the NW 79th Street business strip'],
+    localNote: 'The classic 1950s single-family lots here tend to run narrower, so our compact outdoor-kitchen and pergola packages are usually the better fit than a full Master Plan build.',
+    faqs: [
+      { q: 'Are West Little River lots suitable for a full outdoor kitchen?', a: 'Most lots here are on the smaller side, so we typically recommend our Essential or Signature packages, though we can scope a Master Plan build if your yard has the room.' },
+      { q: 'Do you handle drainage near the canal?', a: 'Yes — for lots close to the Little River Canal, we coordinate with our engineering referral network on proper grading and drainage before installation.' },
+    ],
+    nearby: ['liberty-city', 'brownsville', 'el-portal'],
   },
   {
     slug: 'golden-glades',
@@ -54,6 +86,13 @@ export const SERVICE_AREAS = [
     distanceMi: 2.2,
     landmark: 'the Golden Glades Interchange (I-95 / 826 / 441)',
     blurb: 'We\'re a straight shot up the Palmetto from Golden Glades, which keeps delivery and install timelines tight.',
+    neighborhoods: ['the neighborhoods surrounding the I-95/826/441 interchange', 'the NW 167th Street corridor'],
+    localNote: 'Being a straight shot up the Palmetto Expressway from our studio keeps material delivery and install-crew scheduling tight for Golden Glades projects.',
+    faqs: [
+      { q: 'How long does delivery take for Golden Glades projects?', a: 'Thanks to direct Palmetto Expressway access, material delivery and crew scheduling for Golden Glades tends to run faster than for areas without a direct highway route.' },
+      { q: 'What permitting applies in Golden Glades?', a: 'Golden Glades is unincorporated Miami-Dade County, so structural permits go through the County\u2019s building division — we handle that coordination as part of your project.' },
+    ],
+    nearby: ['north-miami', 'norland', 'ives-estates'],
   },
   {
     slug: 'north-miami',
@@ -62,6 +101,13 @@ export const SERVICE_AREAS = [
     distanceMi: 2.6,
     landmark: 'FIU\'s Biscayne Bay Campus and Griffing Park',
     blurb: 'North Miami\'s mature tree canopy and bay-adjacent humidity are exactly what our bioclimatic pergola engineering is built for.',
+    neighborhoods: ['the streets around Griffing Park', 'the FIU Biscayne Bay Campus corridor'],
+    localNote: 'The mature tree canopy and bay-adjacent humidity across North Miami are exactly the conditions our bioclimatic pergola engineering is designed to handle.',
+    faqs: [
+      { q: 'Can pergolas handle North Miami\u2019s humidity?', a: 'Yes — our aluminum bioclimatic pergolas are engineered specifically for humid, coastal-adjacent conditions like North Miami\u2019s, resisting the corrosion and warping that wood structures often suffer from.' },
+      { q: 'Does North Miami require its own building permit?', a: 'Yes, North Miami is an incorporated city with its own building department, and we\u2019re familiar with their permitting requirements from prior local projects.' },
+    ],
+    nearby: ['miami-shores', 'el-portal', 'biscayne-park', 'golden-glades'],
   },
   {
     slug: 'miami-shores',
@@ -70,6 +116,13 @@ export const SERVICE_AREAS = [
     distanceMi: 2.8,
     landmark: 'the Miami Shores Country Club and Biscayne Boulevard',
     blurb: 'Miami Shores\' historic Mediterranean Revival homes call for pergola and gazebo designs that respect the original architecture.',
+    neighborhoods: ['the historic district near Biscayne Boulevard', 'the streets surrounding the Country Club'],
+    localNote: 'Miami Shores\u2019 historic Mediterranean Revival homes call for pergola and gazebo designs that echo the original rooflines and archways instead of a generic modern look.',
+    faqs: [
+      { q: 'Will a modern pergola clash with my historic Miami Shores home?', a: 'No — we adjust color, profile, and roofline detailing on our aluminum pergolas to complement Mediterranean Revival architecture rather than fight it.' },
+      { q: 'Is Miami Shores its own permitting jurisdiction?', a: 'Yes, Miami Shores is an incorporated village with its own building department, and we\u2019re experienced with their review process from past local installs.' },
+    ],
+    nearby: ['el-portal', 'biscayne-park', 'north-miami'],
   },
   {
     slug: 'biscayne-park',
@@ -78,6 +131,13 @@ export const SERVICE_AREAS = [
     distanceMi: 3.0,
     landmark: 'the historic Pine Gardens neighborhood',
     blurb: 'Biscayne Park\'s tree-lined, historic-village character is a favorite for our custom gazebo and lighting packages.',
+    neighborhoods: ['the historic Pine Gardens district', 'the tree-canopied streets near Griffing Park'],
+    localNote: 'Biscayne Park\u2019s tree-lined, historic-village character makes it one of our most requested areas for custom gazebo builds paired with landscape lighting.',
+    faqs: [
+      { q: 'Do you need to protect tree canopy during installation?', a: 'Yes — many Biscayne Park lots have mature tree canopy, so we plan pergola and gazebo placement carefully to avoid root and branch conflicts.' },
+      { q: 'Does Biscayne Park have historic-district design rules?', a: 'As a historic-designated village, some structures may need village review — we can help you navigate that process alongside your permit.' },
+    ],
+    nearby: ['miami-shores', 'el-portal', 'north-miami'],
   },
   {
     slug: 'el-portal',
@@ -86,6 +146,13 @@ export const SERVICE_AREAS = [
     distanceMi: 3.1,
     landmark: 'the Little River and the El Portal Village Hall',
     blurb: 'El Portal\'s riverside lots often need drainage-aware patio grading, which our engineering referral network handles.',
+    neighborhoods: ['the riverside lots along the Little River', 'the streets near El Portal Village Hall'],
+    localNote: 'El Portal\u2019s riverside lots often need drainage-aware patio grading, which is why our engineering referral network is brought in early on most projects here.',
+    faqs: [
+      { q: 'Are El Portal lots prone to drainage issues?', a: 'Some riverside lots near the Little River need careful grading, so we bring in our engineering referral network to plan drainage before construction begins.' },
+      { q: 'Is El Portal its own municipality?', a: 'Yes, El Portal is an incorporated village with its own building department separate from Miami-Dade County.' },
+    ],
+    nearby: ['miami-shores', 'biscayne-park', 'west-little-river'],
   },
   {
     slug: 'gladeview',
@@ -94,6 +161,13 @@ export const SERVICE_AREAS = [
     distanceMi: 3.4,
     landmark: 'the NW 79th Street / Hialeah border corridor',
     blurb: 'Gladeview sits right on the Hialeah line, and we regularly serve both sides of that border in the same week.',
+    neighborhoods: ['the NW 79th Street corridor', 'the streets along the Hialeah border'],
+    localNote: 'Gladeview sits right on the Hialeah city line, so our crews are used to confirming whether a given block falls under Miami-Dade County or City of Hialeah permitting before filing.',
+    faqs: [
+      { q: 'Which permitting office covers my Gladeview address?', a: 'It depends on which side of the Hialeah border your address falls — we confirm the correct jurisdiction (Miami-Dade County or City of Hialeah) before filing any permit.' },
+      { q: 'Do you serve both sides of the Hialeah line?', a: 'Yes, we regularly work both sides of that border in the same week given how close together the two areas are.' },
+    ],
+    nearby: ['westview', 'pinewood', 'hialeah'],
   },
   {
     slug: 'miami-gardens',
@@ -102,6 +176,13 @@ export const SERVICE_AREAS = [
     distanceMi: 4.0,
     landmark: 'Hard Rock Stadium and the Carol City neighborhood',
     blurb: 'Miami Gardens\' larger suburban lots are ideal for our Signature and Master Plan outdoor-kitchen packages.',
+    neighborhoods: ['the Carol City neighborhood', 'the streets surrounding Hard Rock Stadium'],
+    localNote: 'Miami Gardens\u2019 larger suburban lots give us more room to work with, which is why our Signature and Master Plan outdoor-kitchen packages are the most requested option here.',
+    faqs: [
+      { q: 'Are Miami Gardens lots big enough for a full outdoor kitchen?', a: 'Yes — most Miami Gardens lots are larger suburban parcels, which comfortably fit our Signature and Master Plan outdoor-kitchen packages.' },
+      { q: 'Do you build near Hard Rock Stadium?', a: 'Yes, we regularly work in neighborhoods surrounding the stadium as well as the Carol City area further west.' },
+    ],
+    nearby: ['opa-locka', 'norland', 'miami-lakes'],
   },
   {
     slug: 'liberty-city',
@@ -110,6 +191,13 @@ export const SERVICE_AREAS = [
     distanceMi: 4.3,
     landmark: 'the African Heritage Cultural Arts Center',
     blurb: 'We work with Liberty City homeowners on right-sized patio and shade-structure upgrades for classic South Florida bungalow lots.',
+    neighborhoods: ['the streets around the African Heritage Cultural Arts Center', 'the classic bungalow blocks off NW 22nd Avenue'],
+    localNote: 'Liberty City\u2019s classic South Florida bungalow lots are well suited to right-sized patio and shade-structure upgrades rather than oversized builds that would overwhelm the yard.',
+    faqs: [
+      { q: 'What patio size works best for Liberty City bungalows?', a: 'Most Liberty City lots pair best with our Essential or Signature packages — right-sized additions that fit a classic bungalow footprint.' },
+      { q: 'How far is Liberty City from your studio?', a: 'About 4.3 miles, which keeps our design and install teams on a short, predictable drive for site visits and installs.' },
+    ],
+    nearby: ['brownsville', 'west-little-river'],
   },
   {
     slug: 'brownsville',
@@ -118,6 +206,13 @@ export const SERVICE_AREAS = [
     distanceMi: 4.5,
     landmark: 'the NW 27th Avenue and Martin Luther King Jr. Boulevard corridor',
     blurb: 'Brownsville\'s close-knit blocks are an easy 10-minute run for our design and install teams.',
+    neighborhoods: ['the NW 27th Avenue corridor', 'the streets near Martin Luther King Jr. Boulevard'],
+    localNote: 'Brownsville\u2019s close-knit blocks and consistent lot sizes make it easy for us to give an accurate ballpark estimate before ever visiting the site.',
+    faqs: [
+      { q: 'Can you estimate a Brownsville project without a site visit?', a: 'Often yes, thanks to the consistent lot sizes in Brownsville, though we always confirm final pricing with an on-site or video walkthrough.' },
+      { q: 'How quickly can your team reach Brownsville?', a: 'It\u2019s an easy 10-minute run for our design and install teams from our Miami studio.' },
+    ],
+    nearby: ['liberty-city', 'gladeview', 'west-little-river'],
   },
   {
     slug: 'norland',
@@ -126,6 +221,13 @@ export const SERVICE_AREAS = [
     distanceMi: 4.5,
     landmark: 'the Highland Oaks area near NW 183rd Street',
     blurb: 'Norland\'s newer construction homes pair well with our modern bioclimatic pergola line.',
+    neighborhoods: ['the Highland Oaks area', 'the newer subdivisions off NW 183rd Street'],
+    localNote: 'Norland\u2019s newer-construction homes pair especially well with our modern bioclimatic pergola line, which is designed to complement contemporary rooflines.',
+    faqs: [
+      { q: 'Does a modern pergola suit newer Norland homes?', a: 'Yes — our bioclimatic pergola line is designed with clean, contemporary lines that complement newer-construction rooflines common in Norland.' },
+      { q: 'What\u2019s the permitting process like in Norland?', a: 'Norland is unincorporated Miami-Dade County, so permits are filed through the County\u2019s building division, which we coordinate on your behalf.' },
+    ],
+    nearby: ['golden-glades', 'ives-estates', 'miami-gardens'],
   },
   {
     slug: 'hialeah',
@@ -134,6 +236,13 @@ export const SERVICE_AREAS = [
     distanceMi: 5.2,
     landmark: 'Milander Park and the Hialeah Park Casino & racetrack',
     blurb: 'Hialeah is one of our most active service areas — from Milander Park to the racetrack district, we\'ve built patios across the city.',
+    neighborhoods: ['the Milander Park district', 'the streets near Hialeah Park Casino & Racetrack'],
+    localNote: 'Hialeah is one of our most active service areas, so our crews already know the common lot layouts and HOA patterns found from Milander Park to the racetrack district.',
+    faqs: [
+      { q: 'Do you have experience with Hialeah\u2019s permitting process?', a: 'Yes — Hialeah is an incorporated city with its own building department, and we\u2019ve filed and passed inspections there many times.' },
+      { q: 'How many Hialeah projects have you completed?', a: 'Hialeah is one of our most active service areas outside our home zip code, with projects spanning from Milander Park to the racetrack district.' },
+    ],
+    nearby: ['gladeview', 'hialeah-gardens', 'miami-springs', 'opa-locka'],
   },
   {
     slug: 'miami-lakes',
@@ -142,6 +251,13 @@ export const SERVICE_AREAS = [
     distanceMi: 5.2,
     landmark: 'the Miami Lakes Town Center',
     blurb: 'Miami Lakes\' planned-community lots and strict HOA guidelines are something our design team navigates often.',
+    neighborhoods: ['the streets around Miami Lakes Town Center', 'the planned residential communities north of Miami Lakes Drive'],
+    localNote: 'Miami Lakes\u2019 planned-community lots often come with strict HOA design guidelines, which our design team navigates regularly before submitting final plans.',
+    faqs: [
+      { q: 'Will my Miami Lakes HOA approve a pergola?', a: 'Most HOAs here allow pergolas and gazebos with proper design submittals — we help prepare HOA-ready drawings as part of the design process.' },
+      { q: 'Is Miami Lakes its own permitting jurisdiction?', a: 'Yes, Miami Lakes is an incorporated town with its own building department separate from Miami-Dade County.' },
+    ],
+    nearby: ['hialeah-gardens', 'miami-gardens', 'miami-springs'],
   },
   {
     slug: 'north-miami-beach',
@@ -150,6 +266,13 @@ export const SERVICE_AREAS = [
     distanceMi: 5.3,
     landmark: 'the Enchanted Forest Elaine Gordon Park',
     blurb: 'North Miami Beach homeowners near Enchanted Forest often pair our pergolas with landscape lighting for that same tropical-canopy feel.',
+    neighborhoods: ['the streets near Enchanted Forest Elaine Gordon Park', 'the residential blocks along NE 16th Avenue'],
+    localNote: 'Homeowners near Enchanted Forest often pair our pergolas with landscape lighting to extend that same tropical-canopy feel into their own backyard.',
+    faqs: [
+      { q: 'Do you offer landscape lighting with a pergola?', a: 'Yes — it\u2019s one of our most popular add-ons in North Miami Beach, especially for yards near the tropical canopy of Enchanted Forest Elaine Gordon Park.' },
+      { q: 'Is North Miami Beach its own city for permitting?', a: 'Yes, North Miami Beach is an incorporated city with its own building department.' },
+    ],
+    nearby: ['north-miami', 'ives-estates', 'golden-glades'],
   },
   {
     slug: 'miami-springs',
@@ -158,6 +281,13 @@ export const SERVICE_AREAS = [
     distanceMi: 5.8,
     landmark: 'the Miami Springs Golf & Country Club',
     blurb: 'Miami Springs\' Spanish Mediterranean architecture is a natural match for our custom gazebo designs.',
+    neighborhoods: ['the streets around the Golf & Country Club', 'the Spanish Mediterranean residential district'],
+    localNote: 'Miami Springs\u2019 Spanish Mediterranean architecture is a natural match for our custom gazebo designs, which we detail to echo the neighborhood\u2019s arches and tile rooflines.',
+    faqs: [
+      { q: 'Can a gazebo match Spanish Mediterranean architecture?', a: 'Yes — we tailor roofline and column detailing on our custom gazebos to complement the Spanish Mediterranean style common throughout Miami Springs.' },
+      { q: 'How far is Miami Springs from your studio?', a: 'About 5.8 miles — still well within our regular service radius for design visits and installs.' },
+    ],
+    nearby: ['hialeah', 'miami-lakes'],
   },
   {
     slug: 'ives-estates',
@@ -166,6 +296,13 @@ export const SERVICE_AREAS = [
     distanceMi: 5.9,
     landmark: 'Greynolds Park',
     blurb: 'Ives Estates\' large backyards near Greynolds Park have room for our full Master Plan outdoor living packages.',
+    neighborhoods: ['the streets near Greynolds Park', 'the larger residential lots east of NE 6th Avenue'],
+    localNote: 'Ives Estates\u2019 larger backyards near Greynolds Park give us the room to design our full Master Plan outdoor-living packages, including multi-zone kitchens and shade structures.',
+    faqs: [
+      { q: 'Are Ives Estates lots big enough for a Master Plan build?', a: 'Yes — the larger backyards common near Greynolds Park are exactly the kind of space our full Master Plan package is designed for.' },
+      { q: 'What permitting applies in Ives Estates?', a: 'Ives Estates is unincorporated Miami-Dade County, so structural permits are filed through the County\u2019s building division.' },
+    ],
+    nearby: ['north-miami-beach', 'norland', 'golden-glades'],
   },
   {
     slug: 'hialeah-gardens',
@@ -174,5 +311,12 @@ export const SERVICE_AREAS = [
     distanceMi: 6.1,
     landmark: 'JC Bermudez Park',
     blurb: 'Hialeah Gardens\' newer subdivisions near JC Bermudez Park are a great match for our turnkey pergola-and-kitchen combo.',
+    neighborhoods: ['the newer subdivisions near JC Bermudez Park', 'the residential streets off NW 87th Avenue'],
+    localNote: 'Hialeah Gardens\u2019 newer subdivisions near JC Bermudez Park are a great match for our turnkey pergola-and-kitchen combo, since most lots already have a poured patio slab ready to build on.',
+    faqs: [
+      { q: 'Do Hialeah Gardens homes already have a patio slab?', a: 'Many newer builds near JC Bermudez Park already have a poured slab, which can speed up installation of our turnkey pergola-and-kitchen combo.' },
+      { q: 'Is Hialeah Gardens its own permitting jurisdiction?', a: 'Yes, Hialeah Gardens is an incorporated city with its own building department separate from the City of Hialeah.' },
+    ],
+    nearby: ['hialeah', 'miami-lakes'],
   },
 ];
