@@ -580,6 +580,22 @@ ul, ol { list-style: none; }
   color: var(--color-gold);
 }
 
+/* Heritage theme: the hero always sits over the dark video, but its small
+   text (tagline under the title, quicklink chips under the CTA buttons)
+   defaults to --color-gold / --color-text-secondary which heritage tunes
+   for the light body sections. Force white here for contrast. */
+[data-palette="heritage"] .hero-subtitle {
+  color: #ffffff;
+}
+
+[data-palette="heritage"] .hero-quicklink {
+  color: #ffffff;
+}
+
+[data-palette="heritage"] .hero-quicklink:hover {
+  color: var(--color-gold);
+}
+
 @keyframes bounce {
   0%, 100% { transform: translateY(0); opacity: 0.4; }
   50% { transform: translateY(8px); opacity: 1; }
