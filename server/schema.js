@@ -148,10 +148,28 @@ export async function runMigrations() {
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS project_stage    VARCHAR(50)   DEFAULT 'new_lead'`,
     // Set when pipeline_stage = 'not_interested' — the reason the client is being archived.
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS not_interested_reason TEXT`,
+    // Manual per-client finance fields: what the project cost the company, and estimated profit margin.
+    `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS project_cost      DECIMAL(12,2)`,
+    `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS estimated_profit  DECIMAL(12,2)`,
   ];
   for (const col of newCols) {
     await query(col);
   }
+
+  // ── expenses — company expense ledger (ads, agency, subscriptions, payments) ──
+  await query(`
+    CREATE TABLE IF NOT EXISTS expenses (
+      id           SERIAL PRIMARY KEY,
+      category     VARCHAR(30)  NOT NULL DEFAULT 'other',
+      -- advertising | agency | subscriptions | payments | other
+      description  VARCHAR(255),
+      amount       DECIMAL(12,2) NOT NULL,
+      expense_date DATE          NOT NULL DEFAULT CURRENT_DATE,
+      created_at   TIMESTAMPTZ   DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_expenses_date     ON expenses(expense_date DESC);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_expenses_category ON expenses(category);`);
 
   // ── Indexes ───────────────────────────────────────────────
   await query(`CREATE INDEX IF NOT EXISTS idx_contacts_stage    ON contacts(pipeline_stage);`);

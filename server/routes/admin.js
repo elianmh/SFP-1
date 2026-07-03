@@ -407,7 +407,7 @@ router.get('/clients/:id', async (req, res) => {
 // ── PATCH /api/admin/clients/:id ── update client notes/tags/stage/name
 const PIPELINE_STAGES = ['lead', 'prospect', 'proposal_sent', 'client', 'vip_client', 'inactive', 'not_interested'];
 router.patch('/clients/:id', async (req, res) => {
-  const { notes, tags, pipeline_stage, project_stage, name, phone, not_interested_reason } = req.body;
+  const { notes, tags, pipeline_stage, project_stage, name, phone, not_interested_reason, project_cost, estimated_profit } = req.body;
   if (project_stage !== undefined && !PROJECT_STAGES.includes(project_stage)) {
     return res.status(400).json({ error: 'Invalid project stage.' });
   }
@@ -429,6 +429,8 @@ router.patch('/clients/:id', async (req, res) => {
     if (phone !== undefined) { params.push(phone.trim() || null); sets.push(`phone = $${params.length}`); }
     if (pipeline_stage !== undefined) { params.push(pipeline_stage); sets.push(`pipeline_stage = $${params.length}`); }
     if (project_stage  !== undefined) { params.push(project_stage);  sets.push(`project_stage = $${params.length}`); }
+    if (project_cost !== undefined) { params.push(project_cost === null || project_cost === '' ? null : Number(project_cost)); sets.push(`project_cost = $${params.length}`); }
+    if (estimated_profit !== undefined) { params.push(estimated_profit === null || estimated_profit === '' ? null : Number(estimated_profit)); sets.push(`estimated_profit = $${params.length}`); }
     if (pipeline_stage === 'not_interested') {
       params.push(not_interested_reason.trim()); sets.push(`not_interested_reason = $${params.length}`);
     } else if (pipeline_stage !== undefined) {
@@ -601,6 +603,88 @@ router.get('/analytics', async (req, res) => {
   } catch (err) {
     console.error('[Admin] GET /analytics error:', err.message);
     return res.status(500).json({ error: 'Failed to fetch analytics.' });
+  }
+});
+
+// ── Expenses ledger (advertising / agency / subscriptions / payments) ──
+const EXPENSE_CATEGORIES = ['advertising', 'agency', 'subscriptions', 'payments', 'other'];
+
+router.get('/expenses', async (req, res) => {
+  const { category, from, to, limit = 200, offset = 0 } = req.query;
+  try {
+    const conditions = [];
+    const params = [];
+    if (category) { conditions.push(`category = $${params.length+1}`); params.push(category); }
+    if (from) { conditions.push(`expense_date >= $${params.length+1}`); params.push(from); }
+    if (to)   { conditions.push(`expense_date <= $${params.length+1}`); params.push(to); }
+    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+    params.push(Number(limit), Number(offset));
+    const result = await query(
+      `SELECT * FROM expenses ${where} ORDER BY expense_date DESC, id DESC LIMIT $${params.length-1} OFFSET $${params.length}`,
+      params
+    );
+    const total = await query(`SELECT COALESCE(SUM(amount),0) AS total FROM expenses ${where}`, params.slice(0, -2));
+    return res.json({ expenses: result.rows, total: Number(total.rows[0].total) });
+  } catch (err) {
+    console.error('[Admin] GET /expenses error:', err.message);
+    return res.status(500).json({ error: 'Failed to fetch expenses.' });
+  }
+});
+
+router.post('/expenses', async (req, res) => {
+  const { category, description, amount, expense_date } = req.body;
+  const cat = EXPENSE_CATEGORIES.includes(category) ? category : 'other';
+  const amt = Number(amount);
+  if (!amt || amt <= 0) return res.status(400).json({ error: 'A positive amount is required.' });
+  try {
+    const result = await query(
+      `INSERT INTO expenses (category, description, amount, expense_date)
+       VALUES ($1, $2, $3, COALESCE($4, CURRENT_DATE)) RETURNING *`,
+      [cat, (description || '').trim() || null, amt, expense_date || null]
+    );
+    return res.status(201).json({ success: true, expense: result.rows[0] });
+  } catch (err) {
+    console.error('[Admin] POST /expenses error:', err.message);
+    return res.status(500).json({ error: 'Failed to create expense.' });
+  }
+});
+
+router.delete('/expenses/:id', async (req, res) => {
+  try {
+    const result = await query(`DELETE FROM expenses WHERE id = $1 RETURNING id`, [req.params.id]);
+    if (!result.rows.length) return res.status(404).json({ error: 'Expense not found.' });
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to delete expense.' });
+  }
+});
+
+// ── GET /api/admin/finance/summary ── revenue vs spend + rough CAC ──
+router.get('/finance/summary', async (req, res) => {
+  try {
+    const [revenue, byCategory, totalExpenses, newClients30d] = await Promise.all([
+      query(`SELECT COALESCE(SUM(total),0) AS revenue FROM orders WHERE status IN ('confirmed','processing','shipped','delivered')`),
+      query(`SELECT category, COALESCE(SUM(amount),0) AS total FROM expenses GROUP BY category`),
+      query(`SELECT COALESCE(SUM(amount),0) AS total FROM expenses`),
+      query(`SELECT COUNT(*) FROM contacts WHERE pipeline_stage IN ('client','vip_client') AND last_activity_at > NOW() - INTERVAL '30 days'`),
+    ]);
+    const categoryTotals = { advertising: 0, agency: 0, subscriptions: 0, payments: 0, other: 0 };
+    byCategory.rows.forEach(r => { categoryTotals[r.category] = Number(r.total); });
+    const rev = Number(revenue.rows[0].revenue);
+    const totalExp = Number(totalExpenses.rows[0].total);
+    const clients30d = Number(newClients30d.rows[0].count);
+    const adSpend = categoryTotals.advertising;
+    return res.json({
+      revenue: rev,
+      total_expenses: totalExp,
+      net_profit: rev - totalExp,
+      by_category: categoryTotals,
+      estimated_cac: clients30d > 0 ? Math.round((adSpend / clients30d) * 100) / 100 : null,
+      new_clients_30d: clients30d,
+    });
+  } catch (err) {
+    console.error('[Admin] GET /finance/summary error:', err.message);
+    return res.status(500).json({ error: 'Failed to compute finance summary.' });
   }
 });
 
