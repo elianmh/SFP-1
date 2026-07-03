@@ -517,6 +517,27 @@ ul, ol { list-style: none; }
   filter: brightness(1.25) saturate(1.1) contrast(1.03);
 }
 
+/* Heritage theme: the header keeps a dark translucent backdrop even though
+   the rest of the page is light, so its text needs to stay white/light for
+   contrast instead of using the light-theme text colors. */
+[data-palette="heritage"] .logo,
+[data-palette="heritage"] .nav-link,
+[data-palette="heritage"] .header-phone,
+[data-palette="heritage"] .lang-toggle {
+  color: #ffffff;
+}
+
+[data-palette="heritage"] .lang-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+[data-palette="heritage"] .logo:hover,
+[data-palette="heritage"] .nav-link:hover,
+[data-palette="heritage"] .header-phone:hover,
+[data-palette="heritage"] .lang-toggle:hover {
+  color: var(--color-gold);
+}
+
 @keyframes bounce {
   0%, 100% { transform: translateY(0); opacity: 0.4; }
   50% { transform: translateY(8px); opacity: 1; }
