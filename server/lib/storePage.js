@@ -69,8 +69,14 @@ const GRID_RE = /<div class="store-grid" id="store-grid">[\s\S]*?<\/div>\n(\s*)<
 
 export function renderStorePage(template, products, lang = 'en') {
   const cardsHtml = products.map((p) => cardHTML(p, lang)).join('\n      ');
-  const replacement = `<div class="store-grid" id="store-grid">
+  // Use a replacer function (not a plain string) so literal `$` sequences in
+  // product prices/names (e.g. "$1,123.75") are never misinterpreted as
+  // String.replace's special `$1`/`$&`/etc. backreference patterns, which
+  // would otherwise silently corrupt any price whose text happens to
+  // contain "$" followed by a digit.
+  return template.replace(GRID_RE, (_match, indent) =>
+    `<div class="store-grid" id="store-grid">
       ${cardsHtml}
-      </div>\n$1<div class="empty-state" id="empty-state" style="display:none;">`;
-  return template.replace(GRID_RE, replacement);
+      </div>\n${indent}<div class="empty-state" id="empty-state" style="display:none;">`
+  );
 }

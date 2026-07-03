@@ -182,7 +182,11 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
     ${reviewsHtml}
   </main>`;
 
-  html = html.replace(/<main>[\s\S]*?<\/main>/, articleHtml);
+  // Passed as a function (not a plain string) so literal `$` sequences in
+  // the post body/excerpt (e.g. "$5,000 renovation") are never
+  // misinterpreted as String.replace's special `$1`/`$&`/etc. backreference
+  // patterns, which would otherwise silently corrupt dollar amounts.
+  html = html.replace(/<main>[\s\S]*?<\/main>/, () => articleHtml);
 
   return html;
 }

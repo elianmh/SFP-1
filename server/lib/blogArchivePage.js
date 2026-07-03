@@ -87,5 +87,8 @@ export function renderBlogArchivePage(template, posts, lang = 'en') {
       <p data-i18n="blog.empty">${esc(strings.empty)}</p>
     </div>`;
 
-  return template.replace(POSTS_BLOCK_RE, replacement);
+  // Passed as a function (not a plain string) so literal `$` sequences in
+  // post titles/excerpts (e.g. "$5,000 renovation") are never misinterpreted
+  // as String.replace's special `$1`/`$&`/etc. backreference patterns.
+  return template.replace(POSTS_BLOCK_RE, () => replacement);
 }

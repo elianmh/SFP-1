@@ -30,6 +30,23 @@ export default defineConfig({
       '^/areas\\.html': { target: 'http://localhost:3001', changeOrigin: true },
       '^/areas/.*\\.html': { target: 'http://localhost:3001', changeOrigin: true },
       '^/areas/[a-z0-9-]+$': { target: 'http://localhost:3001', changeOrigin: true },
+      // Bilingual "mostly-static" pages (home, packages, store, blog,
+      // privacy, terms, faq) are also rendered per request by the API
+      // server — it localizes the `<html lang>`, head metadata, AND body
+      // copy (nav/hero/filters/legal blocks/etc.) for `?lang=es` before
+      // Vite ever gets a chance to serve the raw English-literal source
+      // file. Without proxying these through, Vite would serve the static
+      // file directly in dev, so `?lang=es` requests get English-first
+      // HTML here even though production (which always goes through the
+      // API server) is correctly localized. Proxying keeps dev parity with
+      // production for language-targeted crawlers/bots.
+      '^/(\\?.*)?$':       { target: 'http://localhost:3001', changeOrigin: true },
+      '^/packages\\.html': { target: 'http://localhost:3001', changeOrigin: true },
+      '^/store\\.html':    { target: 'http://localhost:3001', changeOrigin: true },
+      '^/blog\\.html':     { target: 'http://localhost:3001', changeOrigin: true },
+      '^/privacy\\.html':  { target: 'http://localhost:3001', changeOrigin: true },
+      '^/terms\\.html':    { target: 'http://localhost:3001', changeOrigin: true },
+      '^/faq\\.html':      { target: 'http://localhost:3001', changeOrigin: true },
     },
   },
   build: {

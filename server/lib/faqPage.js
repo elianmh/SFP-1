@@ -126,9 +126,13 @@ export function renderFaqPage(template, faqs, lang = 'en') {
       ).join('')
     : '';
 
+  // These two use replacer functions (not plain strings) because FAQ
+  // answers commonly contain literal "$" pricing (e.g. "From $350") — as a
+  // plain-string replacement argument, String.replace treats "$1"/"$&"/etc.
+  // as special backreference patterns and would silently corrupt them.
   html = html.replace(
     '<div class="faq-cats" id="faq-cats"></div>',
-    `<div class="faq-cats" id="faq-cats">${catsHtml}</div>`
+    () => `<div class="faq-cats" id="faq-cats">${catsHtml}</div>`
   );
 
   if (faqs.length) {
@@ -138,7 +142,7 @@ export function renderFaqPage(template, faqs, lang = 'en') {
     );
     html = html.replace(
       '<div id="faq-content" style="display:none;"></div>',
-      `<div id="faq-content">${contentHtml}</div>`
+      () => `<div id="faq-content">${contentHtml}</div>`
     );
   } else {
     html = html.replace(
