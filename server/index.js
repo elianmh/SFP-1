@@ -89,6 +89,15 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// ── Canonical homepage redirect ───────────────────────────
+// /index.html (and /index.html#section) are not the canonical homepage URL.
+// Permanently redirect crawlers/users to / so link equity and crawl budget
+// only ever accrue to the single canonical address.
+app.get('/index.html', (req, res) => {
+  const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  res.redirect(301, '/' + query);
+});
+
 // ── Clean URL aliases (no .html) ─────────────────────────
 // Serve /login → /login.html, /admin → /admin.html, /portal → /portal.html
 // Works in both dev (served from project root via static) and prod (dist).
@@ -277,17 +286,24 @@ app.get('/store/:slug', (req, res, next) => {
   });
 });
 
+// ── 404 for unknown API paths ─────────────────────────────
+// Must run before the static/catch-all fallback below, otherwise unmatched
+// /api/* requests would be served the homepage HTML with a 200 instead of
+// a proper JSON 404.
+app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
+
 // ── Production: serve Vite dist ──────────────────────────
+// Any GET request that doesn't match a static file or one of the explicit
+// routes above is a genuinely unknown URL — return a real 404 page instead
+// of silently serving the homepage (soft-404s waste crawl budget and can
+// get junk URLs indexed).
 if (isProd) {
   const dist = join(__dirname, '..', 'dist');
   app.use(express.static(dist));
   app.get('*', (_req, res) => {
-    res.sendFile(join(dist, 'index.html'));
+    res.status(404).sendFile(join(dist, '404.html'));
   });
 }
-
-// ── 404 for unknown API paths ─────────────────────────────
-app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
 
 // ── Global error handler ─────────────────────────────────
 app.use((err, _req, res, _next) => {

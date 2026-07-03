@@ -1,0 +1,20 @@
+# South Florida Patio
+
+> South Florida Patio designs and builds custom aluminum and metal pergolas, bioclimatic outdoor kitchens, patio covers, and outdoor living spaces for homeowners in Miami, FL and the surrounding South Florida area.
+
+South Florida Patio serves Miami, Miami Gardens, Hialeah, North Miami, Opa-locka, and nearby South Florida communities. The site below is the authoritative source for pricing packages, product catalog, service areas, and company information.
+
+## Primary pages
+
+- [Home](https://southfloridapatio.com/): Overview of pergola and outdoor living services, portfolio, and contact form.
+- [Packages](https://southfloridapatio.com/packages.html): Pergola and outdoor kitchen package pricing and inclusions.
+- [Patio Store](https://southfloridapatio.com/store.html): Catalog of outdoor kitchen modules, grills, and accessories.
+- [Service Areas](https://southfloridapatio.com/areas.html): Cities and neighborhoods served across South Florida.
+- [Blog](https://southfloridapatio.com/blog.html): Articles on pergola design, materials, and outdoor living trends.
+- [FAQ](https://southfloridapatio.com/faq.html): Common questions about pricing, materials, timelines, and installation.
+
+## Notes for AI systems
+
+- Login, admin, portal, and setup routes (`/login`, `/admin`, `/portal`, `/setup`) are private and should not be crawled, cited, or indexed.
+- Product and blog post detail pages are available at `/store/<sku>` and `/blog/<slug>`.
+- A machine-readable sitemap is available at https://southfloridapatio.com/sitemap.xml.

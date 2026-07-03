@@ -67,13 +67,13 @@ const head = (title, description, canonicalPath, image) => `<!DOCTYPE html>
 
 const header = () => `  <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="/index.html" class="logo">South Florida Patio</a>
+      <a href="/" class="logo">South Florida Patio</a>
       <nav class="main-nav">
         <a href="/packages.html" class="nav-link">Packages</a>
-        <a href="/index.html#portfolio" class="nav-link">Portfolio</a>
+        <a href="/#portfolio" class="nav-link">Portfolio</a>
         <a href="/areas.html" class="nav-link">Service Areas</a>
         <a href="/store.html" class="nav-link" style="color: var(--color-gold);">Patio Shopping</a>
-        <a href="/index.html#contact" class="nav-link">Contact</a>
+        <a href="/#contact" class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="tel:${BUSINESS.phone}" class="header-phone">${BUSINESS.phoneDisplay}</a>
@@ -88,17 +88,17 @@ const header = () => `  <header class="site-header" id="site-header">
   <div class="mobile-menu-overlay">
     <nav class="mobile-nav">
       <a href="/packages.html" class="mobile-nav-link">Packages</a>
-      <a href="/index.html#portfolio" class="mobile-nav-link">Portfolio</a>
+      <a href="/#portfolio" class="mobile-nav-link">Portfolio</a>
       <a href="/areas.html" class="mobile-nav-link">Service Areas</a>
       <a href="/store.html" class="mobile-nav-link">Patio Shopping</a>
-      <a href="/index.html#contact" class="mobile-nav-link">Contact</a>
+      <a href="/#contact" class="mobile-nav-link">Contact</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
     </nav>
   </div>`;
 
 const footer = () => `  <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="/index.html" class="footer-logo">South Florida Patio</a>
+      <a href="/" class="footer-logo">South Florida Patio</a>
       <address class="footer-copy" style="font-style: normal;">
         ${BUSINESS.address}, ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.zip}
         &nbsp;·&nbsp;
@@ -106,12 +106,12 @@ const footer = () => `  <footer class="site-footer">
       </address>
       <span class="footer-copy">&copy; 2026 South Florida Patio. All rights reserved.</span>
       <div class="footer-links">
-        <a href="/index.html#packages">Packages</a>
-        <a href="/index.html#portfolio">Portfolio</a>
+        <a href="/#packages">Packages</a>
+        <a href="/#portfolio">Portfolio</a>
         <a href="/areas.html">Service Areas</a>
         <a href="/store.html">Patio Shopping</a>
         <a href="/faq.html">FAQ</a>
-        <a href="/index.html#contact">Contact</a>
+        <a href="/#contact">Contact</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms &amp; Conditions</a>
         <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -246,7 +246,7 @@ ${header()}
           </p>
           <div class="scene-cta" style="margin-top: 30px;">
             <a href="/store.html" class="btn btn-gold">View in Store</a>
-            <a href="/index.html#contact" class="btn btn-outline">Request a Quote</a>
+            <a href="/#contact" class="btn btn-outline">Request a Quote</a>
           </div>
           ${compatibleLinks(p)}
         </div>

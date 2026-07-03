@@ -45,6 +45,7 @@ export default defineConfig({
         areas:    'areas.html',
         privacy:  'privacy.html',
         terms:    'terms.html',
+        notFound: '404.html',
         ...areaInputs,
         ...productInputs,
       },
