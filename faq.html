@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preguntas Frecuentes | South Florida Patio</title>
-  <meta name="description" content="Respuestas a las preguntas más comunes sobre pérgolas de aluminio, permisos, precios, garantía y área de servicio de South Florida Patio en Miami-Dade, Broward y Palm Beach." />
-  <meta name="keywords" content="pergola florida faq, precio pergola florida, permiso pergola florida, pergola aluminio miami, faq pergola" />
+  <title>Frequently Asked Questions | South Florida Patio</title>
+  <meta name="description" content="Answers to the most common questions about aluminum pergolas, permits, pricing, warranty, and South Florida Patio's service area in Miami-Dade, Broward, and Palm Beach." />
+  <meta name="keywords" content="pergola florida faq, pergola florida price, pergola florida permit, aluminum pergola miami, pergola faq" />
   <link rel="canonical" href="https://southfloridapatio.com/faq.html" />
-  <meta property="og:title" content="Preguntas Frecuentes | South Florida Patio" />
-  <meta property="og:description" content="Respuestas a las preguntas más comunes sobre costos, permisos, materiales y garantía de nuestras pérgolas de aluminio en el sur de Florida." />
+  <meta property="og:title" content="Frequently Asked Questions | South Florida Patio" />
+  <meta property="og:description" content="Answers to the most common questions about cost, permits, materials, and warranty for our aluminum pergolas in South Florida." />
   <meta property="og:image" content="/og-image.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="South Florida Patio" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Preguntas Frecuentes | South Florida Patio" />
-  <meta name="twitter:description" content="Respuestas a las preguntas más comunes sobre costos, permisos, materiales y garantía de nuestras pérgolas de aluminio en el sur de Florida." />
+  <meta name="twitter:title" content="Frequently Asked Questions | South Florida Patio" />
+  <meta name="twitter:description" content="Answers to the most common questions about cost, permits, materials, and warranty for our aluminum pergolas in South Florida." />
   <meta name="twitter:image" content="/og-image.png" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -191,11 +191,11 @@
 
 <!-- Hero -->
 <div class="faq-hero">
-  <div class="faq-hero-label" data-i18n="faq.label">Ayuda &amp; Respuestas</div>
-  <h1 data-i18n="faq.title">Preguntas Frecuentes</h1>
-  <p data-i18n="faq.subtitle">Todo lo que necesitas saber sobre costos, permisos, materiales, garantía y área de servicio antes de instalar tu pérgola de aluminio en el sur de Florida.</p>
+  <div class="faq-hero-label" data-i18n="faq.label">Help &amp; Answers</div>
+  <h1 data-i18n="faq.title">Frequently Asked Questions</h1>
+  <p data-i18n="faq.subtitle">Everything you need to know about pergolas, permits, materials, and our process.</p>
   <div class="faq-search-wrap">
-    <input type="text" class="faq-search" id="faq-search" data-i18n="faq.search.placeholder" placeholder="Buscar una pregunta…" />
+    <input type="text" class="faq-search" id="faq-search" data-i18n="faq.search.placeholder" placeholder="Search a question…" />
   </div>
 </div>
 
@@ -210,17 +210,17 @@
   <div id="faq-content" style="display:none;"></div>
   <div id="faq-empty" class="empty-state" style="display:none;">
     <div class="ico">❓</div>
-    <p data-i18n="faq.empty.none">No hay preguntas frecuentes publicadas todavía.</p>
+    <p data-i18n="faq.empty.none">No FAQs published yet.</p>
   </div>
   <div id="faq-no-results" class="empty-state" style="display:none;">
     <div class="ico">🔍</div>
-    <p data-i18n="faq.empty">No encontramos preguntas que coincidan con tu búsqueda.</p>
+    <p data-i18n="faq.empty">No questions found for your search.</p>
   </div>
 
   <div class="faq-cta">
-    <h2 data-i18n="faq.cta.title">¿No encontraste tu respuesta?</h2>
-    <p data-i18n="faq.cta.text">Escríbenos y con gusto te ayudamos con cualquier duda sobre tu proyecto.</p>
-    <a href="/index.html#contact" class="btn-cta-nav" data-i18n="faq.cta.btn" style="padding:12px 28px;">Solicitar Cotización</a>
+    <h2 data-i18n="faq.cta.title">Still have questions?</h2>
+    <p data-i18n="faq.cta.text">Our team is ready to help with anything not covered here.</p>
+    <a href="/index.html#contact" class="btn-cta-nav" data-i18n="faq.cta.btn" style="padding:12px 28px;">Contact Us</a>
   </div>
 </div>
 
@@ -233,7 +233,22 @@
 </footer>
 
 <script type="module">
-import { initI18n, getLang } from '/src/i18n.js';
+import { initI18n, getLang, setPageMeta } from '/src/i18n.js';
+
+setPageMeta({
+  en: {
+    title: 'Frequently Asked Questions | South Florida Patio',
+    description: "Answers to the most common questions about aluminum pergolas, permits, pricing, warranty, and South Florida Patio's service area in Miami-Dade, Broward, and Palm Beach.",
+    ogTitle: 'Frequently Asked Questions | South Florida Patio',
+    ogDescription: 'Answers to the most common questions about cost, permits, materials, and warranty for our aluminum pergolas in South Florida.',
+  },
+  es: {
+    title: 'Preguntas Frecuentes | South Florida Patio',
+    description: 'Respuestas a las preguntas más comunes sobre pérgolas de aluminio, permisos, precios, garantía y área de servicio de South Florida Patio en Miami-Dade, Broward y Palm Beach.',
+    ogTitle: 'Preguntas Frecuentes | South Florida Patio',
+    ogDescription: 'Respuestas a las preguntas más comunes sobre costos, permisos, materiales y garantía de nuestras pérgolas de aluminio en el sur de Florida.',
+  },
+});
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -260,29 +275,19 @@ async function loadFaqs() {
     _allFaqs = data.faqs || [];
     if (!_allFaqs.length) {
       document.getElementById('faq-empty').style.display = 'block';
+      injectSchema([]);
       return;
     }
     document.getElementById('faq-search').value = '';
     renderFaqs(_allFaqs);
-    injectBilingualSchema();
+    // Schema must match what's actually visible on the page, so it's built
+    // only from the currently active language — never merged with the
+    // other language's questions (see task-17 for why that broke rich
+    // results eligibility).
+    injectSchema(_allFaqs);
   } catch {
     document.getElementById('faq-loading').style.display = 'none';
     document.getElementById('faq-empty').style.display = 'block';
-  }
-}
-
-// SEO/AI schema always includes BOTH languages, regardless of which language
-// the visitor is currently viewing — the visible page content stays in the
-// active language, but crawlers/AI see the full bilingual FAQ set.
-async function injectBilingualSchema() {
-  try {
-    const otherLang = getLang() === 'es' ? 'en' : 'es';
-    const res = await fetch('/api/faq?lang=' + otherLang);
-    const data = await res.json();
-    const otherFaqs = data.faqs || [];
-    injectSchema(_allFaqs.concat(otherFaqs));
-  } catch {
-    injectSchema(_allFaqs);
   }
 }
 

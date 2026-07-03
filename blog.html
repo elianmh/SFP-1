@@ -388,7 +388,22 @@
 </footer>
 
 <script type="module">
-import { initI18n, getLang, t } from '/src/i18n.js';
+import { initI18n, getLang, t, setPageMeta } from '/src/i18n.js';
+
+setPageMeta({
+  en: {
+    title: 'Blog & Stories | South Florida Patio',
+    description: 'Outdoor living tips, project showcases and design inspiration from South Florida Patio — aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for the Miami climate.',
+    ogTitle: 'Blog & Stories | South Florida Patio',
+    ogDescription: 'Outdoor living tips, project showcases and design inspiration from South Florida Patio.',
+  },
+  es: {
+    title: 'Blog e Historias | South Florida Patio',
+    description: 'Tips de vida al aire libre, proyectos destacados e inspiración de diseño de South Florida Patio — pérgolas de aluminio, pérgolas metálicas, cocinas exteriores modernas y gazebos para el clima de Miami.',
+    ogTitle: 'Blog e Historias | South Florida Patio',
+    ogDescription: 'Tips de vida al aire libre, proyectos destacados e inspiración de diseño de South Florida Patio.',
+  },
+});
 
 function esc(s) {
   return String(s == null ? '' : s)

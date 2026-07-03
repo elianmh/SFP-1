@@ -7,6 +7,7 @@ import { dirname, join } from 'path';
 import { runMigrations } from './schema.js';
 import { query } from './db.js';
 import { renderBlogPostPage } from './lib/blogPostPage.js';
+import { renderFaqPage } from './lib/faqPage.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
@@ -98,7 +99,6 @@ app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
 app.get('/blog',   htmlAlias('blog.html'));
-app.get('/faq',    htmlAlias('faq.html'));
 app.get('/areas',  htmlAlias('areas.html'));
 
 // ── Standalone crawlable article pages: /blog/<slug> ──────
@@ -132,6 +132,35 @@ app.get('/blog/:slug', async (req, res, next) => {
     next();
   }
 });
+// ── FAQ page: server-render the active language's questions + a matching
+// FAQPage JSON-LD directly into the initial HTML (instead of shipping an
+// empty schema placeholder that only fills in after client-side fetches
+// complete). Language defaults to English — matching this page's
+// `<html lang="en">` — and can be requested explicitly via ?lang=es so the
+// Spanish content/schema pair is also independently crawlable.
+async function renderFaqRoute(req, res) {
+  try {
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
+    const result = await query(
+      `SELECT id, question, answer, category, sort_order, language
+       FROM faqs
+       WHERE status = 'published' AND language = $1
+       ORDER BY category ASC, sort_order ASC, id ASC`,
+      [lang]
+    );
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    const template = readFileSync(join(base, 'faq.html'), 'utf8');
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderFaqPage(template, result.rows, lang));
+  } catch (err) {
+    console.error('[Server] Failed to render FAQ page:', err.message);
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    res.sendFile(join(base, 'faq.html'));
+  }
+}
+app.get('/faq',      renderFaqRoute);
+app.get('/faq.html', renderFaqRoute);
+
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
 

@@ -659,9 +659,41 @@ const translations = {
 
 let storageKey = 'sfp_lang';
 let currentLang = localStorage.getItem(storageKey) || 'en';
+let pageMeta = null;
 
 export function getLang() {
   return currentLang;
+}
+
+// Registers per-language <title>/meta description/canonical/OG/Twitter
+// content for the current page. setLang()/initI18n() apply the matching
+// entry so search snippets and shared-link previews reflect whichever
+// language the visitor last toggled to. This is a client-side UX layer on
+// top of the server-rendered default-language head — it does not replace
+// having correct, language-matched metadata in the initial HTML response,
+// since bots that don't execute JS only ever see that initial response.
+export function setPageMeta(metaByLang) {
+  pageMeta = metaByLang || null;
+  applyPageMeta();
+}
+
+function setMetaTag(selector, content) {
+  if (content == null) return;
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute('content', content);
+}
+
+function applyPageMeta() {
+  if (!pageMeta) return;
+  const meta = pageMeta[currentLang];
+  if (!meta) return;
+
+  if (meta.title) document.title = meta.title;
+  setMetaTag('meta[name="description"]', meta.description);
+  setMetaTag('meta[property="og:title"]', meta.ogTitle || meta.title);
+  setMetaTag('meta[property="og:description"]', meta.ogDescription || meta.description);
+  setMetaTag('meta[name="twitter:title"]', meta.twitterTitle || meta.ogTitle || meta.title);
+  setMetaTag('meta[name="twitter:description"]', meta.twitterDescription || meta.ogDescription || meta.description);
 }
 
 export function setLang(lang) {
@@ -673,6 +705,10 @@ export function setLang(lang) {
 
   // Update document language
   document.documentElement.lang = currentLang;
+
+  // Keep title/description/OG/Twitter tags in sync with the visible
+  // language for any client that runs this script (see setPageMeta above).
+  applyPageMeta();
 
   // Let pages with dynamic (DB-backed) content re-fetch in the new language
   window.dispatchEvent(new CustomEvent('sfp:langchange', { detail: { lang: currentLang } }));
