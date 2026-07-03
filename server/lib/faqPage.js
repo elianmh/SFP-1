@@ -43,8 +43,15 @@ const META = {
   },
 };
 
+const SITE = 'https://southfloridapatio.com';
+const FAQ_PATH = '/faq.html';
+
 export function renderFaqPage(template, faqs, lang = 'en') {
   const meta = META[lang] || META.en;
+
+  const canonicalUrl = lang === 'es' ? `${SITE}${FAQ_PATH}?lang=es` : `${SITE}${FAQ_PATH}`;
+  const altEn = `${SITE}${FAQ_PATH}`;
+  const altEs = `${SITE}${FAQ_PATH}?lang=es`;
 
   let html = template;
 
@@ -53,6 +60,10 @@ export function renderFaqPage(template, faqs, lang = 'en') {
   html = html.replace(
     /<meta name="description" content="[^"]*" \/>/,
     `<meta name="description" content="${attrEsc(meta.description)}" />`
+  );
+  html = html.replace(
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="${attrEsc(canonicalUrl)}" />\n  <link rel="alternate" hreflang="en" href="${attrEsc(altEn)}" />\n  <link rel="alternate" hreflang="es" href="${attrEsc(altEs)}" />\n  <link rel="alternate" hreflang="x-default" href="${attrEsc(altEn)}" />`
   );
   html = html.replace(
     /<meta property="og:title" content="[^"]*" \/>/,
