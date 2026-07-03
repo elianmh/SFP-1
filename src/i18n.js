@@ -753,7 +753,18 @@ function updateLangButtons() {
 export function initI18n(opts = {}) {
   if (opts.storageKey) {
     storageKey = opts.storageKey;
-    currentLang = localStorage.getItem(storageKey) || opts.defaultLang || 'en';
+    // A `?lang=` URL param is the authoritative language signal (it's what
+    // makes each language independently crawlable/shareable), so it takes
+    // priority over whatever was last stored in localStorage. Visiting a
+    // ?lang=es link — from a search result, a shared link, or the
+    // hreflang-tagged alternate of another page — should always render in
+    // Spanish, not silently fall back to a stale toggle from a prior visit.
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const initialLang = (urlLang === 'en' || urlLang === 'es')
+      ? urlLang
+      : (localStorage.getItem(storageKey) || opts.defaultLang || 'en');
+    currentLang = initialLang;
+    localStorage.setItem(storageKey, currentLang);
   }
 
   // Listen to lang toggle clicks

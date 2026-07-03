@@ -1,0 +1,75 @@
+// Generic server-side head renderer for the "mostly static" bilingual pages
+// (home, packages, store, privacy, terms, blog). Each of these ships one
+// English-language body by default; the client-side language toggle
+// (setLang/toggleLang in src/i18n.js) swaps the *visible* copy in the
+// browser. This renderer makes sure non-JS crawlers/social bots also get a
+// language-matched <html lang>, title, description, canonical and OG/
+// Twitter tags for BOTH languages, via a `?lang=es` query-string variant of
+// the same URL — plus hreflang alternates tying the two together — instead
+// of every visitor and every bot always seeing the single default-English
+// head baked into the static file.
+import { PAGE_META } from '../../src/seoMeta.js';
+
+function attrEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+    .replace(/\n/g, ' ');
+}
+
+const SITE = 'https://southfloridapatio.com';
+
+export function renderPageWithLang(template, pageKey, lang = 'en') {
+  const page = PAGE_META[pageKey];
+  if (!page) return template;
+  const meta = page[lang] || page.en;
+  const path = page.path;
+
+  const canonicalUrl = lang === 'es' ? `${SITE}${path}?lang=es` : `${SITE}${path}`;
+  const altEn = `${SITE}${path}`;
+  const altEs = `${SITE}${path}?lang=es`;
+
+  let html = template;
+
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${attrEsc(meta.title)}</title>`);
+  html = html.replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${attrEsc(meta.description)}" />`
+  );
+  html = html.replace(
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="${attrEsc(canonicalUrl)}" />\n  <link rel="alternate" hreflang="en" href="${attrEsc(altEn)}" />\n  <link rel="alternate" hreflang="es" href="${attrEsc(altEs)}" />\n  <link rel="alternate" hreflang="x-default" href="${attrEsc(altEn)}" />`
+  );
+  if (meta.ogTitle || meta.title) {
+    html = html.replace(
+      /<meta property="og:title" content="[^"]*"\s*\/?>/,
+      `<meta property="og:title" content="${attrEsc(meta.ogTitle || meta.title)}" />`
+    );
+  }
+  if (meta.ogDescription || meta.description) {
+    html = html.replace(
+      /<meta property="og:description" content="[^"]*"\s*\/?>/,
+      `<meta property="og:description" content="${attrEsc(meta.ogDescription || meta.description)}" />`
+    );
+  }
+  if (meta.twitterTitle || meta.ogTitle || meta.title) {
+    html = html.replace(
+      /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:title" content="${attrEsc(meta.twitterTitle || meta.ogTitle || meta.title)}" />`
+    );
+  }
+  if (meta.twitterDescription || meta.ogDescription || meta.description) {
+    html = html.replace(
+      /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:description" content="${attrEsc(meta.twitterDescription || meta.ogDescription || meta.description)}" />`
+    );
+  }
+  html = html.replace('<meta property="og:locale" content="en_US" />', '');
+  html = html.replace(
+    '</head>',
+    `  <meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_US'}" />\n</head>`
+  );
+
+  return html;
+}

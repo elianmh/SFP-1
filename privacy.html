@@ -24,18 +24,8 @@
 
   <script type="module">
     import { setPageMeta } from '/src/i18n.js';
-    setPageMeta({
-      en: {
-        title: 'Privacy Policy | South Florida Patio',
-        description: 'South Florida Patio Privacy Policy — how we collect, use and protect your personal information. We never sell your data.',
-        ogDescription: 'How South Florida Patio collects, uses and protects your personal information.',
-      },
-      es: {
-        title: 'Política de Privacidad | South Florida Patio',
-        description: 'Política de Privacidad de South Florida Patio — cómo recopilamos, usamos y protegemos tu información personal. Nunca vendemos tus datos.',
-        ogDescription: 'Cómo South Florida Patio recopila, usa y protege tu información personal.',
-      },
-    });
+    import { PAGE_META } from '/src/seoMeta.js';
+    setPageMeta(PAGE_META.privacy);
   </script>
 
   <script src="/palette-loader.js"></script>

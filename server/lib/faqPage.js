@@ -82,9 +82,17 @@ export function renderFaqPage(template, faqs, lang = 'en') {
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   };
+  // JSON.stringify does not escape `</script`, U+2028, or U+2029 — any of
+  // those inside a question/answer sourced from the DB could otherwise
+  // break out of the <script> element (stored XSS) or produce invalid JS
+  // string literals. Escape them for safe inline-script embedding.
+  const schemaJson = JSON.stringify(schema)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
   html = html.replace(
     /<script type="application\/ld\+json" id="faq-schema">\{\}<\/script>/,
-    `<script type="application/ld+json" id="faq-schema">${JSON.stringify(schema)}</script>`
+    `<script type="application/ld+json" id="faq-schema">${schemaJson}</script>`
   );
 
   const catsHtml = faqs.length

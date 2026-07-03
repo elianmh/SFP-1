@@ -8,6 +8,7 @@ import { runMigrations } from './schema.js';
 import { query } from './db.js';
 import { renderBlogPostPage } from './lib/blogPostPage.js';
 import { renderFaqPage } from './lib/faqPage.js';
+import { renderPageWithLang } from './lib/pageSeo.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
@@ -161,16 +162,58 @@ async function renderFaqRoute(req, res) {
 app.get('/faq',      renderFaqRoute);
 app.get('/faq.html', renderFaqRoute);
 
+// ── Mostly-static bilingual pages: server-render a language-matched head
+// (lang/title/description/canonical/hreflang/OG/Twitter) for both the
+// default English URL and its `?lang=es` variant, so each language has its
+// own crawlable, self-canonical target instead of every visitor and bot
+// always receiving the single default-English head baked into the file.
+const STATIC_LANG_PAGES = {
+  '/':             'index.html',
+  '/packages.html':'packages.html',
+  '/store.html':   'store.html',
+  '/privacy.html': 'privacy.html',
+  '/terms.html':   'terms.html',
+  '/blog.html':    'blog.html',
+};
+const STATIC_LANG_KEYS = {
+  '/':             'index',
+  '/packages.html':'packages',
+  '/store.html':   'store',
+  '/privacy.html': 'privacy',
+  '/terms.html':   'terms',
+  '/blog.html':    'blog',
+};
+function renderStaticLangPage(urlPath) {
+  return (req, res, next) => {
+    try {
+      const lang = req.query.lang === 'es' ? 'es' : 'en';
+      const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+      const template = readFileSync(join(base, STATIC_LANG_PAGES[urlPath]), 'utf8');
+      res.set('Content-Type', 'text/html; charset=utf-8');
+      res.send(renderPageWithLang(template, STATIC_LANG_KEYS[urlPath], lang));
+    } catch (err) {
+      console.error(`[Server] Failed to render ${urlPath}:`, err.message);
+      next();
+    }
+  };
+}
+Object.keys(STATIC_LANG_PAGES).forEach((urlPath) => {
+  app.get(urlPath, renderStaticLangPage(urlPath));
+});
+
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
 
 // ── Dynamic sitemap: static pages + service areas + published blog posts ──
 app.get('/sitemap.xml', async (_req, res) => {
   try {
-    const staticPages = [
-      '/', '/packages.html', '/store.html', '/areas.html',
-      '/privacy.html', '/terms.html', '/blog.html', '/faq.html',
-    ];
+    const SITE = 'https://southfloridapatio.com';
+    // Pages that ship a server-rendered `?lang=es` variant (see
+    // STATIC_LANG_PAGES / renderFaqRoute above) get bilingual hreflang
+    // annotations pointing search engines at both language targets;
+    // everything else is listed as a single language-neutral URL.
+    const bilingualPages = ['/', '/packages.html', '/store.html', '/privacy.html', '/terms.html', '/blog.html', '/faq.html'];
+    const monolingualPages = ['/areas.html'];
     const areaPages = SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`);
     let productPages = [];
     try {
@@ -181,11 +224,30 @@ app.get('/sitemap.xml', async (_req, res) => {
       `SELECT slug FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC NULLS LAST`
     );
     const blogPages = postsResult.rows.map((r) => `/blog/${r.slug}`);
-    const urls = [...staticPages, ...areaPages, ...productPages, ...blogPages]
-      .map((p) => `  <url><loc>https://southfloridapatio.com${p}</loc></url>`)
-      .join('\n');
+
+    const bilingualUrls = bilingualPages.map((p) => {
+      const enUrl = `${SITE}${p}`;
+      const esUrl = `${SITE}${p}?lang=es`;
+      return (
+        `  <url>\n` +
+        `    <loc>${enUrl}</loc>\n` +
+        `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />\n` +
+        `    <xhtml:link rel="alternate" hreflang="es" href="${esUrl}" />\n` +
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />\n` +
+        `  </url>\n` +
+        `  <url>\n` +
+        `    <loc>${esUrl}</loc>\n` +
+        `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />\n` +
+        `    <xhtml:link rel="alternate" hreflang="es" href="${esUrl}" />\n` +
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />\n` +
+        `  </url>`
+      );
+    });
+    const plainUrls = [...monolingualPages, ...areaPages, ...productPages, ...blogPages]
+      .map((p) => `  <url><loc>${SITE}${p}</loc></url>`);
+    const urls = [...bilingualUrls, ...plainUrls].join('\n');
     res.type('application/xml').send(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
     );
   } catch (err) {
     console.error('[Sitemap] Failed to generate:', err.message);

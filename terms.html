@@ -24,18 +24,8 @@
 
   <script type="module">
     import { setPageMeta } from '/src/i18n.js';
-    setPageMeta({
-      en: {
-        title: 'Terms & Conditions | South Florida Patio',
-        description: 'South Florida Patio Terms & Conditions — website use, quote requests, design packages, purchases, payments, refunds and liability.',
-        ogDescription: 'South Florida Patio Terms & Conditions for website use, quote requests, design packages and purchases.',
-      },
-      es: {
-        title: 'Términos y Condiciones | South Florida Patio',
-        description: 'Términos y Condiciones de South Florida Patio — uso del sitio, solicitudes de cotización, paquetes de diseño, compras, pagos, reembolsos y responsabilidad.',
-        ogDescription: 'Términos y Condiciones de South Florida Patio para el uso del sitio, cotizaciones, paquetes de diseño y compras.',
-      },
-    });
+    import { PAGE_META } from '/src/seoMeta.js';
+    setPageMeta(PAGE_META.terms);
   </script>
 
   <script src="/palette-loader.js"></script>

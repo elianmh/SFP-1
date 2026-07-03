@@ -234,21 +234,9 @@
 
 <script type="module">
 import { initI18n, getLang, setPageMeta } from '/src/i18n.js';
+import { PAGE_META } from '/src/seoMeta.js';
 
-setPageMeta({
-  en: {
-    title: 'Frequently Asked Questions | South Florida Patio',
-    description: "Answers to the most common questions about aluminum pergolas, permits, pricing, warranty, and South Florida Patio's service area in Miami-Dade, Broward, and Palm Beach.",
-    ogTitle: 'Frequently Asked Questions | South Florida Patio',
-    ogDescription: 'Answers to the most common questions about cost, permits, materials, and warranty for our aluminum pergolas in South Florida.',
-  },
-  es: {
-    title: 'Preguntas Frecuentes | South Florida Patio',
-    description: 'Respuestas a las preguntas más comunes sobre pérgolas de aluminio, permisos, precios, garantía y área de servicio de South Florida Patio en Miami-Dade, Broward y Palm Beach.',
-    ogTitle: 'Preguntas Frecuentes | South Florida Patio',
-    ogDescription: 'Respuestas a las preguntas más comunes sobre costos, permisos, materiales y garantía de nuestras pérgolas de aluminio en el sur de Florida.',
-  },
-});
+setPageMeta(PAGE_META.faq);
 
 function esc(s) {
   return String(s == null ? '' : s)
