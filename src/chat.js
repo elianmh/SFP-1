@@ -51,10 +51,8 @@ export function initChat() {
 
 function injectChatUI() {
   const html = `
-    <button id="chat-toggle-btn" style="position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:var(--color-gold,#FD9A32);border:none;box-shadow:0 4px 18px rgba(0,0,0,0.28);z-index:9999;display:flex;align-items:center;justify-content:center;transition:transform 0.25s ease;" aria-label="Open chat">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
+    <button id="chat-toggle-btn" style="position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:#111;border:none;box-shadow:0 4px 18px rgba(0,0,0,0.28);z-index:9999;display:flex;align-items:center;justify-content:center;transition:transform 0.25s ease;" aria-label="Open chat">
+      <img src="/images/chat-icon.png" alt="" width="28" height="28" style="pointer-events:none;" />
     </button>
 
     <div id="ai-chat-window" style="position:fixed;bottom:92px;right:22px;width:340px;max-width:calc(100vw - 32px);background:var(--color-bg-card,#fff);border:1px solid var(--color-border,#e5e7eb);border-radius:14px;display:none;flex-direction:column;z-index:9999;box-shadow:0 12px 36px rgba(0,0,0,0.18);overflow:hidden;">
