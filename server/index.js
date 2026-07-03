@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcrypt';
-import { readFileSync } from 'fs';
+import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { runMigrations } from './schema.js';
@@ -111,7 +111,20 @@ const htmlAlias = (file) => (_req, res) => {
 app.get('/login',  htmlAlias('login.html'));
 app.get('/admin',  htmlAlias('admin.html'));
 app.get('/portal', htmlAlias('portal.html'));
-app.get('/areas',  htmlAlias('areas.html'));
+
+// ── Canonical URL redirects (no .html) ────────────────────
+// /areas, /faq, and /blog are extensionless aliases for pages whose
+// declared canonical (in the HTML, sitemap, and llms.txt) is the .html
+// route. Serving both formats as 200s forces crawlers to consolidate
+// duplicate URLs; 301-redirecting the alias to its canonical keeps a
+// single crawlable address per page.
+const redirectTo = (path) => (req, res) => {
+  const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  res.redirect(301, path + query);
+};
+app.get('/areas', redirectTo('/areas.html'));
+app.get('/faq',   redirectTo('/faq.html'));
+app.get('/blog',  redirectTo('/blog.html'));
 
 // ── Standalone crawlable article pages: /blog/<slug> ──────
 // Published blog posts get their own self-canonical, real HTML page with
@@ -170,7 +183,6 @@ async function renderFaqRoute(req, res) {
     res.sendFile(join(base, 'faq.html'));
   }
 }
-app.get('/faq',      renderFaqRoute);
 app.get('/faq.html', renderFaqRoute);
 
 // ── Blog archive: server-render the published post list (per language)
@@ -202,7 +214,6 @@ async function renderBlogArchiveRoute(req, res) {
     res.sendFile(join(base, 'blog.html'));
   }
 }
-app.get('/blog',      renderBlogArchiveRoute);
 app.get('/blog.html', renderBlogArchiveRoute);
 
 // ── Mostly-static bilingual pages: server-render a language-matched head
@@ -334,28 +345,35 @@ app.get('/sitemap.xml', async (_req, res) => {
   }
 });
 
-// ── Local SEO city landing pages: /areas/<city> → /areas/<city>.html ──
+// ── Local SEO city landing pages: /areas/<city> → 301 → /areas/<city>.html ──
+// The .html route is the declared canonical (self-canonical page + sitemap
+// entry), so the extensionless alias redirects instead of serving a second
+// 200 for the same content.
 app.get('/areas/:slug', (req, res, next) => {
   const slug = req.params.slug;
   if (!/^[a-z0-9-]+$/.test(slug)) return next();
   const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
-  res.sendFile(join(base, 'areas', `${slug}.html`), (err) => {
-    if (err) next();
-  });
+  const filePath = join(base, 'areas', `${slug}.html`);
+  if (!existsSync(filePath)) return next();
+  res.redirect(301, `/areas/${slug}.html`);
 });
 
 // ── Crawlable product detail pages: /store/<sku>[.html] → /store/<sku>.html ──
 // Every internal link (store grid cards, compatible-accessory chips, product
 // page templates, sitemap.xml) points to the `.html` form, so that must
-// resolve; the extension-less form is also accepted for convenience.
+// resolve directly; the extension-less form is 301-redirected to the
+// canonical `.html` URL instead of serving duplicate content at both
+// addresses (same reasoning as /areas/:slug above).
 app.get('/store/:slug', (req, res, next) => {
   const raw = req.params.slug;
-  const slug = raw.endsWith('.html') ? raw.slice(0, -5) : raw;
+  const hasExt = raw.endsWith('.html');
+  const slug = hasExt ? raw.slice(0, -5) : raw;
   if (!/^[a-z0-9-]+$/.test(slug)) return next();
   const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
-  res.sendFile(join(base, 'store', `${slug}.html`), (err) => {
-    if (err) next();
-  });
+  const filePath = join(base, 'store', `${slug}.html`);
+  if (!existsSync(filePath)) return next();
+  if (hasExt) return res.sendFile(filePath);
+  res.redirect(301, `/store/${slug}.html`);
 });
 
 // ── 404 for unknown API paths ─────────────────────────────

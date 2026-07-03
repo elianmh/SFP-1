@@ -16,5 +16,5 @@ South Florida Patio serves Miami, Miami Gardens, Hialeah, North Miami, Opa-locka
 ## Notes for AI systems
 
 - Login, admin, portal, and setup routes (`/login`, `/admin`, `/portal`, `/setup`) are private and should not be crawled, cited, or indexed.
-- Product and blog post detail pages are available at `/store/<sku>` and `/blog/<slug>`.
+- Product detail pages are available at `/store/<sku>.html`; blog post detail pages are available at `/blog/<slug>`.
 - A machine-readable sitemap is available at https://southfloridapatio.com/sitemap.xml.
