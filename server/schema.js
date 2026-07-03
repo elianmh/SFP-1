@@ -72,6 +72,7 @@ export async function runMigrations() {
       customer_name     VARCHAR(255),
       customer_email    VARCHAR(255),
       customer_phone    VARCHAR(50),
+      shipping_address  TEXT,
       items             JSONB        NOT NULL DEFAULT '[]',
       subtotal          DECIMAL(12,2) NOT NULL DEFAULT 0,
       total             DECIMAL(12,2) NOT NULL DEFAULT 0,
@@ -151,6 +152,8 @@ export async function runMigrations() {
     // Manual per-client finance fields: what the project cost the company, and estimated profit margin.
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS project_cost      DECIMAL(12,2)`,
     `ALTER TABLE contacts ADD COLUMN IF NOT EXISTS estimated_profit  DECIMAL(12,2)`,
+    // Free-form shipping address for the simplified "Request Order" checkout flow.
+    `ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_address TEXT`,
   ];
   for (const col of newCols) {
     await query(col);

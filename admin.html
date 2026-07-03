@@ -509,8 +509,19 @@
           <span class="table-title"><span data-i18n="admin.products.title">Products</span> (<span id="prod-count">0</span>)</span>
           <button class="btn btn-gold btn-sm" id="add-product-btn" data-i18n="admin.products.add">+ Add Product</button>
         </div>
+        <div id="bulk-status-bar" style="display:none;align-items:center;gap:10px;padding:10px 16px;background:rgba(180,140,60,0.08);border-bottom:1px solid var(--border);">
+          <span style="font-size:0.82rem;color:var(--text)"><span id="bulk-selected-count">0</span> selected</span>
+          <select id="bulk-status-select" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+            <option value="active">Active</option>
+            <option value="limited_stock">Limited Stock</option>
+            <option value="new">New</option>
+            <option value="coming_soon">Coming Soon</option>
+          </select>
+          <button class="btn btn-gold btn-sm" id="bulk-status-apply-btn">Apply Status</button>
+          <button class="btn btn-outline btn-sm" id="bulk-status-clear-btn">Clear Selection</button>
+        </div>
         <table>
-          <thead><tr><th>Image</th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th><input type="checkbox" id="products-select-all" /></th><th>Image</th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="products-tbody"></tbody>
         </table>
       </div>
@@ -593,7 +604,7 @@
           </select>
         </div>
         <table>
-          <thead><tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <thead><tr><th>#</th><th>Customer</th><th>Address</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
           <tbody id="orders-tbody"></tbody>
         </table>
       </div>
@@ -1250,15 +1261,22 @@ document.getElementById('save-store-banner-btn').addEventListener('click', async
   }
 });
 
+let selectedProductIds = new Set();
+
 function renderProducts() {
   const statusPill = s => { const m={active:'pill-active',limited_stock:'pill-limited',new:'pill-new',coming_soon:'pill-soon'}; return `<span class="pill ${m[s]||''}">${esc(s)}</span>`; };
   const tbody = document.getElementById('products-tbody');
+  // Drop selections for products that no longer exist (e.g. deleted).
+  const validIds = new Set(products.map(p => p.id));
+  selectedProductIds.forEach(id => { if (!validIds.has(id)) selectedProductIds.delete(id); });
   if (!products.length) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="ico">🛍</div><p>No products yet. Click "+ Add Product" to create one.</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">🛍</div><p>No products yet. Click "+ Add Product" to create one.</p></div></td></tr>`;
+    updateBulkStatusBar();
     return;
   }
   tbody.innerHTML = products.map(p => `
     <tr>
+      <td><input type="checkbox" class="prod-select" data-id="${esc(p.id)}" ${selectedProductIds.has(p.id) ? 'checked' : ''} /></td>
       <td>${p.images?.[0] ? `<img class="product-thumb" src="${esc(p.images[0])}" />` : '<div class="product-no-img">No img</div>'}</td>
       <td style="font-family:monospace;font-size:0.78rem;color:var(--accent)">${esc(p.id)}</td>
       <td>${esc(p.name_en)}</td>
@@ -1272,7 +1290,49 @@ function renderProducts() {
     </tr>`).join('');
   tbody.querySelectorAll('.prod-edit').forEach(btn => btn.addEventListener('click', () => openEditProduct(btn.dataset.id)));
   tbody.querySelectorAll('.prod-del').forEach(btn  => btn.addEventListener('click', () => deleteProduct(btn.dataset.id)));
+  tbody.querySelectorAll('.prod-select').forEach(cb => cb.addEventListener('change', () => {
+    if (cb.checked) selectedProductIds.add(cb.dataset.id); else selectedProductIds.delete(cb.dataset.id);
+    updateBulkStatusBar();
+  }));
+  document.getElementById('products-select-all').checked = products.length > 0 && selectedProductIds.size === products.length;
+  updateBulkStatusBar();
 }
+
+function updateBulkStatusBar() {
+  const bar = document.getElementById('bulk-status-bar');
+  const count = selectedProductIds.size;
+  document.getElementById('bulk-selected-count').textContent = count;
+  bar.style.display = count > 0 ? 'flex' : 'none';
+}
+
+document.getElementById('products-select-all').addEventListener('change', (e) => {
+  if (e.target.checked) products.forEach(p => selectedProductIds.add(p.id));
+  else selectedProductIds.clear();
+  renderProducts();
+});
+
+document.getElementById('bulk-status-clear-btn').addEventListener('click', () => {
+  selectedProductIds.clear();
+  renderProducts();
+});
+
+document.getElementById('bulk-status-apply-btn').addEventListener('click', async () => {
+  const ids = Array.from(selectedProductIds);
+  const status = document.getElementById('bulk-status-select').value;
+  if (!ids.length) return;
+  const btn = document.getElementById('bulk-status-apply-btn');
+  btn.disabled = true;
+  try {
+    const r = await authFetch('/api/admin/products/bulk-status', { method: 'PATCH', body: JSON.stringify({ ids, status }) });
+    const d = await safeJson(r);
+    if (!r.ok || !d || d.error) { toast('Failed to update products.' + (d?.error ? ' ' + d.error : '')); return; }
+    toast(`Updated ${d.updated} product(s) to "${status}".`);
+    selectedProductIds.clear();
+    await loadProducts();
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 document.getElementById('add-product-btn').addEventListener('click', () => openProductModal());
 document.getElementById('product-modal-close').addEventListener('click', closeProductModal);
@@ -1847,13 +1907,14 @@ const loadOrders = loadSafe(async function() {
   const allStatuses = ['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'];
   const otbody = document.getElementById('orders-tbody');
   if (!(data.orders||[]).length) {
-    otbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">📦</div><p>${status ? 'No orders with status "' + esc(status) + '".' : 'No orders yet.'}</p></div></td></tr>`;
+    otbody.innerHTML = `<tr><td colspan="9"><div class="empty"><div class="ico">📦</div><p>${status ? 'No orders with status "' + esc(status) + '".' : 'No orders yet.'}</p></div></td></tr>`;
     return;
   }
   otbody.innerHTML = (data.orders||[]).map(o=>`
     <tr>
       <td style="color:var(--muted);font-size:0.78rem">#${esc(o.id)}</td>
-      <td>${esc(o.customer_name||'—')}<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_email||'')}</span></td>
+      <td>${esc(o.customer_name||'—')}<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_email||'')}</span>${o.customer_phone ? `<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_phone)}</span>` : ''}</td>
+      <td style="font-size:0.75rem;color:var(--muted);max-width:180px;white-space:pre-line">${esc(o.shipping_address||'—')}</td>
       <td style="font-size:0.78rem;color:var(--muted)">${Array.isArray(o.items)?o.items.length:0} item(s)</td>
       <td style="font-family:monospace;font-weight:600;color:var(--text)">$${Number(o.total||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
       <td style="font-size:0.8rem">${esc(o.payment_method||'—')}</td>

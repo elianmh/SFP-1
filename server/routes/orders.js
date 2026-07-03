@@ -3,13 +3,14 @@ import { query } from '../db.js';
 import { syncOrderToNotion } from '../integrations/notion.js';
 import { pushOrderToGHL } from '../integrations/ghl.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { sendOrderConfirmationEmail, sendOrderAdminNotification } from '../lib/email.js';
 
 const router = Router();
 
 // ── POST /api/orders — submit an order ───────────────────
 router.post('/', async (req, res) => {
   const {
-    customer_name, customer_email, customer_phone,
+    customer_name, customer_email, customer_phone, shipping_address,
     items, payment_method = 'pending',
     tc_accepted = false, tc_version = '1.0',
     language = 'en', notes,
@@ -17,6 +18,9 @@ router.post('/', async (req, res) => {
 
   if (!items?.length) {
     return res.status(400).json({ error: 'Order must contain at least one item.' });
+  }
+  if (!customer_name?.trim() || !customer_email?.trim() || !shipping_address?.trim()) {
+    return res.status(400).json({ error: 'Name, email, and shipping address are required.' });
   }
   if (!tc_accepted) {
     return res.status(400).json({ error: 'Terms & Conditions must be accepted.' });
@@ -46,21 +50,22 @@ router.post('/', async (req, res) => {
     // Insert order
     const orderRes = await query(
       `INSERT INTO orders
-         (contact_id, customer_name, customer_email, customer_phone,
+         (contact_id, customer_name, customer_email, customer_phone, shipping_address,
           items, subtotal, total, payment_method, status,
           tc_accepted, tc_version, tc_accepted_at, language, notes)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,NOW(),$12,$13)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,NOW(),$13,$14)
        RETURNING *`,
       [
         contactId,
         customer_name?.trim() || null,
         customer_email?.trim().toLowerCase() || null,
         customer_phone?.trim() || null,
+        shipping_address?.trim() || null,
         JSON.stringify(items),
         subtotal,
         total,
         payment_method,
-        payment_method === 'ZELLE' ? 'pending_payment' : 'pending',
+        'pending',
         tc_accepted,
         tc_version,
         language,
@@ -94,7 +99,7 @@ router.post('/', async (req, res) => {
       ).catch(() => {});
     }
 
-    // Fire-and-forget external syncs
+    // Fire-and-forget external syncs + confirmation emails
     Promise.allSettled([
       syncOrderToNotion(order).then(async (pageId) => {
         if (pageId) await query('UPDATE orders SET notion_page_id=$1 WHERE id=$2', [pageId, order.id]);
@@ -105,6 +110,8 @@ router.post('/', async (req, res) => {
           if (contactId) await query('UPDATE contacts SET ghl_contact_id=$1 WHERE id=$2 AND ghl_contact_id IS NULL', [ghlId, contactId]);
         }
       }),
+      sendOrderConfirmationEmail(order),
+      sendOrderAdminNotification(order),
     ]).then((results) => {
       results.forEach((r) => { if (r.status === 'rejected') console.error('[Sync]', r.reason?.message); });
     });
@@ -115,9 +122,7 @@ router.post('/', async (req, res) => {
       status: order.status,
       total: order.total,
       payment_method: order.payment_method,
-      message: payment_method === 'ZELLE'
-        ? 'Order reserved. Please complete Zelle payment within 48 hours.'
-        : 'Order placed successfully.',
+      message: 'Order request received. We will reach out shortly to confirm details.',
     });
   } catch (err) {
     console.error('[API] POST /orders error:', err.message);

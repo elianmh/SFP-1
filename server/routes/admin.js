@@ -162,6 +162,32 @@ router.put('/products/:id', (req, res) => {
   }
 });
 
+// ── PATCH /api/admin/products/bulk-status ─── bulk status update ──
+router.patch('/products/bulk-status', (req, res) => {
+  try {
+    const { ids, status } = req.body;
+    const allowed = ['active', 'limited_stock', 'new', 'coming_soon'];
+    if (!Array.isArray(ids) || !ids.length) {
+      return res.status(400).json({ error: 'ids must be a non-empty array.' });
+    }
+    if (!allowed.includes(status)) {
+      return res.status(400).json({ error: `Invalid status. Allowed: ${allowed.join(', ')}` });
+    }
+    const catalog = readCatalog();
+    let updated = 0;
+    const idSet = new Set(ids);
+    catalog.products = catalog.products.map((p) => {
+      if (idSet.has(p.id)) { updated += 1; return { ...p, status }; }
+      return p;
+    });
+    writeCatalog(catalog);
+    return res.json({ success: true, updated });
+  } catch (err) {
+    console.error('[Admin] PATCH /products/bulk-status error:', err.message);
+    return res.status(500).json({ error: 'Failed to bulk update products.' });
+  }
+});
+
 // ── DELETE /api/admin/products/:id ────────────────────────
 router.delete('/products/:id', (req, res) => {
   try {

@@ -45,33 +45,50 @@ function injectCartHTML() {
           <span data-i18n="cart.total">Total</span>
           <span id="cart-total-amount">$0.00</span>
         </div>
-        <p style="font-size: 11px; color: var(--color-text-muted); margin-bottom: 20px;" data-i18n="checkout.fees_included">All prices include processing fees</p>
-        <button id="checkout-btn" class="btn btn-gold" style="width: 100%; margin-bottom: 10px;" data-i18n="btn.checkout">Checkout</button>
+        <button id="checkout-btn" class="btn btn-gold" style="width: 100%; margin-bottom: 10px;">Request Order</button>
         <button id="download-quote-btn" class="btn btn-outline" style="width: 100%;" data-i18n="btn.download_quote">Download Quote as PDF</button>
       </div>
     </div>
     <div id="cart-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: none;"></div>
     
-    <!-- Checkout Modal (Stub) -->
-    <div id="checkout-modal" style="position: fixed; inset: 0; background: rgba(var(--color-bg-primary-rgb, 12, 14, 14), 0.95); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
-      <div style="background: var(--color-bg-card); padding: 40px; border-radius: var(--radius-md); max-width: 500px; width: 100%; border: 1px solid var(--color-border);">
-        <h2 style="font-family: var(--font-display); margin-bottom: 20px;" data-i18n="btn.checkout">Checkout</h2>
+    <!-- Request Order Modal -->
+    <div id="checkout-modal" style="position: fixed; inset: 0; background: rgba(var(--color-bg-primary-rgb, 12, 14, 14), 0.95); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); overflow-y: auto; padding: 24px 0;">
+      <div style="background: var(--color-bg-card); padding: 40px; border-radius: var(--radius-md); max-width: 500px; width: 90%; border: 1px solid var(--color-border);">
+        <h2 style="font-family: var(--font-display); margin-bottom: 8px;">Request Order</h2>
         <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px;">
-          Select your payment method below.
+          Tell us where to reach you and we'll follow up to confirm your order and payment.
         </p>
-        
-        <div style="margin-bottom: 30px;">
+
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
+          <div>
+            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Full Name *</label>
+            <input type="text" id="order-name" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="Jane Doe" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Email * (for order confirmation)</label>
+            <input type="email" id="order-email" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="jane@example.com" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Phone (optional)</label>
+            <input type="tel" id="order-phone" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="(555) 123-4567" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Shipping Address *</label>
+            <textarea id="order-address" rows="3" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body); resize: vertical;" placeholder="Street, city, state, ZIP"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
           <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
             <input type="checkbox" id="tc-checkbox" style="margin-top: 3px;" />
             <span style="font-size: 12px; color: var(--color-text-muted); line-height: 1.6;">
-              I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>, and authorize this charge.
+              I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>.
             </span>
           </label>
         </div>
 
-        <button id="pay-stripe" class="btn btn-outline" style="width: 100%; margin-bottom: 10px;" data-i18n="btn.pay_online">Pay Online (Stripe)</button>
-        <button id="pay-zelle" class="btn btn-gold" style="width: 100%;" data-i18n="btn.pay_zelle">Pay via Zelle / Cash</button>
-        <button id="cancel-checkout" style="margin-top: 20px; width: 100%; text-align: center; color: var(--color-text-secondary); font-size: 12px; text-decoration: underline;">Cancel</button>
+        <button id="submit-order-request" class="btn btn-gold" style="width: 100%;">Request Order</button>
+        <button id="cancel-checkout" style="margin-top: 16px; width: 100%; text-align: center; color: var(--color-text-secondary); font-size: 12px; text-decoration: underline;">Cancel</button>
       </div>
     </div>
 
@@ -155,9 +172,7 @@ function injectCartHTML() {
     document.getElementById('checkout-modal').style.display = 'none';
   });
 
-  // Secure Checkout Connector Stubs
-  document.getElementById('pay-stripe').addEventListener('click', () => processCheckout('STRIPE'));
-  document.getElementById('pay-zelle').addEventListener('click', () => processCheckout('ZELLE'));
+  document.getElementById('submit-order-request').addEventListener('click', submitOrderRequest);
 
   // Terms & Conditions Modal
   document.getElementById('open-tc-modal').addEventListener('click', (e) => {
@@ -232,25 +247,39 @@ window.removeFromCart = (index) => {
 };
 
 // ==========================================
-// E-COMMERCE BACKEND CONNECTOR
+// REQUEST ORDER FLOW
 // ==========================================
-async function processCheckout(method) {
+async function submitOrderRequest() {
   const tcAccepted = document.getElementById('tc-checkbox').checked;
   if (!tcAccepted) {
     alert(t('terms.must_accept'));
     return;
   }
 
-  const payBtn  = document.getElementById(method === 'STRIPE' ? 'pay-stripe' : 'pay-zelle');
-  const origTxt = payBtn?.textContent || '';
-  if (payBtn) { payBtn.disabled = true; payBtn.textContent = '…'; }
+  const name    = document.getElementById('order-name').value.trim();
+  const email   = document.getElementById('order-email').value.trim();
+  const phone   = document.getElementById('order-phone').value.trim();
+  const address = document.getElementById('order-address').value.trim();
+
+  if (!name || !email || !address) {
+    alert('Please fill in your name, email, and shipping address.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submit-order-request');
+  const origTxt   = submitBtn?.textContent || '';
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting…'; }
 
   const orderPayload = {
-    items:          cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
-    payment_method: method,
-    tc_accepted:    true,
-    tc_version:     '1.0',
-    language:       getLang(),
+    customer_name:    name,
+    customer_email:   email,
+    customer_phone:   phone || undefined,
+    shipping_address: address,
+    items:            cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
+    payment_method:   'request_order',
+    tc_accepted:      true,
+    tc_version:       '1.0',
+    language:         getLang(),
   };
 
   try {
@@ -266,24 +295,23 @@ async function processCheckout(method) {
       return;
     }
 
-    if (method === 'STRIPE') {
-      // Stripe: show pending message until Stripe integration is configured
-      alert(`Order #${data.id} saved.\n\nStripe Checkout coming soon — contact us to complete payment.`);
-    } else {
-      // Zelle flow: order reserved
-      alert(t('order.pending_zelle'));
-    }
+    alert(`Thanks, ${name}! Your order request (#${data.id}) has been received. We'll email you at ${email} to confirm details and payment.`);
 
     cart = [];
     saveCart();
     updateCartUI();
     document.getElementById('checkout-modal').style.display = 'none';
+    document.getElementById('order-name').value = '';
+    document.getElementById('order-email').value = '';
+    document.getElementById('order-phone').value = '';
+    document.getElementById('order-address').value = '';
+    document.getElementById('tc-checkbox').checked = false;
 
   } catch (err) {
     console.error('[Cart] Order submission error:', err.message);
     alert('Network error. Please check your connection and try again.');
   } finally {
-    if (payBtn) { payBtn.disabled = false; payBtn.textContent = origTxt; }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origTxt; }
   }
 }
 
