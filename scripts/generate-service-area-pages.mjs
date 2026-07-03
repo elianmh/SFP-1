@@ -157,7 +157,7 @@ ${header(true)}
 
   <script type="application/ld+json">${schema}</script>
 
-  <section class="section" style="padding-top: 150px; padding-bottom: 60px; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/hero-luxury.png') center/cover no-repeat;">
+  <section class="section" style="padding-top: 150px; padding-bottom: 60px; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.png') center/cover no-repeat;">
     <div class="container text-center">
       <span class="section-label">Serving ${area.name}, FL ${area.zip}</span>
       <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px; color: #fff;">Aluminum &amp; Metal Pergolas, Outdoor Kitchens in ${area.name}, FL</h1>
@@ -245,7 +245,7 @@ function hubPageHTML() {
 <body class="page-service-area">
 ${header(true)}
 
-  <section class="section" style="padding-top: 150px; padding-bottom: 60px; text-align: center;">
+  <section class="section" style="padding-top: 150px; padding-bottom: 60px; text-align: center; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.png') center/cover no-repeat;">
     <div class="container">
       <span class="section-label">Local Service Areas</span>
       <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px;">Cities We Serve Near Miami, FL</h1>
