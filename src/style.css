@@ -1164,11 +1164,19 @@ ul, ol { list-style: none; }
 
 @media (max-width: 809px) {
   .main-nav { display: none; }
-  .header-phone { display: none; }
   .mobile-menu-btn { display: flex; }
   .site-header { padding: 16px 20px; }
   .site-header.header-scrolled { padding: 12px 20px; }
-  
+
+  /* Mobile header keeps only: logo, phone, language toggle, admin/login —
+     everything else (Packages/Portfolio/Store/Contact nav links) lives in
+     the hamburger dropdown (.mobile-menu-overlay) instead of crowding the
+     header next to the logo. */
+  .header-actions { gap: 10px; }
+  .header-phone { font-size: 12px; white-space: nowrap; }
+  .lang-toggle { padding: 5px 10px; font-size: 11px; }
+  .btn-client-login { padding: 6px 12px; font-size: 12px; }
+
   .scene-title { font-size: clamp(2rem, 8vw, 3rem); }
   .scene-big-text { font-size: clamp(1.8rem, 6vw, 2.5rem); }
   .scene-blockquote { font-size: clamp(1.2rem, 4vw, 1.5rem); }
