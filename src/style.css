@@ -507,41 +507,10 @@ ul, ol { list-style: none; }
   font-size: 18px;
 }
 
-/* Heritage theme: keep the hero video fully visible — no full-screen wash.
-   Instead, give only the text blocks a soft backdrop so they stay legible. */
+/* Heritage theme: keep the hero video fully visible — no wash, no glow,
+   no backdrop chips on top of it. */
 [data-palette="heritage"] .video-overlay {
   background: transparent;
-}
-
-[data-palette="heritage"] .scene-logo-wrap {
-  position: relative;
-}
-
-[data-palette="heritage"] .scene-logo-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -30px -60px;
-  z-index: -1;
-  border-radius: 40px;
-  background: radial-gradient(closest-side, rgba(var(--color-overlay-rgb), 0.55), rgba(var(--color-overlay-rgb), 0) 80%);
-}
-
-[data-palette="heritage"] .scene-tagline-reveal .scene-content,
-[data-palette="heritage"] .scene-quote .scene-content,
-[data-palette="heritage"] .scene-final-cta .scene-content {
-  background: rgba(var(--color-overlay-rgb), 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 24px;
-  padding: 48px 56px;
-}
-
-[data-palette="heritage"] .scroll-indicator {
-  background: rgba(var(--color-overlay-rgb), 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 999px;
-  padding: 12px 22px;
 }
 
 @keyframes bounce {
