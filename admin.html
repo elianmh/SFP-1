@@ -33,9 +33,10 @@
 
     /* ── Sidebar ── */
     .sidebar {
-      width: 240px; min-height: 100vh; background: var(--sidebar);
+      width: 240px; background: var(--sidebar);
       border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column;
-      position: fixed; top: 0; left: 0; z-index: 100; overflow-y: auto;
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .sidebar-logo {
       padding: 24px 20px 18px; font-family: var(--font-display);
