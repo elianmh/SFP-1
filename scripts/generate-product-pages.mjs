@@ -31,7 +31,7 @@ const escText = (s) => String(s)
 
 const availabilitySchema = (status) => {
   if (status === 'coming_soon') return 'https://schema.org/PreOrder';
-  if (status === 'active') return 'https://schema.org/InStock';
+  if (status === 'active' || status === 'new') return 'https://schema.org/InStock';
   if (status === 'limited_stock') return 'https://schema.org/LimitedAvailability';
   return 'https://schema.org/OutOfStock';
 };

@@ -10,6 +10,7 @@ import { renderBlogPostPage } from './lib/blogPostPage.js';
 import { renderBlogArchivePage } from './lib/blogArchivePage.js';
 import { renderFaqPage } from './lib/faqPage.js';
 import { renderPageWithLang } from './lib/pageSeo.js';
+import { renderStorePage } from './lib/storePage.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
 import inquiryRoutes  from './routes/inquiries.js';
 import orderRoutes    from './routes/orders.js';
@@ -210,14 +211,12 @@ app.get('/blog.html', renderBlogArchiveRoute);
 const STATIC_LANG_PAGES = {
   '/':             'index.html',
   '/packages.html':'packages.html',
-  '/store.html':   'store.html',
   '/privacy.html': 'privacy.html',
   '/terms.html':   'terms.html',
 };
 const STATIC_LANG_KEYS = {
   '/':             'index',
   '/packages.html':'packages',
-  '/store.html':   'store',
   '/privacy.html': 'privacy',
   '/terms.html':   'terms',
 };
@@ -238,6 +237,28 @@ function renderStaticLangPage(urlPath) {
 Object.keys(STATIC_LANG_PAGES).forEach((urlPath) => {
   app.get(urlPath, renderStaticLangPage(urlPath));
 });
+
+// ── Store catalog page: server-render the full product grid (per language)
+// directly into the initial HTML for /store.html and /store.html?lang=es,
+// so crawlers get real /store/<sku>.html links, names, prices and images
+// without waiting on the client-side loadCatalog()/render() in store.html.
+// The client script still runs afterward for progressive enhancement
+// (search/filter/sort remain fully interactive).
+function renderStoreRoute(req, res, next) {
+  try {
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    const template = readFileSync(join(base, 'store.html'), 'utf8');
+    const withLangHead = renderPageWithLang(template, 'store', lang);
+    const catalog = JSON.parse(readFileSync(join(base, 'public', 'api', 'catalog.json'), 'utf-8'));
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderStorePage(withLangHead, catalog.products || [], lang));
+  } catch (err) {
+    console.error('[Server] Failed to render /store.html:', err.message);
+    next();
+  }
+}
+app.get('/store.html', renderStoreRoute);
 
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
@@ -305,9 +326,13 @@ app.get('/areas/:slug', (req, res, next) => {
   });
 });
 
-// ── Crawlable product detail pages: /store/<sku> → /store/<sku>.html ──
+// ── Crawlable product detail pages: /store/<sku>[.html] → /store/<sku>.html ──
+// Every internal link (store grid cards, compatible-accessory chips, product
+// page templates, sitemap.xml) points to the `.html` form, so that must
+// resolve; the extension-less form is also accepted for convenience.
 app.get('/store/:slug', (req, res, next) => {
-  const slug = req.params.slug;
+  const raw = req.params.slug;
+  const slug = raw.endsWith('.html') ? raw.slice(0, -5) : raw;
   if (!/^[a-z0-9-]+$/.test(slug)) return next();
   const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
   res.sendFile(join(base, 'store', `${slug}.html`), (err) => {

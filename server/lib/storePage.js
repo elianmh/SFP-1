@@ -1,0 +1,76 @@
+// Server-renders the full product catalog into the initial HTML for
+// /store.html (and /store.html?lang=es), so search engines and non-rendering
+// AI crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.) — which never run the
+// client-side loadCatalog()/render() in store.html — see real product cards
+// with /store/<sku>.html links, names, prices and images instead of the
+// empty #store-grid shell. The client script still runs afterward for
+// progressive enhancement (search/filter/sort stay fully interactive).
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function badgeHTML(p) {
+  if (p.status === 'limited_stock') return `<span class="badge badge-limited">⚡ Limited</span>`;
+  if (p.status === 'new')           return `<span class="badge badge-new">✦ New</span>`;
+  if (p.status === 'coming_soon')   return `<span class="badge badge-soon">Próximamente</span>`;
+  return '';
+}
+
+function cardHTML(p, lang) {
+  const name = lang === 'es' ? (p.name_es || p.name_en) : p.name_en;
+  const price = `$${Number(p.price).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+  const subcat = p.subcategory
+    ? `<div class="product-meta">${esc(p.category)} · ${esc(p.subcategory)}</div>`
+    : `<div class="product-meta">${esc(p.category)}</div>`;
+
+  const img = (p.images && p.images[0]) ? p.images[0] : '';
+  let actionBtn;
+  if (p.status === 'coming_soon') {
+    actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.openNotifyModal('${esc(p.id)}','${esc(name).replace(/'/g, "\\'")}')">Notify Me</button>`;
+  } else {
+    actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.addToCart('${esc(p.id)}','${esc(name).replace(/'/g, "\\'")}',${p.price},'${esc(img)}')">Add to Cart</button>`;
+  }
+
+  let imgBlock;
+  if (p.images && p.images.length >= 2) {
+    imgBlock = `<div class="product-img-wrap">
+                <img class="product-img-1" src="${esc(p.images[0])}" alt="${esc(name)}" loading="lazy" />
+                <img class="product-img-2" src="${esc(p.images[1])}" alt="${esc(name)}" loading="lazy" />
+              </div>`;
+  } else if (p.images && p.images.length === 1) {
+    imgBlock = `<div class="product-img-wrap">
+                <img class="product-img-1" src="${esc(p.images[0])}" alt="${esc(name)}" loading="lazy" />
+              </div>`;
+  } else {
+    imgBlock = `<div class="product-img"></div>`;
+  }
+
+  return `<a class="product-card"
+          href="/store/${esc(p.id.toLowerCase())}.html"
+          data-id="${esc(p.id)}"
+          data-name="${esc(name.toLowerCase())}"
+          data-category="${esc(p.category)}"
+          data-subcat="${esc(p.subcategory || '')}"
+          data-status="${esc(p.status)}"
+          data-price="${p.price}">
+          ${badgeHTML(p)}
+          ${imgBlock}
+          ${subcat}
+          <h3 class="product-title">${esc(name)}</h3>
+          <span class="product-price">${price}</span>
+          ${actionBtn}
+        </a>`;
+}
+
+const GRID_RE = /<div class="store-grid" id="store-grid">[\s\S]*?<\/div>\n(\s*)<div class="empty-state" id="empty-state">/;
+
+export function renderStorePage(template, products, lang = 'en') {
+  const cardsHtml = products.map((p) => cardHTML(p, lang)).join('\n      ');
+  const replacement = `<div class="store-grid" id="store-grid">
+      ${cardsHtml}
+      </div>\n$1<div class="empty-state" id="empty-state" style="display:none;">`;
+  return template.replace(GRID_RE, replacement);
+}
