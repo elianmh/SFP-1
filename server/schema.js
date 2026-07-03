@@ -633,5 +633,75 @@ export async function runMigrations() {
     }
   }
 
+  // ── products ──────────────────────────────────────────────
+  // Product catalog lives in Postgres (not a static JSON file) so that
+  // admin edits (status toggles, price/stock changes, new products) persist
+  // across deploys and are reflected for every visitor immediately. A file
+  // under public/ would only ever be visible in the dev workspace — in
+  // production the server serves the built `dist/` snapshot from the last
+  // deploy, so admin writes to the source file would silently never appear
+  // for customers, and would be wiped again on the next deploy anyway.
+  await query(`
+    CREATE TABLE IF NOT EXISTS products (
+      id              VARCHAR(100) PRIMARY KEY,
+      name_en         VARCHAR(255) NOT NULL,
+      name_es         VARCHAR(255),
+      category        VARCHAR(100),
+      subcategory     VARCHAR(100),
+      price           DECIMAL(12,2) NOT NULL DEFAULT 0,
+      stripe_id       VARCHAR(255),
+      status          VARCHAR(20)  DEFAULT 'active',
+      badge_color     VARCHAR(20),
+      cart_action     VARCHAR(30)  DEFAULT 'add_to_cart',
+      tags            TEXT[]       DEFAULT '{}',
+      compatible_with TEXT[]       DEFAULT '{}',
+      description_en  TEXT,
+      description_es  TEXT,
+      images          JSONB        DEFAULT '[]',
+      variant         JSONB,
+      sort_order      INTEGER      DEFAULT 0,
+      created_at      TIMESTAMPTZ  DEFAULT NOW(),
+      updated_at      TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_products_status ON products(status);`);
+
+  // One-time seed from the legacy public/api/catalog.json, guarded on the
+  // table being empty so it never re-runs (and never clobbers admin edits)
+  // once products have been migrated into the database.
+  const productCount = await query(`SELECT COUNT(*)::int AS n FROM products`);
+  if (productCount.rows[0].n === 0) {
+    try {
+      const { readFileSync } = await import('fs');
+      const { fileURLToPath } = await import('url');
+      const { dirname, join } = await import('path');
+      const __dirname = dirname(fileURLToPath(import.meta.url));
+      const catalogPath = join(__dirname, '..', 'public', 'api', 'catalog.json');
+      const catalog = JSON.parse(readFileSync(catalogPath, 'utf-8'));
+      const products = Array.isArray(catalog.products) ? catalog.products : [];
+      for (let i = 0; i < products.length; i++) {
+        const p = products[i];
+        await query(
+          `INSERT INTO products (
+            id, name_en, name_es, category, subcategory, price, stripe_id, status,
+            badge_color, cart_action, tags, compatible_with, description_en, description_es,
+            images, variant, sort_order
+          ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+          ON CONFLICT (id) DO NOTHING`,
+          [
+            p.id, p.name_en, p.name_es || p.name_en, p.category || null, p.subcategory || null,
+            Number(p.price) || 0, p.stripe_id || null, p.status || 'active',
+            p.badge_color || null, p.cart_action || 'add_to_cart',
+            p.tags || [], p.compatible_with || [], p.description_en || '', p.description_es || p.description_en || '',
+            JSON.stringify(p.images || []), p.variant ? JSON.stringify(p.variant) : null, i,
+          ]
+        );
+      }
+      console.log(`[DB] Seeded ${products.length} products from catalog.json.`);
+    } catch (err) {
+      console.error('[DB] Product seed skipped (catalog.json not found or unreadable):', err.message);
+    }
+  }
+
   console.log('[DB] Migrations complete ✓');
 }

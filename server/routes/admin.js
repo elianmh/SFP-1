@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
 import { unlink } from 'fs/promises';
 import { join, dirname, resolve, basename } from 'path';
 import { fileURLToPath } from 'url';
@@ -8,7 +8,6 @@ import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const CATALOG_PATH = join(__dirname, '../../public/api/catalog.json');
 const IMAGES_PATH  = resolve(join(__dirname, '../../public/images/products'));
 
 // Ensure the upload directory exists at startup
@@ -77,27 +76,47 @@ const upload = multer({
   },
 });
 
-function readCatalog() {
-  return JSON.parse(readFileSync(CATALOG_PATH, 'utf-8'));
-}
-function writeCatalog(catalog) {
-  writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 2), 'utf-8');
+// Product catalog is stored in Postgres (see server/schema.js `products`
+// table) — not in public/api/catalog.json. The JSON file is only used as a
+// one-time seed on first startup. Writing to it here would not work in
+// production, since the running server serves the built `dist/` snapshot
+// from the last deploy, not the live source file.
+function rowToProduct(row) {
+  return {
+    id: row.id,
+    name_en: row.name_en,
+    name_es: row.name_es,
+    category: row.category,
+    subcategory: row.subcategory,
+    price: Number(row.price),
+    stripe_id: row.stripe_id,
+    status: row.status,
+    badge_color: row.badge_color,
+    cart_action: row.cart_action,
+    tags: row.tags || [],
+    compatible_with: row.compatible_with || [],
+    description_en: row.description_en,
+    description_es: row.description_es,
+    images: row.images || [],
+    variant: row.variant || null,
+  };
 }
 
 // ── GET /api/admin/products ───────────────────────────────
-router.get('/products', (_req, res) => {
+router.get('/products', async (_req, res) => {
   try {
-    const catalog = readCatalog();
-    return res.json({ products: catalog.products, total: catalog.products.length });
+    const result = await query(`SELECT * FROM products ORDER BY sort_order, id`);
+    const products = result.rows.map(rowToProduct);
+    return res.json({ products, total: products.length });
   } catch (err) {
+    console.error('[Admin] GET /products error:', err.message);
     return res.status(500).json({ error: 'Failed to read catalog.' });
   }
 });
 
 // ── POST /api/admin/products ─── create new product ───────
-router.post('/products', (req, res) => {
+router.post('/products', async (req, res) => {
   try {
-    const catalog = readCatalog();
     const {
       id, name_en, name_es, category, subcategory,
       price, stripe_id, status, badge_color, cart_action,
@@ -107,31 +126,32 @@ router.post('/products', (req, res) => {
     if (!id || !name_en || !category || !price) {
       return res.status(400).json({ error: 'id, name_en, category, price are required.' });
     }
-    if (catalog.products.find(p => p.id === id)) {
+
+    const existing = await query(`SELECT id FROM products WHERE id = $1`, [id]);
+    if (existing.rows.length) {
       return res.status(409).json({ error: 'Product with this ID already exists.' });
     }
 
-    const product = {
-      id,
-      name_en,
-      name_es: name_es || name_en,
-      category,
-      subcategory: subcategory || null,
-      price: Number(price),
-      stripe_id: stripe_id || null,
-      status: status || 'active',
-      badge_color: badge_color || null,
-      cart_action: cart_action || 'add_to_cart',
-      tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()) : []),
-      compatible_with: Array.isArray(compatible_with) ? compatible_with : [],
-      description_en: description_en || '',
-      description_es: description_es || description_en || '',
-      images: Array.isArray(images) ? images : [],
-    };
+    const cleanTags = Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()) : []);
+    const cleanCompat = Array.isArray(compatible_with) ? compatible_with : [];
+    const cleanImages = Array.isArray(images) ? images : [];
 
-    catalog.products.push(product);
-    writeCatalog(catalog);
-    return res.status(201).json({ success: true, product });
+    const result = await query(
+      `INSERT INTO products (
+        id, name_en, name_es, category, subcategory, price, stripe_id, status,
+        badge_color, cart_action, tags, compatible_with, description_en, description_es, images
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+      RETURNING *`,
+      [
+        id, name_en, name_es || name_en, category, subcategory || null,
+        Number(price), stripe_id || null, status || 'active',
+        badge_color || null, cart_action || 'add_to_cart',
+        cleanTags, cleanCompat, description_en || '', description_es || description_en || '',
+        JSON.stringify(cleanImages),
+      ]
+    );
+
+    return res.status(201).json({ success: true, product: rowToProduct(result.rows[0]) });
   } catch (err) {
     console.error('[Admin] POST /products error:', err.message);
     return res.status(500).json({ error: 'Failed to create product.' });
@@ -139,23 +159,36 @@ router.post('/products', (req, res) => {
 });
 
 // ── PUT /api/admin/products/:id ─── update product ────────
-router.put('/products/:id', (req, res) => {
+router.put('/products/:id', async (req, res) => {
   try {
-    const catalog = readCatalog();
-    const idx = catalog.products.findIndex(p => p.id === req.params.id);
-    if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+    const existing = await query(`SELECT * FROM products WHERE id = $1`, [req.params.id]);
+    if (!existing.rows.length) return res.status(404).json({ error: 'Product not found.' });
 
-    const existing = catalog.products[idx];
-    const updates  = req.body;
-
+    const updates = { ...req.body };
     if (updates.price !== undefined) updates.price = Number(updates.price);
     if (updates.tags && !Array.isArray(updates.tags)) {
       updates.tags = updates.tags.split(',').map(t => t.trim());
     }
 
-    catalog.products[idx] = { ...existing, ...updates };
-    writeCatalog(catalog);
-    return res.json({ success: true, product: catalog.products[idx] });
+    const merged = { ...rowToProduct(existing.rows[0]), ...updates, id: req.params.id };
+
+    const result = await query(
+      `UPDATE products SET
+        name_en = $1, name_es = $2, category = $3, subcategory = $4, price = $5,
+        stripe_id = $6, status = $7, badge_color = $8, cart_action = $9,
+        tags = $10, compatible_with = $11, description_en = $12, description_es = $13,
+        images = $14, updated_at = NOW()
+      WHERE id = $15
+      RETURNING *`,
+      [
+        merged.name_en, merged.name_es, merged.category, merged.subcategory, merged.price,
+        merged.stripe_id, merged.status, merged.badge_color, merged.cart_action,
+        merged.tags, merged.compatible_with, merged.description_en, merged.description_es,
+        JSON.stringify(merged.images || []), req.params.id,
+      ]
+    );
+
+    return res.json({ success: true, product: rowToProduct(result.rows[0]) });
   } catch (err) {
     console.error('[Admin] PUT /products/:id error:', err.message);
     return res.status(500).json({ error: 'Failed to update product.' });
@@ -163,7 +196,7 @@ router.put('/products/:id', (req, res) => {
 });
 
 // ── PATCH /api/admin/products/bulk-status ─── bulk status update ──
-router.patch('/products/bulk-status', (req, res) => {
+router.patch('/products/bulk-status', async (req, res) => {
   try {
     const { ids, status } = req.body;
     const allowed = ['active', 'limited_stock', 'new', 'coming_soon'];
@@ -173,15 +206,11 @@ router.patch('/products/bulk-status', (req, res) => {
     if (!allowed.includes(status)) {
       return res.status(400).json({ error: `Invalid status. Allowed: ${allowed.join(', ')}` });
     }
-    const catalog = readCatalog();
-    let updated = 0;
-    const idSet = new Set(ids);
-    catalog.products = catalog.products.map((p) => {
-      if (idSet.has(p.id)) { updated += 1; return { ...p, status }; }
-      return p;
-    });
-    writeCatalog(catalog);
-    return res.json({ success: true, updated });
+    const result = await query(
+      `UPDATE products SET status = $1, updated_at = NOW() WHERE id = ANY($2::varchar[])`,
+      [status, ids]
+    );
+    return res.json({ success: true, updated: result.rowCount });
   } catch (err) {
     console.error('[Admin] PATCH /products/bulk-status error:', err.message);
     return res.status(500).json({ error: 'Failed to bulk update products.' });
@@ -189,34 +218,32 @@ router.patch('/products/bulk-status', (req, res) => {
 });
 
 // ── DELETE /api/admin/products/:id ────────────────────────
-router.delete('/products/:id', (req, res) => {
+router.delete('/products/:id', async (req, res) => {
   try {
-    const catalog = readCatalog();
-    const idx = catalog.products.findIndex(p => p.id === req.params.id);
-    if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
-    catalog.products.splice(idx, 1);
-    writeCatalog(catalog);
+    const result = await query(`DELETE FROM products WHERE id = $1`, [req.params.id]);
+    if (!result.rowCount) return res.status(404).json({ error: 'Product not found.' });
     return res.json({ success: true });
   } catch (err) {
+    console.error('[Admin] DELETE /products/:id error:', err.message);
     return res.status(500).json({ error: 'Failed to delete product.' });
   }
 });
 
 // ── POST /api/admin/products/:id/images ─── upload image ──
-router.post('/products/:id/images', upload.single('image'), (req, res) => {
+router.post('/products/:id/images', upload.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
   try {
-    const catalog  = readCatalog();
-    const idx      = catalog.products.findIndex(p => p.id === req.params.id);
-    const imgPath  = `/images/products/${req.file.filename}`;
-
-    if (idx !== -1) {
-      if (!catalog.products[idx].images) catalog.products[idx].images = [];
-      catalog.products[idx].images.push(imgPath);
-      writeCatalog(catalog);
+    const imgPath = `/images/products/${req.file.filename}`;
+    const result = await query(
+      `UPDATE products SET images = images || $1::jsonb, updated_at = NOW() WHERE id = $2 RETURNING id`,
+      [JSON.stringify([imgPath]), req.params.id]
+    );
+    if (!result.rowCount) {
+      console.error('[Admin] Image uploaded but product not found:', req.params.id);
     }
     return res.json({ success: true, path: imgPath });
   } catch (err) {
+    console.error('[Admin] POST /products/:id/images error:', err.message);
     return res.status(500).json({ error: 'Image saved but catalog update failed.' });
   }
 });
@@ -241,11 +268,14 @@ router.delete('/products/:id/images', async (req, res) => {
   }
 
   try {
-    const catalog = readCatalog();
-    const idx = catalog.products.findIndex(p => p.id === req.params.id);
-    if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
-    catalog.products[idx].images = (catalog.products[idx].images || []).filter(p => p !== imgPath);
-    writeCatalog(catalog);
+    const existing = await query(`SELECT images FROM products WHERE id = $1`, [req.params.id]);
+    if (!existing.rows.length) return res.status(404).json({ error: 'Product not found.' });
+
+    const remaining = (existing.rows[0].images || []).filter(p => p !== imgPath);
+    await query(
+      `UPDATE products SET images = $1::jsonb, updated_at = NOW() WHERE id = $2`,
+      [JSON.stringify(remaining), req.params.id]
+    );
 
     // Delete from disk; ignore ENOENT (already gone is fine).
     await unlink(absPath).catch(err => {
@@ -254,6 +284,7 @@ router.delete('/products/:id/images', async (req, res) => {
 
     return res.json({ success: true });
   } catch (err) {
+    console.error('[Admin] DELETE /products/:id/images error:', err.message);
     return res.status(500).json({ error: 'Failed to remove image.' });
   }
 });

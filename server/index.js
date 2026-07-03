@@ -284,25 +284,75 @@ Object.keys(STATIC_LANG_PAGES).forEach((urlPath) => {
   app.get(urlPath, renderStaticLangPage(urlPath));
 });
 
+// ── Product catalog (Postgres-backed) ──────────────────────
+// storeInfo rarely changes and isn't admin-editable, so it stays in the
+// static JSON file; product data comes from the `products` table so admin
+// edits (status, price, stock, etc.) persist across deploys and are
+// reflected for every visitor immediately.
+function rowToCatalogProduct(row) {
+  return {
+    id: row.id,
+    name_en: row.name_en,
+    name_es: row.name_es,
+    category: row.category,
+    subcategory: row.subcategory,
+    price: Number(row.price),
+    stripe_id: row.stripe_id,
+    status: row.status,
+    badge_color: row.badge_color,
+    cart_action: row.cart_action,
+    tags: row.tags || [],
+    compatible_with: row.compatible_with || [],
+    description_en: row.description_en,
+    description_es: row.description_es,
+    images: row.images || [],
+    variant: row.variant || null,
+  };
+}
+async function getCatalogProducts() {
+  const result = await query(`SELECT * FROM products ORDER BY sort_order, id`);
+  return result.rows.map(rowToCatalogProduct);
+}
+function getStoreInfo() {
+  const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..', 'public');
+  try {
+    const catalog = JSON.parse(readFileSync(join(base, 'api', 'catalog.json'), 'utf-8'));
+    return catalog.storeInfo || {};
+  } catch {
+    return {};
+  }
+}
+
+// Serves the live catalog as JSON (products from the DB) so admin edits
+// show up for customers immediately, without waiting on a rebuild/deploy.
+// Declared before static file serving so it takes priority over any
+// leftover /api/catalog.json file in dist/public.
+app.get('/api/catalog.json', async (_req, res) => {
+  try {
+    const products = await getCatalogProducts();
+    res.json({ storeInfo: getStoreInfo(), products });
+  } catch (err) {
+    console.error('[Server] Failed to serve /api/catalog.json:', err.message);
+    res.status(500).json({ error: 'Failed to load catalog.' });
+  }
+});
+
 // ── Store catalog page: server-render the full product grid (per language)
 // directly into the initial HTML for /store.html and /store.html?lang=es,
 // so crawlers get real /store/<sku>.html links, names, prices and images
 // without waiting on the client-side loadCatalog()/render() in store.html.
 // The client script still runs afterward for progressive enhancement
 // (search/filter/sort remain fully interactive).
-function renderStoreRoute(req, res, next) {
+async function renderStoreRoute(req, res, next) {
   try {
     const lang = req.query.lang === 'es' ? 'es' : 'en';
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
     const template = readFileSync(join(base, 'store.html'), 'utf8');
     const withLangHead = renderPageWithLang(template, 'store', lang);
     const withBodyLang = renderBodyI18n(withLangHead, lang);
-    const catalogPath = isProd
-      ? join(base, 'api', 'catalog.json')
-      : join(base, 'public', 'api', 'catalog.json');
-    const catalog = JSON.parse(readFileSync(catalogPath, 'utf-8'));
+    const products = await getCatalogProducts();
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderStorePage(withBodyLang, catalog.products || [], lang));
+    res.send(renderStorePage(withBodyLang, products, lang));
   } catch (err) {
     console.error('[Server] Failed to render /store.html:', err.message);
     next();
@@ -328,9 +378,8 @@ app.get('/sitemap.xml', async (_req, res) => {
     const monolingualPages = [];
     let productPages = [];
     try {
-      const catalogBase = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..', 'public');
-      const catalog = JSON.parse(readFileSync(join(catalogBase, 'api', 'catalog.json'), 'utf-8'));
-      productPages = catalog.products.map((p) => `/store/${p.id.toLowerCase()}.html`);
+      const products = await getCatalogProducts();
+      productPages = products.map((p) => `/store/${p.id.toLowerCase()}.html`);
     } catch (_) { /* catalog not available — skip product URLs */ }
     const postsResult = await query(
       `SELECT slug FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC NULLS LAST`
