@@ -557,7 +557,7 @@
           <button class="btn btn-danger btn-sm" id="portfolio-bulk-delete" data-i18n="admin.bulk.delete">Delete</button>
         </div>
         <table>
-          <thead><tr><th style="width:36px"><input type="checkbox" id="portfolio-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <thead><tr><th style="width:36px"><input type="checkbox" id="portfolio-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Recent Work</th><th>Actions</th></tr></thead>
           <tbody id="portfolio-tbody"></tbody>
         </table>
       </div>
@@ -924,6 +924,12 @@
           </select>
         </div>
         <div class="field"><label>Sort Order</label><input id="pp-sort" type="number" step="1" value="0" /></div>
+      </div>
+      <div class="field full">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal;">
+          <input type="checkbox" id="pp-show-in-recent" checked style="width:auto;" />
+          Show in "Recent Work" (homepage) — uncheck to show it in "Our Projects" instead
+        </label>
       </div>
       <div class="field full">
         <label>Photo *</label>
@@ -1597,7 +1603,7 @@ function renderPortfolio() {
   const tbody = document.getElementById('portfolio-tbody');
   portfolioSelected.forEach(id => { if (!portfolioProjects.some(p => String(p.id) === String(id))) portfolioSelected.delete(id); });
   if (!portfolioProjects.length) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="ico">🏡</div><p>No portfolio projects yet. Click "+ Add Project" to create one.</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">🏡</div><p>No portfolio projects yet. Click "+ Add Project" to create one.</p></div></td></tr>`;
     updatePortfolioBulkBar();
     return;
   }
@@ -1609,6 +1615,9 @@ function renderPortfolio() {
       <td>${esc(p.name_es || '')}</td>
       <td><span class="pill ${p.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(p.status)}</span></td>
       <td style="font-family:monospace;color:var(--muted)">${esc(p.sort_order)}</td>
+      <td style="text-align:center">
+        <input type="checkbox" class="pp-recent-toggle" data-id="${esc(p.id)}" ${p.show_in_recent !== false ? 'checked' : ''} title="Show in Recent Work (uncheck for Our Projects)" />
+      </td>
       <td><div class="action-btns">
         <button class="btn btn-outline btn-sm btn-icon pp-edit" data-id="${esc(p.id)}" title="Edit">✏️</button>
         <button class="btn btn-danger btn-sm btn-icon pp-del"  data-id="${esc(p.id)}" title="Remove from portfolio">🗑</button>
@@ -1619,6 +1628,18 @@ function renderPortfolio() {
   tbody.querySelectorAll('.pp-check').forEach(box => box.addEventListener('change', () => {
     if (box.checked) portfolioSelected.add(box.dataset.id); else portfolioSelected.delete(box.dataset.id);
     updatePortfolioBulkBar();
+  }));
+  tbody.querySelectorAll('.pp-recent-toggle').forEach(box => box.addEventListener('change', async () => {
+    box.disabled = true;
+    const r = await authFetch(`/api/portfolio/admin/${box.dataset.id}`, {
+      method: 'PUT', body: JSON.stringify({ show_in_recent: box.checked }),
+    });
+    if (r.ok) {
+      const p = portfolioProjects.find(p => String(p.id) === String(box.dataset.id));
+      if (p) p.show_in_recent = box.checked;
+      toast(box.checked ? 'Now showing in Recent Work.' : 'Now showing in Our Projects.');
+    } else toast('Could not update.');
+    box.disabled = false;
   }));
   updatePortfolioBulkBar();
 }
@@ -1706,6 +1727,7 @@ function openPortfolioModal(project = null) {
   document.getElementById('pp-name-es').value = project?.name_es || '';
   document.getElementById('pp-status').value = project?.status || 'active';
   document.getElementById('pp-sort').value = project?.sort_order ?? 0;
+  document.getElementById('pp-show-in-recent').checked = project ? project.show_in_recent !== false : true;
   const grid = document.getElementById('pp-img-preview-grid');
   grid.innerHTML = '';
   if (portfolioImagePath) {
@@ -1782,6 +1804,7 @@ document.getElementById('portfolio-save-btn').addEventListener('click', async ()
       name_es: document.getElementById('pp-name-es').value.trim() || nameEn,
       status: document.getElementById('pp-status').value,
       sort_order: parseInt(document.getElementById('pp-sort').value, 10) || 0,
+      show_in_recent: document.getElementById('pp-show-in-recent').checked,
       image: imagePath,
     };
     const url    = editingPortfolioId ? `/api/portfolio/admin/${editingPortfolioId}` : '/api/portfolio/admin';

@@ -786,6 +786,11 @@ export async function runMigrations() {
     );
   `);
   await query(`CREATE INDEX IF NOT EXISTS idx_portfolio_projects_status ON portfolio_projects(status, sort_order);`);
+  // Splits Portfolio projects between the homepage "Recent Work" grid
+  // (checked) and the "Our Projects" materials mosaic (unchecked).
+  // Defaults to true so existing projects keep showing in Recent Work
+  // exactly as before, until an admin explicitly moves them.
+  await query(`ALTER TABLE portfolio_projects ADD COLUMN IF NOT EXISTS show_in_recent BOOLEAN NOT NULL DEFAULT true;`);
 
   // One-time seed from the original hardcoded portfolio list, guarded on
   // the table being empty so it never re-runs and never clobbers admin

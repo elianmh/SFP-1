@@ -386,7 +386,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/portfolio/projects');
       if (res.ok) {
         const data = await res.json();
-        PORTFOLIO_PROJECTS = data.projects || [];
+        // "Recent Work" shows only projects marked to appear there,
+        // newest first, capped at 8. The rest show in the "Our
+        // Projects" mosaic instead (see the materials mosaic script).
+        PORTFOLIO_PROJECTS = (data.projects || [])
+          .filter((p) => p.showInRecent !== false)
+          .slice(0, 8);
       }
     } catch (_) { /* fall through with whatever we have (likely empty) */ }
     renderPortfolioGrid();
@@ -753,11 +758,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-/* MATERIALS MOSAIC CATALOG */
-document.addEventListener('DOMContentLoaded', () => {
+/* MATERIALS MOSAIC CATALOG — "Our Projects"
+   Tiles pull from the Portfolio admin: any project with "Show in
+   Recent Work" unchecked shows up here instead (see
+   /api/portfolio/projects, field showInRecent). */
+document.addEventListener('DOMContentLoaded', async () => {
   const track = document.querySelector('[data-materials-track]');
   const marquee = document.querySelector('[data-materials-marquee]');
   if (!track || !marquee) return;
+
+  const SHAPES = ['tall', 'square', 'wide', 'landscape'];
+  function escapeAttr(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  let allProjects = [];
+  try {
+    const res = await fetch('/api/portfolio/projects');
+    if (res.ok) {
+      const data = await res.json();
+      allProjects = data.projects || [];
+    }
+  } catch (_) { /* leave empty; section will just show nothing */ }
+
+  const lang = document.documentElement.lang || 'en';
+  const mosaicProjects = allProjects.filter((p) => p.showInRecent === false);
+
+  track.innerHTML = mosaicProjects.map((p, i) => {
+    const name = lang === 'es' ? (p.name_es || p.name) : p.name;
+    const shape = SHAPES[i % SHAPES.length];
+    return `
+      <button type="button" class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}">
+        <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
+        <span class="material-tile-check">&check;</span>
+        <span class="material-tile-label">${escapeAttr(name)}</span>
+      </button>`;
+  }).join('');
+
+  if (!mosaicProjects.length) {
+    marquee.style.display = 'none';
+    return;
+  }
 
   const originalTiles = Array.from(track.children);
   originalTiles.forEach((tile) => {

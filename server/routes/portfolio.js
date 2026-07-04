@@ -40,24 +40,25 @@ function slugify(name, fallback) {
 
 const router = Router();
 
-// ── Public: active projects for the homepage Portfolio grid ──
-// Always shows the most recently added projects first, so newly added
-// work never gets buried behind older entries — no manual re-ordering
-// needed. Capped at 8 so the "recent" grid stays recent.
+// ── Public: active projects for the homepage ──
+// Returns every active project along with show_in_recent, so the
+// frontend can split them between the "Recent Work" grid (checked,
+// newest 8 first) and the "Our Projects" mosaic (unchecked, all of
+// them) without a second round trip.
 router.get('/projects', async (_req, res) => {
   try {
     const result = await query(`
-      SELECT id, slug, name, name_es, image, sort_order
+      SELECT id, slug, name, name_es, image, sort_order, show_in_recent
       FROM portfolio_projects
       WHERE status = 'active'
       ORDER BY created_at DESC, id DESC
-      LIMIT 8
     `);
     const projects = result.rows.map(r => ({
       id: r.slug || String(r.id),
       name: r.name,
       name_es: r.name_es || r.name,
       image: r.image,
+      showInRecent: r.show_in_recent !== false,
     }));
     res.json({ projects });
   } catch (err) {
@@ -77,7 +78,7 @@ router.get('/projects', async (_req, res) => {
 router.get('/admin', requireAuth, requireAdmin, async (_req, res) => {
   try {
     const result = await query(`
-      SELECT id, slug, name, name_es, image, sort_order, status, created_at, updated_at
+      SELECT id, slug, name, name_es, image, sort_order, status, show_in_recent, created_at, updated_at
       FROM portfolio_projects
       ORDER BY sort_order ASC, id ASC
     `);
@@ -90,12 +91,13 @@ router.get('/admin', requireAuth, requireAdmin, async (_req, res) => {
 
 router.post('/admin', requireAuth, requireAdmin, async (req, res) => {
   try {
-    const { name, name_es, image, sort_order, status } = req.body;
+    const { name, name_es, image, sort_order, status, show_in_recent } = req.body;
     if (!name?.trim() || !image?.trim()) {
       return res.status(400).json({ error: 'Name and image are required.' });
     }
     const allowedStatus = ['active', 'hidden'];
     const projStatus = allowedStatus.includes(status) ? status : 'active';
+    const showInRecent = show_in_recent !== false;
 
     const existingSlugs = await query(`SELECT slug FROM portfolio_projects`);
     const taken = new Set(existingSlugs.rows.map(r => r.slug));
@@ -104,11 +106,11 @@ router.post('/admin', requireAuth, requireAdmin, async (req, res) => {
     while (taken.has(slug)) { slug = `${slugify(name)}-${n++}`; }
 
     const result = await query(
-      `INSERT INTO portfolio_projects (slug, name, name_es, image, sort_order, status)
-       VALUES ($1, $2, $3, $4, $5, $6)
+      `INSERT INTO portfolio_projects (slug, name, name_es, image, sort_order, status, show_in_recent)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
        RETURNING id`,
       [slug, name.trim(), name_es?.trim() || name.trim(), image.trim(),
-       Number.isFinite(Number(sort_order)) ? Number(sort_order) : 0, projStatus]
+       Number.isFinite(Number(sort_order)) ? Number(sort_order) : 0, projStatus, showInRecent]
     );
 
     res.json({ ok: true, id: result.rows[0].id });
@@ -121,22 +123,24 @@ router.post('/admin', requireAuth, requireAdmin, async (req, res) => {
 router.put('/admin/:id', requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
-    const { name, name_es, image, sort_order, status } = req.body;
+    const { name, name_es, image, sort_order, status, show_in_recent } = req.body;
     const allowedStatus = ['active', 'hidden'];
     const projStatus = allowedStatus.includes(status) ? status : null;
+    const showInRecent = typeof show_in_recent === 'boolean' ? show_in_recent : null;
 
     await query(
       `UPDATE portfolio_projects
-       SET name       = COALESCE($1, name),
-           name_es    = COALESCE($2, name_es),
-           image      = COALESCE($3, image),
-           sort_order = COALESCE($4, sort_order),
-           status     = COALESCE($5, status),
-           updated_at = NOW()
-       WHERE id = $6`,
+       SET name           = COALESCE($1, name),
+           name_es        = COALESCE($2, name_es),
+           image          = COALESCE($3, image),
+           sort_order     = COALESCE($4, sort_order),
+           status         = COALESCE($5, status),
+           show_in_recent = COALESCE($6, show_in_recent),
+           updated_at     = NOW()
+       WHERE id = $7`,
       [name?.trim() || null, name_es?.trim() || null, image?.trim() || null,
        sort_order !== undefined && sort_order !== null && sort_order !== '' ? Number(sort_order) : null,
-       projStatus, id]
+       projStatus, showInRecent, id]
     );
 
     res.json({ ok: true });
