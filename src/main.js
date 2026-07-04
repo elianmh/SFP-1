@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const payload = {
         name:             (fd.get('name')     || '').trim(),
         email:            (fd.get('email')    || '').trim(),
-        phone:            (fd.get('phone')    || '').trim(),
+        phone:            (fd.get('contact_info') || '').trim(),
         zip_code:         (fd.get('zip')      || '').trim(),
         backyard_size:    (fd.get('size')     || '').trim(),
         budget_range:     (fd.get('budget')   || '').trim(),
