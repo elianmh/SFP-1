@@ -156,6 +156,43 @@ router.delete('/admin/:id', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// ── Bulk actions ──────────────────────────────────────────
+// Same delete-never-touches-file rule applies here; bulk delete only
+// removes rows.
+function parseIds(ids) {
+  if (!Array.isArray(ids)) return [];
+  return ids.map((id) => Number(id)).filter((id) => Number.isInteger(id));
+}
+
+router.post('/admin/bulk-delete', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const ids = parseIds(req.body?.ids);
+    if (!ids.length) return res.status(400).json({ error: 'No materials selected.' });
+    const result = await query(`DELETE FROM catalog_materials WHERE id = ANY($1::int[])`, [ids]);
+    res.json({ ok: true, count: result.rowCount });
+  } catch (err) {
+    console.error('[Catalog] bulk delete error:', err.message);
+    res.status(500).json({ error: 'Could not delete selected materials.' });
+  }
+});
+
+router.post('/admin/bulk-status', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const ids = parseIds(req.body?.ids);
+    const { status } = req.body || {};
+    if (!ids.length) return res.status(400).json({ error: 'No materials selected.' });
+    if (!['active', 'hidden'].includes(status)) return res.status(400).json({ error: 'Invalid status.' });
+    const result = await query(
+      `UPDATE catalog_materials SET status = $1, updated_at = NOW() WHERE id = ANY($2::int[])`,
+      [status, ids]
+    );
+    res.json({ ok: true, count: result.rowCount });
+  } catch (err) {
+    console.error('[Catalog] bulk status error:', err.message);
+    res.status(500).json({ error: 'Could not update selected materials.' });
+  }
+});
+
 // ── POST /api/catalog/admin/upload ── upload a new material photo ──
 // Returns the resulting /images/catalog/... path; it's up to the caller to
 // attach it to a material via POST/PUT above.

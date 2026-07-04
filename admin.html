@@ -104,6 +104,12 @@
       border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; background: var(--card);
     }
     .table-title { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .bulk-bar {
+      display: none; align-items: center; gap: 10px; padding: 10px 20px;
+      border-bottom: 1px solid var(--border); background: #fffbea;
+    }
+    .bulk-bar.show { display: flex; flex-wrap: wrap; }
+    .bulk-bar .bulk-count { font-size: 0.8rem; font-weight: 700; color: var(--text); }
     table { width: 100%; border-collapse: collapse; }
     thead th {
       padding: 10px 16px; text-align: left; font-size: 0.67rem; text-transform: uppercase;
@@ -540,8 +546,14 @@
           <span class="table-title"><span data-i18n="admin.portfolio.title">Portfolio Projects</span> (<span id="portfolio-count">0</span>)</span>
           <button class="btn btn-gold btn-sm" id="add-portfolio-btn" data-i18n="admin.portfolio.add">+ Add Project</button>
         </div>
+        <div class="bulk-bar" id="portfolio-bulk-bar">
+          <span class="bulk-count"><span id="portfolio-bulk-count">0</span> <span data-i18n="admin.bulk.selected">selected</span></span>
+          <button class="btn btn-outline btn-sm" id="portfolio-bulk-hide" data-i18n="admin.bulk.hide">Hide</button>
+          <button class="btn btn-outline btn-sm" id="portfolio-bulk-show" data-i18n="admin.bulk.show">Show</button>
+          <button class="btn btn-danger btn-sm" id="portfolio-bulk-delete" data-i18n="admin.bulk.delete">Delete</button>
+        </div>
         <table>
-          <thead><tr><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <thead><tr><th style="width:36px"><input type="checkbox" id="portfolio-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
           <tbody id="portfolio-tbody"></tbody>
         </table>
       </div>
@@ -558,8 +570,14 @@
           <span class="table-title"><span data-i18n="admin.catalog.title">Catalog Materials</span> (<span id="catalog-count">0</span>)</span>
           <button class="btn btn-gold btn-sm" id="add-catalog-btn" data-i18n="admin.catalog.add">+ Add Material</button>
         </div>
+        <div class="bulk-bar" id="catalog-bulk-bar">
+          <span class="bulk-count"><span id="catalog-bulk-count">0</span> <span data-i18n="admin.bulk.selected">selected</span></span>
+          <button class="btn btn-outline btn-sm" id="catalog-bulk-hide" data-i18n="admin.bulk.hide">Hide</button>
+          <button class="btn btn-outline btn-sm" id="catalog-bulk-show" data-i18n="admin.bulk.show">Show</button>
+          <button class="btn btn-danger btn-sm" id="catalog-bulk-delete" data-i18n="admin.bulk.delete">Delete</button>
+        </div>
         <table>
-          <thead><tr><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <thead><tr><th style="width:36px"><input type="checkbox" id="catalog-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
           <tbody id="catalog-tbody"></tbody>
         </table>
       </div>
@@ -1565,14 +1583,19 @@ const loadPortfolio = loadSafe(async function() {
   renderPortfolio();
 });
 
+const portfolioSelected = new Set();
+
 function renderPortfolio() {
   const tbody = document.getElementById('portfolio-tbody');
+  portfolioSelected.forEach(id => { if (!portfolioProjects.some(p => String(p.id) === String(id))) portfolioSelected.delete(id); });
   if (!portfolioProjects.length) {
-    tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="ico">🏡</div><p>No portfolio projects yet. Click "+ Add Project" to create one.</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="ico">🏡</div><p>No portfolio projects yet. Click "+ Add Project" to create one.</p></div></td></tr>`;
+    updatePortfolioBulkBar();
     return;
   }
   tbody.innerHTML = portfolioProjects.map(p => `
     <tr>
+      <td><input type="checkbox" class="pp-check" data-id="${esc(p.id)}" ${portfolioSelected.has(String(p.id)) ? 'checked' : ''} /></td>
       <td>${p.image ? `<img class="product-thumb" src="${esc(p.image)}" />` : '<div class="product-no-img">No img</div>'}</td>
       <td>${esc(p.name)}</td>
       <td>${esc(p.name_es || '')}</td>
@@ -1585,7 +1608,45 @@ function renderPortfolio() {
     </tr>`).join('');
   tbody.querySelectorAll('.pp-edit').forEach(btn => btn.addEventListener('click', () => openEditPortfolio(btn.dataset.id)));
   tbody.querySelectorAll('.pp-del').forEach(btn  => btn.addEventListener('click', () => deletePortfolioProject(btn.dataset.id)));
+  tbody.querySelectorAll('.pp-check').forEach(box => box.addEventListener('change', () => {
+    if (box.checked) portfolioSelected.add(box.dataset.id); else portfolioSelected.delete(box.dataset.id);
+    updatePortfolioBulkBar();
+  }));
+  updatePortfolioBulkBar();
 }
+
+function updatePortfolioBulkBar() {
+  const bar = document.getElementById('portfolio-bulk-bar');
+  const count = portfolioSelected.size;
+  document.getElementById('portfolio-bulk-count').textContent = count;
+  bar.classList.toggle('show', count > 0);
+  const selectAll = document.getElementById('portfolio-select-all');
+  selectAll.checked = portfolioProjects.length > 0 && count === portfolioProjects.length;
+  selectAll.indeterminate = count > 0 && count < portfolioProjects.length;
+}
+
+document.getElementById('portfolio-select-all').addEventListener('change', (e) => {
+  portfolioSelected.clear();
+  if (e.target.checked) portfolioProjects.forEach(p => portfolioSelected.add(String(p.id)));
+  renderPortfolio();
+});
+
+async function portfolioBulkStatus(status) {
+  if (!portfolioSelected.size) return;
+  const r = await authFetch('/api/portfolio/admin/bulk-status', { method: 'POST', body: JSON.stringify({ ids: [...portfolioSelected], status }) });
+  if (r.ok) { portfolioSelected.clear(); await loadPortfolio(); toast(status === 'hidden' ? 'Selected projects hidden.' : 'Selected projects shown.'); }
+  else toast('Bulk update failed.');
+}
+
+document.getElementById('portfolio-bulk-hide').addEventListener('click', () => portfolioBulkStatus('hidden'));
+document.getElementById('portfolio-bulk-show').addEventListener('click', () => portfolioBulkStatus('active'));
+document.getElementById('portfolio-bulk-delete').addEventListener('click', async () => {
+  if (!portfolioSelected.size) return;
+  if (!confirm(`Remove ${portfolioSelected.size} project(s) from the Portfolio? This only removes them from the homepage portfolio — image files are never deleted.`)) return;
+  const r = await authFetch('/api/portfolio/admin/bulk-delete', { method: 'POST', body: JSON.stringify({ ids: [...portfolioSelected] }) });
+  if (r.ok) { portfolioSelected.clear(); await loadPortfolio(); toast('Selected projects removed.'); }
+  else toast('Bulk delete failed.');
+});
 
 document.getElementById('add-portfolio-btn').addEventListener('click', () => openPortfolioModal());
 document.getElementById('portfolio-modal-close').addEventListener('click', closePortfolioModal);
@@ -1689,14 +1750,19 @@ const loadCatalog = loadSafe(async function() {
   renderCatalog();
 });
 
+const catalogSelected = new Set();
+
 function renderCatalog() {
   const tbody = document.getElementById('catalog-tbody');
+  catalogSelected.forEach(id => { if (!catalogMaterials.some(m => String(m.id) === String(id))) catalogSelected.delete(id); });
   if (!catalogMaterials.length) {
-    tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="ico">🧱</div><p>No catalog materials yet. Click "+ Add Material" to create one.</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="ico">🧱</div><p>No catalog materials yet. Click "+ Add Material" to create one.</p></div></td></tr>`;
+    updateCatalogBulkBar();
     return;
   }
   tbody.innerHTML = catalogMaterials.map(m => `
     <tr>
+      <td><input type="checkbox" class="cm-check" data-id="${esc(m.id)}" ${catalogSelected.has(String(m.id)) ? 'checked' : ''} /></td>
       <td>${m.image ? `<img class="product-thumb" src="${esc(m.image)}" />` : '<div class="product-no-img">No img</div>'}</td>
       <td>${esc(m.name)}</td>
       <td>${esc(m.name_es || '')}</td>
@@ -1709,7 +1775,45 @@ function renderCatalog() {
     </tr>`).join('');
   tbody.querySelectorAll('.cm-edit').forEach(btn => btn.addEventListener('click', () => openEditCatalog(btn.dataset.id)));
   tbody.querySelectorAll('.cm-del').forEach(btn  => btn.addEventListener('click', () => deleteCatalogMaterial(btn.dataset.id)));
+  tbody.querySelectorAll('.cm-check').forEach(box => box.addEventListener('change', () => {
+    if (box.checked) catalogSelected.add(box.dataset.id); else catalogSelected.delete(box.dataset.id);
+    updateCatalogBulkBar();
+  }));
+  updateCatalogBulkBar();
 }
+
+function updateCatalogBulkBar() {
+  const bar = document.getElementById('catalog-bulk-bar');
+  const count = catalogSelected.size;
+  document.getElementById('catalog-bulk-count').textContent = count;
+  bar.classList.toggle('show', count > 0);
+  const selectAll = document.getElementById('catalog-select-all');
+  selectAll.checked = catalogMaterials.length > 0 && count === catalogMaterials.length;
+  selectAll.indeterminate = count > 0 && count < catalogMaterials.length;
+}
+
+document.getElementById('catalog-select-all').addEventListener('change', (e) => {
+  catalogSelected.clear();
+  if (e.target.checked) catalogMaterials.forEach(m => catalogSelected.add(String(m.id)));
+  renderCatalog();
+});
+
+async function catalogBulkStatus(status) {
+  if (!catalogSelected.size) return;
+  const r = await authFetch('/api/catalog/admin/bulk-status', { method: 'POST', body: JSON.stringify({ ids: [...catalogSelected], status }) });
+  if (r.ok) { catalogSelected.clear(); await loadCatalog(); toast(status === 'hidden' ? 'Selected materials hidden.' : 'Selected materials shown.'); }
+  else toast('Bulk update failed.');
+}
+
+document.getElementById('catalog-bulk-hide').addEventListener('click', () => catalogBulkStatus('hidden'));
+document.getElementById('catalog-bulk-show').addEventListener('click', () => catalogBulkStatus('active'));
+document.getElementById('catalog-bulk-delete').addEventListener('click', async () => {
+  if (!catalogSelected.size) return;
+  if (!confirm(`Remove ${catalogSelected.size} material(s) from the Catalog? This only removes them from the homepage catalog — image files are never deleted.`)) return;
+  const r = await authFetch('/api/catalog/admin/bulk-delete', { method: 'POST', body: JSON.stringify({ ids: [...catalogSelected] }) });
+  if (r.ok) { catalogSelected.clear(); await loadCatalog(); toast('Selected materials removed.'); }
+  else toast('Bulk delete failed.');
+});
 
 document.getElementById('add-catalog-btn').addEventListener('click', () => openCatalogModal());
 document.getElementById('catalog-modal-close').addEventListener('click', closeCatalogModal);

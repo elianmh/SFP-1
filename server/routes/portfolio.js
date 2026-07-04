@@ -41,13 +41,17 @@ function slugify(name, fallback) {
 const router = Router();
 
 // ── Public: active projects for the homepage Portfolio grid ──
+// Always shows the most recently added projects first, so newly added
+// work never gets buried behind older entries — no manual re-ordering
+// needed. Capped at 8 so the "recent" grid stays recent.
 router.get('/projects', async (_req, res) => {
   try {
     const result = await query(`
       SELECT id, slug, name, name_es, image, sort_order
       FROM portfolio_projects
       WHERE status = 'active'
-      ORDER BY sort_order ASC, id ASC
+      ORDER BY created_at DESC, id DESC
+      LIMIT 8
     `);
     const projects = result.rows.map(r => ({
       id: r.slug || String(r.id),
@@ -152,6 +156,43 @@ router.delete('/admin/:id', requireAuth, requireAdmin, async (req, res) => {
   } catch (err) {
     console.error('[Portfolio] admin delete error:', err.message);
     res.status(500).json({ error: 'Could not delete project.' });
+  }
+});
+
+// ── Bulk actions ──────────────────────────────────────────
+// Same delete-never-touches-file rule applies here; bulk delete only
+// removes rows.
+function parseIds(ids) {
+  if (!Array.isArray(ids)) return [];
+  return ids.map((id) => Number(id)).filter((id) => Number.isInteger(id));
+}
+
+router.post('/admin/bulk-delete', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const ids = parseIds(req.body?.ids);
+    if (!ids.length) return res.status(400).json({ error: 'No projects selected.' });
+    const result = await query(`DELETE FROM portfolio_projects WHERE id = ANY($1::int[])`, [ids]);
+    res.json({ ok: true, count: result.rowCount });
+  } catch (err) {
+    console.error('[Portfolio] bulk delete error:', err.message);
+    res.status(500).json({ error: 'Could not delete selected projects.' });
+  }
+});
+
+router.post('/admin/bulk-status', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const ids = parseIds(req.body?.ids);
+    const { status } = req.body || {};
+    if (!ids.length) return res.status(400).json({ error: 'No projects selected.' });
+    if (!['active', 'hidden'].includes(status)) return res.status(400).json({ error: 'Invalid status.' });
+    const result = await query(
+      `UPDATE portfolio_projects SET status = $1, updated_at = NOW() WHERE id = ANY($2::int[])`,
+      [status, ids]
+    );
+    res.json({ ok: true, count: result.rowCount });
+  } catch (err) {
+    console.error('[Portfolio] bulk status error:', err.message);
+    res.status(500).json({ error: 'Could not update selected projects.' });
   }
 });
 
