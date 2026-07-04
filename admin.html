@@ -544,7 +544,11 @@
       <div class="table-wrap">
         <div class="table-header">
           <span class="table-title"><span data-i18n="admin.portfolio.title">Portfolio Projects</span> (<span id="portfolio-count">0</span>)</span>
-          <button class="btn btn-gold btn-sm" id="add-portfolio-btn" data-i18n="admin.portfolio.add">+ Add Project</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" id="add-portfolio-bulk-btn" data-i18n="admin.bulk.add_multiple">+ Add Multiple</button>
+            <input type="file" id="portfolio-bulk-upload" accept="image/*" multiple style="display:none" />
+            <button class="btn btn-gold btn-sm" id="add-portfolio-btn" data-i18n="admin.portfolio.add">+ Add Project</button>
+          </div>
         </div>
         <div class="bulk-bar" id="portfolio-bulk-bar">
           <span class="bulk-count"><span id="portfolio-bulk-count">0</span> <span data-i18n="admin.bulk.selected">selected</span></span>
@@ -568,7 +572,11 @@
       <div class="table-wrap">
         <div class="table-header">
           <span class="table-title"><span data-i18n="admin.catalog.title">Catalog Materials</span> (<span id="catalog-count">0</span>)</span>
-          <button class="btn btn-gold btn-sm" id="add-catalog-btn" data-i18n="admin.catalog.add">+ Add Material</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" id="add-catalog-bulk-btn" data-i18n="admin.bulk.add_multiple">+ Add Multiple</button>
+            <input type="file" id="catalog-bulk-upload" accept="image/*" multiple style="display:none" />
+            <button class="btn btn-gold btn-sm" id="add-catalog-btn" data-i18n="admin.catalog.add">+ Add Material</button>
+          </div>
         </div>
         <div class="bulk-bar" id="catalog-bulk-bar">
           <span class="bulk-count"><span id="catalog-bulk-count">0</span> <span data-i18n="admin.bulk.selected">selected</span></span>
@@ -1652,6 +1660,43 @@ document.getElementById('add-portfolio-btn').addEventListener('click', () => ope
 document.getElementById('portfolio-modal-close').addEventListener('click', closePortfolioModal);
 document.getElementById('portfolio-modal-cancel').addEventListener('click', closePortfolioModal);
 
+document.getElementById('add-portfolio-bulk-btn').addEventListener('click', () => document.getElementById('portfolio-bulk-upload').click());
+document.getElementById('portfolio-bulk-upload').addEventListener('change', async (e) => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!files.length) return;
+  const btn = document.getElementById('add-portfolio-bulk-btn');
+  btn.disabled = true;
+  let nextOrder = nextSortOrder(portfolioProjects);
+  let ok = 0, fail = 0;
+  for (const file of files) {
+    btn.textContent = `Uploading ${ok + fail + 1}/${files.length}…`;
+    try {
+      const fd = new FormData(); fd.append('image', file);
+      const upRes = await fetch(`${API}/api/portfolio/admin/upload`, {
+        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
+      });
+      const upData = await safeJson(upRes);
+      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Upload failed.');
+      const name = filenameToTitle(file.name);
+      const createRes = await authFetch('/api/portfolio/admin', {
+        method: 'POST',
+        body: JSON.stringify({ name, name_es: name, image: upData.path, sort_order: nextOrder, status: 'active' }),
+      });
+      if (!createRes.ok) throw new Error('Create failed.');
+      nextOrder += 1;
+      ok++;
+    } catch (err) {
+      fail++;
+    }
+  }
+  btn.textContent = '+ Add Multiple';
+  btn.disabled = false;
+  await loadPortfolio();
+  if (fail) toast(`${ok} project(s) added, ${fail} failed. Check the names/photos and edit if anything looks wrong.`);
+  else toast(`${ok} project(s) added. Edit any of them below if something looks wrong.`);
+});
+
 function openPortfolioModal(project = null) {
   editingPortfolioId = project ? project.id : null;
   pendingPortfolioImage = null;
@@ -1839,6 +1884,43 @@ document.getElementById('catalog-bulk-delete').addEventListener('click', async (
 document.getElementById('add-catalog-btn').addEventListener('click', () => openCatalogModal());
 document.getElementById('catalog-modal-close').addEventListener('click', closeCatalogModal);
 document.getElementById('catalog-modal-cancel').addEventListener('click', closeCatalogModal);
+
+document.getElementById('add-catalog-bulk-btn').addEventListener('click', () => document.getElementById('catalog-bulk-upload').click());
+document.getElementById('catalog-bulk-upload').addEventListener('change', async (e) => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!files.length) return;
+  const btn = document.getElementById('add-catalog-bulk-btn');
+  btn.disabled = true;
+  let nextOrder = nextSortOrder(catalogMaterials);
+  let ok = 0, fail = 0;
+  for (const file of files) {
+    btn.textContent = `Uploading ${ok + fail + 1}/${files.length}…`;
+    try {
+      const fd = new FormData(); fd.append('image', file);
+      const upRes = await fetch(`${API}/api/catalog/admin/upload`, {
+        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
+      });
+      const upData = await safeJson(upRes);
+      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Upload failed.');
+      const name = filenameToTitle(file.name);
+      const createRes = await authFetch('/api/catalog/admin', {
+        method: 'POST',
+        body: JSON.stringify({ name, name_es: name, image: upData.path, sort_order: nextOrder, status: 'active' }),
+      });
+      if (!createRes.ok) throw new Error('Create failed.');
+      nextOrder += 1;
+      ok++;
+    } catch (err) {
+      fail++;
+    }
+  }
+  btn.textContent = '+ Add Multiple';
+  btn.disabled = false;
+  await loadCatalog();
+  if (fail) toast(`${ok} material(s) added, ${fail} failed. Check the names/photos and edit if anything looks wrong.`);
+  else toast(`${ok} material(s) added. Edit any of them below if something looks wrong.`);
+});
 
 function openCatalogModal(material = null) {
   editingCatalogId = material ? material.id : null;
