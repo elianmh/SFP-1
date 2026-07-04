@@ -480,19 +480,19 @@ ${header(t)}
   </section>
 
   <section class="section pt-0">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+        ${cards}
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
     <div class="container" style="max-width: 800px; text-align: center;">
       <h2 class="section-title">${t.infraTitle}</h2>
       <p style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.8;">
         ${t.infraDesc}
       </p>
-    </div>
-  </section>
-
-  <section class="section pt-0">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
-        ${cards}
-      </div>
     </div>
   </section>
 
