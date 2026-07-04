@@ -791,7 +791,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       <button type="button" class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}">
         <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
         <span class="material-tile-check">&check;</span>
-        <span class="material-tile-label">${escapeAttr(name)}</span>
       </button>`;
   }).join('');
 

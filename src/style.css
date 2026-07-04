@@ -1842,19 +1842,6 @@ ul, ol { list-style: none; }
   background: linear-gradient(180deg, transparent 40%, rgba(10,47,23,0.9) 100%);
 }
 
-.material-tile-label {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
-  z-index: 2;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  text-align: left;
-}
-
 .material-tile-check {
   position: absolute;
   top: 10px;
