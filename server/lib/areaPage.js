@@ -157,11 +157,8 @@ function header(t) {
     <div class="header-inner">
       <a href="/" class="logo">South Florida Patio</a>
       <nav class="main-nav">
-        <a href="/packages.html" class="nav-link">${t.navPackages}</a>
-        <a href="/#portfolio" class="nav-link">${t.navPortfolio}</a>
         <a href="/areas.html" class="nav-link" style="color: var(--color-gold);">${t.navAreas}</a>
         <a href="/store.html" class="nav-link">${t.navStore}</a>
-        <a href="/blog.html" class="nav-link">${t.navBlog}</a>
         <a href="/financing.html" class="nav-link">${t.navFinancing}</a>
         <a href="/#contact" class="nav-link">${t.navContact}</a>
       </nav>
@@ -177,11 +174,8 @@ function header(t) {
 
   <div class="mobile-menu-overlay">
     <nav class="mobile-nav">
-      <a href="/packages.html" class="mobile-nav-link">${t.navPackages}</a>
-      <a href="/#portfolio" class="mobile-nav-link">${t.navPortfolio}</a>
       <a href="/areas.html" class="mobile-nav-link">${t.navAreas}</a>
       <a href="/store.html" class="mobile-nav-link">${t.navStore}</a>
-      <a href="/blog.html" class="mobile-nav-link">${t.navBlog}</a>
       <a href="/financing.html" class="mobile-nav-link">${t.navFinancing}</a>
       <a href="/#contact" class="mobile-nav-link">${t.navContact}</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
