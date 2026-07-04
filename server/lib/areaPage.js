@@ -47,6 +47,8 @@ const STRINGS = {
     hubDesc: 'From our design studio in Miami, we design and install custom pergolas, outdoor kitchens and gazebos in',
     hubDescSuffix: 'major Florida cities spanning both coasts, from Miami to Tampa, including Orlando.',
     milesAway: 'mi away', zipWord: 'zip',
+    infraTitle: 'We Build Across Florida',
+    infraDesc: 'Our team travels to every city on this list to design and build projects on-site \u2014 we already have the crews, equipment and design infrastructure in place statewide, so distance never limits what we can take on.',
     footerCopy: '\u00a9 2026 South Florida Patio. All rights reserved.',
   },
   es: {
@@ -78,25 +80,30 @@ const STRINGS = {
     hubDesc: 'Desde nuestro estudio de diseño en Miami, diseñamos e instalamos pérgolas personalizadas, cocinas exteriores y gazebos en',
     hubDescSuffix: 'ciudades importantes de Florida en ambas costas, desde Miami hasta Tampa, incluyendo Orlando.',
     milesAway: 'mi de distancia', zipWord: 'código postal',
+    infraTitle: 'Construimos en Toda Florida',
+    infraDesc: 'Nuestro equipo viaja a cada una de estas ciudades para diseñar y construir proyectos en el sitio \u2014 ya contamos con los equipos, herramientas e infraestructura de diseño necesarios en todo el estado, así que la distancia nunca limita lo que podemos asumir.',
     footerCopy: '\u00a9 2026 South Florida Patio. Todos los derechos reservados.',
   },
 };
 
-// Honest service-model sentence per distance tier — see src/data/serviceAreas.js
-// for why this exists: claiming a "fast local site visit" 200+ miles away
-// would be a false local-business signal, so tone shifts with real distance.
+// Service-model sentence per distance tier. Distance figures themselves are
+// never shown to site visitors (see src/data/serviceAreas.js for the raw
+// data, kept for internal reference / SEO structured data only) — client-
+// facing copy instead emphasizes that our team travels to every one of
+// these locations to build projects and already has the infrastructure in
+// place to do so, regardless of how far the city is from our home studio.
 const TIER_COPY = {
   core: {
-    en: (a) => `Our design studio is about ${a.distanceMi} miles away near ${a.landmark} \u2014 close enough for fast in-person site visits and a crew that already knows the neighborhood.`,
-    es: (a) => `Nuestro estudio de diseño está a unas ${a.distanceMi} millas, cerca de ${a.landmark_es || a.landmark} \u2014 lo suficientemente cerca para visitas rápidas en persona y un equipo que ya conoce el vecindario.`,
+    en: (a) => `Our team regularly builds projects near ${a.landmark} and knows the neighborhood well \u2014 we have the crews, equipment and design infrastructure in place for fast in-person site visits here.`,
+    es: (a) => `Nuestro equipo construye proyectos con regularidad cerca de ${a.landmark_es || a.landmark} y conoce bien el vecindario \u2014 contamos con los equipos, herramientas e infraestructura de diseño necesarios para visitas rápidas en persona en esta zona.`,
   },
   regional: {
-    en: (a) => `At about ${a.distanceMi} miles from our Miami studio, ${a.name} sits within our expanded Florida service area \u2014 we handle design consultations by video call and schedule our installation crews out to this region on a regular circuit.`,
-    es: (a) => `A unas ${a.distanceMi} millas de nuestro estudio en Miami, ${a.name} forma parte de nuestra zona de servicio ampliada en Florida \u2014 realizamos las consultas de diseño por videollamada y programamos a nuestros equipos de instalación en esta región de forma regular.`,
+    en: (a) => `${a.name} is part of our expanded Florida service area \u2014 our team travels here to develop projects on a regular basis, and we have the design and installation infrastructure in place to support it, with consultations available by video call.`,
+    es: (a) => `${a.name} forma parte de nuestra zona de servicio ampliada en Florida \u2014 nuestro equipo viaja hasta aquí para desarrollar proyectos de forma regular, y contamos con la infraestructura de diseño e instalación necesaria para respaldarlo, con consultas disponibles por videollamada.`,
   },
   expanded: {
-    en: (a) => `${a.name} is about ${a.distanceMi} miles from our Miami studio, on the far edge of our statewide Florida service area. Design consultations happen by video call with photorealistic renders, and installation is scheduled in batches when our crews travel to this region \u2014 so timelines run longer than for our closer service areas.`,
-    es: (a) => `${a.name} está a unas ${a.distanceMi} millas de nuestro estudio en Miami, en el límite de nuestra zona de servicio estatal en Florida. Las consultas de diseño se realizan por videollamada con renders fotorrealistas, y la instalación se programa por lotes cuando nuestros equipos viajan a esta región, por lo que los tiempos son más largos que en nuestras áreas de servicio más cercanas.`,
+    en: (a) => `${a.name} is part of our statewide Florida service area \u2014 our team travels here to develop projects, backed by the same design and installation infrastructure we use across the state. Design consultations happen by video call with photorealistic renders, with installation crews scheduled out to this region on a regular circuit.`,
+    es: (a) => `${a.name} forma parte de nuestra zona de servicio estatal en Florida \u2014 nuestro equipo viaja hasta aquí para desarrollar proyectos, respaldado por la misma infraestructura de diseño e instalación que utilizamos en todo el estado. Las consultas de diseño se realizan por videollamada con renders fotorrealistas, y los equipos de instalación se programan en esta región de forma regular.`,
   },
 };
 
@@ -242,6 +249,13 @@ function areaHubCollectionSchema(lang) {
     position: i + 1,
     url: `https://southfloridapatio.com/areas/${a.slug}.html${isEs ? '?lang=es' : ''}`,
     name: `${a.name}, FL`,
+    // Distance is structured data for search engines only — never rendered
+    // as visible on-page text (see TIER_COPY comment above for why).
+    item: {
+      '@type': 'City',
+      name: `${a.name}, FL`,
+      geo: { '@type': 'GeoCoordinates', distanceFromMiamiStudioMiles: a.distanceMi },
+    },
   }));
   const schema = {
     '@context': 'https://schema.org',
@@ -446,7 +460,7 @@ export function renderAreaHubPage(lang = 'en') {
   const cards = SERVICE_AREAS.map((a) => `
         <a href="/areas/${a.slug}.html${isEs ? '?lang=es' : ''}" style="display:block; padding: 24px; border: 1px solid var(--color-border); border-radius: 12px; text-decoration: none; color: inherit;">
           <h3 style="font-family: var(--font-display); color: var(--color-gold);">${a.name}, FL</h3>
-          <p style="font-size: 13px; color: var(--color-text-muted); margin-top: 6px;">${a.distanceMi} ${t.milesAway} \u00b7 ${t.zipWord} ${a.zip}</p>
+          <p style="font-size: 13px; color: var(--color-text-muted); margin-top: 6px;">${t.zipWord} ${a.zip}</p>
         </a>`).join('\n');
 
   return `${head(title, description, '/areas.html', lang)}
@@ -461,6 +475,15 @@ ${header(t)}
       <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px;">${t.hubTitle}</h1>
       <p style="max-width: 700px; margin: 0 auto; color: var(--color-text-secondary); font-family: var(--font-body);">
         ${t.hubDesc} ${SERVICE_AREAS.length} ${t.hubDescSuffix}
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container" style="max-width: 800px; text-align: center;">
+      <h2 class="section-title">${t.infraTitle}</h2>
+      <p style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.8;">
+        ${t.infraDesc}
       </p>
     </div>
   </section>
