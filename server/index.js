@@ -153,6 +153,26 @@ const redirectTo = (path) => (req, res) => {
 app.get('/faq',   redirectTo('/faq.html'));
 app.get('/blog',  redirectTo('/blog.html'));
 
+// ── Legacy /en/ and /es/ path-prefix redirects ────────────
+// This site never used /en/ or /es/ path prefixes for language (it uses
+// ?lang=es on the .html routes), but Google has indexed
+// https://southfloridapatio.com/en/ from somewhere (old sitemap, external
+// backlink, or a prior site structure) and users clicking that result get a
+// 404. Rather than leave a dead indexed URL, permanently redirect the
+// prefix to the real canonical page so both users and Googlebot land on
+// working content and the stale URL drops out of the index over time.
+app.get(['/en', '/en/'], (_req, res) => res.redirect(301, '/'));
+app.get('/en/*', (req, res) => {
+  const rest = req.params[0] || '';
+  res.redirect(301, '/' + rest);
+});
+app.get(['/es', '/es/'], (_req, res) => res.redirect(301, '/?lang=es'));
+app.get('/es/*', (req, res) => {
+  const rest = req.params[0] || '';
+  const sep = rest.includes('?') ? '&' : '?';
+  res.redirect(301, `/${rest}${sep}lang=es`);
+});
+
 // ── Service-area pages: server-render per city + language ─────────────
 // /areas.html is the hub listing all 20 major-Florida-city service areas;
 // /areas/<slug>.html is the per-city landing page. Both are rendered per
