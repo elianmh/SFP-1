@@ -59,18 +59,31 @@ function addLangParam(href) {
   return `${pathname}?${params.toString()}${hash ? `#${hash}` : ''}`;
 }
 
-// Rewrites every internal `<a href="...">` in the rendered body to carry
-// `?lang=es`, so crawlers following links from a server-rendered Spanish
-// page (index, packages, store, blog, faq, privacy, terms, financing) land
-// on the matching Spanish variant of the target page instead of its default
-// English URL.
-function rewriteInternalLinks(html) {
-  return html.replace(/<a\b([^>]*?)\shref="([^"]*)"([^>]*)>/gi, (full, pre, href, post) => {
+function rewriteAnchorsInSegment(segment) {
+  return segment.replace(/<a\b([^>]*?)\shref="([^"]*)"([^>]*)>/gi, (full, pre, href, post) => {
     if (/data-no-lang-sync/.test(pre + post)) return full;
     const rewritten = addLangParam(href);
     if (rewritten === href) return full;
     return `<a${pre} href="${rewritten}"${post}>`;
   });
+}
+
+// Rewrites every internal `<a href="...">` in the rendered body to carry
+// `?lang=es`, so crawlers following links from a server-rendered Spanish
+// page (index, packages, store, blog, faq, privacy, terms, financing) land
+// on the matching Spanish variant of the target page instead of its default
+// English URL.
+//
+// Splits on <script>/<style> blocks first and only rewrites the markup
+// segments in between — a naive whole-document regex would also match
+// `href="..."` substrings that appear inside inline JS string templates
+// (e.g. client-side link-building code), corrupting that JS rather than
+// leaving it for the browser's own lang-aware helpers to handle.
+function rewriteInternalLinks(html) {
+  const parts = html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/gi);
+  return parts
+    .map((part) => (/^<(script|style)\b/i.test(part) ? part : rewriteAnchorsInSegment(part)))
+    .join('');
 }
 
 export function renderBodyI18n(html, lang) {
