@@ -242,8 +242,16 @@ async function renderFaqRoute(req, res) {
     );
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
     const template = readFileSync(join(base, 'faq.html'), 'utf8');
+    // Route through the same head (renderPageWithLang) + body (renderBodyI18n)
+    // localization pipeline used by the other mostly-static bilingual pages
+    // (blog.html, store.html, index/packages/privacy/terms/financing), so the
+    // FAQ page's nav/CTA/footer chrome and og:locale are real Spanish from
+    // the first byte instead of only being swapped in client-side, before
+    // renderFaqPage() layers in the FAQ-specific title/schema/content.
+    const withLangHead = renderPageWithLang(template, 'faq', lang);
+    const withBodyLang = renderBodyI18n(withLangHead, lang);
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderFaqPage(template, result.rows, lang));
+    res.send(renderFaqPage(withBodyLang, result.rows, lang));
   } catch (err) {
     console.error('[Server] Failed to render FAQ page:', err.message);
     const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');

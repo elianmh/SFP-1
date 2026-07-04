@@ -802,12 +802,65 @@ function applyPageMeta() {
   setMetaTag('meta[name="twitter:description"]', meta.twitterDescription || meta.ogDescription || meta.description);
 }
 
+// Builds a same-site path/hash with the active-language query param applied
+// (added for es, stripped for en) — the single source of truth for any code
+// that constructs an internal href as a string (e.g. dynamically rendered
+// product/store cards) rather than editing an existing <a> in the DOM.
+export function langHref(path, lang = currentLang) {
+  if (!path) return path;
+  if (/^(https?:)?\/\//i.test(path) || /^(mailto:|tel:|javascript:)/i.test(path)) return path;
+  const [beforeHash, hash] = path.split('#');
+  const [pathname, query] = beforeHash.split('?');
+  const params = new URLSearchParams(query || '');
+  if (lang === 'es') params.set('lang', 'es');
+  else params.delete('lang');
+  const qs = params.toString();
+  return `${pathname}${qs ? `?${qs}` : ''}${hash ? `#${hash}` : ''}`;
+}
+
+// Rewrites every same-origin <a href> on the page to carry (or drop) the
+// active-language query param, so crawlers and users following internal
+// links from a Spanish page stay in the Spanish section instead of being
+// bounced back to the English URL. Runs after every translation pass —
+// initial load, language toggle, and any DOM re-render that calls
+// applyTranslations() again — so newly inserted anchors get synced too.
+// Individual links can opt out with `data-no-lang-sync` (none currently need
+// to).
+function syncInternalLinks() {
+  document.querySelectorAll('a[href]').forEach((a) => {
+    if (a.hasAttribute('data-no-lang-sync')) return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#')) return;
+    if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+    if (/^https?:\/\//i.test(href) && !href.startsWith(window.location.origin)) return;
+    const rewritten = langHref(href, currentLang);
+    if (rewritten !== href) a.setAttribute('href', rewritten);
+  });
+}
+
+// Keeps the address bar itself in sync with the active language (adds
+// ?lang=es / drops it) so a manual toggle is reflected in the URL that
+// would be copied, bookmarked, or re-crawled — not just in the rendered
+// text.
+function syncUrlLang(lang) {
+  if (typeof window === 'undefined' || !window.history) return;
+  const url = new URL(window.location.href);
+  if (lang === 'es') url.searchParams.set('lang', 'es');
+  else url.searchParams.delete('lang');
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+    window.history.replaceState(window.history.state, '', next);
+  }
+}
+
 export function setLang(lang) {
   if (lang !== 'en' && lang !== 'es') return;
   currentLang = lang;
   localStorage.setItem(storageKey, currentLang);
   applyTranslations();
   updateLangButtons();
+  syncInternalLinks();
+  syncUrlLang(currentLang);
 
   // Update document language
   document.documentElement.lang = currentLang;
@@ -822,6 +875,13 @@ export function setLang(lang) {
 
 export function toggleLang() {
   setLang(currentLang === 'en' ? 'es' : 'en');
+}
+
+// Public re-sync hook for code that inserts new internal links into the DOM
+// after the initial render (e.g. store grid re-rendering on search/filter)
+// without going through a full applyTranslations() pass.
+export function syncLangLinks() {
+  syncInternalLinks();
 }
 
 export function t(key) {
@@ -884,6 +944,7 @@ export function initI18n(opts = {}) {
 
   applyTranslations();
   updateLangButtons();
+  syncInternalLinks();
   document.documentElement.lang = currentLang;
 
   // Re-apply any page metadata registered via setPageMeta() (which may have

@@ -171,7 +171,7 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
     : '';
 
   const articleHtml = `<main>
-    <a href="/blog.html" class="post-back-link">${esc(strings.backLink)}</a>
+    <a href="/blog.html${lang === 'es' ? '?lang=es' : ''}" class="post-back-link">${esc(strings.backLink)}</a>
     <article class="post-card" style="padding:0;">
       ${coverHtml}
       <div class="post-body">

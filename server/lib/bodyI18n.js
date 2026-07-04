@@ -43,6 +43,36 @@ function findMatchingClose(html, tagName, fromIdx) {
   return -1;
 }
 
+// Appends `?lang=es` to a same-site path (preserving any existing query
+// string and hash target) so following an internal link from a Spanish page
+// stays on the Spanish variant instead of bouncing back to the bare English
+// URL. Leaves external, mailto:, tel:, javascript:, and hash-only links
+// untouched.
+function addLangParam(href) {
+  if (!href || href.startsWith('#')) return href;
+  if (/^(mailto:|tel:|javascript:)/i.test(href)) return href;
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(href) && !/^https?:\/\/(www\.)?southfloridapatio\.com/i.test(href)) return href;
+  const [beforeHash, hash] = href.split('#');
+  const [pathname, query] = beforeHash.split('?');
+  const params = new URLSearchParams(query || '');
+  params.set('lang', 'es');
+  return `${pathname}?${params.toString()}${hash ? `#${hash}` : ''}`;
+}
+
+// Rewrites every internal `<a href="...">` in the rendered body to carry
+// `?lang=es`, so crawlers following links from a server-rendered Spanish
+// page (index, packages, store, blog, faq, privacy, terms, financing) land
+// on the matching Spanish variant of the target page instead of its default
+// English URL.
+function rewriteInternalLinks(html) {
+  return html.replace(/<a\b([^>]*?)\shref="([^"]*)"([^>]*)>/gi, (full, pre, href, post) => {
+    if (/data-no-lang-sync/.test(pre + post)) return full;
+    const rewritten = addLangParam(href);
+    if (rewritten === href) return full;
+    return `<a${pre} href="${rewritten}"${post}>`;
+  });
+}
+
 export function renderBodyI18n(html, lang) {
   if (lang !== 'es') return html;
   const dict = translations.es || {};
@@ -108,5 +138,5 @@ export function renderBodyI18n(html, lang) {
   }
   out += result.slice(cursor);
 
-  return out;
+  return rewriteInternalLinks(out);
 }

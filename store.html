@@ -857,6 +857,8 @@
   <script type="module" src="/src/cart.js"></script>
 
   <script type="module">
+    import { langHref } from '/src/i18n.js';
+
     // ── State ──────────────────────────────────────────────
     let allProducts = [];
     let state = {
@@ -934,7 +936,7 @@
 
       return `
         <a class="product-card"
-          href="/store/${p.id.toLowerCase()}.html"
+          href="${langHref(`/store/${p.id.toLowerCase()}.html`, lang)}"
           data-id="${p.id}"
           data-name="${name.toLowerCase()}"
           data-category="${p.category}"
@@ -1187,7 +1189,7 @@
             <div class="pd-section-label">Compatible With</div>
             <div class="pd-compat">
               ${p.compatible_with.map(sku =>
-                `<a class="pd-compat-chip" href="/store/${sku.toLowerCase()}.html" title="View ${sku}">${sku}</a>`
+                `<a class="pd-compat-chip" href="${langHref(`/store/${sku.toLowerCase()}.html`, lang)}" title="View ${sku}">${sku}</a>`
               ).join('')}
             </div>
           </div>`

@@ -47,6 +47,19 @@ const T = {
     requestQuote: 'Request a Quote',
     compatibleAccessories: 'Compatible Accessories',
     relatedProducts: 'Related Products',
+    navPackages: 'Packages',
+    navPortfolio: 'Portfolio',
+    navAreas: 'Service Areas',
+    navStore: 'Patio Shopping',
+    navBlog: 'Blog',
+    navFinancing: 'Financing',
+    navContact: 'Contact',
+    navFaq: 'FAQ',
+    clientLogin: 'Client Login',
+    footerCopy: '© 2026 South Florida Patio. All rights reserved.',
+    footerPrivacy: 'Privacy Policy',
+    footerTerms: 'Terms & Conditions',
+    instagram: 'Instagram',
   },
   es: {
     breadcrumbStore: 'Compras de Patio',
@@ -58,6 +71,19 @@ const T = {
     requestQuote: 'Solicitar Cotización',
     compatibleAccessories: 'Accesorios Compatibles',
     relatedProducts: 'Productos Relacionados',
+    navPackages: 'Paquetes',
+    navPortfolio: 'Portafolio',
+    navAreas: 'Áreas de Servicio',
+    navStore: 'Compras de Patio',
+    navBlog: 'Blog',
+    navFinancing: 'Financiamiento',
+    navContact: 'Contacto',
+    navFaq: 'Preguntas Frecuentes',
+    clientLogin: 'Acceso de Cliente',
+    footerCopy: '© 2026 South Florida Patio. Todos los derechos reservados.',
+    footerPrivacy: 'Política de Privacidad',
+    footerTerms: 'Términos y Condiciones',
+    instagram: 'Instagram',
   },
 };
 
@@ -106,21 +132,27 @@ const head = (title, description, canonicalPath, image, lang) => {
 </head>`;
 };
 
-const header = () => `  <header class="site-header" id="site-header">
+const header = (lang) => {
+  const t = T[lang] || T.en;
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
+  const home = lang === 'es' ? '/?lang=es' : '/';
+  const portfolioHref = lang === 'es' ? '/?lang=es#portfolio' : '/#portfolio';
+  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
+  return `  <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="/" class="logo">South Florida Patio</a>
+      <a href="${home}" class="logo">South Florida Patio</a>
       <nav class="main-nav">
-        <a href="/packages.html" class="nav-link">Packages</a>
-        <a href="/#portfolio" class="nav-link">Portfolio</a>
-        <a href="/areas.html" class="nav-link">Service Areas</a>
-        <a href="/store.html" class="nav-link" style="color: var(--color-gold);">Patio Shopping</a>
-        <a href="/blog.html" class="nav-link">Blog</a>
-        <a href="/financing.html" class="nav-link">Financing</a>
-        <a href="/#contact" class="nav-link">Contact</a>
+        <a href="/packages.html${langSuffix}" class="nav-link">${t.navPackages}</a>
+        <a href="${portfolioHref}" class="nav-link">${t.navPortfolio}</a>
+        <a href="/areas.html${langSuffix}" class="nav-link">${t.navAreas}</a>
+        <a href="/store.html${langSuffix}" class="nav-link" style="color: var(--color-gold);">${t.navStore}</a>
+        <a href="/blog.html${langSuffix}" class="nav-link">${t.navBlog}</a>
+        <a href="/financing.html${langSuffix}" class="nav-link">${t.navFinancing}</a>
+        <a href="${contactHref}" class="nav-link">${t.navContact}</a>
       </nav>
       <div class="header-actions">
         <a href="tel:${BUSINESS.phone}" class="header-phone">${BUSINESS.phoneDisplay}</a>
-        <a href="/login.html" class="btn-client-login" id="nav-login-link">Client Login</a>
+        <a href="/login.html" class="btn-client-login" id="nav-login-link">${t.clientLogin}</a>
       </div>
       <button class="mobile-menu-btn" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -130,40 +162,49 @@ const header = () => `  <header class="site-header" id="site-header">
 
   <div class="mobile-menu-overlay">
     <nav class="mobile-nav">
-      <a href="/packages.html" class="mobile-nav-link">Packages</a>
-      <a href="/#portfolio" class="mobile-nav-link">Portfolio</a>
-      <a href="/areas.html" class="mobile-nav-link">Service Areas</a>
-      <a href="/store.html" class="mobile-nav-link">Patio Shopping</a>
-      <a href="/blog.html" class="mobile-nav-link">Blog</a>
-      <a href="/financing.html" class="mobile-nav-link">Financing</a>
-      <a href="/#contact" class="mobile-nav-link">Contact</a>
+      <a href="/packages.html${langSuffix}" class="mobile-nav-link">${t.navPackages}</a>
+      <a href="${portfolioHref}" class="mobile-nav-link">${t.navPortfolio}</a>
+      <a href="/areas.html${langSuffix}" class="mobile-nav-link">${t.navAreas}</a>
+      <a href="/store.html${langSuffix}" class="mobile-nav-link">${t.navStore}</a>
+      <a href="/blog.html${langSuffix}" class="mobile-nav-link">${t.navBlog}</a>
+      <a href="/financing.html${langSuffix}" class="mobile-nav-link">${t.navFinancing}</a>
+      <a href="${contactHref}" class="mobile-nav-link">${t.navContact}</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
     </nav>
   </div>`;
+};
 
-const footer = () => `  <footer class="site-footer">
+const footer = (lang) => {
+  const t = T[lang] || T.en;
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
+  const home = lang === 'es' ? '/?lang=es' : '/';
+  const packagesHref = lang === 'es' ? '/?lang=es#packages' : '/#packages';
+  const portfolioHref = lang === 'es' ? '/?lang=es#portfolio' : '/#portfolio';
+  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
+  return `  <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="/" class="footer-logo">South Florida Patio</a>
+      <a href="${home}" class="footer-logo">South Florida Patio</a>
       <address class="footer-copy" style="font-style: normal;">
         ${BUSINESS.address}, ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.zip}
         &nbsp;·&nbsp;
         <a href="tel:${BUSINESS.phone}" style="color: inherit;">${BUSINESS.phoneDisplay}</a>
       </address>
-      <span class="footer-copy">&copy; 2026 South Florida Patio. All rights reserved.</span>
+      <span class="footer-copy">${t.footerCopy}</span>
       <div class="footer-links">
-        <a href="/#packages">Packages</a>
-        <a href="/#portfolio">Portfolio</a>
-        <a href="/areas.html">Service Areas</a>
-        <a href="/store.html">Patio Shopping</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/blog.html">Blog</a>
-        <a href="/#contact">Contact</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms &amp; Conditions</a>
-        <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="${packagesHref}">${t.navPackages}</a>
+        <a href="${portfolioHref}">${t.navPortfolio}</a>
+        <a href="/areas.html${langSuffix}">${t.navAreas}</a>
+        <a href="/store.html${langSuffix}">${t.navStore}</a>
+        <a href="/faq.html${langSuffix}">${t.navFaq}</a>
+        <a href="/blog.html${langSuffix}">${t.navBlog}</a>
+        <a href="${contactHref}">${t.navContact}</a>
+        <a href="/privacy.html${langSuffix}">${t.footerPrivacy}</a>
+        <a href="/terms.html${langSuffix}">${t.footerTerms}</a>
+        <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">${t.instagram}</a>
       </div>
     </div>
   </footer>`;
+};
 
 const scripts = () => `  <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/cart.js"></script>
@@ -189,7 +230,7 @@ const scripts = () => `  <script type="module" src="/src/main.js"></script>
 `;
 
 function productSchema(p, lang) {
-  const url = `${SITE}/store/${slugFor(p.id)}.html`;
+  const url = `${SITE}/store/${slugFor(p.id)}.html${lang === 'es' ? '?lang=es' : ''}`;
   const name = lang === 'es' ? (p.name_es || p.name_en) : p.name_en;
   const description = lang === 'es' ? (p.description_es || p.description_en) : p.description_en;
   return {
@@ -214,14 +255,16 @@ function productSchema(p, lang) {
 }
 
 function breadcrumbSchema(p, lang, name) {
-  const url = `${SITE}/store/${slugFor(p.id)}.html`;
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
+  const url = `${SITE}/store/${slugFor(p.id)}.html${langSuffix}`;
+  const storeUrl = `${SITE}/store.html${langSuffix}`;
   const storeLabel = T[lang].breadcrumbStore;
   return {
     '@context': 'https://schema.org/',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: storeLabel, item: `${SITE}/store.html` },
-      { '@type': 'ListItem', position: 2, name: p.category, item: `${SITE}/store.html` },
+      { '@type': 'ListItem', position: 1, name: storeLabel, item: storeUrl },
+      { '@type': 'ListItem', position: 2, name: p.category, item: storeUrl },
       { '@type': 'ListItem', position: 3, name, item: url },
     ],
   };
@@ -302,7 +345,7 @@ export function renderProductPage(p, allProducts, lang = 'en') {
 
   return `${head(title, metaDescription, `/store/${slug}.html`, mainImage, lang)}
 <body class="page-store">
-${header()}
+${header(lang)}
 
   <script type="application/ld+json">${schema}</script>
   <script type="application/ld+json">${breadcrumbLdJson}</script>
@@ -335,6 +378,6 @@ ${header()}
   </section>
 ${relatedLinks(p, allProducts, lang)}
 
-${footer()}
+${footer(lang)}
 ${scripts()}`;
 }

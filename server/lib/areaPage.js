@@ -50,6 +50,7 @@ const STRINGS = {
     infraTitle: 'We Build Across Florida',
     infraDesc: 'Our team travels to every city on this list to design and build projects on-site \u2014 we already have the crews, equipment and design infrastructure in place statewide, so distance never limits what we can take on.',
     footerCopy: '\u00a9 2026 South Florida Patio. All rights reserved.',
+    footerPrivacy: 'Privacy Policy', footerTerms: 'Terms &amp; Conditions',
   },
   es: {
     navPackages: 'Paquetes', navPortfolio: 'Portafolio', navAreas: '\u00c1reas de Servicio',
@@ -83,6 +84,7 @@ const STRINGS = {
     infraTitle: 'Construimos en Toda Florida',
     infraDesc: 'Nuestro equipo viaja a cada una de estas ciudades para diseñar y construir proyectos en el sitio \u2014 ya contamos con los equipos, herramientas e infraestructura de diseño necesarios en todo el estado, así que la distancia nunca limita lo que podemos asumir.',
     footerCopy: '\u00a9 2026 South Florida Patio. Todos los derechos reservados.',
+    footerPrivacy: 'Pol\u00edtica de Privacidad', footerTerms: 'T\u00e9rminos y Condiciones',
   },
 };
 
@@ -152,15 +154,18 @@ function head(title, description, canonicalPath, lang) {
 </head>`;
 }
 
-function header(t) {
+function header(t, lang) {
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
+  const home = lang === 'es' ? '/?lang=es' : '/';
+  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
   return `  <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="/" class="logo">South Florida Patio</a>
+      <a href="${home}" class="logo">South Florida Patio</a>
       <nav class="main-nav">
-        <a href="/areas.html" class="nav-link" style="color: var(--color-gold);">${t.navAreas}</a>
-        <a href="/store.html" class="nav-link">${t.navStore}</a>
-        <a href="/financing.html" class="nav-link">${t.navFinancing}</a>
-        <a href="/#contact" class="nav-link">${t.navContact}</a>
+        <a href="/areas.html${langSuffix}" class="nav-link" style="color: var(--color-gold);">${t.navAreas}</a>
+        <a href="/store.html${langSuffix}" class="nav-link">${t.navStore}</a>
+        <a href="/financing.html${langSuffix}" class="nav-link">${t.navFinancing}</a>
+        <a href="${contactHref}" class="nav-link">${t.navContact}</a>
       </nav>
       <div class="header-actions">
         <a href="tel:${BUSINESS.phone}" class="header-phone">${BUSINESS.phoneDisplay}</a>
@@ -174,19 +179,24 @@ function header(t) {
 
   <div class="mobile-menu-overlay">
     <nav class="mobile-nav">
-      <a href="/areas.html" class="mobile-nav-link">${t.navAreas}</a>
-      <a href="/store.html" class="mobile-nav-link">${t.navStore}</a>
-      <a href="/financing.html" class="mobile-nav-link">${t.navFinancing}</a>
-      <a href="/#contact" class="mobile-nav-link">${t.navContact}</a>
+      <a href="/areas.html${langSuffix}" class="mobile-nav-link">${t.navAreas}</a>
+      <a href="/store.html${langSuffix}" class="mobile-nav-link">${t.navStore}</a>
+      <a href="/financing.html${langSuffix}" class="mobile-nav-link">${t.navFinancing}</a>
+      <a href="${contactHref}" class="mobile-nav-link">${t.navContact}</a>
       <a href="tel:${BUSINESS.phone}" class="mobile-nav-link mobile-nav-phone">${BUSINESS.phoneDisplay}</a>
     </nav>
   </div>`;
 }
 
-function footer(t) {
+function footer(t, lang) {
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
+  const home = lang === 'es' ? '/?lang=es' : '/';
+  const packagesHref = lang === 'es' ? '/?lang=es#packages' : '/#packages';
+  const portfolioHref = lang === 'es' ? '/?lang=es#portfolio' : '/#portfolio';
+  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
   return `  <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="/" class="footer-logo">South Florida Patio</a>
+      <a href="${home}" class="footer-logo">South Florida Patio</a>
       <address class="footer-copy" style="font-style: normal;">
         ${BUSINESS.address}, ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.zip}
         &nbsp;\u00b7&nbsp;
@@ -194,14 +204,14 @@ function footer(t) {
       </address>
       <span class="footer-copy">${t.footerCopy}</span>
       <div class="footer-links">
-        <a href="/#packages">${t.navPackages}</a>
-        <a href="/#portfolio">${t.navPortfolio}</a>
-        <a href="/areas.html">${t.navAreas}</a>
-        <a href="/faq.html">${t.navFaq}</a>
-        <a href="/blog.html">${t.navBlog}</a>
-        <a href="/#contact">${t.navContact}</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="${packagesHref}">${t.navPackages}</a>
+        <a href="${portfolioHref}">${t.navPortfolio}</a>
+        <a href="/areas.html${langSuffix}">${t.navAreas}</a>
+        <a href="/faq.html${langSuffix}">${t.navFaq}</a>
+        <a href="/blog.html${langSuffix}">${t.navBlog}</a>
+        <a href="${contactHref}">${t.navContact}</a>
+        <a href="/privacy.html${langSuffix}">${t.footerPrivacy}</a>
+        <a href="/terms.html${langSuffix}">${t.footerTerms}</a>
         <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
@@ -339,7 +349,7 @@ export function renderAreaPage(area, lang = 'en') {
 
   return `${head(title, description, `/areas/${area.slug}.html`, lang)}
 <body class="page-service-area">
-${header(t)}
+${header(t, lang)}
 
   <script type="application/ld+json">${schema}</script>
   <script type="application/ld+json">${faqLdJson}</script>
@@ -437,7 +447,7 @@ ${faqBlock(area, lang)}
     </div>
   </section>
 
-${footer(t)}
+${footer(t, lang)}
 ${scripts()}`;
 }
 
@@ -459,7 +469,7 @@ export function renderAreaHubPage(lang = 'en') {
 
   return `${head(title, description, '/areas.html', lang)}
 <body class="page-service-area">
-${header(t)}
+${header(t, lang)}
 
   <script type="application/ld+json">${areaHubCollectionSchema(lang)}</script>
 
@@ -490,6 +500,6 @@ ${header(t)}
     </div>
   </section>
 
-${footer(t)}
+${footer(t, lang)}
 ${scripts()}`;
 }
