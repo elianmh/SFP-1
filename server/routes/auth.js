@@ -478,12 +478,23 @@ router.get('/google/callback', async (req, res) => {
       );
     }
 
+    let user;
     if (!result.rows.length) {
-      console.warn(`[Auth] Google login: no account for ${googleEmail}`);
-      return res.redirect('/login?error=google_no_account');
+      // No existing account -- auto-provision a new client account via Google Sign-In.
+      console.log(`[Auth] Google login: creating new account for ${googleEmail}`);
+      const randomPassword = randomBytes(32).toString('hex');
+      const hash = await bcrypt.hash(randomPassword, SALT_ROUNDS);
+      const displayName = (info.name && info.name.trim()) || googleEmail.split('@')[0];
+      const insertResult = await query(
+        `INSERT INTO users (email, name, password_hash, role, google_id, email_verified)
+         VALUES ($1, $2, $3, 'client', $4, true)
+         RETURNING id, email, name, role, google_id, google_login_disabled, email_verified`,
+        [googleEmail, displayName, hash, googleId]
+      );
+      user = insertResult.rows[0];
+    } else {
+      user = result.rows[0];
     }
-
-    const user = result.rows[0];
 
     // If an admin explicitly unlinked this user's Google access, reject the sign-in
     // even if their Google email matches the account email (email-fallback path).
