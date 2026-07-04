@@ -19,3 +19,4 @@
 - [Admin image-CRUD delete safety](catalog-admin-image-safety.md) — if an admin resource's image may be reused elsewhere on the site, delete must remove only the DB row, never unlink the file.
 - [Runtime uploads must go to persistent storage, not disk](runtime-upload-static-serving.md) — container disk is wiped on every redeploy; all admin uploads (images/documents) must go through Object Storage, not multer.diskStorage.
 - [Tile click-to-select vs tap-to-enlarge](tile-click-vs-zoom-affordance.md) — add a separate zoom icon with its own click handler instead of overloading a tile's existing primary click action.
+- [Portfolio section membership flags](portfolio-section-membership-flags.md) — "Our Projects" mosaic and "Recent Work" grid use independent booleans, not one flag deriving the other.

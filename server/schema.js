@@ -792,6 +792,23 @@ export async function runMigrations() {
   // exactly as before, until an admin explicitly moves them.
   await query(`ALTER TABLE portfolio_projects ADD COLUMN IF NOT EXISTS show_in_recent BOOLEAN NOT NULL DEFAULT true;`);
 
+  // "Our Projects" mosaic used to be implied (show_in_recent = false),
+  // which meant a project could only ever appear in one of the two
+  // sections. show_in_projects makes mosaic membership an independent
+  // flag so a project can show in Recent Work, Our Projects, both, or
+  // neither. Backfilled once (guarded on the column not existing yet)
+  // to preserve exactly which projects were showing in the mosaic
+  // before this change; never re-runs after that, so it won't clobber
+  // admin edits.
+  const showInProjectsColExists = (await query(
+    `SELECT 1 FROM information_schema.columns WHERE table_name = 'portfolio_projects' AND column_name = 'show_in_projects'`
+  )).rows.length > 0;
+  await query(`ALTER TABLE portfolio_projects ADD COLUMN IF NOT EXISTS show_in_projects BOOLEAN NOT NULL DEFAULT false;`);
+  if (!showInProjectsColExists) {
+    await query(`UPDATE portfolio_projects SET show_in_projects = (show_in_recent = false)`);
+    console.log('[DB] Backfilled show_in_projects from existing show_in_recent flags.');
+  }
+
   // One-time seed from the original hardcoded portfolio list, guarded on
   // the table being empty so it never re-runs and never clobbers admin
   // edits once projects have been migrated into the database.

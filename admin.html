@@ -557,7 +557,7 @@
           <button class="btn btn-danger btn-sm" id="portfolio-bulk-delete" data-i18n="admin.bulk.delete">Delete</button>
         </div>
         <table>
-          <thead><tr><th style="width:36px"><input type="checkbox" id="portfolio-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Recent Work</th><th>Actions</th></tr></thead>
+          <thead><tr><th style="width:36px"><input type="checkbox" id="portfolio-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Recent Work</th><th>Our Projects</th><th>Actions</th></tr></thead>
           <tbody id="portfolio-tbody"></tbody>
         </table>
       </div>
@@ -928,7 +928,13 @@
       <div class="field full">
         <label style="display:flex;align-items:center;gap:8px;font-weight:normal;">
           <input type="checkbox" id="pp-show-in-recent" checked style="width:auto;" />
-          Show in "Recent Work" (homepage) — uncheck to show it in "Our Projects" instead
+          Show in "Recent Work" (homepage)
+        </label>
+      </div>
+      <div class="field full">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal;">
+          <input type="checkbox" id="pp-show-in-projects" style="width:auto;" />
+          Show in "Our Projects" mosaic — independent of Recent Work, can be checked with it
         </label>
       </div>
       <div class="field full">
@@ -1616,7 +1622,10 @@ function renderPortfolio() {
       <td><span class="pill ${p.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(p.status)}</span></td>
       <td style="font-family:monospace;color:var(--muted)">${esc(p.sort_order)}</td>
       <td style="text-align:center">
-        <input type="checkbox" class="pp-recent-toggle" data-id="${esc(p.id)}" ${p.show_in_recent !== false ? 'checked' : ''} title="Show in Recent Work (uncheck for Our Projects)" />
+        <input type="checkbox" class="pp-recent-toggle" data-id="${esc(p.id)}" ${p.show_in_recent !== false ? 'checked' : ''} title="Show in Recent Work" />
+      </td>
+      <td style="text-align:center">
+        <input type="checkbox" class="pp-projects-toggle" data-id="${esc(p.id)}" ${p.show_in_projects === true ? 'checked' : ''} title="Show in Our Projects mosaic" />
       </td>
       <td><div class="action-btns">
         <button class="btn btn-outline btn-sm btn-icon pp-edit" data-id="${esc(p.id)}" title="Edit">✏️</button>
@@ -1637,7 +1646,19 @@ function renderPortfolio() {
     if (r.ok) {
       const p = portfolioProjects.find(p => String(p.id) === String(box.dataset.id));
       if (p) p.show_in_recent = box.checked;
-      toast(box.checked ? 'Now showing in Recent Work.' : 'Now showing in Our Projects.');
+      toast(box.checked ? 'Now showing in Recent Work.' : 'Removed from Recent Work.');
+    } else toast('Could not update.');
+    box.disabled = false;
+  }));
+  tbody.querySelectorAll('.pp-projects-toggle').forEach(box => box.addEventListener('change', async () => {
+    box.disabled = true;
+    const r = await authFetch(`/api/portfolio/admin/${box.dataset.id}`, {
+      method: 'PUT', body: JSON.stringify({ show_in_projects: box.checked }),
+    });
+    if (r.ok) {
+      const p = portfolioProjects.find(p => String(p.id) === String(box.dataset.id));
+      if (p) p.show_in_projects = box.checked;
+      toast(box.checked ? 'Now showing in Our Projects.' : 'Removed from Our Projects.');
     } else toast('Could not update.');
     box.disabled = false;
   }));
@@ -1728,6 +1749,7 @@ function openPortfolioModal(project = null) {
   document.getElementById('pp-status').value = project?.status || 'active';
   document.getElementById('pp-sort').value = project?.sort_order ?? 0;
   document.getElementById('pp-show-in-recent').checked = project ? project.show_in_recent !== false : true;
+  document.getElementById('pp-show-in-projects').checked = project ? project.show_in_projects === true : false;
   const grid = document.getElementById('pp-img-preview-grid');
   grid.innerHTML = '';
   if (portfolioImagePath) {
@@ -1805,6 +1827,7 @@ document.getElementById('portfolio-save-btn').addEventListener('click', async ()
       status: document.getElementById('pp-status').value,
       sort_order: parseInt(document.getElementById('pp-sort').value, 10) || 0,
       show_in_recent: document.getElementById('pp-show-in-recent').checked,
+      show_in_projects: document.getElementById('pp-show-in-projects').checked,
       image: imagePath,
     };
     const url    = editingPortfolioId ? `/api/portfolio/admin/${editingPortfolioId}` : '/api/portfolio/admin';

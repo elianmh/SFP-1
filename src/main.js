@@ -386,9 +386,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/portfolio/projects');
       if (res.ok) {
         const data = await res.json();
-        // "Recent Work" shows only projects marked to appear there,
-        // newest first, capped at 8. The rest show in the "Our
-        // Projects" mosaic instead (see the materials mosaic script).
+        // "Recent Work" and "Our Projects" (mosaic) are independent
+        // flags now — a project can show in either, both, or neither.
+        // See the materials mosaic script for the mosaic side.
         PORTFOLIO_PROJECTS = (data.projects || [])
           .filter((p) => p.showInRecent !== false)
           .slice(0, 8);
@@ -782,7 +782,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (_) { /* leave empty; section will just show nothing */ }
 
   const lang = document.documentElement.lang || 'en';
-  const mosaicProjects = allProjects.filter((p) => p.showInRecent === false);
+  const mosaicProjects = allProjects.filter((p) => p.showInProjects === true);
 
   track.innerHTML = mosaicProjects.map((p, i) => {
     const name = lang === 'es' ? (p.name_es || p.name) : p.name;
