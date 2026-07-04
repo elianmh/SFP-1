@@ -1,0 +1,504 @@
+<!--
+==========================================================================
+STRUCTURED DATA (JSON-LD) FOR SOUTH FLORIDA PATIO
+==========================================================================
+Instrucciones generales:
+- Pega cada bloque <script type="application/ld+json"> dentro del <head>
+  de la página indicada (justo antes de </head> está bien).
+- No cambies nada dentro de las comillas salvo que un dato sea incorrecto.
+- Después de publicar, valida cada página en:
+  https://search.google.com/test/rich-results
+- No se incluyó "aggregateRating" (estrellas) porque tu endpoint
+  /api/blog/reviews todavía devuelve reviews: [] — agrégalo solo cuando
+  tengas reseñas reales. Usar un rating falso viola las políticas de
+  datos estructurados de Google y puede generar una penalización manual.
+==========================================================================
+-->
+
+
+<!-- ============================================================
+BLOQUE 1 — Pegar en el <head> de index.html (homepage)
+============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "name": "South Florida Patio",
+  "legalName": "South Florida Patio Design Inc",
+  "description": "Custom aluminum pergolas, metal pergolas and modern bioclimatic outdoor kitchens engineered for the Florida sun.",
+  "image": "https://southfloridapatio.com/og-image.png",
+  "logo": "https://southfloridapatio.com/logo-hero.png",
+  "url": "https://southfloridapatio.com/",
+  "telephone": "+1-786-905-3545",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2310 NW 107 St",
+    "addressLocality": "Miami",
+    "addressRegion": "FL",
+    "postalCode": "33172",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Miami-Dade County, FL" },
+    { "@type": "AdministrativeArea", "name": "Broward County, FL" },
+    { "@type": "AdministrativeArea", "name": "Palm Beach County, FL" }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/southfloridapatio/"
+  ]
+}
+</script>
+
+
+<!-- ============================================================
+BLOQUE 2 — Pegar en el <head> de packages.html
+Precios y descripciones tomados directamente de esa página.
+============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Aluminum Pergola & Outdoor Space Design",
+  "provider": {
+    "@type": "GeneralContractor",
+    "name": "South Florida Patio",
+    "telephone": "+1-786-905-3545",
+    "url": "https://southfloridapatio.com/"
+  },
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Miami-Dade County, FL" },
+    { "@type": "AdministrativeArea", "name": "Broward County, FL" },
+    { "@type": "AdministrativeArea", "name": "Palm Beach County, FL" }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Design Packages",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "Essential",
+        "description": "The clarity you need to get started. Design services only; construction quoted separately.",
+        "price": "350",
+        "priceCurrency": "USD",
+        "url": "https://southfloridapatio.com/packages.html"
+      },
+      {
+        "@type": "Offer",
+        "name": "Signature",
+        "description": "Your complete vision, ready to build. Design services only; construction quoted separately.",
+        "price": "550",
+        "priceCurrency": "USD",
+        "url": "https://southfloridapatio.com/packages.html"
+      },
+      {
+        "@type": "Offer",
+        "name": "Master Plan",
+        "description": "The full experience. Your outdoor, no compromises. Design services only; construction quoted separately.",
+        "price": "800",
+        "priceCurrency": "USD",
+        "url": "https://southfloridapatio.com/packages.html"
+      }
+    ]
+  }
+}
+</script>
+
+
+<!-- ============================================================
+BLOQUE 3 — Pegar en el <head> de faq.html
+Generado exactamente a partir de las preguntas y respuestas que ya
+están publicadas en esa página (ninguna fue inventada).
+============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do aluminum pergolas withstand hurricanes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our aluminum structures are designed and installed in compliance with Florida building codes for high-wind zones, with certified engineering based on your property's location and exposure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What wind speed (mph) rating are they certified for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The exact certification depends on your project's specific design, location, and engineering plans; many of our structures are certified for wind speeds of 150+ mph under Florida code. We confirm the exact rating in your engineering proposal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it leak when it rains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Insulated pergolas and quality motorized louvered systems are designed with drainage systems that prevent leaks when closed. Open pergolas, by design, allow rain to pass between the slats."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to do anything before a storm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Motorized louvered structures should be closed or secured per manufacturer recommendations before a hurricane. We provide specific care instructions based on the model installed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to install an aluminum pergola in Florida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cost varies by size, materials, and location, but most of our residential aluminum pergola projects start around a few thousand dollars and increase with customization, size, and extras like LED lighting or motorized louvered panels. Request a free quote for an exact number based on your property."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the price I was quoted normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Price per square foot in Florida varies by structure type (fixed, louvered/motorized, insulated), materials, and site complexity. If you have questions about a quote, contact us and we'll gladly review the details with you, no obligation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the price difference between a wood pergola and an aluminum one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aluminum usually has a similar or slightly higher upfront cost than wood, but requires much less long-term maintenance — it doesn't rot, doesn't attract termites, and holds up better against Florida's coastal humidity and weather, lowering the total cost of ownership over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer financing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We don't currently offer in-house financing, but we can point you toward third-party options for outdoor renovation projects. Ask us about it when you request your quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's included in each design package (Essential/Signature/Master Plan)? Is it just design, or construction too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our design packages (Essential, Signature, and Master Plan) are conceptual: they include 2D floor plans, 3D renders, a mood board, and a reference material list. They do not include construction or permitting unless explicitly stated in a separate signed proposal. For construction, we connect you with our network of contractors and engineers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does long-term maintenance cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aluminum structures require minimal maintenance — usually just a wash with soap and water a couple times a year. No painting, sealing, or termite treatment needed like with wood."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for a small or irregularly shaped patio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we design every project to fit your space, including small, irregular, or access-restricted patios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include integrated LED lighting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Integrated LED lighting is available as an option on most of our pergola models and can be added to your proposal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add mosquito screens or retractable curtains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer mosquito screens, retractable curtains, and side panels as optional accessories for added privacy and insect protection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you also build outdoor kitchens and gazebos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in addition to pergolas we design outdoor kitchens and luxury gazebos, tailored to your property's style and needs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it be controlled with an app or remote control?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Motorized louvered pergolas usually include a remote control, and many models offer optional mobile app or home automation compatibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it anchor onto pavers, or do I need a concrete slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the structure's design and size; some can anchor onto reinforced pavers, while larger or high-wind-certified structures usually require a concrete slab or footings of a specific depth, determined by the project engineer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you install pergolas bought online or from another brand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We evaluate case by case. We can offer installation for some third-party structures, but we recommend reviewing together whether the product meets Florida's wind and engineering codes before you buy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between aluminum, wood, and vinyl?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aluminum is lightweight, corrosion-resistant, requires little maintenance, and holds up best in Florida's humid, salty climate. Wood offers a warm look but requires regular sealing, painting, and termite/moisture treatment. Vinyl is affordable but can discolor and become brittle under intense sun."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a louvered or motorized (bioclimatic) pergola?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's a pergola with adjustable panels or louvers that open and close (manually or via motor/remote) to control sunlight, ventilation, and rain protection, adapting to weather in real time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an insulated pergola, and how is it different from an open one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An insulated pergola has a solid roof with an insulating core that fully blocks sun and rain, functioning almost like an enclosed extension of the house. An open or louvered pergola allows more light and air through."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer a solar pergola option?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer solar pergolas that integrate photovoltaic panels into the roof structure, generating energy while providing shade — an increasingly popular option in Florida."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does aluminum rust in salty coastal air?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Architectural-grade aluminum with a powder-coat finish is highly corrosion-resistant, even in coastal areas with salt air, unlike untreated steel or iron."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose a wood-look finish?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer aluminum finishes with texture and color that mimic the look of natural wood, combining wood's warm aesthetic with aluminum's durability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between a pergola and a gazebo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A pergola generally has an open or adjustable-louver roof and is usually attached to the home or installed as a standalone structure; a gazebo is typically a freestanding structure with a solid, enclosed roof, often octagonal or circular in shape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you install products (grills, accessories) you sell in the store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer installation for many of the products available in our Patio Shopping store. Check each product page or contact us to confirm installation availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do store products come with a warranty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, store products carry the applicable manufacturer warranty. We never store your payment information — all payments are processed securely through Stripe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you ship, or only offer local delivery/installation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer both product shipping and local delivery/installation, depending on the product and your location."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you charge sales tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we apply the applicable sales tax under Florida law on all purchases made through the store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a permit to build a pergola in Florida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In most Florida counties and cities, a building permit is required for permanent pergolas, especially if anchored to a concrete slab or attached to the home. Requirements vary by jurisdiction — we help confirm what applies to your property."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between an \"attached\" pergola and a \"freestanding\" one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A pergola is considered \"attached\" when at least 20% of its perimeter touches or connects to the main structure of the house; this generally triggers stricter permit and engineering requirements than a \"freestanding\" pergola, which is installed separate from the home."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit for freestanding pergolas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, many Florida jurisdictions allow freestanding structures up to about 200 square feet without certain additional permit requirements on single-family homes, but this varies by city and county — we confirm this as part of your proposal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my HOA require design changes even if the county already approved it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. County/city approval and your HOA (homeowners association) approval are independent processes. Your HOA may have its own aesthetic or height rules, even if the design already complies with local building code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you handle the permit for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we can help coordinate the permitting process together with our network of licensed engineers and contractors, depending on your project's scope."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the permit process and construction take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Permit timelines vary from 2 to 8 weeks depending on the city and project complexity; construction itself typically takes 1 to 3 weeks once the permit is approved. We provide a specific timeline in your proposal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need plans signed and sealed by an engineer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most permits for pergolas and permanent outdoor structures in Florida require plans sealed by a licensed engineer, especially in high-wind zones. Our network of engineers can provide these plans as part of the process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will a pre-built gazebo or pergola pass city inspection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not always. Many prefabricated or online-purchased structures don't automatically meet Florida's wind and engineering codes. Before buying and installing a structure from our \"Patio Shopping\" store, we recommend confirming your city's permit requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the whole process take, from quote to installation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The full process — from the initial quote, through design and permitting, to installation — typically takes 4 to 10 weeks, depending on project complexity and your city's permit timelines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the design process like (2D plans, 3D renders)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We start with a 2D schematic plan of your space, followed by photorealistic 3D renders of the proposal, a materials mood board, and a reference material list — all included in your design package."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many revision rounds does each package include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Essential package includes 1 revision round; Signature and Master Plan include additional rounds — see full details on the Packages page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to be home during installation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's not strictly necessary to be present the whole time, but we recommend being available at the start and end of installation to review the work with the team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What cities do you serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We serve Miami-Dade and the surrounding South Florida area. Visit our Service Areas page for the full list of cities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you cover Broward and Palm Beach in addition to Miami-Dade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we take on projects in Miami-Dade, Broward, and Palm Beach — contact us to confirm coverage at your exact address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What warranty do materials and installation carry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer warranty coverage on materials (per manufacturer specs) and on installation quality. Exact terms are detailed in your construction contract."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you clean and maintain an aluminum pergola?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Just wash it with mild soap and water a couple times a year, and periodically check hardware and moving mechanisms (on motorized models) — no painting or sealing required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I'm not satisfied with the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We include revision rounds in every design package to make sure the result meets your expectations before moving into construction. See our refund policy in the Terms and Conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you licensed and insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we work with Florida-licensed contractors and engineers, and carry liability insurance. We're happy to share this information when we send your proposal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it worth the investment? Does it increase my home's resale value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Well-designed outdoor spaces — like pergolas and outdoor kitchens — are consistently cited by real estate agents as upgrades that boost a Florida property's appeal and resale value."
+      }
+    }
+  ]
+}
+</script>
