@@ -27,6 +27,7 @@ import chatRoutes     from './routes/chat.js';
 import blogRoutes     from './routes/blog.js';
 import faqRoutes      from './routes/faq.js';
 import catalogRoutes  from './routes/catalog.js';
+import portfolioRoutes from './routes/portfolio.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -117,6 +118,7 @@ app.use('/api/chat',             chatRoutes);
 app.use('/api/blog',             blogRoutes);
 app.use('/api/faq',              faqRoutes);
 app.use('/api/catalog',          catalogRoutes);
+app.use('/api/portfolio',        portfolioRoutes);
 
 // ── Public site settings (read-only, safe subset) ──────────
 app.get('/api/settings', async (_req, res) => {

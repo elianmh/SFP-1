@@ -355,6 +355,46 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initCatalog();
+
+  /* ─── 4a. PORTFOLIO GRID (recent, named builds) ───────────────
+     Static-ish grid of completed projects, admin-managed via
+     /api/portfolio/admin. Sits above the Catalog mosaic. */
+  let PORTFOLIO_PROJECTS = [];
+
+  function getProjectName(p) {
+    const lang = document.documentElement.lang || 'en';
+    return lang === 'es' ? (p.name_es || p.name) : p.name;
+  }
+
+  function renderPortfolioGrid() {
+    const grid = document.getElementById('portfolio-grid');
+    if (!grid || !PORTFOLIO_PROJECTS.length) return;
+    grid.innerHTML = PORTFOLIO_PROJECTS.map((p) => {
+      const name = escapeHtml(getProjectName(p));
+      return `
+        <article class="portfolio-item">
+          <img src="${p.image}" alt="${name}" loading="lazy" />
+          <div class="portfolio-overlay"><span class="portfolio-name">${name}</span></div>
+        </article>`;
+    }).join('');
+  }
+
+  async function initPortfolio() {
+    const grid = document.getElementById('portfolio-grid');
+    if (!grid) return;
+    try {
+      const res = await fetch('/api/portfolio/projects');
+      if (res.ok) {
+        const data = await res.json();
+        PORTFOLIO_PROJECTS = data.projects || [];
+      }
+    } catch (_) { /* fall through with whatever we have (likely empty) */ }
+    renderPortfolioGrid();
+  }
+
+  initPortfolio();
+  window.addEventListener('sfp:langchange', renderPortfolioGrid);
+
   // Tile/summary labels follow the active language; re-render text in place.
   window.addEventListener('sfp:langchange', () => {
     document.querySelectorAll('.catalog-tile').forEach((tile) => {

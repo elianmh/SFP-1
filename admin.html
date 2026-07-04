@@ -395,6 +395,7 @@
   <button class="nav-item active" data-tab="analytics"><span class="ico">📊</span> <span data-i18n="admin.nav.analytics">Analytics</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.store">Store</div>
   <button class="nav-item" data-tab="products"><span class="ico">🛍</span> <span data-i18n="admin.nav.products">Products</span></button>
+  <button class="nav-item" data-tab="portfolio"><span class="ico">🏡</span> <span data-i18n="admin.nav.portfolio">Portfolio</span></button>
   <button class="nav-item" data-tab="catalog"><span class="ico">🧱</span> <span data-i18n="admin.nav.catalog">Catálogo</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.contact">Contact</div>
   <button class="nav-item" data-tab="clients"><span class="ico">👥</span> <span data-i18n="admin.nav.clients">Clients</span></button>
@@ -524,6 +525,24 @@
         <table>
           <thead><tr><th><input type="checkbox" id="products-select-all" /></th><th>Image</th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO (homepage recent builds grid) -->
+    <div class="tab-panel" id="tab-portfolio">
+      <div class="table-wrap" style="margin-bottom:20px;padding:18px">
+        <span class="table-title" style="display:block;margin-bottom:8px" data-i18n="admin.portfolio.info_title">About the Portfolio</span>
+        <p style="font-size:0.85rem;color:var(--muted);margin:0" data-i18n="admin.portfolio.info_body">These images control what shows in the "Portfolio" section on the homepage — recent, named builds shown above the Catalog. Removing a project here only removes it from this list — it will never delete the image file, even if that same photo is also used elsewhere on the site.</p>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title"><span data-i18n="admin.portfolio.title">Portfolio Projects</span> (<span id="portfolio-count">0</span>)</span>
+          <button class="btn btn-gold btn-sm" id="add-portfolio-btn" data-i18n="admin.portfolio.add">+ Add Project</button>
+        </div>
+        <table>
+          <thead><tr><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <tbody id="portfolio-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -856,6 +875,44 @@
     <div class="modal-foot">
       <button class="btn btn-outline" id="product-modal-cancel">Cancel</button>
       <button class="btn btn-gold" id="product-save-btn">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="portfolio-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="portfolio-modal-title">Add Project</span>
+      <button class="modal-close" id="portfolio-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field"><label>Name (EN) *</label><input id="pp-name-en" /></div>
+        <div class="field"><label>Name (ES)</label><input id="pp-name-es" /></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Status</label>
+          <select id="pp-status">
+            <option value="active">Active</option>
+            <option value="hidden">Hidden</option>
+          </select>
+        </div>
+        <div class="field"><label>Sort Order</label><input id="pp-sort" type="number" step="1" value="0" /></div>
+      </div>
+      <div class="field full">
+        <label>Photo *</label>
+        <div class="upload-area" id="pp-upload-area">
+          <input type="file" id="pp-img-upload" accept="image/*" />
+          <div style="font-size:1.5rem;margin-bottom:6px;">📷</div>
+          <div style="font-size:0.88rem;">Click to upload a photo</div>
+          <div class="upload-hint">PNG, JPG, WebP · Max 10MB</div>
+        </div>
+        <div class="image-preview-grid" id="pp-img-preview-grid"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="portfolio-modal-cancel">Cancel</button>
+      <button class="btn btn-gold" id="portfolio-save-btn">Save Project</button>
     </div>
   </div>
 </div>
@@ -1198,6 +1255,7 @@ document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
 function loadTab(tab) {
   if (tab === 'analytics')     loadAnalytics();
   else if (tab === 'products') loadProducts();
+  else if (tab === 'portfolio') loadPortfolio();
   else if (tab === 'catalog')  loadCatalog();
   else if (tab === 'clients')    loadClients();
   else if (tab === 'inquiries')  loadInquiries();
@@ -1490,6 +1548,130 @@ async function deleteProduct(id) {
   const r = await authFetch(`/api/admin/products/${id}`, { method: 'DELETE' });
   if (r.ok) { await loadProducts(); toast('Product deleted.'); }
   else toast('Failed to delete product.');
+}
+
+// ── PORTFOLIO (homepage recent builds grid) ─────────────────
+let portfolioProjects = [];
+let editingPortfolioId = null;
+let pendingPortfolioImage = null; // File selected but not yet uploaded
+let portfolioImagePath = null;    // /images/portfolio/... path already uploaded (edit mode, or after upload)
+
+const loadPortfolio = loadSafe(async function() {
+  const res  = await authFetch('/api/portfolio/admin');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load portfolio projects.'); return; }
+  portfolioProjects = data.projects || [];
+  document.getElementById('portfolio-count').textContent = portfolioProjects.length;
+  renderPortfolio();
+});
+
+function renderPortfolio() {
+  const tbody = document.getElementById('portfolio-tbody');
+  if (!portfolioProjects.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="ico">🏡</div><p>No portfolio projects yet. Click "+ Add Project" to create one.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = portfolioProjects.map(p => `
+    <tr>
+      <td>${p.image ? `<img class="product-thumb" src="${esc(p.image)}" />` : '<div class="product-no-img">No img</div>'}</td>
+      <td>${esc(p.name)}</td>
+      <td>${esc(p.name_es || '')}</td>
+      <td><span class="pill ${p.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(p.status)}</span></td>
+      <td style="font-family:monospace;color:var(--muted)">${esc(p.sort_order)}</td>
+      <td><div class="action-btns">
+        <button class="btn btn-outline btn-sm btn-icon pp-edit" data-id="${esc(p.id)}" title="Edit">✏️</button>
+        <button class="btn btn-danger btn-sm btn-icon pp-del"  data-id="${esc(p.id)}" title="Remove from portfolio">🗑</button>
+      </div></td>
+    </tr>`).join('');
+  tbody.querySelectorAll('.pp-edit').forEach(btn => btn.addEventListener('click', () => openEditPortfolio(btn.dataset.id)));
+  tbody.querySelectorAll('.pp-del').forEach(btn  => btn.addEventListener('click', () => deletePortfolioProject(btn.dataset.id)));
+}
+
+document.getElementById('add-portfolio-btn').addEventListener('click', () => openPortfolioModal());
+document.getElementById('portfolio-modal-close').addEventListener('click', closePortfolioModal);
+document.getElementById('portfolio-modal-cancel').addEventListener('click', closePortfolioModal);
+
+function openPortfolioModal(project = null) {
+  editingPortfolioId = project ? project.id : null;
+  pendingPortfolioImage = null;
+  portfolioImagePath = project?.image || null;
+  document.getElementById('portfolio-modal-title').textContent = project ? 'Edit Project' : 'Add Project';
+  document.getElementById('pp-name-en').value = project?.name || '';
+  document.getElementById('pp-name-es').value = project?.name_es || '';
+  document.getElementById('pp-status').value = project?.status || 'active';
+  document.getElementById('pp-sort').value = project?.sort_order ?? 0;
+  const grid = document.getElementById('pp-img-preview-grid');
+  grid.innerHTML = '';
+  if (portfolioImagePath) {
+    const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
+    const img  = document.createElement('img');  img.className = 'img-prev'; img.src = portfolioImagePath;
+    wrap.appendChild(img); grid.appendChild(wrap);
+  }
+  document.getElementById('portfolio-modal').classList.add('open');
+}
+
+function openEditPortfolio(id) { openPortfolioModal(portfolioProjects.find(p => String(p.id) === String(id))); }
+
+function closePortfolioModal() {
+  document.getElementById('portfolio-modal').classList.remove('open');
+  pendingPortfolioImage = null; portfolioImagePath = null;
+  document.getElementById('pp-img-preview-grid').innerHTML = '';
+}
+
+const ppUploadArea = document.getElementById('pp-upload-area');
+const ppImgInput   = document.getElementById('pp-img-upload');
+ppUploadArea.addEventListener('click', () => ppImgInput.click());
+ppImgInput.addEventListener('change', () => {
+  const file = ppImgInput.files[0];
+  if (!file) return;
+  pendingPortfolioImage = file;
+  const grid = document.getElementById('pp-img-preview-grid');
+  grid.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
+  const img  = document.createElement('img');  img.className = 'img-prev'; img.src = URL.createObjectURL(file);
+  wrap.appendChild(img); grid.appendChild(wrap);
+  ppImgInput.value = '';
+});
+
+document.getElementById('portfolio-save-btn').addEventListener('click', async () => {
+  const nameEn = document.getElementById('pp-name-en').value.trim();
+  if (!nameEn) { toast('Name (EN) is required.'); return; }
+  if (!pendingPortfolioImage && !portfolioImagePath) { toast('A photo is required.'); return; }
+  const btn = document.getElementById('portfolio-save-btn');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  try {
+    let imagePath = portfolioImagePath;
+    if (pendingPortfolioImage) {
+      const fd = new FormData(); fd.append('image', pendingPortfolioImage);
+      const upRes = await fetch(`${API}/api/portfolio/admin/upload`, {
+        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
+      });
+      const upData = await safeJson(upRes);
+      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Image upload failed.');
+      imagePath = upData.path;
+    }
+    const body = {
+      name: nameEn,
+      name_es: document.getElementById('pp-name-es').value.trim() || nameEn,
+      status: document.getElementById('pp-status').value,
+      sort_order: parseInt(document.getElementById('pp-sort').value, 10) || 0,
+      image: imagePath,
+    };
+    const url    = editingPortfolioId ? `/api/portfolio/admin/${editingPortfolioId}` : '/api/portfolio/admin';
+    const method = editingPortfolioId ? 'PUT' : 'POST';
+    const r = await authFetch(url, { method, body: JSON.stringify(body) });
+    if (!r.ok) { const d = await safeJson(r); throw new Error(d?.error || 'Save failed.'); }
+    closePortfolioModal(); await loadPortfolio();
+    toast(editingPortfolioId ? 'Project updated.' : 'Project added.');
+  } catch (err) { toast('Error: ' + err.message); }
+  btn.textContent = 'Save Project'; btn.disabled = false;
+});
+
+async function deletePortfolioProject(id) {
+  if (!confirm('Remove this project from the Portfolio? This only removes it from the homepage portfolio — the image file itself is never deleted, even if it\'s used elsewhere on the site.')) return;
+  const r = await authFetch(`/api/portfolio/admin/${id}`, { method: 'DELETE' });
+  if (r.ok) { await loadPortfolio(); toast('Project removed from portfolio.'); }
+  else toast('Failed to remove project.');
 }
 
 // ── CATALOG (homepage material mosaic) ──────────────────────

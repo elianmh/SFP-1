@@ -2,7 +2,8 @@ export const translations = {
   en: {
     // Nav
     'nav.packages': 'Packages',
-    'nav.portfolio': 'Catalog',
+    'nav.portfolio': 'Portfolio',
+    'nav.catalog': 'Catalog',
     'nav.engineering': 'Engineering',
     'nav.contact': 'Contact',
     'nav.store': 'Patio Shopping',
@@ -124,8 +125,11 @@ export const translations = {
     'engineering.led.desc': 'Architectural LED lighting built directly into the structure for evening ambiance.',
 
     // Catalog
-    'portfolio.label': 'Catalog',
-    'portfolio.title': 'Materials Catalog',
+    'portfolio.label': 'Portfolio',
+    'portfolio.title': 'Recent Work',
+    'portfolio.subtitle': 'A few of our recently completed pergolas and outdoor builds.',
+    'catalog.label': 'Catalog',
+    'catalog.title': 'Materials Catalog',
     'catalog.subtitle': 'Tap the materials you like — we\'ll attach them to your quote request.',
     'catalog.stack.label': 'selected',
     'catalog.summary.label': 'Selected materials',
@@ -345,6 +349,11 @@ export const translations = {
     'admin.catalog.info_body': 'These images control what shows in the "Catalog" section on the homepage. Removing a material here only removes it from this list — it will never delete the image file, even if that same photo is also used elsewhere on the site.',
     'admin.catalog.title': 'Catalog Materials',
     'admin.catalog.add': '+ Add Material',
+    'admin.nav.portfolio': 'Portfolio',
+    'admin.portfolio.info_title': 'About the Portfolio',
+    'admin.portfolio.info_body': 'These images control what shows in the "Portfolio" section on the homepage — recent, named builds shown above the Catalog. Removing a project here only removes it from this list — it will never delete the image file, even if that same photo is also used elsewhere on the site.',
+    'admin.portfolio.title': 'Portfolio Projects',
+    'admin.portfolio.add': '+ Add Project',
     'admin.clients.title': 'Clients',
     'admin.clients.search': 'Search name or email…',
     'admin.inquiries.title': 'Inquiries from Landing Page',
@@ -391,7 +400,8 @@ export const translations = {
   es: {
     // Nav
     'nav.packages': 'Paquetes',
-    'nav.portfolio': 'Materiales',
+    'nav.portfolio': 'Portafolio',
+    'nav.catalog': 'Materiales',
     'nav.engineering': 'Ingeniería',
     'nav.contact': 'Contacto',
     'nav.store': 'Catálogo',
@@ -513,8 +523,11 @@ export const translations = {
     'engineering.led.desc': 'Iluminación arquitectónica integrada en la estructura para la noche.',
 
     // Catalog
-    'portfolio.label': 'Materiales',
-    'portfolio.title': 'Nuestros Materiales',
+    'portfolio.label': 'Portafolio',
+    'portfolio.title': 'Trabajo Reciente',
+    'portfolio.subtitle': 'Algunas de nuestras pérgolas y construcciones exteriores recientes.',
+    'catalog.label': 'Materiales',
+    'catalog.title': 'Nuestros Materiales',
     'catalog.subtitle': 'Toca los materiales que te gusten y los adjuntaremos a tu solicitud de cotización.',
     'catalog.stack.label': 'seleccionados',
     'catalog.summary.label': 'Materiales seleccionados',
@@ -734,6 +747,11 @@ export const translations = {
     'admin.catalog.info_body': 'Estas imágenes controlan lo que se muestra en la sección "Catálogo" de la página principal. Eliminar un material aquí solo lo quita de esta lista — nunca eliminará el archivo de imagen, aunque esa misma foto también se use en otra parte del sitio.',
     'admin.catalog.title': 'Materiales del Catálogo',
     'admin.catalog.add': '+ Agregar Material',
+    'admin.nav.portfolio': 'Portafolio',
+    'admin.portfolio.info_title': 'Sobre el Portafolio',
+    'admin.portfolio.info_body': 'Estas imágenes controlan lo que se muestra en la sección "Portafolio" de la página principal — construcciones recientes con nombre, mostradas arriba del Catálogo. Eliminar un proyecto aquí solo lo quita de esta lista — nunca eliminará el archivo de imagen, aunque esa misma foto también se use en otra parte del sitio.',
+    'admin.portfolio.title': 'Proyectos del Portafolio',
+    'admin.portfolio.add': '+ Agregar Proyecto',
     'admin.clients.title': 'Clientes',
     'admin.clients.search': 'Buscar nombre o correo…',
     'admin.inquiries.title': 'Consultas desde la Página Principal',

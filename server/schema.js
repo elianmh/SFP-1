@@ -769,5 +769,49 @@ export async function runMigrations() {
     }
   }
 
+  // ── portfolio_projects ───────────────────────────────────
+  // Homepage "Portfolio" section — named recent builds/projects, shown
+  // above the Catalog mosaic. Admin-managed via /api/portfolio/admin.
+  await query(`
+    CREATE TABLE IF NOT EXISTS portfolio_projects (
+      id           SERIAL PRIMARY KEY,
+      slug         VARCHAR(100) UNIQUE,
+      name         VARCHAR(200) NOT NULL,
+      name_es      VARCHAR(200),
+      image        VARCHAR(500) NOT NULL,
+      sort_order   INTEGER      DEFAULT 0,
+      status       VARCHAR(20)  DEFAULT 'active',
+      created_at   TIMESTAMPTZ  DEFAULT NOW(),
+      updated_at   TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_portfolio_projects_status ON portfolio_projects(status, sort_order);`);
+
+  // One-time seed from the original hardcoded portfolio list, guarded on
+  // the table being empty so it never re-runs and never clobbers admin
+  // edits once projects have been migrated into the database.
+  const projectCount = await query(`SELECT COUNT(*)::int AS n FROM portfolio_projects`);
+  if (projectCount.rows[0].n === 0) {
+    try {
+      const { fileURLToPath } = await import('url');
+      const { dirname, join } = await import('path');
+      const __dirname = dirname(fileURLToPath(import.meta.url));
+      const dataUrl = 'file://' + join(__dirname, '..', 'src', 'data', 'portfolioProjects.js');
+      const { PORTFOLIO_PROJECTS } = await import(dataUrl);
+      for (let i = 0; i < PORTFOLIO_PROJECTS.length; i++) {
+        const p = PORTFOLIO_PROJECTS[i];
+        await query(
+          `INSERT INTO portfolio_projects (slug, name, name_es, image, sort_order, status)
+           VALUES ($1,$2,$3,$4,$5,'active')
+           ON CONFLICT (slug) DO NOTHING`,
+          [p.id, p.name, p.name_es || p.name, p.image, i]
+        );
+      }
+      console.log(`[DB] Seeded ${PORTFOLIO_PROJECTS.length} portfolio projects.`);
+    } catch (err) {
+      console.error('[DB] Portfolio projects seed skipped:', err.message);
+    }
+  }
+
   console.log('[DB] Migrations complete ✓');
 }
