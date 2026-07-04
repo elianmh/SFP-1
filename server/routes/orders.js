@@ -131,13 +131,17 @@ router.post('/', async (req, res) => {
 });
 
 // ── GET /api/orders/admin — list orders (admin only) ─────
+// By default only non-archived orders are returned. Pass archived=true to view the
+// archive (e.g. test orders that were removed from the main dashboard view).
 router.get('/admin', requireAuth, requireAdmin, async (req, res) => {
-  const { status, limit = 50, offset = 0 } = req.query;
+  const { status, limit = 50, offset = 0, archived } = req.query;
   try {
     const conditions = [];
     const params = [];
+    conditions.push(`archived = $${params.length + 1}`);
+    params.push(archived === 'true');
     if (status) { conditions.push(`status = $${params.length + 1}`); params.push(status); }
-    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+    const where = `WHERE ${conditions.join(' AND ')}`;
     params.push(Number(limit), Number(offset));
     const result = await query(
       `SELECT * FROM orders ${where} ORDER BY created_at DESC LIMIT $${params.length - 1} OFFSET $${params.length}`,
@@ -165,6 +169,44 @@ router.patch('/:id/status', requireAuth, requireAdmin, async (req, res) => {
     return res.json({ success: true, order: result.rows[0] });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to update order status.' });
+  }
+});
+
+// ── PATCH /api/orders/:id/archive (admin only) ───────────
+// Orders are never hard-deleted from the dashboard — they're archived instead,
+// with a required reason (e.g. test orders, duplicates), so the history is preserved.
+router.patch('/:id/archive', requireAuth, requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  const { reason } = req.body;
+  if (!reason?.trim()) {
+    return res.status(400).json({ error: 'A reason is required to archive an order.' });
+  }
+  try {
+    const result = await query(
+      `UPDATE orders SET archived=TRUE, archived_reason=$1, archived_at=NOW() WHERE id=$2 RETURNING *`,
+      [reason.trim(), id]
+    );
+    if (!result.rows.length) return res.status(404).json({ error: 'Order not found.' });
+    return res.json({ success: true, order: result.rows[0] });
+  } catch (err) {
+    console.error('[API] PATCH /orders/:id/archive error:', err.message);
+    return res.status(500).json({ error: 'Failed to archive order.' });
+  }
+});
+
+// ── PATCH /api/orders/:id/unarchive (admin only) ─────────
+router.patch('/:id/unarchive', requireAuth, requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await query(
+      `UPDATE orders SET archived=FALSE, archived_reason=NULL, archived_at=NULL WHERE id=$1 RETURNING *`,
+      [id]
+    );
+    if (!result.rows.length) return res.status(404).json({ error: 'Order not found.' });
+    return res.json({ success: true, order: result.rows[0] });
+  } catch (err) {
+    console.error('[API] PATCH /orders/:id/unarchive error:', err.message);
+    return res.status(500).json({ error: 'Failed to unarchive order.' });
   }
 });
 

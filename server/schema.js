@@ -92,10 +92,16 @@ export async function runMigrations() {
       notes             TEXT,
       notion_page_id    VARCHAR(255),
       ghl_contact_id    VARCHAR(255),
+      archived          BOOLEAN      DEFAULT FALSE,
+      archived_reason   TEXT,
+      archived_at       TIMESTAMPTZ,
       created_at        TIMESTAMPTZ  DEFAULT NOW(),
       updated_at        TIMESTAMPTZ  DEFAULT NOW()
     );
   `);
+  await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS archived BOOLEAN DEFAULT FALSE;`);
+  await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS archived_reason TEXT;`);
+  await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;`);
 
   // ── tc_logs ───────────────────────────────────────────────
   await query(`

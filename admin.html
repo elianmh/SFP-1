@@ -666,6 +666,10 @@
             <option value="delivered" data-i18n-opt="admin.orders.delivered">Delivered</option>
             <option value="cancelled" data-i18n-opt="admin.orders.cancelled">Cancelled</option>
           </select>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.81rem;color:var(--muted);margin-left:8px;cursor:pointer;">
+            <input type="checkbox" id="order-show-archived">
+            <span data-i18n="admin.orders.show_archived">Show archived</span>
+          </label>
         </div>
         <table>
           <thead><tr><th>#</th><th>Customer</th><th>Address</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
@@ -2520,7 +2524,11 @@ document.getElementById('inq-search').addEventListener('input', e => {
 // ── ORDERS ─────────────────────────────────────────────────
 const loadOrders = loadSafe(async function() {
   const status = document.getElementById('order-status-filter').value;
-  const url = status ? `/api/admin/orders?status=${encodeURIComponent(status)}` : '/api/admin/orders';
+  const showArchived = document.getElementById('order-show-archived').checked;
+  const params = new URLSearchParams();
+  if (status) params.set('status', status);
+  if (showArchived) params.set('archived', 'true');
+  const url = `/api/admin/orders${params.toString() ? '?' + params.toString() : ''}`;
   const res  = await authFetch(url);
   const data = await safeJson(res);
   if (!data || data.error) { toast('Failed to load orders.'); return; }
@@ -2529,7 +2537,7 @@ const loadOrders = loadSafe(async function() {
   const allStatuses = ['pending','pending_payment','confirmed','processing','shipped','delivered','cancelled'];
   const otbody = document.getElementById('orders-tbody');
   if (!(data.orders||[]).length) {
-    otbody.innerHTML = `<tr><td colspan="9"><div class="empty"><div class="ico">📦</div><p>${status ? 'No orders with status "' + esc(status) + '".' : 'No orders yet.'}</p></div></td></tr>`;
+    otbody.innerHTML = `<tr><td colspan="9"><div class="empty"><div class="ico">📦</div><p>${showArchived ? 'No archived orders.' : (status ? 'No orders with status "' + esc(status) + '".' : 'No orders yet.')}</p></div></td></tr>`;
     return;
   }
   otbody.innerHTML = (data.orders||[]).map(o=>`
@@ -2543,20 +2551,42 @@ const loadOrders = loadSafe(async function() {
       <td><span class="pill ${esc(statusClass[o.status]||'')}">${esc(o.status)}</span></td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(o.created_at).toLocaleDateString()}</td>
       <td>
-        <select class="order-status-sel" data-id="${esc(o.id)}" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:var(--font);font-size:0.75rem;outline:none;">
-          ${allStatuses.map(s=>`<option value="${esc(s)}"${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}
-        </select>
+        ${o.archived
+          ? `<div style="font-size:0.72rem;color:var(--muted);margin-bottom:6px;" title="${esc(o.archived_reason||'')}">📦 ${esc(o.archived_reason||'Archived')}</div>
+             <button class="btn-icon order-unarchive-btn" data-id="${esc(o.id)}" title="Unarchive" style="font-size:0.75rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;">Unarchive</button>`
+          : `<select class="order-status-sel" data-id="${esc(o.id)}" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:var(--font);font-size:0.75rem;outline:none;margin-bottom:6px;">
+              ${allStatuses.map(s=>`<option value="${esc(s)}"${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}
+            </select>
+            <button class="btn-icon order-archive-btn" data-id="${esc(o.id)}" title="Archive" style="font-size:0.75rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;">Archive</button>`}
       </td>
     </tr>`).join('');
   otbody.querySelectorAll('.order-status-sel').forEach(sel => sel.addEventListener('change', () => updateOrderStatus(Number(sel.dataset.id), sel.value)));
+  otbody.querySelectorAll('.order-archive-btn').forEach(btn => btn.addEventListener('click', () => archiveOrder(Number(btn.dataset.id))));
+  otbody.querySelectorAll('.order-unarchive-btn').forEach(btn => btn.addEventListener('click', () => unarchiveOrder(Number(btn.dataset.id))));
 });
 
 document.getElementById('order-status-filter').addEventListener('change', loadOrders);
+document.getElementById('order-show-archived').addEventListener('change', loadOrders);
 
 async function updateOrderStatus(id, status) {
   const r = await authFetch(`/api/admin/orders/${id}/status`, { method:'PATCH', body: JSON.stringify({status}) });
   if (r.ok) toast(`Order #${id} → ${status}`);
   else { const d = await safeJson(r); toast('Failed to update order.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function archiveOrder(id) {
+  const reason = prompt('Reason for archiving order #' + id + ' (e.g. test order, duplicate):');
+  if (reason === null) return;
+  if (!reason.trim()) { toast('A reason is required to archive an order.'); return; }
+  const r = await authFetch(`/api/orders/${id}/archive`, { method:'PATCH', body: JSON.stringify({ reason: reason.trim() }) });
+  if (r.ok) { toast(`Order #${id} archived.`); loadOrders(); }
+  else { const d = await safeJson(r); toast('Failed to archive order.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function unarchiveOrder(id) {
+  const r = await authFetch(`/api/orders/${id}/unarchive`, { method:'PATCH' });
+  if (r.ok) { toast(`Order #${id} restored.`); loadOrders(); }
+  else { const d = await safeJson(r); toast('Failed to unarchive order.' + (d?.error ? ' ' + d.error : '')); }
 }
 
 // ── REVIEWS ────────────────────────────────────────────────
