@@ -1680,6 +1680,22 @@ function closePortfolioModal() {
 }
 
 const ppUploadArea = document.getElementById('pp-upload-area');
+function filenameToTitle(filename) {
+  const base = String(filename || '').replace(/\.[^./\\]+$/, '');
+  return base
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w)
+    .join(' ');
+}
+
+function nextSortOrder(items) {
+  if (!items || !items.length) return 0;
+  return Math.max(...items.map(i => Number(i.sort_order) || 0)) + 1;
+}
+
 const ppImgInput   = document.getElementById('pp-img-upload');
 ppUploadArea.addEventListener('click', () => ppImgInput.click());
 ppImgInput.addEventListener('change', () => {
@@ -1692,6 +1708,11 @@ ppImgInput.addEventListener('change', () => {
   const img  = document.createElement('img');  img.className = 'img-prev'; img.src = URL.createObjectURL(file);
   wrap.appendChild(img); grid.appendChild(wrap);
   ppImgInput.value = '';
+  if (!editingPortfolioId) {
+    const nameField = document.getElementById('pp-name-en');
+    if (!nameField.value.trim()) nameField.value = filenameToTitle(file.name);
+    document.getElementById('pp-sort').value = nextSortOrder(portfolioProjects);
+  }
 });
 
 document.getElementById('portfolio-save-btn').addEventListener('click', async () => {
@@ -1859,6 +1880,11 @@ cmImgInput.addEventListener('change', () => {
   const img  = document.createElement('img');  img.className = 'img-prev'; img.src = URL.createObjectURL(file);
   wrap.appendChild(img); grid.appendChild(wrap);
   cmImgInput.value = '';
+  if (!editingCatalogId) {
+    const nameField = document.getElementById('cm-name-en');
+    if (!nameField.value.trim()) nameField.value = filenameToTitle(file.name);
+    document.getElementById('cm-sort').value = nextSortOrder(catalogMaterials);
+  }
 });
 
 document.getElementById('catalog-save-btn').addEventListener('click', async () => {
