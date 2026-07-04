@@ -69,8 +69,8 @@ function injectCartHTML() {
             <input type="email" id="order-email" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="jane@example.com" />
           </div>
           <div>
-            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Phone (optional)</label>
-            <input type="tel" id="order-phone" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="(555) 123-4567" />
+            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Contact (optional)</label>
+            <input type="text" id="order-phone" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="How else can we reach you?" />
           </div>
           <div>
             <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Shipping Address *</label>
