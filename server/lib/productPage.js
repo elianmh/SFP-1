@@ -298,7 +298,7 @@ export function renderProductPage(p, allProducts, lang = 'en') {
     : t.inStock;
   const langSuffix = lang === 'es' ? '?lang=es' : '';
   const storeHref = `/store.html${langSuffix}`;
-  const contactHref = lang === 'es' ? '/#contact?lang=es' : '/#contact';
+  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
 
   return `${head(title, metaDescription, `/store/${slug}.html`, mainImage, lang)}
 <body class="page-store">
