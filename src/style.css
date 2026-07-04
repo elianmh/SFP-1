@@ -137,6 +137,7 @@ ul, ol { list-style: none; }
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -166,6 +167,10 @@ ul, ol { list-style: none; }
   display: flex;
   gap: 32px;
   align-items: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .nav-link {
