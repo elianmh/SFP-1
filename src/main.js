@@ -788,11 +788,41 @@ document.addEventListener('DOMContentLoaded', async () => {
     const name = lang === 'es' ? (p.name_es || p.name) : p.name;
     const shape = SHAPES[i % SHAPES.length];
     return `
-      <button type="button" class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}">
+      <button type="button" class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}" data-image="${escapeAttr(p.image)}">
         <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
         <span class="material-tile-check">&check;</span>
+        <span class="material-tile-zoom" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </span>
       </button>`;
   }).join('');
+
+  // ── Lightbox: tap the zoom corner to view the photo a bit bigger ──
+  let lightbox = document.querySelector('.material-lightbox');
+  if (!lightbox) {
+    lightbox = document.createElement('div');
+    lightbox.className = 'material-lightbox';
+    lightbox.innerHTML = `
+      <button type="button" class="material-lightbox-close" aria-label="Close">&times;</button>
+      <img class="material-lightbox-img" src="" alt="">`;
+    document.body.appendChild(lightbox);
+  }
+  const lightboxImg = lightbox.querySelector('.material-lightbox-img');
+  const lightboxClose = lightbox.querySelector('.material-lightbox-close');
+
+  function openLightbox(src, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
   if (!mosaicProjects.length) {
     marquee.style.display = 'none';
@@ -858,7 +888,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   originalTiles.forEach((tile) => {
-    tile.addEventListener('click', () => {
+    tile.addEventListener('click', (e) => {
+      if (e.target.closest('.material-tile-zoom')) {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(tile.dataset.image, tile.dataset.name);
+        return;
+      }
       const name = tile.dataset.name;
       if (!name) return;
       toggleTile(name);

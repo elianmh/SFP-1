@@ -1818,7 +1818,7 @@ ul, ol { list-style: none; }
   cursor: pointer;
   padding: 0;
   background: none;
-  transition: transform 0.35s ease, border-color 0.35s ease;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .material-tile[data-shape="square"] { aspect-ratio: 1 / 1; }
@@ -1826,7 +1826,13 @@ ul, ol { list-style: none; }
 .material-tile[data-shape="tall"] { aspect-ratio: 9 / 16; }
 .material-tile[data-shape="landscape"] { aspect-ratio: 4 / 3; }
 
-.material-tile:hover { transform: translateY(-6px); }
+.material-tile:hover,
+.material-tile:focus-visible,
+.material-tile.is-active {
+  transform: translateY(-6px) scale(1.06);
+  z-index: 3;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
 
 .material-tile img {
   width: 100%;
@@ -1835,11 +1841,77 @@ ul, ol { list-style: none; }
   display: block;
 }
 
-.material-tile::after {
-  content: '';
+.material-tile-zoom {
   position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(10, 15, 12, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.material-tile:hover .material-tile-zoom,
+.material-tile:focus-visible .material-tile-zoom {
+  opacity: 1;
+}
+
+.material-tile-zoom svg { width: 15px; height: 15px; }
+
+/* ─── Lightbox: tap a tile to view the photo a bit larger ─── */
+.material-lightbox {
+  position: fixed;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(10,47,23,0.9) 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 8, 0.88);
+  padding: 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.material-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.material-lightbox-img {
+  max-width: min(92vw, 900px);
+  max-height: 86vh;
+  border-radius: var(--radius-md);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  transform: scale(0.94);
+  transition: transform 0.25s ease;
+}
+
+.material-lightbox.open .material-lightbox-img { transform: scale(1); }
+
+.material-lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .material-tile-check {
