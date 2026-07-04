@@ -13,3 +13,4 @@
 - [Product catalog storage architecture](product-catalog-storage.md) — catalog data lives in Postgres, not public/api/catalog.json; dist/ is rebuilt fresh on deploy so static-file admin edits are silently lost.
 - [New bilingual static page checklist](new-bilingual-page-checklist.md) — a new server-SSR'd static page needs registration in vite.config.js dev proxy too, or `?lang=es` silently serves untranslated English in dev.
 - [Adapting a shared React reference component](reference-react-component-adaptation.md) — treat pasted React/shadcn snippets as a data/copy/logic spec to rebuild in vanilla JS, not code to paste in.
+- [GHL chat widget vs phone-collecting forms](ghl-chat-widget-phone-form-compliance.md) — LeadConnector A2P compliance forbids phone-number forms on pages with the widget; keep field internally, drop phone-specific UI.
