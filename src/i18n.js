@@ -60,8 +60,8 @@ export const translations = {
 
     // Hero
     'hero.welcome': 'Welcome to',
-    'hero.title': 'Aluminum &amp; Metal Pergolas in Miami',
-    'hero.tagline': 'South Florida Patio &middot; Bioclimatic Architecture',
+    'hero.title': 'South Florida Patio &middot; Bioclimatic Architecture',
+    'hero.tagline': 'South Florida Patio Inc',
     'hero.cta1': 'Request a Quote',
     'hero.cta2': 'View Packages',
     'hero.scroll': 'Scroll to explore',
@@ -438,8 +438,8 @@ export const translations = {
 
     // Hero
     'hero.welcome': 'Bienvenido a',
-    'hero.title': 'Pérgolas de Aluminio y Metal en Miami',
-    'hero.tagline': 'South Florida Patio &middot; Arquitectura Bioclimática',
+    'hero.title': 'South Florida Patio &middot; Arquitectura Bioclimática',
+    'hero.tagline': 'South Florida Patio Inc',
     'hero.cta1': 'Solicitar Cotización',
     'hero.cta2': 'Ver Paquetes',
     'hero.scroll': 'Desliza para explorar',

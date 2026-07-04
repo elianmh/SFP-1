@@ -384,7 +384,9 @@ ul, ol { list-style: none; }
   font-size: 13px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--color-gold);
+  /* Hardcoded white (not --color-gold / --color-text-primary): the hero
+     always sits over the dark video background regardless of palette. */
+  color: #ffffff;
   text-shadow: 0 2px 16px rgba(0,0,0,0.5);
 }
 
