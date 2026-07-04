@@ -127,29 +127,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sceneObserver.observe(content);
   });
 
-  // Feature cards specific observer (staggered entry)
-  const featureObserverOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: [0, 0.2]
-  };
-
-  const featureObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
-        entry.target.classList.add('visible');
-      } else if (entry.intersectionRatio === 0) {
-        // Optional: remove visible to replay animation when scrolling back up
-        entry.target.classList.remove('visible');
-      }
-    });
-  }, featureObserverOptions);
-
-  document.querySelectorAll('.feature-card').forEach(card => {
-    featureObserver.observe(card);
-  });
-
-
   /* ─── 3. HEADER SCROLL EFFECT ────────────────────────────── */
   const header = document.getElementById('site-header');
   

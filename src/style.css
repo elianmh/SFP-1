@@ -495,58 +495,6 @@ ul, ol { list-style: none; }
   background: rgba(var(--color-overlay-rgb), 0.55);
 }
 
-/* 6. Feature Cards (.scene-features-grid) */
-.scene-features-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.feature-card {
-  background: rgba(var(--color-overlay-rgb), 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 32px;
-  text-align: left;
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.6s ease;
-}
-
-.feature-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.feature-card[data-delay='1'] { transition-delay: 0.1s; }
-.feature-card[data-delay='2'] { transition-delay: 0.2s; }
-.feature-card[data-delay='3'] { transition-delay: 0.3s; }
-
-.feature-icon {
-  font-size: 28px;
-  margin-bottom: 12px;
-  line-height: 1;
-}
-
-.feature-card h3 {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 500;
-  color: white;
-  margin-bottom: 6px;
-}
-
-.feature-card p {
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  line-height: 1.6;
-}
-
 /* 7. Scroll Indicator */
 .scroll-indicator {
   position: absolute;
@@ -1408,7 +1356,6 @@ ul, ol { list-style: none; }
 
 @media (max-width: 1199px) {
   .scene-title { font-size: clamp(2.5rem, 6vw, 4rem); }
-  .scene-features-grid { grid-template-columns: 1fr; }
   .packages-grid { grid-template-columns: repeat(2, 1fr); }
   .highlights-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1479,7 +1426,6 @@ ul, ol { list-style: none; }
   .hero-title { font-size: clamp(1.15rem, 6.4vw, 1.5rem); letter-spacing: 1.5px; }
   .hero-subtitle { font-size: 10px; letter-spacing: 1.5px; }
   .hero-quicklinks { margin-top: 16px; margin-bottom: 24px; }
-  .feature-card { padding: 24px; }
   .contact-card { padding: 24px 16px; }
   .section-title { font-size: 2rem; }
   .scene-big-text { font-size: clamp(1.5rem, 7vw, 2rem); }
