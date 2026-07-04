@@ -350,7 +350,7 @@ router.post('/clients/:id/create-login', async (req, res) => {
     const hash = await bcrypt.hash(tempPassword, 12);
 
     const userResult = await query(
-      `INSERT INTO users (email, name, password_hash, role, contact_id) VALUES ($1, $2, $3, 'client', $4) RETURNING id, email, name, role, contact_id`,
+      `INSERT INTO users (email, name, password_hash, role, contact_id, email_verified) VALUES ($1, $2, $3, 'client', $4, true) RETURNING id, email, name, role, contact_id`,
       [contact.email, contact.name || contact.email, hash, contact.id]
     );
 
@@ -870,7 +870,7 @@ router.post('/users/create', async (req, res) => {
     const bcrypt = (await import('bcrypt')).default;
     const hash   = await bcrypt.hash(password, 12);
     const result = await query(
-      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, email, name, role`,
+      `INSERT INTO users (email, name, password_hash, role, email_verified) VALUES ($1, $2, $3, $4, true) RETURNING id, email, name, role`,
       [email.trim().toLowerCase(), name.trim(), hash, targetRole]
     );
     return res.status(201).json({ success: true, user: result.rows[0] });

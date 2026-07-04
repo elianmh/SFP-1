@@ -136,8 +136,14 @@
 <div class="card">
   <a href="/" class="logo">South Florida Patio</a>
 
+  <!-- ── Sign In / Create Account tabs ── -->
+  <div class="tabs" id="tabs-auth">
+    <button class="tab active" id="tab-in" type="button">Sign In</button>
+    <button class="tab" id="tab-up" type="button">Create Account</button>
+  </div>
+
   <!-- ── Sign In panel ── -->
-  <div id="panel-in">
+  <div class="panel active" id="panel-in">
     <div class="alert error" id="in-error"></div>
     <div class="field">
       <label for="in-email">Email</label>
@@ -148,6 +154,7 @@
       <input type="password" id="in-pass" name="password" placeholder="••••••••" autocomplete="current-password" />
     </div>
     <button class="btn" id="in-btn">Sign In</button>
+    <p class="back" style="margin-top:14px;"><a href="#" id="link-forgot">Forgot your password?</a></p>
 
     <div class="or-divider"><span>or</span></div>
     <a href="/api/auth/google" class="btn-google" id="google-btn">
@@ -161,7 +168,81 @@
     </a>
   </div>
 
-  <p class="back"><a href="/">← Back to site</a></p>
+  <!-- ── Create Account panel ── -->
+  <div class="panel" id="panel-up">
+    <div class="alert error" id="up-error"></div>
+    <div class="field">
+      <label for="up-name">Name</label>
+      <input type="text" id="up-name" name="name" placeholder="Your name" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="up-email">Email</label>
+      <input type="email" id="up-email" name="email" placeholder="your@email.com" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for="up-pass">Password</label>
+      <input type="password" id="up-pass" name="password" placeholder="At least 8 characters" autocomplete="new-password" />
+    </div>
+    <button class="btn" id="up-btn">Create Account</button>
+
+    <div class="or-divider"><span>or</span></div>
+    <a href="/api/auth/google" class="btn-google" id="google-btn-up">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+        <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+        <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+        <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+      </svg>
+      Sign up with Google
+    </a>
+  </div>
+
+  <!-- ── Verify Email panel ── -->
+  <div class="panel" id="panel-verify">
+    <div class="alert error" id="verify-error"></div>
+    <div class="alert success" id="verify-success"></div>
+    <p class="foot" style="margin-top:0;margin-bottom:16px;">
+      We sent a 6-digit code to <strong id="verify-email-label"></strong>. Enter it below to activate your account.
+    </p>
+    <div class="field">
+      <label for="verify-code">Verification code</label>
+      <input type="text" id="verify-code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+    </div>
+    <button class="btn" id="verify-btn">Verify & Sign In</button>
+    <p class="back" style="margin-top:14px;"><a href="#" id="link-resend">Resend code</a></p>
+  </div>
+
+  <!-- ── Forgot Password: request code panel ── -->
+  <div class="panel" id="panel-forgot">
+    <div class="alert error" id="forgot-error"></div>
+    <div class="alert success" id="forgot-success"></div>
+    <p class="foot" style="margin-top:0;margin-bottom:16px;">Enter your email and we'll send you a code to reset your password.</p>
+    <div class="field">
+      <label for="forgot-email">Email</label>
+      <input type="email" id="forgot-email" placeholder="your@email.com" autocomplete="email" />
+    </div>
+    <button class="btn" id="forgot-btn">Send Reset Code</button>
+    <p class="back" style="margin-top:14px;"><a href="#" id="link-back-to-in-1">← Back to sign in</a></p>
+  </div>
+
+  <!-- ── Forgot Password: enter code + new password panel ── -->
+  <div class="panel" id="panel-reset">
+    <div class="alert error" id="reset-error"></div>
+    <p class="foot" style="margin-top:0;margin-bottom:16px;">
+      Enter the code sent to <strong id="reset-email-label"></strong> and choose a new password.
+    </p>
+    <div class="field">
+      <label for="reset-code">Reset code</label>
+      <input type="text" id="reset-code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+    </div>
+    <div class="field">
+      <label for="reset-pass">New password</label>
+      <input type="password" id="reset-pass" placeholder="At least 8 characters" autocomplete="new-password" />
+    </div>
+    <button class="btn" id="reset-btn">Reset Password</button>
+  </div>
+
+  <p class="back" id="back-to-site"><a href="/">← Back to site</a></p>
 </div>
 
 <script>
@@ -253,6 +334,173 @@
   ['in-email', 'in-pass'].forEach(id =>
     document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); })
   );
+
+  // ── Panel switching ─────────────────────────────────────
+  const PANELS = ['panel-in', 'panel-up', 'panel-verify', 'panel-forgot', 'panel-reset'];
+  function showPanel(id) {
+    PANELS.forEach(p => document.getElementById(p).classList.toggle('active', p === id));
+    document.getElementById('tabs-auth').style.display = (id === 'panel-in' || id === 'panel-up') ? 'flex' : 'none';
+    document.getElementById('tab-in').classList.toggle('active', id === 'panel-in');
+    document.getElementById('tab-up').classList.toggle('active', id === 'panel-up');
+  }
+  document.getElementById('tab-in').addEventListener('click', () => showPanel('panel-in'));
+  document.getElementById('tab-up').addEventListener('click', () => showPanel('panel-up'));
+
+  // ── Create Account (signup) ─────────────────────────────
+  let pendingVerifyEmail = '';
+  async function doSignup() {
+    const name     = document.getElementById('up-name').value.trim();
+    const email    = document.getElementById('up-email').value.trim();
+    const password = document.getElementById('up-pass').value;
+    const errEl    = document.getElementById('up-error');
+    const btn      = document.getElementById('up-btn');
+    errEl.style.display = 'none';
+    if (!name || !email || !password) { errEl.textContent = 'Name, email, and password required.'; errEl.style.display = 'block'; return; }
+    if (password.length < 8) { errEl.textContent = 'Password must be at least 8 characters.'; errEl.style.display = 'block'; return; }
+
+    btn.textContent = 'Creating account…'; btn.disabled = true;
+    try {
+      const res  = await fetch(`${API}/api/auth/signup`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Signup failed.');
+      pendingVerifyEmail = data.email || email;
+      document.getElementById('verify-email-label').textContent = pendingVerifyEmail;
+      document.getElementById('verify-error').style.display = 'none';
+      document.getElementById('verify-success').style.display = 'none';
+      showPanel('panel-verify');
+    } catch (err) {
+      errEl.textContent = err.message; errEl.style.display = 'block';
+    } finally {
+      btn.textContent = 'Create Account'; btn.disabled = false;
+    }
+  }
+  document.getElementById('up-btn').addEventListener('click', doSignup);
+  ['up-name', 'up-email', 'up-pass'].forEach(id =>
+    document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') doSignup(); })
+  );
+
+  // ── Verify Email ─────────────────────────────────────────
+  async function doVerify() {
+    const code  = document.getElementById('verify-code').value.trim();
+    const errEl = document.getElementById('verify-error');
+    const btn   = document.getElementById('verify-btn');
+    errEl.style.display = 'none';
+    if (!code) { errEl.textContent = 'Enter the code from your email.'; errEl.style.display = 'block'; return; }
+
+    btn.textContent = 'Verifying…'; btn.disabled = true;
+    try {
+      const res  = await fetch(`${API}/api/auth/verify-email`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingVerifyEmail, code }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Verification failed.');
+      localStorage.setItem('sfp_token', data.token);
+      localStorage.setItem('sfp_user', JSON.stringify(data.user));
+      window.location.href = data.user.role === 'admin' ? '/admin.html' : '/portal.html';
+    } catch (err) {
+      errEl.textContent = err.message; errEl.style.display = 'block';
+      btn.textContent = 'Verify & Sign In'; btn.disabled = false;
+    }
+  }
+  document.getElementById('verify-btn').addEventListener('click', doVerify);
+  document.getElementById('verify-code').addEventListener('keydown', e => { if (e.key === 'Enter') doVerify(); });
+
+  document.getElementById('link-resend').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const successEl = document.getElementById('verify-success');
+    const errEl      = document.getElementById('verify-error');
+    errEl.style.display = 'none';
+    try {
+      const res  = await fetch(`${API}/api/auth/resend-verification`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingVerifyEmail }),
+      });
+      const data = await res.json();
+      successEl.textContent = data.message || 'A new code has been sent.';
+      successEl.style.display = 'block';
+    } catch {
+      errEl.textContent = 'Could not resend code. Try again.'; errEl.style.display = 'block';
+    }
+  });
+
+  // ── Forgot Password ──────────────────────────────────────
+  let pendingResetEmail = '';
+  document.getElementById('link-forgot').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('forgot-error').style.display = 'none';
+    document.getElementById('forgot-success').style.display = 'none';
+    document.getElementById('forgot-email').value = document.getElementById('in-email').value.trim();
+    showPanel('panel-forgot');
+  });
+  document.getElementById('link-back-to-in-1').addEventListener('click', (e) => {
+    e.preventDefault();
+    showPanel('panel-in');
+  });
+
+  async function doForgot() {
+    const email  = document.getElementById('forgot-email').value.trim();
+    const errEl  = document.getElementById('forgot-error');
+    const okEl   = document.getElementById('forgot-success');
+    const btn    = document.getElementById('forgot-btn');
+    errEl.style.display = 'none'; okEl.style.display = 'none';
+    if (!email) { errEl.textContent = 'Email required.'; errEl.style.display = 'block'; return; }
+
+    btn.textContent = 'Sending…'; btn.disabled = true;
+    try {
+      const res  = await fetch(`${API}/api/auth/forgot-password`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      pendingResetEmail = email;
+      document.getElementById('reset-email-label').textContent = email;
+      document.getElementById('reset-error').style.display = 'none';
+      showPanel('panel-reset');
+    } catch (err) {
+      errEl.textContent = 'Could not send reset code. Try again.'; errEl.style.display = 'block';
+    } finally {
+      btn.textContent = 'Send Reset Code'; btn.disabled = false;
+    }
+  }
+  document.getElementById('forgot-btn').addEventListener('click', doForgot);
+  document.getElementById('forgot-email').addEventListener('keydown', e => { if (e.key === 'Enter') doForgot(); });
+
+  async function doReset() {
+    const code        = document.getElementById('reset-code').value.trim();
+    const new_password = document.getElementById('reset-pass').value;
+    const errEl       = document.getElementById('reset-error');
+    const btn         = document.getElementById('reset-btn');
+    errEl.style.display = 'none';
+    if (!code || !new_password) { errEl.textContent = 'Code and new password required.'; errEl.style.display = 'block'; return; }
+    if (new_password.length < 8) { errEl.textContent = 'New password must be at least 8 characters.'; errEl.style.display = 'block'; return; }
+
+    btn.textContent = 'Resetting…'; btn.disabled = true;
+    try {
+      const res  = await fetch(`${API}/api/auth/reset-password`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingResetEmail, code, new_password }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Password reset failed.');
+      document.getElementById('in-email').value = pendingResetEmail;
+      document.getElementById('in-pass').value = '';
+      const inErr = document.getElementById('in-error');
+      inErr.className = 'alert success';
+      inErr.textContent = 'Password reset! Sign in with your new password.';
+      inErr.style.display = 'block';
+      showPanel('panel-in');
+    } catch (err) {
+      errEl.textContent = err.message; errEl.style.display = 'block';
+    } finally {
+      btn.textContent = 'Reset Password'; btn.disabled = false;
+    }
+  }
+  document.getElementById('reset-btn').addEventListener('click', doReset);
+  document.getElementById('reset-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doReset(); });
 </script>
 </body>
 </html>

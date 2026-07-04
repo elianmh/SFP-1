@@ -383,6 +383,24 @@ export async function runMigrations() {
   await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE`);
   // ── Add google_login_disabled to block email-fallback auto-link after admin unlink
   await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_login_disabled BOOLEAN NOT NULL DEFAULT false`);
+  // ── Add email_verified — false for public self-signups until they confirm
+  // their inbox with a code; true for Google logins (Google already verifies
+  // email ownership) and for accounts created directly by an admin (trusted).
+  await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT false`);
+
+  // ── verification_codes ── one-time codes for email verification & password reset
+  await query(`
+    CREATE TABLE IF NOT EXISTS verification_codes (
+      id         SERIAL PRIMARY KEY,
+      user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      code_hash  VARCHAR(255) NOT NULL,
+      type       VARCHAR(20)  NOT NULL, -- 'email_verify' | 'password_reset'
+      expires_at TIMESTAMPTZ  NOT NULL,
+      used_at    TIMESTAMPTZ,
+      created_at TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_verification_codes_user ON verification_codes(user_id, type);`);
 
   // Trigger for users updated_at
   await query(`

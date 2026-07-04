@@ -91,6 +91,39 @@ export async function sendOrderConfirmationEmail(order) {
   });
 }
 
+// ── Email verification code — sent on public self-signup ──
+export async function sendVerificationCodeEmail(to, name, code) {
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#222;">
+      <h2 style="color:#8a6d3b;">Confirm your email</h2>
+      <p>Hi ${name || 'there'},</p>
+      <p>Use this code to confirm your email and activate your account:</p>
+      <p style="font-size:32px;font-weight:bold;letter-spacing:6px;text-align:center;
+                background:#f5f0e6;padding:16px;border-radius:8px;color:#8a6d3b;">${code}</p>
+      <p>This code expires in 15 minutes. If you didn't request this, you can ignore this email.</p>
+      <p style="color:#888;font-size:12px;margin-top:24px;">The South Florida Patio · thesouthfloridapatio.com</p>
+    </div>
+  `;
+  return sendEmail({ to, subject: 'Your South Florida Patio verification code', html });
+}
+
+// ── Password reset code — sent on "forgot password" ────────
+export async function sendPasswordResetCodeEmail(to, name, code) {
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#222;">
+      <h2 style="color:#8a6d3b;">Reset your password</h2>
+      <p>Hi ${name || 'there'},</p>
+      <p>Use this code to reset your password:</p>
+      <p style="font-size:32px;font-weight:bold;letter-spacing:6px;text-align:center;
+                background:#f5f0e6;padding:16px;border-radius:8px;color:#8a6d3b;">${code}</p>
+      <p>This code expires in 15 minutes. If you didn't request this, you can safely ignore this email —
+         your password will not be changed.</p>
+      <p style="color:#888;font-size:12px;margin-top:24px;">The South Florida Patio · thesouthfloridapatio.com</p>
+    </div>
+  `;
+  return sendEmail({ to, subject: 'Reset your South Florida Patio password', html });
+}
+
 // ── Admin notification — sent to the business owner ───────
 export async function sendOrderAdminNotification(order) {
   const to = process.env.EMAIL_TO || process.env.EMAIL_USER || process.env.ADMIN_EMAIL;
