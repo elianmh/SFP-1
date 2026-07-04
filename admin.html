@@ -395,6 +395,7 @@
   <button class="nav-item active" data-tab="analytics"><span class="ico">📊</span> <span data-i18n="admin.nav.analytics">Analytics</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.store">Store</div>
   <button class="nav-item" data-tab="products"><span class="ico">🛍</span> <span data-i18n="admin.nav.products">Products</span></button>
+  <button class="nav-item" data-tab="catalog"><span class="ico">🧱</span> <span data-i18n="admin.nav.catalog">Catálogo</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.contact">Contact</div>
   <button class="nav-item" data-tab="clients"><span class="ico">👥</span> <span data-i18n="admin.nav.clients">Clients</span></button>
   <button class="nav-item" data-tab="inquiries"><span class="ico">📋</span> <span data-i18n="admin.nav.inquiries">Inquiries</span></button>
@@ -523,6 +524,24 @@
         <table>
           <thead><tr><th><input type="checkbox" id="products-select-all" /></th><th>Image</th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CATALOG (homepage material mosaic) -->
+    <div class="tab-panel" id="tab-catalog">
+      <div class="table-wrap" style="margin-bottom:20px;padding:18px">
+        <span class="table-title" style="display:block;margin-bottom:8px" data-i18n="admin.catalog.info_title">About the Catalog</span>
+        <p style="font-size:0.85rem;color:var(--muted);margin:0" data-i18n="admin.catalog.info_body">These images control what shows in the "Catalog" section on the homepage. Removing a material here only removes it from this list — it will never delete the image file, even if that same photo is also used elsewhere on the site.</p>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title"><span data-i18n="admin.catalog.title">Catalog Materials</span> (<span id="catalog-count">0</span>)</span>
+          <button class="btn btn-gold btn-sm" id="add-catalog-btn" data-i18n="admin.catalog.add">+ Add Material</button>
+        </div>
+        <table>
+          <thead><tr><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <tbody id="catalog-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -841,6 +860,44 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="catalog-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="catalog-modal-title">Add Material</span>
+      <button class="modal-close" id="catalog-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field"><label>Name (EN) *</label><input id="cm-name-en" /></div>
+        <div class="field"><label>Name (ES)</label><input id="cm-name-es" /></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Status</label>
+          <select id="cm-status">
+            <option value="active">Active</option>
+            <option value="hidden">Hidden</option>
+          </select>
+        </div>
+        <div class="field"><label>Sort Order</label><input id="cm-sort" type="number" step="1" value="0" /></div>
+      </div>
+      <div class="field full">
+        <label>Photo *</label>
+        <div class="upload-area" id="cm-upload-area">
+          <input type="file" id="cm-img-upload" accept="image/*" />
+          <div style="font-size:1.5rem;margin-bottom:6px;">📷</div>
+          <div style="font-size:0.88rem;">Click to upload a photo</div>
+          <div class="upload-hint">PNG, JPG, WebP · Max 10MB</div>
+        </div>
+        <div class="image-preview-grid" id="cm-img-preview-grid"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="catalog-modal-cancel">Cancel</button>
+      <button class="btn btn-gold" id="catalog-save-btn">Save Material</button>
+    </div>
+  </div>
+</div>
+
 <!-- Create User Modal -->
 <div class="modal-overlay" id="user-modal">
   <div class="modal" style="max-width:440px;">
@@ -1141,6 +1198,7 @@ document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
 function loadTab(tab) {
   if (tab === 'analytics')     loadAnalytics();
   else if (tab === 'products') loadProducts();
+  else if (tab === 'catalog')  loadCatalog();
   else if (tab === 'clients')    loadClients();
   else if (tab === 'inquiries')  loadInquiries();
   else if (tab === 'orders')     loadOrders();
@@ -1432,6 +1490,130 @@ async function deleteProduct(id) {
   const r = await authFetch(`/api/admin/products/${id}`, { method: 'DELETE' });
   if (r.ok) { await loadProducts(); toast('Product deleted.'); }
   else toast('Failed to delete product.');
+}
+
+// ── CATALOG (homepage material mosaic) ──────────────────────
+let catalogMaterials = [];
+let editingCatalogId = null;
+let pendingCatalogImage = null; // File selected but not yet uploaded
+let catalogImagePath = null;    // /images/catalog/... path already uploaded (edit mode, or after upload)
+
+const loadCatalog = loadSafe(async function() {
+  const res  = await authFetch('/api/catalog/admin');
+  const data = await safeJson(res);
+  if (!data || data.error) { toast('Failed to load catalog materials.'); return; }
+  catalogMaterials = data.materials || [];
+  document.getElementById('catalog-count').textContent = catalogMaterials.length;
+  renderCatalog();
+});
+
+function renderCatalog() {
+  const tbody = document.getElementById('catalog-tbody');
+  if (!catalogMaterials.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="ico">🧱</div><p>No catalog materials yet. Click "+ Add Material" to create one.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = catalogMaterials.map(m => `
+    <tr>
+      <td>${m.image ? `<img class="product-thumb" src="${esc(m.image)}" />` : '<div class="product-no-img">No img</div>'}</td>
+      <td>${esc(m.name)}</td>
+      <td>${esc(m.name_es || '')}</td>
+      <td><span class="pill ${m.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(m.status)}</span></td>
+      <td style="font-family:monospace;color:var(--muted)">${esc(m.sort_order)}</td>
+      <td><div class="action-btns">
+        <button class="btn btn-outline btn-sm btn-icon cm-edit" data-id="${esc(m.id)}" title="Edit">✏️</button>
+        <button class="btn btn-danger btn-sm btn-icon cm-del"  data-id="${esc(m.id)}" title="Remove from catalog">🗑</button>
+      </div></td>
+    </tr>`).join('');
+  tbody.querySelectorAll('.cm-edit').forEach(btn => btn.addEventListener('click', () => openEditCatalog(btn.dataset.id)));
+  tbody.querySelectorAll('.cm-del').forEach(btn  => btn.addEventListener('click', () => deleteCatalogMaterial(btn.dataset.id)));
+}
+
+document.getElementById('add-catalog-btn').addEventListener('click', () => openCatalogModal());
+document.getElementById('catalog-modal-close').addEventListener('click', closeCatalogModal);
+document.getElementById('catalog-modal-cancel').addEventListener('click', closeCatalogModal);
+
+function openCatalogModal(material = null) {
+  editingCatalogId = material ? material.id : null;
+  pendingCatalogImage = null;
+  catalogImagePath = material?.image || null;
+  document.getElementById('catalog-modal-title').textContent = material ? 'Edit Material' : 'Add Material';
+  document.getElementById('cm-name-en').value = material?.name || '';
+  document.getElementById('cm-name-es').value = material?.name_es || '';
+  document.getElementById('cm-status').value = material?.status || 'active';
+  document.getElementById('cm-sort').value = material?.sort_order ?? 0;
+  const grid = document.getElementById('cm-img-preview-grid');
+  grid.innerHTML = '';
+  if (catalogImagePath) {
+    const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
+    const img  = document.createElement('img');  img.className = 'img-prev'; img.src = catalogImagePath;
+    wrap.appendChild(img); grid.appendChild(wrap);
+  }
+  document.getElementById('catalog-modal').classList.add('open');
+}
+
+function openEditCatalog(id) { openCatalogModal(catalogMaterials.find(m => String(m.id) === String(id))); }
+
+function closeCatalogModal() {
+  document.getElementById('catalog-modal').classList.remove('open');
+  pendingCatalogImage = null; catalogImagePath = null;
+  document.getElementById('cm-img-preview-grid').innerHTML = '';
+}
+
+const cmUploadArea = document.getElementById('cm-upload-area');
+const cmImgInput   = document.getElementById('cm-img-upload');
+cmUploadArea.addEventListener('click', () => cmImgInput.click());
+cmImgInput.addEventListener('change', () => {
+  const file = cmImgInput.files[0];
+  if (!file) return;
+  pendingCatalogImage = file;
+  const grid = document.getElementById('cm-img-preview-grid');
+  grid.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
+  const img  = document.createElement('img');  img.className = 'img-prev'; img.src = URL.createObjectURL(file);
+  wrap.appendChild(img); grid.appendChild(wrap);
+  cmImgInput.value = '';
+});
+
+document.getElementById('catalog-save-btn').addEventListener('click', async () => {
+  const nameEn = document.getElementById('cm-name-en').value.trim();
+  if (!nameEn) { toast('Name (EN) is required.'); return; }
+  if (!pendingCatalogImage && !catalogImagePath) { toast('A photo is required.'); return; }
+  const btn = document.getElementById('catalog-save-btn');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  try {
+    let imagePath = catalogImagePath;
+    if (pendingCatalogImage) {
+      const fd = new FormData(); fd.append('image', pendingCatalogImage);
+      const upRes = await fetch(`${API}/api/catalog/admin/upload`, {
+        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
+      });
+      const upData = await safeJson(upRes);
+      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Image upload failed.');
+      imagePath = upData.path;
+    }
+    const body = {
+      name: nameEn,
+      name_es: document.getElementById('cm-name-es').value.trim() || nameEn,
+      status: document.getElementById('cm-status').value,
+      sort_order: parseInt(document.getElementById('cm-sort').value, 10) || 0,
+      image: imagePath,
+    };
+    const url    = editingCatalogId ? `/api/catalog/admin/${editingCatalogId}` : '/api/catalog/admin';
+    const method = editingCatalogId ? 'PUT' : 'POST';
+    const r = await authFetch(url, { method, body: JSON.stringify(body) });
+    if (!r.ok) { const d = await safeJson(r); throw new Error(d?.error || 'Save failed.'); }
+    closeCatalogModal(); await loadCatalog();
+    toast(editingCatalogId ? 'Material updated.' : 'Material added.');
+  } catch (err) { toast('Error: ' + err.message); }
+  btn.textContent = 'Save Material'; btn.disabled = false;
+});
+
+async function deleteCatalogMaterial(id) {
+  if (!confirm('Remove this material from the Catalog? This only removes it from the homepage catalog — the image file itself is never deleted, even if it\'s used elsewhere on the site.')) return;
+  const r = await authFetch(`/api/catalog/admin/${id}`, { method: 'DELETE' });
+  if (r.ok) { await loadCatalog(); toast('Material removed from catalog.'); }
+  else toast('Failed to remove material.');
 }
 
 // ── CLIENTS ────────────────────────────────────────────────

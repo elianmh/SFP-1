@@ -726,5 +726,48 @@ export async function runMigrations() {
     }
   }
 
+  // ── catalog_materials ────────────────────────────────────
+  // Homepage "Catalog" mosaic materials. Admin-managed via /api/catalog/admin.
+  await query(`
+    CREATE TABLE IF NOT EXISTS catalog_materials (
+      id           SERIAL PRIMARY KEY,
+      slug         VARCHAR(100) UNIQUE,
+      name         VARCHAR(200) NOT NULL,
+      name_es      VARCHAR(200),
+      image        VARCHAR(500) NOT NULL,
+      sort_order   INTEGER      DEFAULT 0,
+      status       VARCHAR(20)  DEFAULT 'active',
+      created_at   TIMESTAMPTZ  DEFAULT NOW(),
+      updated_at   TIMESTAMPTZ  DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_catalog_materials_status ON catalog_materials(status, sort_order);`);
+
+  // One-time seed from the original hardcoded placeholder list, guarded on
+  // the table being empty so it never re-runs and never clobbers admin edits
+  // once materials have been migrated into the database.
+  const materialCount = await query(`SELECT COUNT(*)::int AS n FROM catalog_materials`);
+  if (materialCount.rows[0].n === 0) {
+    try {
+      const { fileURLToPath } = await import('url');
+      const { dirname, join } = await import('path');
+      const __dirname = dirname(fileURLToPath(import.meta.url));
+      const dataUrl = 'file://' + join(__dirname, '..', 'src', 'data', 'catalogMaterials.js');
+      const { CATALOG_MATERIALS } = await import(dataUrl);
+      for (let i = 0; i < CATALOG_MATERIALS.length; i++) {
+        const m = CATALOG_MATERIALS[i];
+        await query(
+          `INSERT INTO catalog_materials (slug, name, name_es, image, sort_order, status)
+           VALUES ($1,$2,$3,$4,$5,'active')
+           ON CONFLICT (slug) DO NOTHING`,
+          [m.id, m.name, m.name_es || m.name, m.image, i]
+        );
+      }
+      console.log(`[DB] Seeded ${CATALOG_MATERIALS.length} catalog materials.`);
+    } catch (err) {
+      console.error('[DB] Catalog materials seed skipped:', err.message);
+    }
+  }
+
   console.log('[DB] Migrations complete ✓');
 }

@@ -4,7 +4,6 @@
 
 import { initI18n, t } from './i18n.js';
 import { initCart } from './cart.js';
-import { CATALOG_MATERIALS } from './data/catalogMaterials.js';
 // NOTE: the old custom chat.js floating widget is intentionally disabled —
 // it rendered its own button in the same bottom-right corner as the
 // LeadConnector chat widget script tag now injected on every page, so the
@@ -201,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
      of a drag) toggles it into the selection stack, which later feeds the
      "Get a Quote" form. */
   const selectedMaterials = new Map(); // id -> material
+  let CATALOG_MATERIALS = []; // fetched from /api/catalog/materials — admin-managed
 
   function escapeHtml(s) {
     return String(s ?? '')
@@ -334,13 +334,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
   }
 
-  function initCatalog() {
+  async function initCatalog() {
     const rows = [
       { el: document.getElementById('catalog-row-1'), dir: 'normal' },
       { el: document.getElementById('catalog-row-2'), dir: 'reverse' },
       { el: document.getElementById('catalog-row-3'), dir: 'normal' },
     ];
     if (!rows[0].el) return;
+    try {
+      const res = await fetch('/api/catalog/materials');
+      if (res.ok) {
+        const data = await res.json();
+        CATALOG_MATERIALS = data.materials || [];
+      }
+    } catch (_) { /* fall through with whatever we have (likely empty) */ }
+    if (!CATALOG_MATERIALS.length) return; // nothing to show — admin hasn't added materials yet
     rows.forEach((row, i) => renderCatalogRow(row.el, buildRowItems(i, rows.length), row.dir));
     rows.forEach((row) => makeRowDraggable(row.el));
     renderQuoteMaterialsSummary();
