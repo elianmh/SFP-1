@@ -362,8 +362,8 @@ ${header(t, lang)}
         ${t.heroDesc}
       </p>
       <div class="scene-cta" style="justify-content: center;">
-        <a href="/#contact" class="btn btn-gold">${t.quote}</a>
-        <a href="/packages.html" class="btn btn-outline">${t.viewPackages}</a>
+        <a href="/${isEs ? '?lang=es' : ''}#contact" class="btn btn-gold">${t.quote}</a>
+        <a href="/packages.html${isEs ? '?lang=es' : ''}" class="btn btn-outline">${t.viewPackages}</a>
       </div>
     </div>
   </section>
@@ -391,7 +391,7 @@ ${header(t, lang)}
         ${neighborhoodsList(area, lang)}
       </ul>
       <p style="font-family: var(--font-body); color: var(--color-text-secondary); line-height: 1.8; margin-top: 16px;">
-        ${t.portfolioLine} <a href="/#portfolio" style="color: var(--color-gold);">${t.portfolioLink}</a> ${t.andSee} <a href="/faq.html" style="color: var(--color-gold);">${t.faqLink}</a>.
+        ${t.portfolioLine} <a href="/${isEs ? '?lang=es' : ''}#portfolio" style="color: var(--color-gold);">${t.portfolioLink}</a> ${t.andSee} <a href="/faq.html${isEs ? '?lang=es' : ''}" style="color: var(--color-gold);">${t.faqLink}</a>.
       </p>
     </div>
   </section>
@@ -416,7 +416,7 @@ ${header(t, lang)}
           <span style="font-family: var(--font-mono); color: #4b8aca;">$800 \u2013 $1,000</span>
         </div>
       </div>
-      <a href="/packages.html" class="btn btn-gold" style="margin-top: 30px; display: inline-block;">${t.seeFullPackages}</a>
+      <a href="/packages.html${isEs ? '?lang=es' : ''}" class="btn btn-gold" style="margin-top: 30px; display: inline-block;">${t.seeFullPackages}</a>
     </div>
   </section>
 
@@ -443,7 +443,7 @@ ${faqBlock(area, lang)}
     <div class="container text-center">
       <span class="section-label">${t.getStarted}</span>
       <h2 class="section-title">${t.letsDesign} ${area.name} ${t.backyard}</h2>
-      <a href="/#contact" class="btn btn-gold" style="margin-top: 20px; display: inline-block;">${t.freeConsult}</a>
+      <a href="/${isEs ? '?lang=es' : ''}#contact" class="btn btn-gold" style="margin-top: 20px; display: inline-block;">${t.freeConsult}</a>
     </div>
   </section>
 
