@@ -567,21 +567,23 @@ async function ensureAdminAccount() {
       [email.trim().toLowerCase()]
     );
 
-    // Always sync password + role from env — ADMIN_PASSWORD is the source of truth
-    const hash = await bcrypt.hash(password, 12);
-
+    // Only set the password from ADMIN_PASSWORD when the account is first created.
+    // On subsequent boots we must NOT touch password_hash — the admin may have
+    // changed their password via the app (forgot-password/change-password), and
+    // overwriting it here would silently revert that change on every restart.
     if (existing.rows.length) {
       await query(
-        `UPDATE users SET role = 'admin', password_hash = $1 WHERE id = $2`,
-        [hash, existing.rows[0].id]
+        `UPDATE users SET role = 'admin', email_verified = true WHERE id = $1`,
+        [existing.rows[0].id]
       );
-      console.log(`   Admin: synced password for ${email} ✓`);
+      console.log(`   Admin: ensured role/verification for ${email} ✓`);
       return;
     }
 
     // Create fresh admin account
+    const hash = await bcrypt.hash(password, 12);
     await query(
-      `INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, 'admin')`,
+      `INSERT INTO users (email, name, password_hash, role, email_verified) VALUES ($1, $2, $3, 'admin', true)`,
       [email.trim().toLowerCase(), email.split('@')[0], hash]
     );
     console.log(`   Admin: created ${email} ✓`);
