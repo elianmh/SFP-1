@@ -103,6 +103,14 @@ if (!isProd) {
   });
 }
 
+// ── Runtime-uploaded images (catalog/portfolio/etc.) ───────
+// These are written to disk at runtime by the admin upload endpoints
+// (server/routes/catalog.js, server/routes/portfolio.js) and are never
+// part of the Vite build, so they must be served directly from the
+// public/images folder in BOTH dev and prod — not just via the prod
+// `dist` static mount below, which only contains build-time assets.
+app.use('/images', express.static(join(__dirname, '..', 'public', 'images')));
+
 // ── API Routes ────────────────────────────────────────────
 // IMPORTANT: /api/admin/reviews MUST be mounted before /api/admin.
 // The admin router uses router.use(requireAuth, requireAdmin) which would intercept
