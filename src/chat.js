@@ -1,6 +1,10 @@
 // chat.js — South Florida Patio chat widget
-// Requires user name + email/phone before first message.
+// Requires user name + email before first message.
 // Topic-guards messages to patio/outdoor subjects.
+// NOTE: intentionally does NOT collect a phone number — this widget's
+// messages are stored/replied-to over the site's own chat UI, not SMS, so
+// there's no compliance reason to ask for it, and asking anyway just adds
+// friction (see GHL widget phone-form softening for the SMS-specific case).
 
 const PATIO_KEYWORDS = [
   'patio','pergola','outdoor','kitchen','gazebo','backyard','roof','shade',
@@ -84,7 +88,6 @@ function injectChatUI() {
         <p style="font-size:0.84rem;color:var(--color-text-muted,#6b7280);line-height:1.5;margin-bottom:4px;">Before we start, please introduce yourself:</p>
         <input id="chat-info-name" placeholder="Your name *" style="padding:9px 12px;border:1px solid var(--color-border,#e5e7eb);border-radius:8px;background:var(--color-bg-primary,#fff);color:var(--color-text-primary,#111);font-size:0.85rem;outline:none;" />
         <input id="chat-info-email" type="email" placeholder="Email *" style="padding:9px 12px;border:1px solid var(--color-border,#e5e7eb);border-radius:8px;background:var(--color-bg-primary,#fff);color:var(--color-text-primary,#111);font-size:0.85rem;outline:none;" />
-        <input id="chat-info-phone" type="tel" placeholder="Phone (optional)" style="padding:9px 12px;border:1px solid var(--color-border,#e5e7eb);border-radius:8px;background:var(--color-bg-primary,#fff);color:var(--color-text-primary,#111);font-size:0.85rem;outline:none;" />
         <p id="chat-info-error" style="color:#dc2626;font-size:0.78rem;display:none;"></p>
         <button id="chat-info-submit" style="background:var(--color-gold,#FD9A32);border:none;border-radius:8px;padding:10px;font-size:0.85rem;font-weight:600;color:#000;">Start Chat →</button>
       </div>
@@ -131,7 +134,6 @@ function closeChat() {
 async function submitUserInfo() {
   const name  = document.getElementById('chat-info-name').value.trim();
   const email = document.getElementById('chat-info-email').value.trim();
-  const phone = document.getElementById('chat-info-phone').value.trim();
   const errEl = document.getElementById('chat-info-error');
 
   if (!name) { errEl.textContent = 'Please enter your name.'; errEl.style.display = 'block'; return; }
@@ -145,13 +147,13 @@ async function submitUserInfo() {
     const res = await fetch('/api/chat/start', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, phone: phone || undefined }),
+      body: JSON.stringify({ name, email }),
     });
     const data = await res.json();
     if (!res.ok) { errEl.textContent = data.error || 'Could not start chat.'; errEl.style.display = 'block'; return; }
 
     sessionId = data.sessionId;
-    userInfo  = { name, email, phone };
+    userInfo  = { name, email };
     localStorage.setItem('sfp_chat_session', JSON.stringify({ sessionId, userInfo }));
 
     showMessagesPanel();

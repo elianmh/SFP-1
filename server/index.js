@@ -12,6 +12,7 @@ import { renderBlogArchivePage } from './lib/blogArchivePage.js';
 import { renderFaqPage } from './lib/faqPage.js';
 import { renderPageWithLang } from './lib/pageSeo.js';
 import { renderStorePage } from './lib/storePage.js';
+import { renderProductPage } from './lib/productPage.js';
 import { renderBodyI18n } from './lib/bodyI18n.js';
 import { renderAreaPage, renderAreaHubPage } from './lib/areaPage.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
@@ -402,10 +403,14 @@ app.get('/sitemap.xml', async (_req, res) => {
       '/areas.html', ...SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`),
     ];
     const monolingualPages = [];
-    let productPages = [];
     try {
       const products = await getCatalogProducts();
-      productPages = products.map((p) => `/store/${p.id.toLowerCase()}.html`);
+      // Product detail pages now serve a real, self-canonical Spanish
+      // variant via ?lang=es (server/lib/productPage.js), so they get the
+      // same hreflang-annotated bilingual <url> pair as the other
+      // server-rendered bilingual pages instead of a single English-only
+      // <loc> entry.
+      bilingualPages.push(...products.map((p) => `/store/${p.id.toLowerCase()}.html`));
     } catch (_) { /* catalog not available — skip product URLs */ }
     const postsResult = await query(
       `SELECT slug FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC NULLS LAST`
@@ -430,7 +435,7 @@ app.get('/sitemap.xml', async (_req, res) => {
         `  </url>`
       );
     });
-    const plainUrls = [...monolingualPages, ...productPages, ...blogPages]
+    const plainUrls = [...monolingualPages, ...blogPages]
       .map((p) => `  <url><loc>${SITE}${p}</loc></url>`);
     const urls = [...bilingualUrls, ...plainUrls].join('\n');
     res.type('application/xml').send(
@@ -462,7 +467,7 @@ app.get('/areas/:slug', (req, res, next) => {
 // resolve directly; the extension-less form is 301-redirected to the
 // canonical `.html` URL instead of serving duplicate content at both
 // addresses (same reasoning as /areas/:slug above).
-app.get('/store/:slug', (req, res, next) => {
+app.get('/store/:slug', async (req, res, next) => {
   const raw = req.params.slug;
   const hasExt = raw.endsWith('.html');
   const slug = hasExt ? raw.slice(0, -5) : raw;
@@ -470,8 +475,24 @@ app.get('/store/:slug', (req, res, next) => {
   const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
   const filePath = join(base, 'store', `${slug}.html`);
   if (!existsSync(filePath)) return next();
-  if (hasExt) return res.sendFile(filePath);
-  res.redirect(301, `/store/${slug}.html`);
+  if (!hasExt) return res.redirect(301, `/store/${slug}.html`);
+  // The `.html` file on disk is always the pre-generated English variant
+  // (see scripts/generate-product-pages.mjs). ?lang=es has no static
+  // counterpart, so it's rendered on the fly from the same product row
+  // via the shared productPage renderer, matching how every other
+  // bilingual page (store.html, blog.html, areas/*, etc.) serves its
+  // Spanish variant per-request instead of shipping a second static file.
+  if (req.query.lang !== 'es') return res.sendFile(filePath);
+  try {
+    const products = await getCatalogProducts();
+    const product = products.find((p) => p.id.toLowerCase() === slug);
+    if (!product) return res.sendFile(filePath);
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderProductPage(product, products, 'es'));
+  } catch (err) {
+    console.error('[Server] Failed to render Spanish product page:', err.message);
+    res.sendFile(filePath);
+  }
 });
 
 // ── 404 for unknown API paths ─────────────────────────────

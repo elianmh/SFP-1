@@ -25,18 +25,23 @@ function isOnTopic(text) {
 // ── Public: start a session ───────────────────────────────
 router.post('/start', async (req, res) => {
   try {
-    const { name, email, phone } = req.body;
+    // NOTE: phone is intentionally not collected here — this widget's
+    // conversation happens over the site's own chat UI (not SMS), so there
+    // is no compliance reason to ask for it. Name + email is enough to
+    // start a session and follow up. The chat_sessions.phone column is
+    // kept (nullable) for any historical rows collected before this change.
+    const { name, email } = req.body;
     if (!name || !name.trim()) {
       return res.status(400).json({ error: 'Your name is required.' });
     }
-    if (!email?.trim() && !phone?.trim()) {
-      return res.status(400).json({ error: 'Email or phone number is required.' });
+    if (!email?.trim()) {
+      return res.status(400).json({ error: 'Email is required.' });
     }
 
     const result = await query(
-      `INSERT INTO chat_sessions (name, email, phone)
-       VALUES ($1, $2, $3) RETURNING id, name`,
-      [name.trim(), email?.trim() || null, phone?.trim() || null]
+      `INSERT INTO chat_sessions (name, email)
+       VALUES ($1, $2) RETURNING id, name`,
+      [name.trim(), email.trim()]
     );
 
     const sessionId = result.rows[0].id;

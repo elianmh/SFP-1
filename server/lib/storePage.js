@@ -48,8 +48,9 @@ function cardHTML(p, lang) {
     imgBlock = `<div class="product-img"></div>`;
   }
 
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
   return `<a class="product-card"
-          href="/store/${esc(p.id.toLowerCase())}.html"
+          href="/store/${esc(p.id.toLowerCase())}.html${langSuffix}"
           data-id="${esc(p.id)}"
           data-name="${esc(name.toLowerCase())}"
           data-category="${esc(p.category)}"
