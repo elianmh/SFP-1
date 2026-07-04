@@ -26,6 +26,24 @@ const authLimiter = rateLimit({
   },
 });
 
+// Separate limiter for actually submitting a reset code + new password.
+// This is deliberately decoupled from authLimiter (used by /login,
+// /signup, etc.) — otherwise a few failed login attempts could burn
+// through the shared quota and lock a user out of resetting their
+// password before they even get a chance to enter the code. Gives 3
+// tries to enter the code correctly per 15 minutes, per IP+email.
+const resetPasswordLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many attempts. Please try again in a few minutes.' },
+  keyGenerator: (req) => {
+    const email = (req.body && req.body.email) ? String(req.body.email).trim().toLowerCase() : '';
+    return `${ipKeyGenerator(req.ip)}:${email}`;
+  },
+});
+
 // ── One-time code helpers ──────────────────────────────────
 // Codes are 6 digits, single-use, and stored only as a SHA-256 hash so a
 // DB read alone can never leak a usable code.
@@ -258,7 +276,7 @@ router.post('/forgot-password', authLimiter, async (req, res) => {
 });
 
 // ── POST /api/auth/reset-password ── apply code + new password ──
-router.post('/reset-password', authLimiter, async (req, res) => {
+router.post('/reset-password', resetPasswordLimiter, async (req, res) => {
   const { email, code, new_password } = req.body;
   if (!email || !code || !new_password) return res.status(400).json({ error: 'Email, code, and new password required.' });
   if (new_password.length < 8) return res.status(400).json({ error: 'New password must be at least 8 characters.' });
