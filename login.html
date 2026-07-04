@@ -69,6 +69,21 @@
     }
     .field input:focus { border-color: #111; }
 
+    /* ── Password field with show/hide toggle ── */
+    .pass-wrap { position: relative; }
+    .pass-wrap input { width: 100%; padding-right: 42px; }
+    .pass-toggle {
+      position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+      background: none; border: none; padding: 4px; cursor: pointer;
+      color: var(--muted); display: flex; align-items: center; justify-content: center;
+      border-radius: 6px;
+    }
+    .pass-toggle:hover { color: #111; }
+    .pass-toggle svg { width: 18px; height: 18px; }
+    .pass-toggle .icon-hide { display: none; }
+    .pass-toggle.is-visible .icon-show { display: none; }
+    .pass-toggle.is-visible .icon-hide { display: block; }
+
     /* ── Button ───────────────────────────── */
     .btn {
       width: 100%; padding: 13px; background: #111;
@@ -151,7 +166,13 @@
     </div>
     <div class="field">
       <label for="in-pass">Password</label>
-      <input type="password" id="in-pass" name="password" placeholder="••••••••" autocomplete="current-password" />
+      <div class="pass-wrap">
+        <input type="password" id="in-pass" name="password" placeholder="••••••••" autocomplete="current-password" />
+        <button type="button" class="pass-toggle" data-target="in-pass" aria-label="Show password">
+          <svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A10.4 10.4 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+      </div>
     </div>
     <button class="btn" id="in-btn">Sign In</button>
     <p class="back" style="margin-top:14px;"><a href="#" id="link-forgot">Forgot your password?</a></p>
@@ -181,7 +202,13 @@
     </div>
     <div class="field">
       <label for="up-pass">Password</label>
-      <input type="password" id="up-pass" name="password" placeholder="At least 8 characters" autocomplete="new-password" />
+      <div class="pass-wrap">
+        <input type="password" id="up-pass" name="password" placeholder="At least 8 characters" autocomplete="new-password" />
+        <button type="button" class="pass-toggle" data-target="up-pass" aria-label="Show password">
+          <svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A10.4 10.4 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+      </div>
     </div>
     <button class="btn" id="up-btn">Create Account</button>
 
@@ -237,7 +264,13 @@
     </div>
     <div class="field">
       <label for="reset-pass">New password</label>
-      <input type="password" id="reset-pass" placeholder="At least 8 characters" autocomplete="new-password" />
+      <div class="pass-wrap">
+        <input type="password" id="reset-pass" placeholder="At least 8 characters" autocomplete="new-password" />
+        <button type="button" class="pass-toggle" data-target="reset-pass" aria-label="Show password">
+          <svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A10.4 10.4 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+      </div>
     </div>
     <button class="btn" id="reset-btn">Reset Password</button>
   </div>
@@ -304,6 +337,18 @@
   } else {
     handleGoogleCallback();
   }
+
+  // ── Password show/hide toggle ──────────────────────────
+  document.querySelectorAll('.pass-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.classList.toggle('is-visible', show);
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
 
   // ── Sign In ────────────────────────────────────────────
   async function doLogin() {
