@@ -11,6 +11,7 @@ export const translations = {
     'nav.home': 'Home',
     'nav.blog': 'Blog',
     'nav.financing': 'Financing',
+    'nav.client_login': 'Client Login',
 
     // Financing page
     'financing.label': 'Financing available',
@@ -390,6 +391,7 @@ export const translations = {
     'nav.home': 'Inicio',
     'nav.blog': 'Blog',
     'nav.financing': 'Financiamiento',
+    'nav.client_login': 'Acceso de Cliente',
 
     // Financing page
     'financing.label': 'Financiamiento disponible',
