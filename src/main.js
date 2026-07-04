@@ -525,3 +525,82 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+/* MATERIALS MOSAIC CATALOG */
+document.addEventListener('DOMContentLoaded', () => {
+  const track = document.querySelector('[data-materials-track]');
+  const marquee = document.querySelector('[data-materials-marquee]');
+  if (!track || !marquee) return;
+
+  const originalTiles = Array.from(track.children);
+  originalTiles.forEach((tile) => {
+    const clone = tile.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('tabindex', '-1');
+    clone.classList.add('material-tile-clone');
+    track.appendChild(clone);
+  });
+
+  const selected = new Set();
+  const chipsEl = document.getElementById('materialsChips');
+  const trayEl = document.getElementById('materialsSelection');
+  const clearBtn = document.getElementById('materialsClear');
+
+  function syncTray() {
+    if (!trayEl) return;
+    trayEl.classList.toggle('has-items', selected.size > 0);
+  }
+
+  function addChip(name) {
+    if (!chipsEl) return;
+    const chip = document.createElement('span');
+    chip.className = 'materials-chip';
+    chip.dataset.name = name;
+    const label = document.createElement('span');
+    label.textContent = name;
+    chip.appendChild(label);
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.setAttribute('aria-label', 'Remove ' + name);
+    removeBtn.textContent = 'x';
+    removeBtn.addEventListener('click', () => toggleTile(name, false));
+    chip.appendChild(removeBtn);
+    chipsEl.appendChild(chip);
+  }
+
+  function removeChip(name) {
+    if (!chipsEl) return;
+    const chip = chipsEl.querySelector('[data-name="' + CSS.escape(name) + '"]');
+    if (chip) chip.remove();
+  }
+
+  function toggleTile(name, forceState) {
+    const isSelected = selected.has(name);
+    const nextState = typeof forceState === 'boolean' ? forceState : !isSelected;
+    const tiles = track.querySelectorAll('.material-tile[data-name="' + CSS.escape(name) + '"]:not(.material-tile-clone)');
+    tiles.forEach((t) => t.classList.toggle('selected', nextState));
+
+    if (nextState) {
+      selected.add(name);
+      addChip(name);
+    } else {
+      selected.delete(name);
+      removeChip(name);
+    }
+    syncTray();
+  }
+
+  originalTiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const name = tile.dataset.name;
+      if (!name) return;
+      toggleTile(name);
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      Array.from(selected).forEach((name) => toggleTile(name, false));
+    });
+  }
+});
