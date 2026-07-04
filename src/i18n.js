@@ -2,7 +2,7 @@ export const translations = {
   en: {
     // Nav
     'nav.packages': 'Packages',
-    'nav.portfolio': 'Portfolio',
+    'nav.portfolio': 'Catalog',
     'nav.engineering': 'Engineering',
     'nav.contact': 'Contact',
     'nav.store': 'Patio Shopping',
@@ -123,9 +123,13 @@ export const translations = {
     'engineering.led.name': 'Integrated LED Lighting',
     'engineering.led.desc': 'Architectural LED lighting built directly into the structure for evening ambiance.',
 
-    // Portfolio
-    'portfolio.label': 'Portfolio',
-    'portfolio.title': 'Recent Work',
+    // Catalog
+    'portfolio.label': 'Catalog',
+    'portfolio.title': 'Materials Catalog',
+    'catalog.subtitle': 'Tap the materials you like — we\'ll attach them to your quote request.',
+    'catalog.stack.label': 'selected',
+    'catalog.summary.label': 'Selected materials',
+    'catalog.summary.empty': 'No materials selected yet — browse the catalog above.',
 
     // Contact
     'contact.label': 'Get Started',
@@ -382,7 +386,7 @@ export const translations = {
   es: {
     // Nav
     'nav.packages': 'Paquetes',
-    'nav.portfolio': 'Portafolio',
+    'nav.portfolio': 'Materiales',
     'nav.engineering': 'Ingeniería',
     'nav.contact': 'Contacto',
     'nav.store': 'Catálogo',
@@ -503,9 +507,13 @@ export const translations = {
     'engineering.led.name': 'Iluminación LED Integrada',
     'engineering.led.desc': 'Iluminación arquitectónica integrada en la estructura para la noche.',
 
-    // Portfolio
-    'portfolio.label': 'Portafolio',
-    'portfolio.title': 'Trabajos Recientes',
+    // Catalog
+    'portfolio.label': 'Materiales',
+    'portfolio.title': 'Nuestros Materiales',
+    'catalog.subtitle': 'Toca los materiales que te gusten y los adjuntaremos a tu solicitud de cotización.',
+    'catalog.stack.label': 'seleccionados',
+    'catalog.summary.label': 'Materiales seleccionados',
+    'catalog.summary.empty': 'Aún no has seleccionado materiales — explora el catálogo arriba.',
 
     // Contact
     'contact.label': 'Comenzar',

@@ -4,6 +4,7 @@
 
 import { initI18n, t } from './i18n.js';
 import { initCart } from './cart.js';
+import { CATALOG_MATERIALS } from './data/catalogMaterials.js';
 // NOTE: the old custom chat.js floating widget is intentionally disabled —
 // it rendered its own button in the same bottom-right corner as the
 // LeadConnector chat widget script tag now injected on every page, so the
@@ -192,6 +193,175 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
+  /* ─── 4b. CATALOG MOSAIC (infinite, draggable, tap-to-select) ───
+     Three rows of material photos, each auto-scrolling side to side in an
+     infinite loop (CSS animation). A row can be grabbed with a mouse or a
+     finger and dragged — that pauses the auto-scroll while dragging, then
+     hands back to it on release. Tapping a tile (when the tap wasn't part
+     of a drag) toggles it into the selection stack, which later feeds the
+     "Get a Quote" form. */
+  const selectedMaterials = new Map(); // id -> material
+
+  function escapeHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getMaterialName(m) {
+    const lang = document.documentElement.lang || 'en';
+    return lang === 'es' ? (m.name_es || m.name) : m.name;
+  }
+
+  function buildRowItems(rowIndex, totalRows) {
+    const n = CATALOG_MATERIALS.length;
+    const perRow = Math.ceil(n / totalRows);
+    const start = rowIndex * perRow;
+    const items = CATALOG_MATERIALS.slice(start, start + perRow);
+    return items.length ? items : CATALOG_MATERIALS.slice(0, perRow);
+  }
+
+  function tileMarkup(m) {
+    const name = escapeHtml(getMaterialName(m));
+    return `
+      <div class="catalog-tile" data-id="${m.id}">
+        <img src="${m.image}" alt="${name}" loading="lazy" draggable="false" />
+        <div class="catalog-tile-label">${name}</div>
+        <div class="catalog-tile-check">&#10003;</div>
+      </div>`;
+  }
+
+  function renderCatalogRow(rowEl, items, direction) {
+    if (!rowEl) return;
+    rowEl.dataset.dir = direction;
+    // Duplicate the row's items so the 0%→-50% translate loop is seamless.
+    rowEl.innerHTML = [...items, ...items].map(tileMarkup).join('');
+  }
+
+  function makeRowDraggable(rowEl) {
+    if (!rowEl) return;
+    let isDown = false;
+    let dragged = false;
+    let startX = 0;
+    let startTranslate = 0;
+
+    function currentTranslateX() {
+      const m = new DOMMatrixReadOnly(window.getComputedStyle(rowEl).transform);
+      return m.m41 || 0;
+    }
+    function down(x) {
+      isDown = true;
+      dragged = false;
+      startX = x;
+      startTranslate = currentTranslateX();
+      rowEl.classList.add('dragging');
+      rowEl.style.transform = `translate3d(${startTranslate}px,0,0)`;
+    }
+    function move(x) {
+      if (!isDown) return;
+      const dx = x - startX;
+      if (Math.abs(dx) > 4) dragged = true;
+      rowEl.style.transform = `translate3d(${startTranslate + dx}px,0,0)`;
+    }
+    function up() {
+      if (!isDown) return;
+      isDown = false;
+      rowEl.classList.remove('dragging');
+      // Hand control back to the CSS loop. A small visual jump back to the
+      // keyframe path is an acceptable tradeoff for keeping this simple.
+      setTimeout(() => { rowEl.style.transform = ''; }, 60);
+    }
+
+    rowEl.addEventListener('mousedown', (e) => { down(e.clientX); e.preventDefault(); });
+    window.addEventListener('mousemove', (e) => move(e.clientX));
+    window.addEventListener('mouseup', up);
+    rowEl.addEventListener('touchstart', (e) => down(e.touches[0].clientX), { passive: true });
+    rowEl.addEventListener('touchmove', (e) => move(e.touches[0].clientX), { passive: true });
+    rowEl.addEventListener('touchend', up);
+
+    rowEl.addEventListener('click', (e) => {
+      if (dragged) { dragged = false; return; }
+      const tile = e.target.closest('.catalog-tile');
+      if (tile) toggleMaterialSelection(tile.dataset.id);
+    });
+  }
+
+  function toggleMaterialSelection(id) {
+    const material = CATALOG_MATERIALS.find((m) => m.id === id);
+    if (!material) return;
+    const tiles = document.querySelectorAll(`.catalog-tile[data-id="${id}"]`);
+    if (selectedMaterials.has(id)) {
+      selectedMaterials.delete(id);
+      tiles.forEach((el) => el.classList.remove('selected'));
+    } else {
+      selectedMaterials.set(id, material);
+      tiles.forEach((el) => el.classList.add('selected'));
+    }
+    renderCatalogStack();
+  }
+
+  function renderCatalogStack() {
+    const stackEl = document.getElementById('catalog-stack');
+    const thumbsEl = document.getElementById('catalog-stack-thumbs');
+    const countEl = document.getElementById('catalog-stack-count');
+    if (stackEl && thumbsEl && countEl) {
+      const items = [...selectedMaterials.values()];
+      countEl.textContent = String(items.length);
+      stackEl.style.display = items.length ? 'flex' : 'none';
+      const shown = items.slice(-5);
+      thumbsEl.innerHTML = shown.map((m, i) => `
+        <div class="catalog-stack-thumb" data-id="${m.id}"
+             style="left:${i * 6}px; transform: rotate(${(i - (shown.length - 1) / 2) * 6}deg); z-index:${i};">
+          <img src="${m.image}" alt="" />
+        </div>`).join('');
+      thumbsEl.querySelectorAll('.catalog-stack-thumb').forEach((thumb) => {
+        thumb.addEventListener('click', () => toggleMaterialSelection(thumb.dataset.id));
+      });
+    }
+    renderQuoteMaterialsSummary();
+  }
+
+  function renderQuoteMaterialsSummary() {
+    const summaryEl = document.getElementById('catalog-selected-summary');
+    if (!summaryEl) return;
+    const items = [...selectedMaterials.values()];
+    if (!items.length) {
+      summaryEl.innerHTML = `<p class="catalog-summary-empty" data-i18n="catalog.summary.empty">${t('catalog.summary.empty')}</p>`;
+      return;
+    }
+    summaryEl.innerHTML = items.map((m) => {
+      const name = escapeHtml(getMaterialName(m));
+      return `<div class="csm-thumb" title="${name}"><img src="${m.image}" alt="${name}" /></div>`;
+    }).join('');
+  }
+
+  function initCatalog() {
+    const rows = [
+      { el: document.getElementById('catalog-row-1'), dir: 'normal' },
+      { el: document.getElementById('catalog-row-2'), dir: 'reverse' },
+      { el: document.getElementById('catalog-row-3'), dir: 'normal' },
+    ];
+    if (!rows[0].el) return;
+    rows.forEach((row, i) => renderCatalogRow(row.el, buildRowItems(i, rows.length), row.dir));
+    rows.forEach((row) => makeRowDraggable(row.el));
+    renderQuoteMaterialsSummary();
+  }
+
+  initCatalog();
+  // Tile/summary labels follow the active language; re-render text in place.
+  window.addEventListener('sfp:langchange', () => {
+    document.querySelectorAll('.catalog-tile').forEach((tile) => {
+      const material = CATALOG_MATERIALS.find((m) => m.id === tile.dataset.id);
+      if (!material) return;
+      const label = tile.querySelector('.catalog-tile-label');
+      const img = tile.querySelector('img');
+      const name = getMaterialName(material);
+      if (label) label.textContent = name;
+      if (img) img.alt = name;
+    });
+    renderQuoteMaterialsSummary();
+  });
+
+
   /* ─── 5. MULTI-STEP CONTACT FORM ─────────────────────────── */
   const contactForm = document.getElementById('contact-form');
   const steps = document.querySelectorAll('.form-step');
@@ -283,6 +453,9 @@ document.addEventListener('DOMContentLoaded', () => {
         source:           'contact_form',
         tc_accepted:      true,
         tc_version:       '1.1',
+        selected_materials: [...selectedMaterials.values()].map((m) => ({
+          id: m.id, name: getMaterialName(m), image: m.image,
+        })),
       };
 
       try {
@@ -321,6 +494,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (defaultBudget) defaultBudget.classList.add('selected');
         if (budgetInput) budgetInput.value = '40k-80k';
 
+        // Reset catalog selection too — a fresh inquiry shouldn't inherit
+        // the previous one's materials.
+        selectedMaterials.clear();
+        document.querySelectorAll('.catalog-tile.selected').forEach((el) => el.classList.remove('selected'));
+        renderCatalogStack();
+
         goToStep(1);
       }, 4000);
     });
@@ -328,7 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ─── 7. SCROLL REVEAL FOR NORMAL SECTIONS ───────────────── */
-  const revealElements = document.querySelectorAll('.section-label, .section-title, .package-card, .highlight-item, .portfolio-item, .contact-card');
+  const revealElements = document.querySelectorAll('.section-label, .section-title, .package-card, .highlight-item, .contact-card');
   
   const revealOptions = {
     root: null,

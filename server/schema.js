@@ -63,6 +63,11 @@ export async function runMigrations() {
       updated_at       TIMESTAMPTZ  DEFAULT NOW()
     );
   `);
+  // Materials the visitor picked from the homepage catalog mosaic before
+  // submitting the quote form — [{id, name, image}, ...]. Added after the
+  // table already existed in production, so it's a guarded ALTER, not part
+  // of the CREATE TABLE above.
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS selected_materials JSONB DEFAULT '[]'::jsonb;`);
 
   // ── orders ────────────────────────────────────────────────
   await query(`

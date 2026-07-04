@@ -904,72 +904,217 @@ ul, ol { list-style: none; }
 }
 
 
-/* ─── 13. Portfolio ──────────────────────────────────────── */
+/* ─── 13. Catalog (materials mosaic) ─────────────────────────
+   Replaces the old static 4-photo "Portfolio" grid. Three rows of
+   variable-width tiles, each auto-scrolling horizontally in an infinite
+   loop (opposite directions per row for visual variety, like the reference
+   "side to side" request). Users can grab any row with mouse or a finger
+   to drag it manually — dragging pauses the CSS auto-scroll animation so
+   it doesn't fight the pointer, and resumes a moment after release. Tapping
+   a tile (without having dragged) toggles it into the selection stack. */
 
-.portfolio {
+.catalog {
   background: var(--color-bg-secondary);
+  overflow: hidden;
 }
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+.catalog-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  max-width: 480px;
 }
 
-.portfolio-item {
+.catalog-mosaic {
+  margin-top: 32px;
+  margin-left: calc(-1 * var(--container-padding, 24px));
+  margin-right: calc(-1 * var(--container-padding, 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+
+.catalog-row {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  will-change: transform;
+  animation: catalog-scroll-left 46s linear infinite;
+}
+
+.catalog-row:active { cursor: grabbing; }
+
+.catalog-row.dragging { animation-play-state: paused; }
+
+.catalog-row[data-dir="reverse"] { animation-name: catalog-scroll-right; }
+
+@keyframes catalog-scroll-left {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes catalog-scroll-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+.catalog-tile {
   position: relative;
+  flex: 0 0 auto;
+  height: 160px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  aspect-ratio: 1 / 1;
-  cursor: pointer;
-  border: 1px solid var(--color-border);
-  transition: border-color 0.3s ease, opacity 0.6s ease, transform 0.6s ease;
-  opacity: 0;
-  transform: translateY(30px);
+  border: 2px solid var(--color-border);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.portfolio-item.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Varied widths per position give the "mosaic of different formats" look
+   instead of a uniform grid of identical squares. */
+.catalog-tile:nth-child(6n+1) { width: 220px; }
+.catalog-tile:nth-child(6n+2) { width: 150px; }
+.catalog-tile:nth-child(6n+3) { width: 190px; }
+.catalog-tile:nth-child(6n+4) { width: 130px; }
+.catalog-tile:nth-child(6n+5) { width: 210px; }
+.catalog-tile:nth-child(6n+6) { width: 170px; }
 
-.portfolio-item:hover {
-  border-color: var(--color-border-hover);
-}
-
-.portfolio-item img {
+.catalog-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--ease-out);
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.portfolio-item:hover img {
-  transform: scale(1.08);
+.catalog-tile:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-4px);
 }
 
-.portfolio-overlay {
+.catalog-tile-label {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.8));
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px;
+  inset: auto 0 0 0;
+  padding: 8px 10px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,0.82));
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
-.portfolio-item:hover .portfolio-overlay {
+.catalog-tile:hover .catalog-tile-label { opacity: 1; }
+
+.catalog-tile-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  border: 1.5px solid rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-tile.selected {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 1px var(--color-gold);
+}
+
+.catalog-tile.selected .catalog-tile-check {
   opacity: 1;
+  transform: scale(1);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-bg-primary);
 }
 
-.portfolio-name {
+/* ─── Selection stack (floating, bottom-right) ──────────────
+   Selected tiles stack up like a small deck of cards with a slight
+   cascading offset/rotation, similar to a "cart" affordance — feeds
+   straight into the quote form's selected-materials summary on submit. */
+.catalog-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 8px 16px 8px 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.catalog-stack-thumbs {
+  position: relative;
+  width: 54px;
+  height: 44px;
+}
+
+.catalog-stack-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--color-bg-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  cursor: pointer;
+}
+
+.catalog-stack-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.catalog-stack-info {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.catalog-stack-count {
   font-family: var(--font-heading);
   font-size: 16px;
-  color: white;
-  font-weight: 500;
+  font-weight: 700;
+  color: var(--color-gold);
 }
+
+.catalog-selected-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.catalog-selected-summary .csm-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.catalog-selected-summary .csm-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 
 /* ─── 16. Contact Form ───────────────────────────────────── */
@@ -1215,7 +1360,6 @@ ul, ol { list-style: none; }
   .scene-features-grid { grid-template-columns: 1fr; }
   .packages-grid { grid-template-columns: repeat(2, 1fr); }
   .highlights-grid { grid-template-columns: repeat(2, 1fr); }
-  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 1024px) {
@@ -1260,8 +1404,9 @@ ul, ol { list-style: none; }
   
   .packages-grid { grid-template-columns: 1fr; }
   .highlights-grid { grid-template-columns: 1fr; }
-  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
-  
+  .catalog-tile { height: 130px; }
+  .catalog-stack { right: 12px; bottom: 12px; }
+
   .section { padding: 60px 20px; }
   
   .contact-card { padding: 32px 20px; }
@@ -1275,7 +1420,7 @@ ul, ol { list-style: none; }
 }
 
 @media (max-width: 480px) {
-  .portfolio-grid { grid-template-columns: 1fr; }
+  .catalog-tile { height: 108px; }
   .scene-cta { flex-direction: column; width: 100%; }
   .scene-cta .btn { width: 100%; }
   .scene-content-hero { min-height: 78vh; padding-top: 66px; padding-bottom: 12px; }

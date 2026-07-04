@@ -352,31 +352,28 @@
     </div>
   </section>
 
-  <!-- Portfolio -->
-  <section class="portfolio section" id="portfolio">
+  <!-- Catalog -->
+  <section class="catalog section" id="portfolio">
     <div class="container">
-      <span class="section-label" data-i18n="portfolio.label">Portfolio</span>
-      <h2 class="section-title" data-i18n="portfolio.title">Recent Work</h2>
-      <div class="portfolio-grid">
-        <article class="portfolio-item">
-          <img src="/images/portfolio_pergola.png" alt="Bioclimatic pergola" loading="lazy" />
-          <div class="portfolio-overlay"><span class="portfolio-name">Bioclimatic Pergola</span></div>
-        </article>
-        <article class="portfolio-item">
-          <img src="/images/portfolio_kitchen.png" alt="Outdoor kitchen" loading="lazy" />
-          <div class="portfolio-overlay"><span class="portfolio-name">Outdoor Kitchen</span></div>
-        </article>
-        <article class="portfolio-item">
-          <img src="/images/portfolio_deck.png" alt="Teak pool deck" loading="lazy" />
-          <div class="portfolio-overlay"><span class="portfolio-name">Teak Pool Deck</span></div>
-        </article>
-        <article class="portfolio-item">
-          <img src="/images/portfolio_lighting.png" alt="Architectural lighting" loading="lazy" />
-          <div class="portfolio-overlay"><span class="portfolio-name">Architectural Lighting</span></div>
-        </article>
+      <span class="section-label" data-i18n="portfolio.label">Catalog</span>
+      <h2 class="section-title" data-i18n="portfolio.title">Materials Catalog</h2>
+      <p class="catalog-subtitle" data-i18n="catalog.subtitle">Tap the materials you like — we'll attach them to your quote request.</p>
+      <div class="catalog-mosaic" id="catalog-mosaic">
+        <div class="catalog-row" id="catalog-row-1"></div>
+        <div class="catalog-row" id="catalog-row-2"></div>
+        <div class="catalog-row" id="catalog-row-3"></div>
       </div>
     </div>
   </section>
+
+  <!-- Catalog selection stack (floating) -->
+  <div class="catalog-stack" id="catalog-stack" style="display:none;">
+    <div class="catalog-stack-thumbs" id="catalog-stack-thumbs"></div>
+    <div class="catalog-stack-info">
+      <span class="catalog-stack-count" id="catalog-stack-count">0</span>
+      <span data-i18n="catalog.stack.label">selected</span>
+    </div>
+  </div>
 
   <!-- Blog -->
   <section class="blog-section section" id="blog">
@@ -522,6 +519,10 @@
               <textarea id="c-message" name="message" rows="4"></textarea>
             </div>
             <div class="form-field">
+              <label data-i18n="catalog.summary.label">Selected materials</label>
+              <div class="catalog-selected-summary" id="catalog-selected-summary"></div>
+            </div>
+            <div class="form-field">
               <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 400;">
                 <input type="checkbox" id="c-tc" name="tc_accepted" required style="margin-top: 3px; width: auto;" />
                 <span style="font-size: 12px; color: var(--color-text-muted); line-height: 1.6;" data-i18n="contact.step3.tc_html">I have read and agree to the <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>, and consent to be contacted by email about my inquiry.</span>
@@ -548,7 +549,7 @@
       <span class="footer-copy" data-i18n="footer.copy">&copy; 2026 South Florida Patio. All rights reserved.</span>
       <div class="footer-links">
         <a href="#packages" data-i18n="nav.packages">Packages</a>
-        <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#portfolio" data-i18n="nav.portfolio">Catalog</a>
         <a href="#engineering" data-i18n="nav.engineering">Engineering</a>
         <a href="/blog.html" data-i18n="nav.blog">Blog</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>

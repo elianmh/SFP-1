@@ -13,7 +13,21 @@ router.post('/', async (req, res) => {
     zip_code, backyard_size, budget_range,
     package_interest, timeline, message,
     language = 'en', source = 'contact_form',
+    selected_materials = [],
   } = req.body;
+
+  // Only persist the small, safe subset of fields from each catalog item —
+  // never trust arbitrary client JSON straight into the DB.
+  const materialsToStore = Array.isArray(selected_materials)
+    ? selected_materials
+        .filter((m) => m && typeof m === 'object' && m.id)
+        .map((m) => ({
+          id: String(m.id).slice(0, 100),
+          name: String(m.name || '').slice(0, 200),
+          image: String(m.image || '').slice(0, 500),
+        }))
+        .slice(0, 50)
+    : [];
 
   if (!name?.trim() || !email?.trim()) {
     return res.status(400).json({ error: 'Name and email are required.' });
@@ -39,14 +53,15 @@ router.post('/', async (req, res) => {
     const inqRes = await query(
       `INSERT INTO inquiries
          (contact_id, name, email, phone, zip_code, backyard_size,
-          budget_range, package_interest, timeline, message, language, source)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+          budget_range, package_interest, timeline, message, language, source,
+          selected_materials)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
        RETURNING *`,
       [
         contactId, name.trim(), emailLower, phone?.trim() || null,
         zip_code || null, backyard_size || null, budget_range || null,
         package_interest || null, timeline || null, message?.trim() || null,
-        language, source,
+        language, source, JSON.stringify(materialsToStore),
       ]
     );
     const inquiry = inqRes.rows[0];
