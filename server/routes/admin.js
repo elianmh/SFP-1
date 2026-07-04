@@ -1,17 +1,7 @@
 import { Router } from 'express';
-import { mkdirSync } from 'fs';
-import { unlink } from 'fs/promises';
-import { join, dirname, resolve, basename } from 'path';
-import { fileURLToPath } from 'url';
-import multer from 'multer';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const IMAGES_PATH  = resolve(join(__dirname, '../../public/images/products'));
-
-// Ensure the upload directory exists at startup
-mkdirSync(IMAGES_PATH, { recursive: true });
+import { createMemoryUploader, saveUploadedFile, objectStorageService } from '../lib/objectStorageUpload.js';
 
 const router = Router();
 
@@ -56,42 +46,9 @@ function sanitizeSlug(raw) {
     .slice(0, 64) || 'product';
 }
 
-// Verify an image path is strictly confined within IMAGES_PATH.
-// Returns the absolute path if safe, throws otherwise.
-function safeImagePath(imgPath) {
-  // imgPath comes from the client as a web-relative path like /images/products/foo.jpg
-  // We resolve it relative to the static root (two levels above server/).
-  const staticRoot = resolve(join(__dirname, '../../public'));
-  const abs = resolve(join(staticRoot, imgPath));
-  if (!abs.startsWith(IMAGES_PATH + '/') && abs !== IMAGES_PATH) {
-    throw new Error('Path traversal detected — refused.');
-  }
-  return abs;
-}
-
-// Multer setup for product image uploads
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, IMAGES_PATH),
-  filename: (req, file, cb) => {
-    // Extension is derived from the server-verified MIME type, never from the filename.
-    const ext  = ALLOWED_MIME[file.mimetype] || 'bin';
-    // Slug is sanitized to prevent path traversal via crafted product IDs.
-    const slug = sanitizeSlug(req.params.id || `product-${Date.now()}`);
-    cb(null, `${slug}-${Date.now()}.${ext}`);
-  },
-});
-const upload = multer({
-  storage,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
-  fileFilter: (_req, file, cb) => {
-    // Check server-assigned MIME type — not the attacker-controlled filename.
-    if (ALLOWED_MIME[file.mimetype]) {
-      cb(null, true);
-    } else {
-      cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.'));
-    }
-  },
-});
+// Multer setup for product image uploads — buffered in memory, then written
+// to the persistent Object Storage bucket (see saveUploadedFile below).
+const upload = createMemoryUploader(ALLOWED_MIME, 10);
 
 // Product catalog is stored in Postgres (see server/schema.js `products`
 // table) — not in public/api/catalog.json. The JSON file is only used as a
@@ -250,7 +207,8 @@ router.delete('/products/:id', async (req, res) => {
 router.post('/products/:id/images', upload.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
   try {
-    const imgPath = `/images/products/${req.file.filename}`;
+    const slug = sanitizeSlug(req.params.id || `product-${Date.now()}`);
+    const imgPath = await saveUploadedFile(req.file, 'products', slug, ALLOWED_MIME);
     const result = await query(
       `UPDATE products SET images = images || $1::jsonb, updated_at = NOW() WHERE id = $2 RETURNING id`,
       [JSON.stringify([imgPath]), req.params.id]
@@ -265,7 +223,7 @@ router.post('/products/:id/images', upload.single('image'), async (req, res) => 
   }
 });
 
-// ── DELETE /api/admin/products/:id/images ─── remove image from catalog + disk
+// ── DELETE /api/admin/products/:id/images ─── remove image from catalog + object storage
 router.delete('/products/:id/images', async (req, res) => {
   const { path: imgPath } = req.body;
   if (!imgPath || typeof imgPath !== 'string') {
@@ -273,14 +231,7 @@ router.delete('/products/:id/images', async (req, res) => {
   }
 
   // Reject paths that don't start with the expected prefix to catch obvious misuse early.
-  if (!imgPath.startsWith('/images/products/')) {
-    return res.status(400).json({ error: 'Invalid image path.' });
-  }
-
-  let absPath;
-  try {
-    absPath = safeImagePath(imgPath);
-  } catch {
+  if (!imgPath.startsWith('/public-objects/products/')) {
     return res.status(400).json({ error: 'Invalid image path.' });
   }
 
@@ -294,9 +245,9 @@ router.delete('/products/:id/images', async (req, res) => {
       [JSON.stringify(remaining), req.params.id]
     );
 
-    // Delete from disk; ignore ENOENT (already gone is fine).
-    await unlink(absPath).catch(err => {
-      if (err.code !== 'ENOENT') console.error('[Admin] unlink error:', err.message);
+    // Delete from Object Storage; ignore "not found" (already gone is fine).
+    await objectStorageService.deletePublicObject(imgPath).catch(err => {
+      console.error('[Admin] object storage delete error:', err.message);
     });
 
     return res.json({ success: true });
@@ -546,8 +497,9 @@ router.patch('/clients/:id', async (req, res) => {
 });
 
 // ── Documents upload (contract / warranty / invoice / other) ──
-const DOCS_PATH = resolve(join(__dirname, '../../public/documents'));
-mkdirSync(DOCS_PATH, { recursive: true });
+// Buffered in memory, then written to the persistent Object Storage bucket
+// (see server/lib/objectStorageUpload.js) — same reasoning as product/
+// catalog/portfolio images: the container disk does not survive redeploys.
 const ALLOWED_DOC_MIME = {
   'application/pdf': 'pdf',
   'image/jpeg': 'jpg',
@@ -555,21 +507,7 @@ const ALLOWED_DOC_MIME = {
   'application/msword': 'doc',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
 };
-const docStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, DOCS_PATH),
-  filename: (req, file, cb) => {
-    const ext = ALLOWED_DOC_MIME[file.mimetype] || 'bin';
-    cb(null, `contact-${sanitizeSlug(req.params.id)}-${Date.now()}.${ext}`);
-  },
-});
-const uploadDoc = multer({
-  storage: docStorage,
-  limits: { fileSize: 15 * 1024 * 1024 }, // 15 MB
-  fileFilter: (_req, file, cb) => {
-    if (ALLOWED_DOC_MIME[file.mimetype]) cb(null, true);
-    else cb(new Error('Only PDF, JPEG, PNG, DOC, or DOCX files are allowed.'));
-  },
-});
+const uploadDoc = createMemoryUploader(ALLOWED_DOC_MIME, 15);
 
 // ── POST /api/admin/clients/:id/documents ── upload a document ──
 router.post('/clients/:id/documents', (req, res) => {
@@ -582,7 +520,7 @@ router.post('/clients/:id/documents', (req, res) => {
     try {
       const c = await query(`SELECT id FROM contacts WHERE id = $1`, [req.params.id]);
       if (!c.rows.length) return res.status(404).json({ error: 'Client not found.' });
-      const filePath = `/documents/${req.file.filename}`;
+      const filePath = await saveUploadedFile(req.file, 'documents', `contact-${sanitizeSlug(req.params.id)}`, ALLOWED_DOC_MIME);
       const result = await query(
         `INSERT INTO documents (contact_id, name, type, file_path) VALUES ($1, $2, $3, $4) RETURNING *`,
         [req.params.id, (name && name.trim()) || req.file.originalname, docType, filePath]
@@ -607,9 +545,10 @@ router.delete('/documents/:id', async (req, res) => {
     if (!d.rows.length) return res.status(404).json({ error: 'Document not found.' });
     const doc = d.rows[0];
     await query(`DELETE FROM documents WHERE id = $1`, [req.params.id]);
-    const abs = resolve(join(DOCS_PATH, basename(doc.file_path)));
-    if (abs.startsWith(DOCS_PATH + '/') || abs === DOCS_PATH) {
-      await unlink(abs).catch(() => {});
+    if (typeof doc.file_path === 'string' && doc.file_path.startsWith('/public-objects/')) {
+      await objectStorageService.deletePublicObject(doc.file_path).catch(err => {
+        console.error('[Admin] object storage delete error:', err.message);
+      });
     }
     return res.json({ success: true });
   } catch (err) {

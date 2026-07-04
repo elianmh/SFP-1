@@ -2,7 +2,7 @@ modules = ["nodejs-20", "web", "python-3.11", "postgresql-16"]
 [agent]
 expertMode = true
 stack = "BEST_EFFORT_FALLBACK"
-integrations = ["notion:1.0.0"]
+integrations = ["notion:1.0.0", "javascript_object_storage:2.0.0"]
 
 [nix]
 channel = "stable-25_05"

@@ -28,6 +28,7 @@ import blogRoutes     from './routes/blog.js';
 import faqRoutes      from './routes/faq.js';
 import catalogRoutes  from './routes/catalog.js';
 import portfolioRoutes from './routes/portfolio.js';
+import { registerObjectStorageRoutes } from './replit_integrations/object_storage/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -103,13 +104,22 @@ if (!isProd) {
   });
 }
 
-// ── Runtime-uploaded images (catalog/portfolio/etc.) ───────
-// These are written to disk at runtime by the admin upload endpoints
-// (server/routes/catalog.js, server/routes/portfolio.js) and are never
-// part of the Vite build, so they must be served directly from the
-// public/images folder in BOTH dev and prod — not just via the prod
-// `dist` static mount below, which only contains build-time assets.
+// ── Legacy runtime-uploaded images (pre-Object-Storage) ────
+// Older admin uploads were written to disk under public/images. Since the
+// container's disk is wiped on every redeploy, this folder is no longer
+// where new uploads go (see registerObjectStorageRoutes below), but it's
+// kept mounted so any pre-existing files already baked into the repo/dist
+// keep resolving.
 app.use('/images', express.static(join(__dirname, '..', 'public', 'images')));
+
+// ── Persistent runtime-uploaded files (catalog/portfolio/products/blog/
+// reviews) ───────────────────────────────────────────────────────────
+// All admin uploads now go to Replit Object Storage instead of local disk,
+// because the container filesystem is rebuilt from scratch on every
+// deploy/redeploy — anything written to public/images at runtime was
+// silently lost the next time the app was published. Files are served from
+// /public-objects/<subfolder>/<filename> and persist across redeploys.
+registerObjectStorageRoutes(app);
 
 // ── API Routes ────────────────────────────────────────────
 // IMPORTANT: /api/admin/reviews MUST be mounted before /api/admin.

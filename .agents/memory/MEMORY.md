@@ -17,4 +17,4 @@
 - [Adapting a shared React reference component](reference-react-component-adaptation.md) — treat pasted React/shadcn snippets as a data/copy/logic spec to rebuild in vanilla JS, not code to paste in.
 - [GHL chat widget vs phone-collecting forms](ghl-chat-widget-phone-form-compliance.md) — LeadConnector A2P compliance forbids phone-number forms on pages with the widget; keep field internally, drop phone-specific UI.
 - [Admin image-CRUD delete safety](catalog-admin-image-safety.md) — if an admin resource's image may be reused elsewhere on the site, delete must remove only the DB row, never unlink the file.
-- [Runtime-uploaded images need their own static mount](runtime-upload-static-serving.md) — prod only served `dist/`; admin-uploaded images written after build time 404'd until `/images` was mounted unconditionally.
+- [Runtime uploads must go to persistent storage, not disk](runtime-upload-static-serving.md) — container disk is wiped on every redeploy; all admin uploads (images/documents) must go through Object Storage, not multer.diskStorage.

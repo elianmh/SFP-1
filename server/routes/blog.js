@@ -1,16 +1,7 @@
 import { Router } from 'express';
-import { mkdirSync } from 'fs';
-import { join, dirname, resolve } from 'path';
-import { fileURLToPath } from 'url';
-import multer from 'multer';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const BLOG_IMAGES_PATH    = resolve(join(__dirname, '../../public/images/blog'));
-const REVIEW_IMAGES_PATH  = resolve(join(__dirname, '../../public/images/reviews'));
-mkdirSync(BLOG_IMAGES_PATH, { recursive: true });
-mkdirSync(REVIEW_IMAGES_PATH, { recursive: true });
+import { createMemoryUploader, saveUploadedFile } from '../lib/objectStorageUpload.js';
 
 const ALLOWED_MIME = {
   'image/jpeg': 'jpg',
@@ -19,25 +10,8 @@ const ALLOWED_MIME = {
   'image/gif':  'gif',
 };
 
-function makeUploader(destPath, prefix) {
-  return multer({
-    storage: multer.diskStorage({
-      destination: (_req, _file, cb) => cb(null, destPath),
-      filename: (_req, file, cb) => {
-        const ext = ALLOWED_MIME[file.mimetype] || 'bin';
-        cb(null, `${prefix}-${Date.now()}-${Math.round(Math.random() * 1e6)}.${ext}`);
-      },
-    }),
-    limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
-    fileFilter: (_req, file, cb) => {
-      if (ALLOWED_MIME[file.mimetype]) cb(null, true);
-      else cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.'));
-    },
-  });
-}
-
-const uploadBlogImage   = makeUploader(BLOG_IMAGES_PATH, 'post');
-const uploadReviewPhoto = makeUploader(REVIEW_IMAGES_PATH, 'review');
+const uploadBlogImage   = createMemoryUploader(ALLOWED_MIME, 10);
+const uploadReviewPhoto = createMemoryUploader(ALLOWED_MIME, 10);
 
 const router = Router();
 
@@ -157,10 +131,16 @@ router.get('/reviews', async (req, res) => {
 
 // ── Public: upload a photo for a review (before/with submission) ──
 router.post('/reviews/upload-photo', (req, res) => {
-  uploadReviewPhoto.single('photo')(req, res, (err) => {
+  uploadReviewPhoto.single('photo')(req, res, async (err) => {
     if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
     if (!req.file) return res.status(400).json({ error: 'No photo uploaded.' });
-    res.json({ ok: true, path: `/images/reviews/${req.file.filename}` });
+    try {
+      const path = await saveUploadedFile(req.file, 'reviews', 'review', ALLOWED_MIME);
+      res.json({ ok: true, path });
+    } catch (e) {
+      console.error('[Blog] review photo upload error:', e.message);
+      res.status(500).json({ error: 'Could not save uploaded photo.' });
+    }
   });
 });
 
@@ -178,7 +158,7 @@ router.post('/reviews', async (req, res) => {
     let photoList = [];
     if (Array.isArray(photos)) {
       photoList = photos
-        .filter(p => typeof p === 'string' && p.startsWith('/images/reviews/'))
+        .filter(p => typeof p === 'string' && p.startsWith('/public-objects/reviews/'))
         .slice(0, 3);
     }
 
@@ -216,10 +196,16 @@ router.get('/admin/posts', requireAuth, requireAdmin, async (_req, res) => {
 
 // ── Admin: upload a cover image for a post ────────────────
 router.post('/admin/upload-image', requireAuth, requireAdmin, (req, res) => {
-  uploadBlogImage.single('image')(req, res, (err) => {
+  uploadBlogImage.single('image')(req, res, async (err) => {
     if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
     if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
-    res.json({ ok: true, path: `/images/blog/${req.file.filename}` });
+    try {
+      const path = await saveUploadedFile(req.file, 'blog', 'post', ALLOWED_MIME);
+      res.json({ ok: true, path });
+    } catch (e) {
+      console.error('[Blog] cover image upload error:', e.message);
+      res.status(500).json({ error: 'Could not save uploaded image.' });
+    }
   });
 });
 

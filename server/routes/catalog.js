@@ -1,14 +1,7 @@
 import { Router } from 'express';
-import { mkdirSync } from 'fs';
-import { join, dirname, resolve } from 'path';
-import { fileURLToPath } from 'url';
-import multer from 'multer';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const CATALOG_IMAGES_PATH = resolve(join(__dirname, '../../public/images/catalog'));
-mkdirSync(CATALOG_IMAGES_PATH, { recursive: true });
+import { createMemoryUploader, saveUploadedFile } from '../lib/objectStorageUpload.js';
 
 const ALLOWED_MIME = {
   'image/jpeg': 'jpg',
@@ -17,20 +10,7 @@ const ALLOWED_MIME = {
   'image/gif':  'gif',
 };
 
-const uploadMaterialImage = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, CATALOG_IMAGES_PATH),
-    filename: (_req, file, cb) => {
-      const ext = ALLOWED_MIME[file.mimetype] || 'bin';
-      cb(null, `material-${Date.now()}-${Math.round(Math.random() * 1e6)}.${ext}`);
-    },
-  }),
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
-  fileFilter: (_req, file, cb) => {
-    if (ALLOWED_MIME[file.mimetype]) cb(null, true);
-    else cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.'));
-  },
-});
+const uploadMaterialImage = createMemoryUploader(ALLOWED_MIME, 10);
 
 function slugify(name, fallback) {
   const base = String(name || '').toLowerCase().trim()
@@ -194,11 +174,18 @@ router.post('/admin/bulk-status', requireAuth, requireAdmin, async (req, res) =>
 });
 
 // ── POST /api/catalog/admin/upload ── upload a new material photo ──
-// Returns the resulting /images/catalog/... path; it's up to the caller to
-// attach it to a material via POST/PUT above.
+// Returns the resulting /public-objects/catalog/... path (persistent Object
+// Storage — survives redeploys); it's up to the caller to attach it to a
+// material via POST/PUT above.
 router.post('/admin/upload', requireAuth, requireAdmin, uploadMaterialImage.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
-  res.json({ ok: true, path: `/images/catalog/${req.file.filename}` });
+  try {
+    const path = await saveUploadedFile(req.file, 'catalog', 'material', ALLOWED_MIME);
+    res.json({ ok: true, path });
+  } catch (err) {
+    console.error('[Catalog] upload error:', err.message);
+    res.status(500).json({ error: 'Could not save uploaded image.' });
+  }
 });
 
 export default router;
