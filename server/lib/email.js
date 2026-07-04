@@ -1,25 +1,41 @@
 // Transactional email sender using SMTP (Hostinger custom-domain mailbox).
-// Configure via env vars:
-//   EMAIL_HOST     — SMTP host, e.g. smtp.hostinger.com (defaults to smtp.hostinger.com)
-//   EMAIL_PORT     — SMTP port, e.g. 465 (SSL) or 587 (TLS) (defaults to 465)
-//   EMAIL_USER     — full mailbox address on your domain, e.g. orders@yourdomain.com
-//   EMAIL_PASSWORD — secret, the mailbox password
-//   EMAIL_TO       — where admin order notifications go (falls back to EMAIL_USER, then ADMIN_EMAIL)
-// If EMAIL_USER / EMAIL_PASSWORD are not set, emails are skipped with a console log — the
+//
+// Two separate mailboxes can be configured:
+//   1. Account verification / password reset (self-signup users):
+//      EMAIL_HOST / EMAIL_PORT / EMAIL_USER / EMAIL_PASSWORD
+//   2. Shop order confirmations (to customer) + order notifications (to admin):
+//      ORDER_EMAIL_HOST / ORDER_EMAIL_PORT / ORDER_EMAIL_USER / ORDER_EMAIL_PASSWORD
+//      ORDER_EMAIL_TO — where admin order notifications go
+//      (falls back to the account-verification mailbox above if not set, so nothing
+//      breaks if only one mailbox has been configured)
+//
+// NOTE: Set ORDER_EMAIL_USER / ORDER_EMAIL_PASSWORD to the company's official mailbox
+// so order confirmations/notifications send "From" that address instead of the personal
+// mailbox used for account verification.
+//
+// If neither mailbox is configured, emails are skipped with a console log — the
 // rest of the order flow (saving to DB, showing in admin) still works fine.
 
 import nodemailer from 'nodemailer';
 
-let transporter = null;
+let accountTransporter = null;
+let orderTransporter = null;
 
-function isConfigured() {
+function isAccountConfigured() {
   return !!(process.env.EMAIL_USER && process.env.EMAIL_PASSWORD);
 }
 
-function getTransporter() {
-  if (transporter) return transporter;
+function isOrderConfigured() {
+  return !!(
+    (process.env.ORDER_EMAIL_USER && process.env.ORDER_EMAIL_PASSWORD) ||
+    isAccountConfigured()
+  );
+}
+
+function getAccountTransporter() {
+  if (accountTransporter) return accountTransporter;
   const port = Number(process.env.EMAIL_PORT || 465);
-  transporter = nodemailer.createTransport({
+  accountTransporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST || 'smtp.hostinger.com',
     port,
     secure: port === 465,
@@ -28,16 +44,39 @@ function getTransporter() {
       pass: process.env.EMAIL_PASSWORD,
     },
   });
-  return transporter;
+  return accountTransporter;
+}
+
+function getOrderTransporter() {
+  if (orderTransporter) return orderTransporter;
+  if (!process.env.ORDER_EMAIL_USER || !process.env.ORDER_EMAIL_PASSWORD) {
+    // No dedicated order mailbox configured — reuse the account-verification one.
+    return getAccountTransporter();
+  }
+  const port = Number(process.env.ORDER_EMAIL_PORT || 465);
+  orderTransporter = nodemailer.createTransport({
+    host: process.env.ORDER_EMAIL_HOST || 'smtp.hostinger.com',
+    port,
+    secure: port === 465,
+    auth: {
+      user: process.env.ORDER_EMAIL_USER,
+      pass: process.env.ORDER_EMAIL_PASSWORD,
+    },
+  });
+  return orderTransporter;
+}
+
+function getOrderFromAddress() {
+  return process.env.ORDER_EMAIL_USER || process.env.EMAIL_USER;
 }
 
 async function sendEmail({ to, subject, html }) {
-  if (!isConfigured()) {
+  if (!isAccountConfigured()) {
     console.log(`[Email] Skipped "${subject}" to ${to} — EMAIL_USER / EMAIL_PASSWORD not configured yet.`);
     return { skipped: true };
   }
   try {
-    const info = await getTransporter().sendMail({
+    const info = await getAccountTransporter().sendMail({
       from: `"The South Florida Patio" <${process.env.EMAIL_USER}>`,
       to,
       subject,
@@ -46,6 +85,25 @@ async function sendEmail({ to, subject, html }) {
     return { success: true, id: info.messageId };
   } catch (err) {
     console.error('[Email] Send failed:', err.message);
+    return { error: err.message };
+  }
+}
+
+async function sendOrderEmail({ to, subject, html }) {
+  if (!isOrderConfigured()) {
+    console.log(`[Email] Skipped "${subject}" to ${to} — no order mailbox configured yet.`);
+    return { skipped: true };
+  }
+  try {
+    const info = await getOrderTransporter().sendMail({
+      from: `"The South Florida Patio" <${getOrderFromAddress()}>`,
+      to,
+      subject,
+      html,
+    });
+    return { success: true, id: info.messageId };
+  } catch (err) {
+    console.error('[Email] Order send failed:', err.message);
     return { error: err.message };
   }
 }
@@ -84,7 +142,7 @@ export async function sendOrderConfirmationEmail(order) {
       <p style="color:#888;font-size:12px;margin-top:24px;">The South Florida Patio · thesouthfloridapatio.com</p>
     </div>
   `;
-  return sendEmail({
+  return sendOrderEmail({
     to: order.customer_email,
     subject: `Order Request Received — #${order.id}`,
     html,
@@ -126,7 +184,8 @@ export async function sendPasswordResetCodeEmail(to, name, code) {
 
 // ── Admin notification — sent to the business owner ───────
 export async function sendOrderAdminNotification(order) {
-  const to = process.env.EMAIL_TO || process.env.EMAIL_USER || process.env.ADMIN_EMAIL;
+  const to = process.env.ORDER_EMAIL_TO || process.env.ORDER_EMAIL_USER
+    || process.env.EMAIL_TO || process.env.EMAIL_USER || process.env.ADMIN_EMAIL;
   if (!to) return { skipped: true };
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#222;">
