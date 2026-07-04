@@ -16,6 +16,7 @@
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^4.22.2",
+    "express-rate-limit": "^8.5.2",
     "fflate": "^0.8.2",
     "gsap": "^3.12.5",
     "helmet": "^8.2.0",

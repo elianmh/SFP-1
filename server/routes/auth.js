@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import { randomBytes, createHash } from 'crypto';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { query } from '../db.js';
 import { signToken, requireAuth, requireAdmin } from '../middleware/auth.js';
 import { sendVerificationCodeEmail, sendPasswordResetCodeEmail } from '../lib/email.js';
@@ -8,6 +9,22 @@ import { sendVerificationCodeEmail, sendPasswordResetCodeEmail } from '../lib/em
 const router = Router();
 const SALT_ROUNDS = 12;
 const CODE_TTL_MINUTES = 15;
+
+// ── Rate limiting ──────────────────────────────────────────
+// Limits brute-force attempts on sensitive auth endpoints to 5 requests
+// per 15 minutes per IP+email combo. Successful requests aren't skipped,
+// so this also caps how many codes/resets a single client can trigger.
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many attempts. Please try again in a few minutes.' },
+  keyGenerator: (req) => {
+    const email = (req.body && req.body.email) ? String(req.body.email).trim().toLowerCase() : '';
+    return `${ipKeyGenerator(req.ip)}:${email}`;
+  },
+});
 
 // ── One-time code helpers ──────────────────────────────────
 // Codes are 6 digits, single-use, and stored only as a SHA-256 hash so a
@@ -41,7 +58,7 @@ async function consumeCode(userId, type, code) {
 }
 
 // ── POST /api/auth/login ──────────────────────────────────
-router.post('/login', async (req, res) => {
+router.post('/login', authLimiter, async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) return res.status(400).json({ error: 'Email and password required.' });
 
@@ -125,7 +142,7 @@ router.post('/register', requireAuth, requireAdmin, async (req, res) => {
 // ── POST /api/auth/signup ── public self-registration ─────
 // Creates an unverified client account and emails a 6-digit code.
 // The account cannot log in until POST /api/auth/verify-email succeeds.
-router.post('/signup', async (req, res) => {
+router.post('/signup', authLimiter, async (req, res) => {
   const { email, password, name } = req.body;
   if (!email || !password || !name) return res.status(400).json({ error: 'Email, password, and name required.' });
   if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
@@ -193,7 +210,7 @@ router.post('/verify-email', async (req, res) => {
 });
 
 // ── POST /api/auth/resend-verification ─────────────────────
-router.post('/resend-verification', async (req, res) => {
+router.post('/resend-verification', authLimiter, async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ error: 'Email required.' });
 
@@ -217,7 +234,7 @@ router.post('/resend-verification', async (req, res) => {
 });
 
 // ── POST /api/auth/forgot-password ── request a reset code ──
-router.post('/forgot-password', async (req, res) => {
+router.post('/forgot-password', authLimiter, async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ error: 'Email required.' });
 
@@ -241,7 +258,7 @@ router.post('/forgot-password', async (req, res) => {
 });
 
 // ── POST /api/auth/reset-password ── apply code + new password ──
-router.post('/reset-password', async (req, res) => {
+router.post('/reset-password', authLimiter, async (req, res) => {
   const { email, code, new_password } = req.body;
   if (!email || !code || !new_password) return res.status(400).json({ error: 'Email, code, and new password required.' });
   if (new_password.length < 8) return res.status(400).json({ error: 'New password must be at least 8 characters.' });
