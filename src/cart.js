@@ -69,10 +69,6 @@ function injectCartHTML() {
             <input type="email" id="order-email" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="jane@example.com" />
           </div>
           <div>
-            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Contact (optional)</label>
-            <input type="text" id="order-phone" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="How else can we reach you?" />
-          </div>
-          <div>
             <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Shipping Address *</label>
             <textarea id="order-address" rows="3" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body); resize: vertical;" placeholder="Street, city, state, ZIP"></textarea>
           </div>
@@ -258,7 +254,6 @@ async function submitOrderRequest() {
 
   const name    = document.getElementById('order-name').value.trim();
   const email   = document.getElementById('order-email').value.trim();
-  const phone   = document.getElementById('order-phone').value.trim();
   const address = document.getElementById('order-address').value.trim();
 
   if (!name || !email || !address) {
@@ -273,7 +268,6 @@ async function submitOrderRequest() {
   const orderPayload = {
     customer_name:    name,
     customer_email:   email,
-    customer_phone:   phone || undefined,
     shipping_address: address,
     items:            cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
     payment_method:   'request_order',
@@ -303,7 +297,6 @@ async function submitOrderRequest() {
     document.getElementById('checkout-modal').style.display = 'none';
     document.getElementById('order-name').value = '';
     document.getElementById('order-email').value = '';
-    document.getElementById('order-phone').value = '';
     document.getElementById('order-address').value = '';
     document.getElementById('tc-checkbox').checked = false;
 
