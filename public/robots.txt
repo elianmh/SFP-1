@@ -1,23 +1,4 @@
 User-agent: *
 Allow: /
-Allow: /api/blog/posts
-Allow: /api/faq
-Allow: /api/catalog.json
-Disallow: /admin
-Disallow: /login
-Disallow: /portal
-Disallow: /setup
-Disallow: /api/admin
-Disallow: /api/auth
-Disallow: /api/portal
-Disallow: /api/orders
-Disallow: /api/inquiries
-Disallow: /api/track
-Disallow: /api/chat
-Disallow: /api/blog/admin
-Disallow: /api/blog/reviews
-Disallow: /api/faq/admin
-Disallow: /api/health
-Disallow: /api/settings
 
 Sitemap: https://southfloridapatio.com/sitemap.xml

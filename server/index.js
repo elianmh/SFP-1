@@ -1,4 +1,5 @@
 import express from 'express';
+import helmet from 'helmet';
 import cors from 'cors';
 import bcrypt from 'bcrypt';
 import { readFileSync, existsSync } from 'fs';
@@ -30,8 +31,38 @@ const isProd = process.env.NODE_ENV === 'production';
 const PORT = isProd ? (Number(process.env.PORT) || 5000) : 3001;
 
 const app = express();
+app.disable('x-powered-by');
 
 // ── Middleware ────────────────────────────────────────────
+// Security headers: sets Content-Security-Policy, X-Frame-Options,
+// X-Content-Type-Options, HSTS, etc. CSP is relaxed for the directives
+// this site actually needs (inline scripts/styles used across the
+// server-rendered pages, LeadConnector chat widget, Google Fonts, and
+// media/blob URLs for the hero video), otherwise those would silently break.
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'https:'],
+      // The site relies on inline onclick="" handlers in several server-
+      // rendered templates (areaPage.js, blogPostPage.js, etc.) — helmet's
+      // CSP defaults scriptSrcAttr to 'none' even when scriptSrc allows
+      // 'unsafe-inline', which silently breaks those buttons. Explicitly
+      // allow inline event-handler attributes to match scriptSrc.
+      scriptSrcAttr: ["'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https:'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+      fontSrc: ["'self'", 'data:', 'https:'],
+      connectSrc: ["'self'", 'https:', 'wss:'],
+      mediaSrc: ["'self'", 'data:', 'blob:', 'https:'],
+      frameSrc: ["'self'", 'https:'],
+      objectSrc: ["'none'"],
+      upgradeInsecureRequests: [],
+    },
+  },
+  crossOriginEmbedderPolicy: false,
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
 app.use(cors({
   origin: isProd ? false : ['http://localhost:5000', 'http://0.0.0.0:5000'],
   credentials: true,
@@ -79,18 +110,13 @@ app.get('/api/settings', async (_req, res) => {
 });
 
 // Health + status
+// Public payload is intentionally minimal — version/env/integration flags
+// were previously exposed to any unauthenticated caller, which is
+// unnecessary information disclosure. Uptime monitors only need `status`.
+// The detailed payload is available to logged-in admins at
+// GET /api/admin/health (see server/routes/admin.js).
 app.get('/api/health', (_req, res) => {
-  res.json({
-    status:  'ok',
-    version: '2.0.0',
-    env:     isProd ? 'production' : 'development',
-    time:    new Date().toISOString(),
-    integrations: {
-      notion:        !!(process.env.NOTION_TOKEN && process.env.NOTION_INQUIRIES_DB),
-      ghl:           !!(process.env.GHL_WEBHOOK_URL || (process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID)),
-      google_reviews: !!(process.env.GOOGLE_CLIENT_ID),
-    },
-  });
+  res.json({ status: 'ok' });
 });
 
 // ── Canonical homepage redirect ───────────────────────────

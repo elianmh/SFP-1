@@ -18,6 +18,23 @@ const router = Router();
 // Apply auth to all admin routes
 router.use(requireAuth, requireAdmin);
 
+// Detailed health/status — version, env, integration flags. Kept behind
+// admin auth since it's only useful for our own debugging, not visitors.
+router.get('/health', (_req, res) => {
+  const isProd = process.env.NODE_ENV === 'production';
+  res.json({
+    status:  'ok',
+    version: '2.0.0',
+    env:     isProd ? 'production' : 'development',
+    time:    new Date().toISOString(),
+    integrations: {
+      notion:         !!(process.env.NOTION_TOKEN && process.env.NOTION_INQUIRIES_DB),
+      ghl:            !!(process.env.GHL_WEBHOOK_URL || (process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID)),
+      google_reviews: !!(process.env.GOOGLE_CLIENT_ID),
+    },
+  });
+});
+
 // ── Image upload security helpers ─────────────────────────
 
 // MIME → safe extension whitelist (derived from server-verified MIME, not filename)
