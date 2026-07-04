@@ -31,6 +31,28 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
 const PORT = isProd ? (Number(process.env.PORT) || 5000) : 3001;
 
+// ── Resolve the built stylesheet href once at startup ──────
+// server-rendered templates that build their own <head> from scratch
+// (areaPage.js) can't hardcode "/src/style.css" — that raw source path
+// only exists in dev (served live by Vite). In production, Vite's build
+// renames it to a content-hashed file under /assets (e.g.
+// /assets/style-XXXX.css), so we read the already-built dist/index.html
+// once and reuse whatever href Vite actually wrote there. Without this,
+// those pages silently loaded zero CSS in production (unstyled nav,
+// visible hamburger checkbox, stacked links) while looking fine in dev.
+function resolveMainStylesheetHref() {
+  if (!isProd) return '/src/style.css';
+  try {
+    const html = readFileSync(join(__dirname, '..', 'dist', 'index.html'), 'utf8');
+    const match = html.match(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+style[^"]*\.css)"/);
+    if (match) return match[1];
+  } catch (err) {
+    console.error('[CSS] Could not resolve built stylesheet href, falling back:', err.message);
+  }
+  return '/src/style.css';
+}
+const MAIN_STYLESHEET_HREF = resolveMainStylesheetHref();
+
 const app = express();
 app.disable('x-powered-by');
 
@@ -182,7 +204,7 @@ app.get('/es/*', (req, res) => {
 app.get('/areas.html', (req, res) => {
   const lang = req.query.lang === 'es' ? 'es' : 'en';
   res.set('Content-Type', 'text/html; charset=utf-8');
-  res.send(renderAreaHubPage(lang));
+  res.send(renderAreaHubPage(lang, MAIN_STYLESHEET_HREF));
 });
 app.get('/areas', redirectTo('/areas.html'));
 app.get('/areas/:slug.html', (req, res, next) => {
@@ -190,7 +212,7 @@ app.get('/areas/:slug.html', (req, res, next) => {
   if (!area) return next();
   const lang = req.query.lang === 'es' ? 'es' : 'en';
   res.set('Content-Type', 'text/html; charset=utf-8');
-  res.send(renderAreaPage(area, lang));
+  res.send(renderAreaPage(area, lang, MAIN_STYLESHEET_HREF));
 });
 
 // ── Standalone crawlable article pages: /blog/<slug> ──────

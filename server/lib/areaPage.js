@@ -109,7 +109,7 @@ const TIER_COPY = {
   },
 };
 
-function head(title, description, canonicalPath, lang) {
+function head(title, description, canonicalPath, lang, cssHref) {
   const canonical = lang === 'es' ? `https://southfloridapatio.com${canonicalPath}?lang=es` : `https://southfloridapatio.com${canonicalPath}`;
   const altEn = `https://southfloridapatio.com${canonicalPath}`;
   const altEs = `https://southfloridapatio.com${canonicalPath}?lang=es`;
@@ -150,7 +150,7 @@ function head(title, description, canonicalPath, lang) {
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
   </noscript>
   <script src="/palette-loader.js"></script>
-  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="${cssHref}">
 </head>`;
 }
 
@@ -330,7 +330,7 @@ function faqBlock(area, lang) {
     .join('\n');
 }
 
-export function renderAreaPage(area, lang = 'en') {
+export function renderAreaPage(area, lang = 'en', cssHref = '/src/style.css') {
   const t = STRINGS[lang] || STRINGS.en;
   const isEs = lang === 'es';
   const title = isEs
@@ -347,7 +347,7 @@ export function renderAreaPage(area, lang = 'en') {
   const nearbyTowns = isEs ? (area.nearbyTowns_es || area.nearbyTowns) : area.nearbyTowns;
   const nearbyTownsText = (nearbyTowns || []).join(', ');
 
-  return `${head(title, description, `/areas/${area.slug}.html`, lang)}
+  return `${head(title, description, `/areas/${area.slug}.html`, lang, cssHref)}
 <body class="page-service-area">
 ${header(t, lang)}
 
@@ -451,7 +451,7 @@ ${footer(t, lang)}
 ${scripts()}`;
 }
 
-export function renderAreaHubPage(lang = 'en') {
+export function renderAreaHubPage(lang = 'en', cssHref = '/src/style.css') {
   const t = STRINGS[lang] || STRINGS.en;
   const isEs = lang === 'es';
   const title = isEs
@@ -467,7 +467,7 @@ export function renderAreaHubPage(lang = 'en') {
           <p style="font-size: 13px; color: var(--color-text-muted); margin-top: 6px;">${t.zipWord} ${a.zip}</p>
         </a>`).join('\n');
 
-  return `${head(title, description, '/areas.html', lang)}
+  return `${head(title, description, '/areas.html', lang, cssHref)}
 <body class="page-service-area">
 ${header(t, lang)}
 
