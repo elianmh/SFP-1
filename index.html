@@ -99,10 +99,13 @@
 </head>
 <body>
 
-  <!-- Fixed Dual Video Background for Seamless Loop -->
+  <!-- Fixed Dual Video Background for Seamless Loop.
+       Only video-A is eager (poster-backed, no preload) so the first paint
+       doesn't compete with fetching/decoding two copies of the same 561KB
+       clip. video-B is created lazily in src/main.js right before it's
+       needed for the crossfade handoff. -->
   <div class="video-bg">
-    <video id="video-A" class="dual-video active-video" muted playsinline preload="auto" src="/videos/runway.mp4"></video>
-    <video id="video-B" class="dual-video" muted playsinline preload="auto" src="/videos/runway.mp4"></video>
+    <video id="video-A" class="dual-video active-video" muted playsinline preload="none" poster="/images/runway-poster.jpg" src="/videos/runway.mp4"></video>
     <div class="video-overlay"></div>
     <span class="video-credit" data-i18n="hero.video_credit">Stock video for illustrative purposes only</span>
   </div>

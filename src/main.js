@@ -17,33 +17,54 @@ initI18n();
 document.addEventListener('DOMContentLoaded', () => {
   /* ─── 1. SEAMLESS DUAL VIDEO LOOP & OVERLAY ─────────────────────────────── */
   const videoA = document.getElementById('video-A');
-  const videoB = document.getElementById('video-B');
+  const videoBg = document.querySelector('.video-bg');
   const videoOverlay = document.querySelector('.video-overlay');
   const scenes = document.querySelectorAll('.scroll-scene');
   let totalCinematicHeight = 0;
 
-  // Dual Video Loop Engine
-  if (videoA && videoB) {
+  // Dual Video Loop Engine — only video-A ships in the initial HTML (with
+  // preload="none" + poster) so the homepage isn't asked to fetch two
+  // copies of the hero clip before the visitor does anything. video-B is
+  // created here, lazily, once video-A actually starts playing, and is
+  // only used for the crossfade handoff.
+  if (videoA && videoBg) {
     let activeVideo = videoA;
-    let nextVideo = videoB;
+    let nextVideo = null;
     const crossfadeDuration = 1.0; // 1 second crossfade
     let didScheduleNext = false;
-    
-    // Play both initially but mute them, browser needs user interaction sometimes but muted autoplay works
+
+    function createNextVideo() {
+      const v = document.createElement('video');
+      v.id = 'video-B';
+      v.className = 'dual-video';
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.src = videoA.currentSrc || videoA.src;
+      videoOverlay ? videoBg.insertBefore(v, videoOverlay) : videoBg.appendChild(v);
+      return v;
+    }
+
     videoA.play().catch(e => console.log('Autoplay prevented', e));
-    
+
     function monitorVideo() {
-      if (!didScheduleNext && activeVideo.duration > 0 && 
+      if (!nextVideo && activeVideo.duration > 0 &&
+          activeVideo.currentTime >= (activeVideo.duration - crossfadeDuration * 2)) {
+        // Lazily instantiate the second video shortly before it's needed.
+        nextVideo = createNextVideo();
+      }
+
+      if (nextVideo && !didScheduleNext && activeVideo.duration > 0 &&
           activeVideo.currentTime >= (activeVideo.duration - crossfadeDuration)) {
-        
+
         didScheduleNext = true;
         nextVideo.currentTime = 0;
         nextVideo.play().catch(e => console.log(e));
-        
+
         // CSS Transition handles the fade via classes
         nextVideo.classList.add('active-video');
         activeVideo.classList.remove('active-video');
-        
+
         // Wait for crossfade to finish, then pause old video
         setTimeout(() => {
           activeVideo.pause();

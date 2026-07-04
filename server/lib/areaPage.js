@@ -344,7 +344,7 @@ ${header(t)}
   <script type="application/ld+json">${schema}</script>
   <script type="application/ld+json">${faqLdJson}</script>
 
-  <section class="section" style="padding-top: 150px; padding-bottom: 60px; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.png') center/cover no-repeat;">
+  <section class="section" style="padding-top: 150px; padding-bottom: 60px; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.webp') center/cover no-repeat;">
     <div class="container text-center">
       <span class="section-label">${t.servingLabel} ${area.name}, FL ${area.zip}</span>
       <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px; color: #fff;">${t.heroTitlePrefix} ${area.name}, FL</h1>
@@ -463,7 +463,7 @@ ${header(t)}
 
   <script type="application/ld+json">${areaHubCollectionSchema(lang)}</script>
 
-  <section class="section" style="padding-top: 150px; padding-bottom: 60px; text-align: center; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.png') center/cover no-repeat;">
+  <section class="section" style="padding-top: 150px; padding-bottom: 60px; text-align: center; background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.75)), url('/images/service-area-map.webp') center/cover no-repeat;">
     <div class="container">
       <span class="section-label">${t.hubLabel}</span>
       <h1 class="scene-title" style="font-size: 3rem; margin-bottom: 20px;">${t.hubTitle}</h1>
