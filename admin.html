@@ -1297,7 +1297,13 @@ function esc(str) {
 
 function authHeaders() { return { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }; }
 async function authFetch(url, opts={}) {
-  const res = await fetch(`${API}${url}`, { ...opts, headers: { ...authHeaders(), ...(opts.headers||{}) } });
+  // FormData bodies (file uploads) must NOT have a manual Content-Type —
+  // the browser needs to set it itself (multipart/form-data; boundary=...).
+  // Forcing 'application/json' here made the server try to JSON-parse the
+  // raw multipart body, which failed with "Unexpected token '-'" in prod.
+  const headers = { ...authHeaders(), ...(opts.headers||{}) };
+  if (opts.body instanceof FormData) delete headers['Content-Type'];
+  const res = await fetch(`${API}${url}`, { ...opts, headers });
   if (res.status === 401 || res.status === 403) {
     localStorage.clear();
     window.location.href = '/login.html';
