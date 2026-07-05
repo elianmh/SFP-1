@@ -604,6 +604,13 @@ ul, ol { list-style: none; }
   color: var(--color-gold);
 }
 
+/* Heritage theme: "Our Projects" title sits over the dark video background
+   like the hero, so it needs the same white override instead of
+   --color-text-primary (tuned dark for heritage's light body sections). */
+[data-palette="heritage"] .materials-title {
+  color: #ffffff;
+}
+
 @keyframes bounce {
   0%, 100% { transform: translateY(0); opacity: 0.4; }
   50% { transform: translateY(8px); opacity: 1; }
