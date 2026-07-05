@@ -125,17 +125,6 @@
     </div>
   </section>
 
-  <!-- Showcase Banner: example of what a custom package delivers -->
-  <section class="section pt-0 pb-0" style="padding-top: 0; padding-bottom: 0;">
-    <div class="container">
-      <p class="pkg-showcase-caption" data-i18n="packages.showcase_caption">A real project, custom-designed from zero by our professionals — this is the level of detail your package can deliver.</p>
-    </div>
-    <div class="pkg-showcase-mosaic" id="pkg-showcase-mosaic">
-      <div class="pkg-showcase-row" id="pkg-showcase-row-1" data-dir="normal"></div>
-      <div class="pkg-showcase-row" id="pkg-showcase-row-2" data-dir="reverse"></div>
-    </div>
-  </section>
-
   <!-- Packages List -->
   <section class="section pt-0">
     <div class="container">
@@ -220,6 +209,17 @@
     </div>
   </section>
 
+  <!-- Showcase Banner: example of what a custom package delivers -->
+  <section class="section pt-0 pb-0" style="padding-top: 0; padding-bottom: 0;">
+    <div class="container">
+      <p class="pkg-showcase-caption" data-i18n="packages.showcase_caption">A real project, custom-designed from zero by our professionals — this is the level of detail your package can deliver.</p>
+    </div>
+    <div class="pkg-showcase-mosaic" id="pkg-showcase-mosaic">
+      <div class="pkg-showcase-row" id="pkg-showcase-row-1" data-dir="normal"></div>
+      <div class="pkg-showcase-row" id="pkg-showcase-row-2" data-dir="reverse"></div>
+    </div>
+  </section>
+
   <!-- Process -->
   <section class="section" style="background: var(--color-bg-secondary);">
     <div class="container text-center">
@@ -276,15 +276,13 @@
       if (!row1 || !row2) return;
 
       const images = [
-        { src: '/images/showcase/showcase-01.png', alt: 'Custom outdoor kitchen & pergola design' },
-        { src: '/images/showcase/showcase-02.png', alt: 'Custom outdoor kitchen & pergola design - front view' },
-        { src: '/images/showcase/showcase-03.png', alt: 'Half bath floor plan detail' },
-        { src: '/images/showcase/showcase-04.png', alt: 'Pergola extension aerial render' },
-        { src: '/images/showcase/showcase-05.png', alt: 'Outdoor lounge and kitchen bar' },
-        { src: '/images/showcase/showcase-06.png', alt: 'Outdoor kitchen day and night comparison' },
+        { src: '/images/showcase/showcase-01.jpg', alt: 'Custom rooftop pool and lounge design' },
+        { src: '/images/showcase/showcase-02.jpg', alt: 'Custom backyard pool and pergola aerial view' },
+        { src: '/images/showcase/showcase-03.jpg', alt: 'Outdoor kitchen bar and lounge chairs' },
+        { src: '/images/showcase/showcase-04.jpg', alt: 'Backyard pool, spa and pergola aerial view' },
       ];
-      const row1Images = images.slice(0, 3);
-      const row2Images = images.slice(3, 6);
+      const row1Images = images.slice(0, 2);
+      const row2Images = images.slice(2, 4);
 
       function buildRow(el, imgs) {
         const doubled = imgs.concat(imgs);
