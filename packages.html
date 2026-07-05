@@ -128,20 +128,11 @@
   <!-- Showcase Banner: example of what a custom package delivers -->
   <section class="section pt-0 pb-0" style="padding-top: 0; padding-bottom: 0;">
     <div class="container">
-      <div class="pkg-showcase" id="pkg-showcase">
-        <div class="pkg-showcase-track">
-          <img class="pkg-showcase-slide active" src="/images/showcase/showcase-01.png" alt="Custom outdoor kitchen & pergola design">
-          <img class="pkg-showcase-slide" src="/images/showcase/showcase-02.png" alt="Custom outdoor kitchen & pergola design - front view">
-          <img class="pkg-showcase-slide" src="/images/showcase/showcase-03.png" alt="Half bath floor plan detail">
-          <img class="pkg-showcase-slide" src="/images/showcase/showcase-04.png" alt="Pergola extension aerial render">
-          <img class="pkg-showcase-slide" src="/images/showcase/showcase-05.png" alt="Outdoor lounge and kitchen bar">
-          <img class="pkg-showcase-slide" src="/images/showcase/showcase-06.png" alt="Outdoor kitchen day and night comparison">
-        </div>
-        <div class="pkg-showcase-overlay">
-          <p class="pkg-showcase-caption" data-i18n="packages.showcase_caption">A real project, custom-designed from zero by our professionals — this is the level of detail your package can deliver.</p>
-          <div class="pkg-showcase-dots" id="pkg-showcase-dots"></div>
-        </div>
-      </div>
+      <p class="pkg-showcase-caption" data-i18n="packages.showcase_caption">A real project, custom-designed from zero by our professionals — this is the level of detail your package can deliver.</p>
+    </div>
+    <div class="pkg-showcase-mosaic" id="pkg-showcase-mosaic">
+      <div class="pkg-showcase-row" id="pkg-showcase-row-1" data-dir="normal"></div>
+      <div class="pkg-showcase-row" id="pkg-showcase-row-2" data-dir="reverse"></div>
     </div>
   </section>
 
@@ -280,42 +271,29 @@
   <script type="module" src="/src/cart.js"></script>
   <script>
     (function() {
-      const track = document.querySelector('#pkg-showcase .pkg-showcase-track');
-      const dotsWrap = document.getElementById('pkg-showcase-dots');
-      if (track && dotsWrap) {
-        const slides = Array.from(track.querySelectorAll('.pkg-showcase-slide'));
-        slides.forEach((_, i) => {
-          const dot = document.createElement('button');
-          dot.className = 'dot' + (i === 0 ? ' active' : '');
-          dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-          dot.addEventListener('click', () => goTo(i));
-          dotsWrap.appendChild(dot);
-        });
-        const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
-        let current = 0;
-        let timer = null;
-        function goTo(index) {
-          slides[current].classList.remove('active');
-          dots[current].classList.remove('active');
-          current = index;
-          slides[current].classList.add('active');
-          dots[current].classList.add('active');
-        }
-        function next() {
-          goTo((current + 1) % slides.length);
-        }
-        function start() {
-          stop();
-          timer = setInterval(next, 3800);
-        }
-        function stop() {
-          if (timer) clearInterval(timer);
-        }
-        start();
-        const showcaseEl = document.getElementById('pkg-showcase');
-        showcaseEl.addEventListener('mouseenter', stop);
-        showcaseEl.addEventListener('mouseleave', start);
+      const row1 = document.getElementById('pkg-showcase-row-1');
+      const row2 = document.getElementById('pkg-showcase-row-2');
+      if (!row1 || !row2) return;
+
+      const images = [
+        { src: '/images/showcase/showcase-01.png', alt: 'Custom outdoor kitchen & pergola design' },
+        { src: '/images/showcase/showcase-02.png', alt: 'Custom outdoor kitchen & pergola design - front view' },
+        { src: '/images/showcase/showcase-03.png', alt: 'Half bath floor plan detail' },
+        { src: '/images/showcase/showcase-04.png', alt: 'Pergola extension aerial render' },
+        { src: '/images/showcase/showcase-05.png', alt: 'Outdoor lounge and kitchen bar' },
+        { src: '/images/showcase/showcase-06.png', alt: 'Outdoor kitchen day and night comparison' },
+      ];
+      const row1Images = images.slice(0, 3);
+      const row2Images = images.slice(3, 6);
+
+      function buildRow(el, imgs) {
+        const doubled = imgs.concat(imgs);
+        el.innerHTML = doubled.map(img =>
+          `<div class="pkg-showcase-tile"><img src="${img.src}" alt="${img.alt}" loading="lazy"></div>`
+        ).join('');
       }
+      buildRow(row1, row1Images);
+      buildRow(row2, row2Images);
     })();
   </script>
 
