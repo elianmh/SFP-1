@@ -161,6 +161,36 @@
       if (live && PALETTES[live]) {
         localStorage.setItem('sfp_palette', live);
       }
+
+      // 3. Package card background images (homepage "Choose Your Outdoor
+      //    Experience" cards). Admin-editable in Appearance tab; falls back
+      //    to the static defaults already hardcoded in index.html when no
+      //    override has been saved yet.
+      var cardImages = data && data.package_card_images;
+      if (cardImages && typeof cardImages === 'object') {
+        var cardMap = {
+          'package-card-essential': cardImages.essential,
+          'package-card-signature': cardImages.signature,
+          'package-card-master-plan': cardImages.master_plan,
+        };
+        for (var id in cardMap) {
+          if (!cardMap[id]) continue;
+          var el = document.getElementById(id);
+          if (el) el.style.backgroundImage = "url('" + cardMap[id] + "')";
+        }
+      }
+
+      // 4. Packages page header background video (admin-editable). Falls
+      //    back to the static default video already in the <video> tag.
+      var heroVideo = data && data.packages_hero_video && data.packages_hero_video.url;
+      if (heroVideo) {
+        var vid = document.getElementById('packages-hero-video');
+        if (vid && vid.currentSrc !== heroVideo) {
+          vid.src = heroVideo;
+          vid.load();
+          vid.play && vid.play().catch(function () {});
+        }
+      }
     })
     .catch(function () { /* keep the cached/local theme on error */ });
 })();

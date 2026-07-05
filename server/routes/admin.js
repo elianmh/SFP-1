@@ -50,6 +50,12 @@ function sanitizeSlug(raw) {
 // to the persistent Object Storage bucket (see saveUploadedFile below).
 const upload = createMemoryUploader(ALLOWED_MIME, 10);
 
+// Video MIME whitelist for site-wide background videos (e.g. the Packages
+// page header). Kept separate from ALLOWED_MIME/upload above since videos
+// need a much larger size cap than product photos.
+const ALLOWED_VIDEO_MIME = { 'video/mp4': 'mp4', 'video/webm': 'webm' };
+const uploadVideo = createMemoryUploader(ALLOWED_VIDEO_MIME, 100);
+
 // Product catalog is stored in Postgres (see server/schema.js `products`
 // table) — not in public/api/catalog.json. The JSON file is only used as a
 // one-time seed on first startup. Writing to it here would not work in
@@ -817,6 +823,36 @@ router.post('/users/create', async (req, res) => {
     console.error('[Admin] POST /users/create error:', err.message);
     return res.status(500).json({ error: 'Failed to create user.' });
   }
+});
+
+// ── POST /api/admin/settings/upload-image ── generic site image ──
+// Used by the Appearance tab (package card backgrounds, etc). Returns the
+// persistent Object Storage URL; caller then saves it into site_settings
+// via PUT /settings/:key.
+router.post('/settings/upload-image', upload.single('image'), async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
+  try {
+    const imgPath = await saveUploadedFile(req.file, 'site', 'bg', ALLOWED_MIME);
+    return res.json({ success: true, path: imgPath });
+  } catch (err) {
+    console.error('[Admin] POST /settings/upload-image error:', err.message);
+    return res.status(500).json({ error: 'Failed to upload image.' });
+  }
+});
+
+// ── POST /api/admin/settings/upload-video ── generic site video ──
+router.post('/settings/upload-video', (req, res) => {
+  uploadVideo.single('video')(req, res, async (err) => {
+    if (err) return res.status(400).json({ error: err.message });
+    if (!req.file) return res.status(400).json({ error: 'No video uploaded.' });
+    try {
+      const vidPath = await saveUploadedFile(req.file, 'site', 'bg-video', ALLOWED_VIDEO_MIME);
+      return res.json({ success: true, path: vidPath });
+    } catch (e) {
+      console.error('[Admin] POST /settings/upload-video error:', e.message);
+      return res.status(500).json({ error: 'Failed to upload video.' });
+    }
+  });
 });
 
 // ── GET /api/admin/settings ── read all site settings ─────

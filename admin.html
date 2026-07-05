@@ -419,6 +419,7 @@
   <button class="nav-item" data-tab="finance"><span class="ico">💰</span> <span data-i18n="admin.nav.finance_tab">Finanzas</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.design">Diseño</div>
   <button class="nav-item" data-tab="palette"><span class="ico">🎨</span> <span data-i18n="admin.nav.palette">Paleta</span></button>
+  <button class="nav-item" data-tab="appearance"><span class="ico">🖼️</span> <span data-i18n="admin.nav.appearance">Apariencia</span></button>
 
   <div class="sidebar-footer">
     <div class="sidebar-user" id="admin-name">—</div>
@@ -720,6 +721,53 @@
         </div>
       </div>
       <div class="palette-grid" id="palette-grid"></div>
+    </div>
+
+    <!-- APPEARANCE (package card photos + packages page video) -->
+    <div class="tab-panel" id="tab-appearance">
+      <div class="table-wrap" style="margin-bottom:20px;padding:18px">
+        <span class="table-title" style="display:block;margin-bottom:8px" data-i18n="admin.appearance.info_title">Sobre Apariencia</span>
+        <p style="font-size:0.85rem;color:var(--muted);margin:0" data-i18n="admin.appearance.info_body">Cambia las fotos de fondo de las 3 tarjetas de paquetes (Inicio y Paquetes) y el video de fondo del encabezado de la página de Paquetes. Los cambios se guardan y se ven igual para todos los visitantes.</p>
+      </div>
+
+      <div class="table-wrap" style="padding:18px;margin-bottom:20px">
+        <span class="table-title" style="display:block;margin-bottom:14px" data-i18n="admin.appearance.cards_title">Fotos de las Tarjetas de Paquetes</span>
+        <div class="form-row" style="gap:20px;flex-wrap:wrap">
+          <div class="field" style="min-width:200px">
+            <label data-i18n="admin.appearance.card_essential">Essential</label>
+            <div class="img-prev-wrap" style="width:100%;max-width:220px;aspect-ratio:16/10;margin-bottom:8px">
+              <img id="appearance-essential-preview" class="img-prev" style="width:100%;height:100%;object-fit:cover;border-radius:8px" src="/images/oasis.png" />
+            </div>
+            <input type="file" id="appearance-essential-input" accept="image/*" style="display:none" />
+            <button class="btn btn-outline btn-sm" id="appearance-essential-btn" type="button" data-i18n="admin.appearance.change_photo">Cambiar Foto</button>
+          </div>
+          <div class="field" style="min-width:200px">
+            <label data-i18n="admin.appearance.card_signature">Signature</label>
+            <div class="img-prev-wrap" style="width:100%;max-width:220px;aspect-ratio:16/10;margin-bottom:8px">
+              <img id="appearance-signature-preview" class="img-prev" style="width:100%;height:100%;object-fit:cover;border-radius:8px" src="/images/escape.png" />
+            </div>
+            <input type="file" id="appearance-signature-input" accept="image/*" style="display:none" />
+            <button class="btn btn-outline btn-sm" id="appearance-signature-btn" type="button" data-i18n="admin.appearance.change_photo">Cambiar Foto</button>
+          </div>
+          <div class="field" style="min-width:200px">
+            <label data-i18n="admin.appearance.card_master_plan">Master Plan</label>
+            <div class="img-prev-wrap" style="width:100%;max-width:220px;aspect-ratio:16/10;margin-bottom:8px">
+              <img id="appearance-master-plan-preview" class="img-prev" style="width:100%;height:100%;object-fit:cover;border-radius:8px" src="/images/resort.png" />
+            </div>
+            <input type="file" id="appearance-master-plan-input" accept="image/*" style="display:none" />
+            <button class="btn btn-outline btn-sm" id="appearance-master-plan-btn" type="button" data-i18n="admin.appearance.change_photo">Cambiar Foto</button>
+          </div>
+        </div>
+        <span id="appearance-cards-msg" style="font-size:0.8rem;color:var(--muted);display:block;margin-top:12px"></span>
+      </div>
+
+      <div class="table-wrap" style="padding:18px">
+        <span class="table-title" style="display:block;margin-bottom:14px" data-i18n="admin.appearance.video_title">Video de Fondo — Página de Paquetes</span>
+        <video id="appearance-video-preview" src="/videos/packages-hero.mp4" muted loop autoplay playsinline style="width:100%;max-width:420px;border-radius:8px;display:block;margin-bottom:12px;background:#000"></video>
+        <input type="file" id="appearance-video-input" accept="video/mp4,video/webm" style="display:none" />
+        <button class="btn btn-outline btn-sm" id="appearance-video-btn" type="button" data-i18n="admin.appearance.change_video">Cambiar Video</button>
+        <span id="appearance-video-msg" style="font-size:0.8rem;color:var(--muted);margin-left:10px"></span>
+      </div>
     </div>
 
     <!-- CHAT INBOX -->
@@ -1309,6 +1357,7 @@ function loadTab(tab) {
   else if (tab === 'site-reviews') loadSiteReviews();
   else if (tab === 'faq')      loadFaq();
   else if (tab === 'finance')  loadFinance();
+  else if (tab === 'appearance') loadAppearance();
 }
 // ── ANALYTICS ─────────────────────────────────────────────
 document.getElementById('funnel-period').addEventListener('change', () => loadAnalytics());
@@ -1393,6 +1442,94 @@ const loadStoreBanner = loadSafe(async function() {
   document.getElementById('store-banner-toggle').checked = !!banner.enabled;
   document.getElementById('store-banner-text-en').value = banner.text_en || '';
   document.getElementById('store-banner-text-es').value = banner.text_es || '';
+});
+
+// ── APPEARANCE (package card photos + packages page video) ──
+const loadAppearance = loadSafe(async function() {
+  const res  = await authFetch('/api/admin/settings');
+  const data = await safeJson(res);
+  const cardImages = data?.settings?.package_card_images || {};
+  if (cardImages.essential)   document.getElementById('appearance-essential-preview').src   = cardImages.essential;
+  if (cardImages.signature)   document.getElementById('appearance-signature-preview').src   = cardImages.signature;
+  if (cardImages.master_plan) document.getElementById('appearance-master-plan-preview').src = cardImages.master_plan;
+  const heroVideo = data?.settings?.packages_hero_video?.url;
+  if (heroVideo) document.getElementById('appearance-video-preview').src = heroVideo;
+});
+
+function wireAppearanceImageField(key, previewId, inputId, btnId) {
+  const input = document.getElementById(inputId);
+  document.getElementById(btnId).addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    const preview = document.getElementById(previewId);
+    const prevSrc = preview.src;
+    preview.src = URL.createObjectURL(file);
+    const msgEl = document.getElementById('appearance-cards-msg');
+    msgEl.textContent = 'Guardando…';
+    try {
+      const fd = new FormData(); fd.append('image', file);
+      const upRes  = await authFetch('/api/admin/settings/upload-image', { method: 'POST', body: fd });
+      const upData = await safeJson(upRes);
+      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Image upload failed.');
+
+      const settingsRes  = await authFetch('/api/admin/settings');
+      const settingsData = await safeJson(settingsRes);
+      const cardImages = { ...(settingsData?.settings?.package_card_images || {}) };
+      cardImages[key] = upData.path;
+
+      const saveRes  = await authFetch('/api/admin/settings/package_card_images', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ value: cardImages }),
+      });
+      const saveData = await safeJson(saveRes);
+      if (!saveRes.ok || saveData?.error) throw new Error(saveData?.error || 'Failed to save.');
+      preview.src = upData.path;
+      msgEl.textContent = 'Guardado ✓';
+      setTimeout(() => { msgEl.textContent = ''; }, 2500);
+    } catch (err) {
+      preview.src = prevSrc;
+      msgEl.textContent = '';
+      toast(err.message || 'Failed to update photo.');
+    }
+  });
+}
+wireAppearanceImageField('essential',   'appearance-essential-preview',   'appearance-essential-input',   'appearance-essential-btn');
+wireAppearanceImageField('signature',   'appearance-signature-preview',   'appearance-signature-input',   'appearance-signature-btn');
+wireAppearanceImageField('master_plan', 'appearance-master-plan-preview', 'appearance-master-plan-input', 'appearance-master-plan-btn');
+
+const appearanceVideoInput = document.getElementById('appearance-video-input');
+document.getElementById('appearance-video-btn').addEventListener('click', () => appearanceVideoInput.click());
+appearanceVideoInput.addEventListener('change', async () => {
+  const file = appearanceVideoInput.files[0];
+  if (!file) return;
+  appearanceVideoInput.value = '';
+  const msgEl = document.getElementById('appearance-video-msg');
+  msgEl.textContent = 'Subiendo video…';
+  try {
+    const fd = new FormData(); fd.append('video', file);
+    const upRes  = await authFetch('/api/admin/settings/upload-video', { method: 'POST', body: fd });
+    const upData = await safeJson(upRes);
+    if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Video upload failed.');
+
+    const saveRes  = await authFetch('/api/admin/settings/packages_hero_video', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value: { url: upData.path } }),
+    });
+    const saveData = await safeJson(saveRes);
+    if (!saveRes.ok || saveData?.error) throw new Error(saveData?.error || 'Failed to save.');
+    const preview = document.getElementById('appearance-video-preview');
+    preview.src = upData.path;
+    preview.load();
+    msgEl.textContent = 'Guardado ✓';
+    setTimeout(() => { msgEl.textContent = ''; }, 2500);
+  } catch (err) {
+    msgEl.textContent = '';
+    toast(err.message || 'Failed to update video.');
+  }
 });
 
 document.getElementById('save-store-banner-btn').addEventListener('click', async () => {
