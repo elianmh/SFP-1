@@ -28,6 +28,7 @@ import blogRoutes     from './routes/blog.js';
 import faqRoutes      from './routes/faq.js';
 import catalogRoutes  from './routes/catalog.js';
 import portfolioRoutes from './routes/portfolio.js';
+import webhookRoutes  from './routes/webhooks.js';
 import { registerObjectStorageRoutes } from './replit_integrations/object_storage/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -137,6 +138,7 @@ app.use('/api/blog',             blogRoutes);
 app.use('/api/faq',              faqRoutes);
 app.use('/api/catalog',          catalogRoutes);
 app.use('/api/portfolio',        portfolioRoutes);
+app.use('/api/webhooks',         webhookRoutes);
 
 // ── Public site settings (read-only, safe subset) ──────────
 app.get('/api/settings', async (_req, res) => {

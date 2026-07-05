@@ -271,6 +271,23 @@
   </script>
   <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a483f00c579066080d59166" data-source="WEB_USER"></script>
 
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('abrirchat') !== '1') return;
+      let attempts = 0;
+      const tryOpen = () => {
+        attempts++;
+        if (window.leadConnector && window.leadConnector.chatWidget && typeof window.leadConnector.chatWidget.openWidget === 'function') {
+          window.leadConnector.chatWidget.openWidget();
+        } else if (attempts < 20) {
+          setTimeout(tryOpen, 500);
+        }
+      };
+      setTimeout(tryOpen, 800);
+    })();
+  </script>
+
   <script
     src="https://app.southfloridapatiodesing.com/js/external-tracking.js"
     data-tracking-id="tk_6ef3ee9f8fc24b2da8adf39c28cc659e"
