@@ -94,6 +94,7 @@ export const translations = {
 
     // Packages
     'packages.label': 'Design Packages',
+    'packages.showcase_caption': 'A real project, custom-designed from zero by our professionals — this is the level of detail your package can deliver.',
     'packages.pageTitle': 'Design Packages &amp; Pricing',
     'packages.title': 'Choose Your Outdoor Experience',
     'packages.subnote': 'These are design &amp; planning packages (floor plans, renders and specs). If you also need licensed, certified architect plans and legal permitting, we offer those services separately as well.',
@@ -507,6 +508,7 @@ export const translations = {
 
     // Packages
     'packages.label': 'Paquetes de Diseño',
+    'packages.showcase_caption': 'Un proyecto real, diseñado desde cero por nuestros profesionales — este es el nivel de detalle que tu paquete puede lograr.',
     'packages.pageTitle': 'Paquetes de Diseño y Precios',
     'packages.title': 'Elige Tu Experiencia',
     'packages.subnote': 'Estos son paquetes de diseño y planificación (planos, renders y especificaciones). Si también necesita planos de arquitectos licenciados y certificados, así como permisos legales, también ofrecemos esos servicios por separado.',
