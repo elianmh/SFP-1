@@ -134,7 +134,7 @@ ul, ol { list-style: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(0.82);
 }
 
 .pkg-header-video-overlay {
