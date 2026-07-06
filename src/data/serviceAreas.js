@@ -3,7 +3,7 @@
 // Tampa, plus the Orlando/Kissimmee corridor — a deliberate expansion from
 // a hyperlocal Miami-Dade footprint to a statewide service area (business
 // decision). Distances are approximate driving miles from the business
-// address: 2310 NW 107 St, Miami, FL 33167.
+// address: 10990 NW 138 St Unit 17, Hialeah Gardens, FL 33018.
 //
 // Because several of these cities are 100-280 miles from the studio, every
 // entry carries a `tier` used by server/lib/areaPage.js to pick an honest
@@ -21,10 +21,10 @@
 
 export const BUSINESS = {
   name: 'South Florida Patio',
-  address: '2310 NW 107 St',
-  city: 'Miami',
+  address: '10990 NW 138 St Unit 17',
+  city: 'Hialeah Gardens',
   state: 'FL',
-  zip: '33167',
+  zip: '33018',
   phone: '+17869053545',
   phoneDisplay: '(786) 905-3545',
 };

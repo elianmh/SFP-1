@@ -44,7 +44,7 @@ const STRINGS = {
     alsoServing: 'We also serve the surrounding area, including',
     hubLabel: 'Statewide Service Areas',
     hubTitle: 'Cities We Serve Across Florida',
-    hubDesc: 'From our design studio in Miami, we design and install custom pergolas, outdoor kitchens and gazebos in',
+    hubDesc: 'From our design studio in Hialeah Gardens, we design and install custom pergolas, outdoor kitchens and gazebos in',
     hubDescSuffix: 'major Florida cities spanning both coasts, from Miami to Tampa, including Orlando.',
     milesAway: 'mi away', zipWord: 'zip',
     infraTitle: 'We Build Across Florida',
@@ -78,7 +78,7 @@ const STRINGS = {
     alsoServing: 'También servimos a las áreas circundantes, incluyendo',
     hubLabel: '\u00c1reas de Servicio en Todo el Estado',
     hubTitle: 'Ciudades que Atendemos en Toda Florida',
-    hubDesc: 'Desde nuestro estudio de diseño en Miami, diseñamos e instalamos pérgolas personalizadas, cocinas exteriores y gazebos en',
+    hubDesc: 'Desde nuestro estudio de diseño en Hialeah Gardens, diseñamos e instalamos pérgolas personalizadas, cocinas exteriores y gazebos en',
     hubDescSuffix: 'ciudades importantes de Florida en ambas costas, desde Miami hasta Tampa, incluyendo Orlando.',
     milesAway: 'mi de distancia', zipWord: 'código postal',
     infraTitle: 'Construimos en Toda Florida',
@@ -337,8 +337,8 @@ export function renderAreaPage(area, lang = 'en', cssHref = '/src/style.css') {
     ? `Pérgolas de Aluminio y Metal, Cocinas Exteriores en ${area.name}, FL | South Florida Patio`
     : `Aluminum & Metal Pergolas, Outdoor Kitchens in ${area.name}, FL | South Florida Patio`;
   const description = isEs
-    ? `South Florida Patio diseña e instala pérgolas de aluminio personalizadas, cocinas exteriores modernas y gazebos para propietarios en ${area.name}, FL (código postal ${area.zip}) — a unas ${area.distanceMi} millas de nuestro estudio en Miami.`
-    : `South Florida Patio designs and installs custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for homeowners in ${area.name}, FL (zip ${area.zip}) — about ${area.distanceMi} miles from our Miami design studio.`;
+    ? `South Florida Patio diseña e instala pérgolas de aluminio personalizadas, cocinas exteriores modernas y gazebos para propietarios en ${area.name}, FL (código postal ${area.zip}) — a unas ${area.distanceMi} millas de nuestro estudio en Hialeah Gardens.`
+    : `South Florida Patio designs and installs custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for homeowners in ${area.name}, FL (zip ${area.zip}) — about ${area.distanceMi} miles from our Hialeah Gardens design studio.`;
   const schema = JSON.stringify(localBusinessSchema(area));
   const faqLdJson = JSON.stringify(faqSchema(area, lang));
   const blurb = isEs ? (area.blurb_es || area.blurb) : area.blurb;
