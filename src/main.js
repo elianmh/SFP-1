@@ -169,6 +169,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
+  /* ─── 3b. RE-SCROLL TO HASH AFTER ASYNC CONTENT LOADS ───────
+     Materials, Portfolio, Blog and Reviews are all fetched from the API
+     and injected into the page *after* the initial render. If someone
+     navigates here with a URL hash (e.g. clicking "Contact" from another
+     page → "/#contact"), the browser jumps to that anchor immediately,
+     before that async content has added its height to the page. The
+     later content then pushes everything below it further down, leaving
+     the scroll position stuck inside an earlier section (commonly
+     Materials) instead of landing on the intended one (e.g. Contact).
+     Fix: whenever one of those async sections finishes rendering, if the
+     URL still carries the original hash, re-run the scroll-into-view. */
+  function rescrollToHashIfNeeded() {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ block: 'start' });
+  }
+  window.__sfpRescrollToHash = rescrollToHashIfNeeded;
+
   /* ─── 4b. CATALOG MOSAIC (infinite, draggable, tap-to-select) ───
      Three rows of material photos, each auto-scrolling side to side in an
      infinite loop (CSS animation). A row can be grabbed with a mouse or a
@@ -329,6 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rows.forEach((row, i) => renderCatalogRow(row.el, buildRowItems(i, rows.length), row.dir));
     rows.forEach((row) => makeRowDraggable(row.el));
     renderQuoteMaterialsSummary();
+    rescrollToHashIfNeeded();
   }
 
   initCatalog();
@@ -372,6 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (_) { /* fall through with whatever we have (likely empty) */ }
     renderPortfolioGrid();
+    rescrollToHashIfNeeded();
   }
 
   initPortfolio();
@@ -600,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }).join('');
 
       grid.querySelectorAll('.blog-card').forEach(c => revealObserver.observe(c));
+      rescrollToHashIfNeeded();
     } catch (_) { /* silently ignore — blog is optional */ }
   })();
 
@@ -701,6 +723,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       toggle.addEventListener('click', () => wrap.classList.toggle('open'));
       sortSel.addEventListener('change', renderList);
+      rescrollToHashIfNeeded();
     } catch (_) { /* silently ignore — banner is optional */ }
   })();
 
