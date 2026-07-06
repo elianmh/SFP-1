@@ -662,12 +662,14 @@ ul, ol { list-style: none; }
    (--color-bg-card: #ffffff), which makes buttons like "Add to Cart"
    invisible until hover. Give outline buttons dark, visible colors when
    sitting on the light card surface. */
-[data-palette="heritage"] .product-card .btn-outline {
+[data-palette="heritage"] .product-card .btn-outline,
+[data-palette="heritage"] .blog-viewall .btn-outline {
   border: 1px solid var(--color-text-primary);
   color: var(--color-text-primary);
 }
 
-[data-palette="heritage"] .product-card .btn-outline:hover {
+[data-palette="heritage"] .product-card .btn-outline:hover,
+[data-palette="heritage"] .blog-viewall .btn-outline:hover {
   border-color: var(--color-cta, var(--color-gold));
   color: var(--color-cta, var(--color-gold));
 }
