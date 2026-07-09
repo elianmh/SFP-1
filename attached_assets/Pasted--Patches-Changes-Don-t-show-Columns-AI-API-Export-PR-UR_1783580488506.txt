@@ -1,0 +1,712 @@
+
+
+Patches
+
+Changes: Don't show
+
+Columns
+
+AI · API
+
+Export
+PR
+URL
+Organic traffic
+HTTP status code
+Linked JavaScripts
+70
+htmlJS
+South Florida Patio | Aluminum & Metal Pergolas in Miami, FL
+https://southfloridapatio.com/ 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BZ0POyKC.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://www.googletagmanager.com/gtag/js?id=G-RFR7BWMSNE 
+404
+39
+htmlJS
+Terms & Conditions | South Florida Patio
+https://southfloridapatio.com/terms.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/terms-Cf7FdKoG.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+39
+htmlJS
+Privacy Policy | South Florida Patio
+https://southfloridapatio.com/privacy.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/privacy-D3k84-Gu.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+39
+htmlJS
+Patio Shopping | Outdoor Kitchen Appliances & Grills | South Florida Patio
+https://southfloridapatio.com/store.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/store-xznVOfVG.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+38
+htmlJS
+Frequently Asked Questions | South Florida Patio
+https://southfloridapatio.com/faq.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/faq-BJOgBsNk.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+38
+htmlJS
+Design Packages & Pricing | South Florida Patio
+https://southfloridapatio.com/packages.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/packages-K8B4BCj0.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+38
+htmlJS
+Blog & Stories | South Florida Patio
+https://southfloridapatio.com/blog.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/blog-DkKA8V25.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+38
+htmlJS
+Financing Options | Acorn Finance | South Florida Patio
+https://southfloridapatio.com/financing.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://southfloridapatio.com/assets/financing-B4y9sEV0.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+28
+htmlJS
+Professional Power Burner | South Florida Patio Store
+https://southfloridapatio.com/store/ko-pro-pb.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+28
+htmlJS
+Single Side Burner | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak1bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+28
+htmlJS
+Professional Double Side Burner | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak2bg-pro.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+27
+htmlJS
+21" Kamado Ceramic Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-21-kamado.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+25
+htmlJS
+KoKoMo 5 Burner Classic Built-In Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak5bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+25
+htmlJS
+KoKoMo 4 Burner Elite Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-elite-4bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+24
+htmlJS
+KoKoMo 3 Burner Elite Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-elite-3bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+24
+htmlJS
+KoKoMo 3 Burner Classic Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak-3bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+24
+htmlJS
+KoKoMo 4 Burner Professional Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-pro-4bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+23
+htmlJS
+KoKoMo 5 Burner Professional Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-pro-5bg.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+22
+htmlJS
+Smoker Box Insert | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak-smkbx.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+22
+htmlJS
+KoKoMo 3 Burner Grill Cart | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak3bg-c.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+22
+htmlJS
+Griddle Insert | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak-grdl.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+22
+htmlJS
+KoKoMo 4 Burner Grill / Griddle Cart | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak4bg-c.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+22
+htmlJS
+Infrared Sear Burner | South Florida Patio Store
+https://southfloridapatio.com/store/ko-irsb.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+22
+htmlJS
+KoKoMo 5 Burner Grill Cart | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak5bg-c.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 4 Burner Grill Cart Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak4bg-ccvr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 4 Burner S/S Rotisserie | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bakra.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 3 Burner Grill Cart Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak3bg-ccvr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 5 Burner Grill Cart Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak5bg-ccvr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 4 Burner Built-In Grill Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak4bcvr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 32" Charcoal Grill | South Florida Patio Store
+https://southfloridapatio.com/store/ko-char32.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+Professional 30" Griddle | South Florida Patio Store
+https://southfloridapatio.com/store/ko-grdl30-pro.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 5 Burner S/S Rotisserie | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak5bg-r.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 5 Burner Built-In Grill Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak5bcvr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+21
+htmlJS
+KoKoMo 3 Burner Built-In Grill Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-bak3bcvr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+20
+htmlJS
+Vent Cover | South Florida Patio Store
+https://southfloridapatio.com/store/ko-idvt.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+20
+htmlJS
+Umbrella Sleeve | South Florida Patio Store
+https://southfloridapatio.com/store/ko-usleeve.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+20
+htmlJS
+Standard Sink | South Florida Patio Store
+https://southfloridapatio.com/store/ko-sink.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+20
+htmlJS
+Ice Chest | South Florida Patio Store
+https://southfloridapatio.com/store/ko-aic.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+20
+htmlJS
+Bottle Opener & Cap Catcher | South Florida Patio Store
+https://southfloridapatio.com/store/ko-btlopnr.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+20
+htmlJS
+30" Cocktail Station with Sink | South Florida Patio Store
+https://southfloridapatio.com/store/ko-30ckt-snk.html 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://southfloridapatio.com/assets/i18n-4zQODGi2.js 
+Not crawled
+https://southfloridapatio.com/assets/main-BteUNVnf.js 
+Not crawled
+https://southfloridapatio.com/palette-loader.js 
+Not crawled
+https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js 
+200
+All 9
+0
+htmlJS
+South Florida Patio | Aluminum & Metal Pergolas in Miami, FL
+https://www.southfloridapatio.com/ 
+0
+200
+https://analytics.ahrefs.com/analytics.js 
+Not crawled
+https://app.southfloridapatiodesing.com/js/external-tracking.js 
+Not crawled
+https://www.googletagmanager.com/gtag/js?id=G-RFR7BWMSNE 
+404
+https://www.southfloridapatio.com/assets/main-BZ0POyKC.js 
+Not crawled
+https://www.southfloridapatio.com/palette-loader.js 
+Not crawled
+Showing 41 of 41
