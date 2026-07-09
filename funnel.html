@@ -144,30 +144,44 @@
       margin-bottom: 40px;
     }
 
-    /* ── Trust bullets ── */
-    .funnel-trust {
+    /* ── Steps ── */
+    .funnel-steps {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 24px;
-      margin-bottom: 48px;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 36px;
+      width: 100%;
+      max-width: 400px;
     }
-    .funnel-trust-item {
+    .funnel-step {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.7);
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    .funnel-trust-item .check {
-      width: 18px; height: 18px;
-      background: rgba(253,154,50,0.15);
-      border: 1px solid var(--gold);
+    .funnel-step:last-child { border-bottom: none; }
+    .step-num {
+      width: 32px; height: 32px;
+      background: var(--gold);
+      color: #000;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.65rem;
-      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.85rem;
       flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .step-text span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
     }
 
     /* ── Chat prompt card ── */
@@ -252,35 +266,47 @@
 
   <!-- Body -->
   <main class="funnel-body">
-    <div class="funnel-badge">Free Consultation Available Now</div>
+    <div class="funnel-badge">Free Consultation — No Commitment</div>
 
     <h1 class="funnel-title">
-      Let's Design Your<br /><span>Dream Outdoor Space</span>
+      Get Your <span>Free Design Quote</span><br />in 3 Simple Steps
     </h1>
-    <p class="funnel-desc">
-      Chat with our team right now — no commitment, no pressure.
-      We'll answer your questions, share pricing, and help you find
-      the right pergola, patio cover, or outdoor kitchen for your home.
-    </p>
 
-    <div class="funnel-trust">
-      <div class="funnel-trust-item"><div class="check">✓</div> Free design estimate</div>
-      <div class="funnel-trust-item"><div class="check">✓</div> Florida-licensed crews</div>
-      <div class="funnel-trust-item"><div class="check">✓</div> Permit &amp; HOA ready</div>
-      <div class="funnel-trust-item"><div class="check">✓</div> Financing available</div>
+    <div class="funnel-steps">
+      <div class="funnel-step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Leave your info in the chat</strong>
+          <span>Name, phone &amp; what you're looking for</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>We call you within 24 hrs</strong>
+          <span>A specialist reviews your project</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Receive your free estimate</strong>
+          <span>Custom design + pricing — no surprises</span>
+        </div>
+      </div>
     </div>
 
     <div class="funnel-chat-prompt">
-      <p>Our specialists are available to chat. Click below to open the conversation — we typically respond in under a minute.</p>
+      <p>👇 Fill in the chat below to get started</p>
       <button class="funnel-chat-btn" id="open-chat-btn" onclick="openWidget()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
-        Start Chat — It's Free
+        Open Chat — Leave Your Info
       </button>
     </div>
 
-    <p class="funnel-back">Prefer to browse first? <a href="/">Back to the website →</a></p>
+    <p class="funnel-back"><a href="/">← Back to website</a></p>
   </main>
 
   <!-- Footer -->
