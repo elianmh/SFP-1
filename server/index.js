@@ -1,5 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
+import compression from 'compression';
 import cors from 'cors';
 import bcrypt from 'bcrypt';
 import { readFileSync, existsSync } from 'fs';
@@ -90,6 +91,9 @@ app.use(helmet({
   crossOriginEmbedderPolicy: false,
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 }));
+// Gzip/brotli-eligible compression for HTML/CSS/JS/JSON responses —
+// addresses Ahrefs' "Not compressed" audit finding across all pages.
+app.use(compression());
 app.use(cors({
   origin: isProd ? false : ['http://localhost:5000', 'http://0.0.0.0:5000'],
   credentials: true,

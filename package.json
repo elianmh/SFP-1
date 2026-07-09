@@ -19,6 +19,7 @@
     "@uppy/dashboard": "^5.1.1",
     "@uppy/react": "^5.2.0",
     "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
     "cors": "^2.8.6",
     "express": "^4.22.2",
     "express-rate-limit": "^8.5.2",
