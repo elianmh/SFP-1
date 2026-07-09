@@ -73,6 +73,7 @@ export default defineConfig({
         privacy:  'privacy.html',
         terms:    'terms.html',
         financing:'financing.html',
+        funnel:   'funnel.html',
         notFound: '404.html',
         ...productInputs,
       },
