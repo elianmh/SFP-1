@@ -3,6 +3,7 @@ import { query } from '../db.js';
 import { syncInquiryToNotion } from '../integrations/notion.js';
 import { pushInquiryToGHL } from '../integrations/ghl.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { sendInquiryConfirmationEmail, sendInquiryNotificationEmail } from '../lib/email.js';
 
 const router = Router();
 
@@ -75,7 +76,7 @@ router.post('/', async (req, res) => {
       [contactId, JSON.stringify({ inquiry_id: inquiry.id, package: package_interest, budget: budget_range })]
     ).catch(() => {});
 
-    // Sync to external services (fire-and-forget, don't block response)
+    // Sync to external services + send emails (fire-and-forget, don't block response)
     Promise.allSettled([
       syncInquiryToNotion(inquiry).then(async (pageId) => {
         if (pageId) {
@@ -89,6 +90,8 @@ router.post('/', async (req, res) => {
           await query('UPDATE contacts SET ghl_contact_id=$1 WHERE id=$2 AND ghl_contact_id IS NULL', [ghlId, contactId]);
         }
       }),
+      sendInquiryConfirmationEmail(inquiry),
+      sendInquiryNotificationEmail(inquiry),
     ]).then((results) => {
       results.forEach((r) => { if (r.status === 'rejected') console.error('[Sync]', r.reason?.message); });
     });

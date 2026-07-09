@@ -182,6 +182,101 @@ export async function sendPasswordResetCodeEmail(to, name, code) {
   return sendEmail({ to, subject: 'Reset your South Florida Patio password', html });
 }
 
+// ── Inquiry confirmation — sent to the client who submitted ──
+export async function sendInquiryConfirmationEmail(inquiry) {
+  if (!inquiry.email) return { skipped: true };
+  const isEs = (inquiry.language || 'en') === 'es';
+
+  const subject = isEs
+    ? 'Recibimos tu solicitud — South Florida Patio'
+    : 'We received your inquiry — South Florida Patio';
+
+  const intro = isEs
+    ? `Hola ${inquiry.name || 'allí'},`
+    : `Hi ${inquiry.name || 'there'},`;
+
+  const body = isEs
+    ? `Gracias por contactarnos. Hemos recibido tu solicitud y un miembro de nuestro equipo se pondrá en contacto contigo en breve para hablar sobre tu proyecto.`
+    : `Thank you for reaching out. We've received your inquiry and a member of our team will be in touch with you shortly to talk through your project.`;
+
+  const detailsTitle = isEs ? 'Resumen de tu solicitud' : 'Your inquiry summary';
+  const packageLabel = isEs ? 'Paquete de interés' : 'Package of interest';
+  const budgetLabel   = isEs ? 'Presupuesto'        : 'Budget';
+  const timelineLabel = isEs ? 'Cronograma'         : 'Timeline';
+  const messageLabel  = isEs ? 'Mensaje'            : 'Message';
+  const footer        = isEs
+    ? 'The South Florida Patio · thesouthfloridapatio.com · (786) 905-3545'
+    : 'The South Florida Patio · thesouthfloridapatio.com · (786) 905-3545';
+
+  const rows = [
+    inquiry.package_interest && `<tr><td style="padding:6px 12px;color:#666;">${packageLabel}</td><td style="padding:6px 12px;">${inquiry.package_interest}</td></tr>`,
+    inquiry.budget_range     && `<tr><td style="padding:6px 12px;color:#666;">${budgetLabel}</td><td style="padding:6px 12px;">${inquiry.budget_range}</td></tr>`,
+    inquiry.timeline         && `<tr><td style="padding:6px 12px;color:#666;">${timelineLabel}</td><td style="padding:6px 12px;">${inquiry.timeline}</td></tr>`,
+    inquiry.message          && `<tr><td style="padding:6px 12px;color:#666;">${messageLabel}</td><td style="padding:6px 12px;">${inquiry.message}</td></tr>`,
+  ].filter(Boolean).join('');
+
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;color:#222;">
+      <div style="background:#1a3a2a;padding:24px 32px;border-radius:8px 8px 0 0;">
+        <h1 style="color:#fff;margin:0;font-size:22px;font-weight:700;letter-spacing:0.03em;">South Florida Patio</h1>
+        <p style="color:#a8c4a8;margin:4px 0 0;font-size:13px;">Bioclimatic Architecture</p>
+      </div>
+      <div style="background:#fff;padding:28px 32px;border:1px solid #e5e5e5;border-top:none;border-radius:0 0 8px 8px;">
+        <p style="margin:0 0 12px;">${intro}</p>
+        <p style="margin:0 0 20px;">${body}</p>
+        ${rows ? `
+        <h3 style="font-size:14px;color:#8a6d3b;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.05em;">${detailsTitle}</h3>
+        <table style="width:100%;border-collapse:collapse;background:#fafafa;border-radius:6px;overflow:hidden;margin-bottom:24px;">
+          <tbody>${rows}</tbody>
+        </table>` : ''}
+        <p style="margin:0 0 8px;">If you have any questions in the meantime, feel free to call us at <strong>(786) 905-3545</strong>.</p>
+        <p style="color:#888;font-size:12px;margin:24px 0 0;border-top:1px solid #eee;padding-top:16px;">${footer}</p>
+      </div>
+    </div>
+  `;
+
+  return sendEmail({ to: inquiry.email, subject, html });
+}
+
+// ── Inquiry notification — sent to the company inbox ─────
+export async function sendInquiryNotificationEmail(inquiry) {
+  const COMPANY_INBOX = 'clients@southfloridapatio.com';
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;color:#222;">
+      <div style="background:#1a3a2a;padding:20px 28px;border-radius:8px 8px 0 0;">
+        <h2 style="color:#fff;margin:0;font-size:18px;">🆕 New Inquiry — South Florida Patio</h2>
+      </div>
+      <div style="background:#fff;padding:24px 28px;border:1px solid #e5e5e5;border-top:none;border-radius:0 0 8px 8px;">
+        <table style="width:100%;border-collapse:collapse;">
+          <tbody>
+            <tr style="background:#f9f6ef;"><td style="padding:8px 12px;font-weight:600;width:38%;">Name</td><td style="padding:8px 12px;">${inquiry.name || '—'}</td></tr>
+            <tr><td style="padding:8px 12px;font-weight:600;">Email</td><td style="padding:8px 12px;"><a href="mailto:${inquiry.email}">${inquiry.email || '—'}</a></td></tr>
+            <tr style="background:#f9f6ef;"><td style="padding:8px 12px;font-weight:600;">Phone</td><td style="padding:8px 12px;">${inquiry.phone || '—'}</td></tr>
+            <tr><td style="padding:8px 12px;font-weight:600;">Package</td><td style="padding:8px 12px;">${inquiry.package_interest || '—'}</td></tr>
+            <tr style="background:#f9f6ef;"><td style="padding:8px 12px;font-weight:600;">Budget</td><td style="padding:8px 12px;">${inquiry.budget_range || '—'}</td></tr>
+            <tr><td style="padding:8px 12px;font-weight:600;">Timeline</td><td style="padding:8px 12px;">${inquiry.timeline || '—'}</td></tr>
+            <tr style="background:#f9f6ef;"><td style="padding:8px 12px;font-weight:600;">Backyard size</td><td style="padding:8px 12px;">${inquiry.backyard_size || '—'}</td></tr>
+            <tr><td style="padding:8px 12px;font-weight:600;">ZIP code</td><td style="padding:8px 12px;">${inquiry.zip_code || '—'}</td></tr>
+            <tr style="background:#f9f6ef;"><td style="padding:8px 12px;font-weight:600;">Language</td><td style="padding:8px 12px;">${inquiry.language || 'en'}</td></tr>
+            <tr><td style="padding:8px 12px;font-weight:600;">Source</td><td style="padding:8px 12px;">${inquiry.source || '—'}</td></tr>
+            ${inquiry.message ? `<tr style="background:#f9f6ef;"><td style="padding:8px 12px;font-weight:600;vertical-align:top;">Message</td><td style="padding:8px 12px;">${inquiry.message}</td></tr>` : ''}
+          </tbody>
+        </table>
+        <p style="margin:20px 0 0;"><a href="https://southfloridapatiodesing.com/admin.html#inquiries"
+           style="background:#1a3a2a;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">
+           View in Admin Panel →
+        </a></p>
+        <p style="color:#888;font-size:11px;margin:16px 0 0;">Inquiry #${inquiry.id} · ${new Date(inquiry.created_at || Date.now()).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET</p>
+      </div>
+    </div>
+  `;
+  return sendEmail({
+    to: COMPANY_INBOX,
+    subject: `New inquiry from ${inquiry.name || 'a visitor'} — ${inquiry.package_interest || 'unspecified package'}`,
+    html,
+  });
+}
+
 // ── Admin notification — sent to the business owner ───────
 export async function sendOrderAdminNotification(order) {
   const to = process.env.ORDER_EMAIL_TO || process.env.ORDER_EMAIL_USER
