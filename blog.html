@@ -278,12 +278,12 @@
     @keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
   </style>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RFR7BWMSNE"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8MDTE6L0J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-RFR7BWMSNE');
+    gtag('config', 'G-N8MDTE6L0J');
   </script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="2oOO8tBvystSSMO/kUOr0Q" async></script>
 </head>
@@ -478,8 +478,10 @@ async function loadPosts() {
 })();
 
 // ── Review photo lightbox ────────────────────────────────
-function openPhotoLightbox(src) {
-  document.getElementById('photo-lightbox-img').src = src;
+function openPhotoLightbox(src, alt) {
+  const img = document.getElementById('photo-lightbox-img');
+  img.src = src;
+  img.alt = alt || 'South Florida Patio customer review photo';
   document.getElementById('photo-lightbox-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -493,7 +495,7 @@ document.getElementById('photo-lightbox-overlay').addEventListener('click', (e) 
   if (e.target.id === 'photo-lightbox-overlay') closePhotoLightbox();
 });
 document.addEventListener('click', (e) => {
-  if (e.target.matches('.review-photos img')) openPhotoLightbox(e.target.src);
+  if (e.target.matches('.review-photos img')) openPhotoLightbox(e.target.src, e.target.alt);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closePhotoLightbox();

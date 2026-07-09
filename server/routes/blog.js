@@ -129,6 +129,25 @@ router.get('/reviews', async (req, res) => {
   }
 });
 
+// ── Public: aggregate review stats (for schema.org aggregateRating) ──
+// Returns real counts/averages only — never fabricated numbers. Consumed
+// client-side by index.html to inject an accurate aggregateRating into the
+// GeneralContractor JSON-LD block, so the structured data stays in sync
+// with actual approved reviews without needing manual edits.
+router.get('/reviews/stats', async (req, res) => {
+  try {
+    const result = await query(`
+      SELECT COUNT(*)::int AS count, ROUND(AVG(rating)::numeric, 1) AS average
+      FROM site_reviews WHERE status = 'approved'
+    `);
+    const { count, average } = result.rows[0];
+    res.json({ count, average: average ? Number(average) : null });
+  } catch (err) {
+    console.error('[Blog] get review stats error:', err.message);
+    res.status(500).json({ error: 'Could not load review stats.' });
+  }
+});
+
 // ── Public: upload a photo for a review (before/with submission) ──
 router.post('/reviews/upload-photo', (req, res) => {
   uploadReviewPhoto.single('photo')(req, res, async (err) => {

@@ -92,13 +92,38 @@
     ]
   }
   </script>
+  <script>
+    // Inject a real aggregateRating into the GeneralContractor JSON-LD above,
+    // sourced live from approved site reviews. Never hardcode a rating/count
+    // here — if there are no approved reviews yet, the property is simply
+    // omitted rather than showing fabricated numbers.
+    fetch('/api/blog/reviews/stats').then(r => r.json()).then(({ count, average }) => {
+      if (!count || !average) return;
+      const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+      for (const s of scripts) {
+        try {
+          const data = JSON.parse(s.textContent);
+          if (data['@type'] === 'GeneralContractor') {
+            data.aggregateRating = {
+              '@type': 'AggregateRating',
+              ratingValue: average,
+              reviewCount: count,
+              bestRating: 5,
+              worstRating: 1,
+            };
+            s.textContent = JSON.stringify(data);
+          }
+        } catch (e) { /* ignore malformed blocks */ }
+      }
+    }).catch(() => {});
+  </script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RFR7BWMSNE"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8MDTE6L0J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-RFR7BWMSNE');
+    gtag('config', 'G-N8MDTE6L0J');
   </script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="2oOO8tBvystSSMO/kUOr0Q" async></script>
 </head>

@@ -694,10 +694,10 @@ document.addEventListener('DOMContentLoaded', () => {
       else sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
       list.innerHTML = sorted.map(r => {
-        const photos = Array.isArray(r.photos) && r.photos.length
-          ? '<div class="review-bubble-photos">' + r.photos.map(p => '<img src="' + p + '" alt="review photo" loading="lazy" />').join('') + '</div>'
-          : '';
         const name = (r.name || '').replace(/</g, '&lt;');
+        const photos = Array.isArray(r.photos) && r.photos.length
+          ? '<div class="review-bubble-photos">' + r.photos.map((p, i) => '<img src="' + p + '" alt="Photo ' + (i + 1) + ' from ' + (name || 'customer') + '\u2019s South Florida Patio review" loading="lazy" />').join('') + '</div>'
+          : '';
         const text = (r.content || '').replace(/</g, '&lt;');
         return '<div class="review-bubble">' +
           '<div class="review-bubble-head"><span class="review-bubble-name">' + name + '</span>' +
