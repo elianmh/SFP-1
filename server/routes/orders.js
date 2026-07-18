@@ -14,6 +14,7 @@ router.post('/', async (req, res) => {
     items, payment_method = 'pending',
     tc_accepted = false, tc_version = '1.0',
     language = 'en', notes,
+    tax_rate = 0, tax_amount = 0,
   } = req.body;
 
   if (!items?.length) {
@@ -26,8 +27,9 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'Terms & Conditions must be accepted.' });
   }
 
-  const subtotal = items.reduce((sum, i) => sum + (Number(i.price) * (i.qty || 1)), 0);
-  const total = subtotal;
+  const subtotal   = items.reduce((sum, i) => sum + (Number(i.price) * (i.qty || 1)), 0);
+  const appliedTax = Number(tax_amount) || 0;
+  const total      = subtotal + appliedTax;
 
   try {
     // Upsert contact if email provided
@@ -72,7 +74,7 @@ router.post('/', async (req, res) => {
         notes?.trim() || null,
       ]
     );
-    const order = orderRes.rows[0];
+    const order = { ...orderRes.rows[0], tax_amount: appliedTax };
 
     // Log T&C acceptance
     if (tc_accepted) {

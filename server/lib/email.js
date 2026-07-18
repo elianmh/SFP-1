@@ -136,6 +136,9 @@ export async function sendOrderConfirmationEmail(order) {
         </thead>
         <tbody>${formatItems(order.items)}</tbody>
       </table>
+      ${Number(order.tax_amount) > 0 ? `
+      <p style="color:#555;">Subtotal: $${Number(order.subtotal).toFixed(2)}</p>
+      <p style="color:#555;">Tax: $${Number(order.tax_amount).toFixed(2)}</p>` : ''}
       <p style="font-weight:bold;">Total: $${Number(order.total).toFixed(2)}</p>
       <p><strong>Shipping address:</strong><br>${(order.shipping_address || '').replace(/\n/g, '<br>')}</p>
       <p>Our team will review your request and follow up shortly to confirm details and payment. Reference: Order #${order.id}.</p>
@@ -299,6 +302,9 @@ export async function sendOrderAdminNotification(order) {
         </thead>
         <tbody>${formatItems(order.items)}</tbody>
       </table>
+      ${Number(order.tax_amount) > 0 ? `
+      <p style="color:#555;">Subtotal: $${Number(order.subtotal).toFixed(2)}</p>
+      <p style="color:#555;">Tax: $${Number(order.tax_amount).toFixed(2)}</p>` : ''}
       <p style="font-weight:bold;">Total: $${Number(order.total).toFixed(2)}</p>
       <p>View and manage this order in the admin panel.</p>
     </div>

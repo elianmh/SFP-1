@@ -81,7 +81,18 @@ function injectCartHTML() {
         </div>
 
         <!-- Order price summary -->
-        <div id="checkout-price-summary" style="background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+        <div id="checkout-price-summary" style="background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
+          <div id="checkout-tax-rows" style="display:none; flex-direction:column; gap:6px;">
+            <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal">$0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
+              <span>Tax</span>
+              <span id="checkout-tax">$0.00</span>
+            </div>
+            <div style="height:1px; background: var(--color-border);"></div>
+          </div>
           <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--color-text-primary);">
             <span>Total</span>
             <span id="checkout-total">$0.00</span>
@@ -181,6 +192,14 @@ function injectCartHTML() {
     const tax        = subtotal * FL_TAX_RATE;
     const total      = includeTax ? subtotal + tax : subtotal;
     const el = (id) => document.getElementById(id);
+    const taxRows = document.getElementById('checkout-tax-rows');
+    if (includeTax) {
+      if (el('checkout-subtotal')) el('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      if (el('checkout-tax'))      el('checkout-tax').textContent      = `$${tax.toFixed(2)}`;
+      if (taxRows) taxRows.style.display = 'flex';
+    } else {
+      if (taxRows) taxRows.style.display = 'none';
+    }
     if (el('checkout-total')) el('checkout-total').textContent = `$${total.toFixed(2)}`;
     document.getElementById('checkout-modal').style.display = 'flex';
   });
