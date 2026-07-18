@@ -41,16 +41,12 @@ function injectCartHTML() {
       </div>
       <div id="cart-items" style="flex: 1; overflow-y: auto; padding: 20px;"></div>
       <div style="padding: 20px; border-top: 1px solid var(--color-border); background: var(--color-bg-primary);">
-        <div style="font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
-          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
-            <span data-i18n="cart.subtotal">Subtotal</span>
-            <span id="cart-subtotal-amount">$0.00</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
-            <span data-i18n="cart.tax">Tax (FL 7%)</span>
-            <span id="cart-tax-amount">$0.00</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; padding-top: 8px; border-top: 1px solid var(--color-border); color: var(--color-text-primary);">
+        <div style="font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--color-text-secondary); font-size: 13px;">
+            <input type="checkbox" id="cart-tax-toggle" style="cursor: pointer;" />
+            <span>Add Tax</span>
+          </label>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; padding-top: 6px; border-top: 1px solid var(--color-border); color: var(--color-text-primary);">
             <span data-i18n="cart.total">Total</span>
             <span id="cart-total-amount">$0.00</span>
           </div>
@@ -85,20 +81,12 @@ function injectCartHTML() {
         </div>
 
         <!-- Order price summary -->
-        <div id="checkout-price-summary" style="background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
-          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
-            <span>Subtotal (before tax)</span>
-            <span id="checkout-subtotal">$0.00</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
-            <span>Florida Sales Tax (7%)</span>
-            <span id="checkout-tax">$0.00</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--color-border); color: var(--color-text-primary);">
-            <span>Estimated Total</span>
+        <div id="checkout-price-summary" style="background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--color-text-primary);">
+            <span>Total</span>
             <span id="checkout-total">$0.00</span>
           </div>
-          <p style="font-size: 11px; color: var(--color-text-muted); margin-top: 4px; line-height: 1.5;">Final pricing and applicable taxes will be confirmed by our team before any charge is processed.</p>
+          <p style="font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.5;">Final pricing and applicable taxes will be confirmed by our team before any charge is processed.</p>
         </div>
 
         <div style="margin-bottom: 24px;">
@@ -183,16 +171,17 @@ function injectCartHTML() {
   document.getElementById('close-cart').addEventListener('click', closeCart);
   document.getElementById('cart-overlay').addEventListener('click', closeCart);
   
+  document.getElementById('cart-tax-toggle').addEventListener('change', updateCartUI);
+
   document.getElementById('checkout-btn').addEventListener('click', () => {
     if (cart.length === 0) return;
     closeCart();
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const tax      = subtotal * FL_TAX_RATE;
-    const total    = subtotal + tax;
+    const subtotal   = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const includeTax = document.getElementById('cart-tax-toggle')?.checked ?? false;
+    const tax        = subtotal * FL_TAX_RATE;
+    const total      = includeTax ? subtotal + tax : subtotal;
     const el = (id) => document.getElementById(id);
-    if (el('checkout-subtotal')) el('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
-    if (el('checkout-tax'))      el('checkout-tax').textContent      = `$${tax.toFixed(2)}`;
-    if (el('checkout-total'))    el('checkout-total').textContent    = `$${total.toFixed(2)}`;
+    if (el('checkout-total')) el('checkout-total').textContent = `$${total.toFixed(2)}`;
     document.getElementById('checkout-modal').style.display = 'flex';
   });
 
@@ -265,14 +254,12 @@ function updateCartUI() {
     });
   }
 
-  const tax   = subtotal * FL_TAX_RATE;
-  const total = subtotal + tax;
+  const taxToggle  = document.getElementById('cart-tax-toggle');
+  const includeTax = taxToggle ? taxToggle.checked : false;
+  const tax        = subtotal * FL_TAX_RATE;
+  const displayed  = includeTax ? subtotal + tax : subtotal;
 
-  const subtotalEl = document.getElementById('cart-subtotal-amount');
-  const taxEl      = document.getElementById('cart-tax-amount');
-  if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-  if (taxEl)      taxEl.textContent      = `$${tax.toFixed(2)}`;
-  cartTotalContainer.textContent = `$${total.toFixed(2)}`;
+  cartTotalContainer.textContent = `$${displayed.toFixed(2)}`;
   if (cartCountBadge) cartCountBadge.textContent = count;
   
   // Re-apply translations for injected content if needed
@@ -309,7 +296,8 @@ async function submitOrderRequest() {
   if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting…'; }
 
   const orderSubtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const orderTax      = orderSubtotal * FL_TAX_RATE;
+  const includeTax    = document.getElementById('cart-tax-toggle')?.checked ?? false;
+  const orderTax      = includeTax ? orderSubtotal * FL_TAX_RATE : 0;
   const orderTotal    = orderSubtotal + orderTax;
 
   const orderPayload = {
@@ -318,7 +306,7 @@ async function submitOrderRequest() {
     shipping_address: address,
     items:            cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
     subtotal:         parseFloat(orderSubtotal.toFixed(2)),
-    tax_rate:         FL_TAX_RATE,
+    tax_rate:         includeTax ? FL_TAX_RATE : 0,
     tax_amount:       parseFloat(orderTax.toFixed(2)),
     total_with_tax:   parseFloat(orderTotal.toFixed(2)),
     payment_method:   'request_order',
