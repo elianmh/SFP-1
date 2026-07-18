@@ -57,60 +57,174 @@ function injectCartHTML() {
     </div>
     <div id="cart-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: none;"></div>
     
-    <!-- Request Order Modal -->
-    <div id="checkout-modal" style="position: fixed; inset: 0; background: rgba(var(--color-bg-primary-rgb, 12, 14, 14), 0.95); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); overflow-y: auto; padding: 24px 0;">
-      <div style="background: var(--color-bg-card); padding: 40px; border-radius: var(--radius-md); max-width: 500px; width: 90%; border: 1px solid var(--color-border);">
-        <h2 style="font-family: var(--font-display); margin-bottom: 8px;">Request Order</h2>
-        <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px;">
-          Tell us where to reach you and we'll follow up to confirm your order and payment.
-        </p>
+    <style>
+      #checkout-modal { scrollbar-width: thin; }
+      .co-wrap {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 0;
+        background: var(--color-bg-card);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-border);
+        max-width: 860px;
+        width: 95%;
+        overflow: hidden;
+      }
+      .co-left  { padding: 36px 32px; }
+      .co-right {
+        background: var(--color-bg-secondary);
+        border-left: 1px solid var(--color-border);
+        padding: 36px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .co-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        color: var(--color-text-muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+      }
+      .co-input {
+        width: 100%;
+        padding: 10px 12px;
+        background: var(--color-bg-primary);
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        color: var(--color-text-primary);
+        font-family: var(--font-body);
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+      .co-input:focus { outline: 2px solid var(--color-gold); border-color: var(--color-gold); }
+      .co-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 13px;
+        padding: 5px 0;
+        color: var(--color-text-secondary);
+      }
+      .co-row.total-row {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        border-top: 2px solid var(--color-border);
+        padding-top: 12px;
+        margin-top: 6px;
+      }
+      .co-item-row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 13px;
+      }
+      .co-item-row:last-of-type { border-bottom: none; }
+      .co-item-thumb {
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
+        background: var(--color-bg-primary);
+      }
+      .co-item-info { flex: 1; min-width: 0; }
+      .co-item-name { font-size: 13px; line-height: 1.3; color: var(--color-text-primary); }
+      .co-item-meta { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+      .co-item-price { font-family: var(--font-mono); font-size: 13px; color: var(--color-gold); white-space: nowrap; }
+      @media (max-width: 640px) {
+        .co-wrap {
+          grid-template-columns: 1fr;
+          width: 100%;
+          border-radius: 0;
+          min-height: 100dvh;
+        }
+        .co-right {
+          border-left: none;
+          border-bottom: 1px solid var(--color-border);
+          order: -1;
+          padding: 24px 20px;
+        }
+        .co-left { padding: 24px 20px; }
+      }
+    </style>
 
-        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
-          <div>
-            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Full Name *</label>
-            <input type="text" id="order-name" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="Jane Doe" />
+    <!-- Request Order Modal -->
+    <div id="checkout-modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: none; align-items: flex-start; justify-content: center; backdrop-filter: blur(6px); overflow-y: auto; padding: 24px 0;">
+      <div class="co-wrap">
+
+        <!-- LEFT — Contact form -->
+        <div class="co-left">
+          <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 6px;">Request Order</h2>
+          <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 24px; line-height: 1.5;">
+            We'll review your request and follow up to confirm details and payment.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+            <div>
+              <label class="co-label" for="order-name">Full Name *</label>
+              <input type="text" id="order-name" class="co-input" placeholder="Jane Doe" />
+            </div>
+            <div>
+              <label class="co-label" for="order-email">Email * <span style="font-weight:400;text-transform:none;">(confirmation sent here)</span></label>
+              <input type="email" id="order-email" class="co-input" placeholder="jane@example.com" />
+            </div>
+            <div>
+              <label class="co-label" for="order-address">Shipping Address *</label>
+              <textarea id="order-address" rows="3" class="co-input" style="resize:vertical;" placeholder="Street, city, state, ZIP"></textarea>
+            </div>
           </div>
-          <div>
-            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Email * (for order confirmation)</label>
-            <input type="email" id="order-email" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body);" placeholder="jane@example.com" />
+
+          <div style="margin-bottom: 24px;">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+              <input type="checkbox" id="tc-checkbox" style="margin-top: 3px; flex-shrink:0;" />
+              <span style="font-size: 12px; color: var(--color-text-muted); line-height: 1.6;">
+                I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>.
+              </span>
+            </label>
           </div>
-          <div>
-            <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Shipping Address *</label>
-            <textarea id="order-address" rows="3" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body); resize: vertical;" placeholder="Street, city, state, ZIP"></textarea>
-          </div>
+
+          <button id="submit-order-request" class="btn btn-gold" style="width: 100%; font-size: 15px; padding: 14px;">Request Order</button>
+          <button id="cancel-checkout" style="margin-top: 14px; width: 100%; text-align: center; color: var(--color-text-muted); font-size: 12px; text-decoration: underline; background:none; border:none; cursor:pointer;">Cancel</button>
         </div>
 
-        <!-- Order price summary -->
-        <div id="checkout-price-summary" style="background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
-          <div id="checkout-tax-rows" style="display:none; flex-direction:column; gap:6px;">
-            <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
-              <span>Subtotal</span>
+        <!-- RIGHT — Order summary -->
+        <div class="co-right">
+          <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 16px; color: var(--color-text-primary);">Order Summary</h3>
+
+          <!-- Items list -->
+          <div id="checkout-items-list" style="margin-bottom: 16px;"></div>
+
+          <!-- Price breakdown -->
+          <div style="border-top: 1px solid var(--color-border); padding-top: 12px;">
+            <div class="co-row">
+              <span>Items (<span id="checkout-item-count">0</span>)</span>
               <span id="checkout-subtotal">$0.00</span>
             </div>
-            <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
-              <span>Tax</span>
+            <div class="co-row">
+              <span>Shipping &amp; handling</span>
+              <span style="color: var(--color-gold); font-weight:600;">Contact us</span>
+            </div>
+            <div id="checkout-tax-row" class="co-row" style="display:none;">
+              <span>Estimated tax</span>
               <span id="checkout-tax">$0.00</span>
             </div>
-            <div style="height:1px; background: var(--color-border);"></div>
+            <div class="co-row total-row">
+              <span id="checkout-total-label">Order Total</span>
+              <span id="checkout-total" style="color: var(--color-gold);">$0.00</span>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--color-text-primary);">
-            <span>Total</span>
-            <span id="checkout-total">$0.00</span>
-          </div>
-          <p style="font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.5;">Final pricing and applicable taxes will be confirmed by our team before any charge is processed.</p>
+
+          <p style="font-size: 10px; color: var(--color-text-muted); margin-top: 14px; line-height: 1.5;">
+            Final pricing, taxes, and shipping will be confirmed by our team before any charge is processed.
+          </p>
         </div>
 
-        <div style="margin-bottom: 24px;">
-          <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
-            <input type="checkbox" id="tc-checkbox" style="margin-top: 3px;" />
-            <span style="font-size: 12px; color: var(--color-text-muted); line-height: 1.6;">
-              I have read and agree to the <a href="#" id="open-tc-modal" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>.
-            </span>
-          </label>
-        </div>
-
-        <button id="submit-order-request" class="btn btn-gold" style="width: 100%;">Request Order</button>
-        <button id="cancel-checkout" style="margin-top: 16px; width: 100%; text-align: center; color: var(--color-text-secondary); font-size: 12px; text-decoration: underline;">Cancel</button>
       </div>
     </div>
 
@@ -187,20 +301,48 @@ function injectCartHTML() {
   document.getElementById('checkout-btn').addEventListener('click', () => {
     if (cart.length === 0) return;
     closeCart();
+
     const subtotal   = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const totalQty   = cart.reduce((s, i) => s + i.qty, 0);
     const includeTax = document.getElementById('cart-tax-toggle')?.checked ?? false;
     const tax        = subtotal * FL_TAX_RATE;
     const total      = includeTax ? subtotal + tax : subtotal;
     const el = (id) => document.getElementById(id);
-    const taxRows = document.getElementById('checkout-tax-rows');
-    if (includeTax) {
-      if (el('checkout-subtotal')) el('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
-      if (el('checkout-tax'))      el('checkout-tax').textContent      = `$${tax.toFixed(2)}`;
-      if (taxRows) taxRows.style.display = 'flex';
-    } else {
-      if (taxRows) taxRows.style.display = 'none';
+
+    // Populate items list
+    const itemsList = el('checkout-items-list');
+    if (itemsList) {
+      itemsList.innerHTML = cart.map(item => {
+        const thumb = item.image
+          ? `<img class="co-item-thumb" src="${item.image}" alt="" />`
+          : `<div class="co-item-thumb"></div>`;
+        const lineTotal = (item.price * item.qty).toFixed(2);
+        return `<div class="co-item-row">
+          ${thumb}
+          <div class="co-item-info">
+            <div class="co-item-name">${item.name}</div>
+            <div class="co-item-meta">Qty: ${item.qty} · $${item.price.toFixed(2)} each</div>
+          </div>
+          <div class="co-item-price">$${lineTotal}</div>
+        </div>`;
+      }).join('');
     }
-    if (el('checkout-total')) el('checkout-total').textContent = `$${total.toFixed(2)}`;
+
+    // Price rows
+    if (el('checkout-item-count')) el('checkout-item-count').textContent = totalQty;
+    if (el('checkout-subtotal'))   el('checkout-subtotal').textContent   = `$${subtotal.toFixed(2)}`;
+
+    const taxRow = el('checkout-tax-row');
+    if (includeTax) {
+      if (el('checkout-tax')) el('checkout-tax').textContent = `$${tax.toFixed(2)}`;
+      if (taxRow) taxRow.style.display = 'flex';
+    } else {
+      if (taxRow) taxRow.style.display = 'none';
+    }
+
+    if (el('checkout-total-label')) el('checkout-total-label').textContent = includeTax ? 'Order Total (incl. tax)' : 'Order Total';
+    if (el('checkout-total'))       el('checkout-total').textContent       = `$${total.toFixed(2)}`;
+
     document.getElementById('checkout-modal').style.display = 'flex';
   });
 
