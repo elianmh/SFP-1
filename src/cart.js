@@ -41,9 +41,19 @@ function injectCartHTML() {
       </div>
       <div id="cart-items" style="flex: 1; overflow-y: auto; padding: 20px;"></div>
       <div style="padding: 20px; border-top: 1px solid var(--color-border); background: var(--color-bg-primary);">
-        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); margin-bottom: 10px;">
-          <span data-i18n="cart.total">Total</span>
-          <span id="cart-total-amount">$0.00</span>
+        <div style="font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
+            <span data-i18n="cart.subtotal">Subtotal</span>
+            <span id="cart-subtotal-amount">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
+            <span data-i18n="cart.tax">Tax (FL 7%)</span>
+            <span id="cart-tax-amount">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; padding-top: 8px; border-top: 1px solid var(--color-border); color: var(--color-text-primary);">
+            <span data-i18n="cart.total">Total</span>
+            <span id="cart-total-amount">$0.00</span>
+          </div>
         </div>
         <button id="checkout-btn" class="btn btn-gold" style="width: 100%; margin-bottom: 10px;">Request Order</button>
         <button id="download-quote-btn" class="btn btn-outline" style="width: 100%;" data-i18n="btn.download_quote">Download Quote as PDF</button>
@@ -72,6 +82,23 @@ function injectCartHTML() {
             <label style="display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px;">Shipping Address *</label>
             <textarea id="order-address" rows="3" style="width: 100%; padding: 10px 12px; background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text-primary); font-family: var(--font-body); resize: vertical;" placeholder="Street, city, state, ZIP"></textarea>
           </div>
+        </div>
+
+        <!-- Order price summary -->
+        <div id="checkout-price-summary" style="background: var(--color-bg-primary); border: 1px solid var(--color-border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
+            <span>Subtotal (before tax)</span>
+            <span id="checkout-subtotal">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; color: var(--color-text-secondary);">
+            <span>Florida Sales Tax (7%)</span>
+            <span id="checkout-tax">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--color-border); color: var(--color-text-primary);">
+            <span>Estimated Total</span>
+            <span id="checkout-total">$0.00</span>
+          </div>
+          <p style="font-size: 11px; color: var(--color-text-muted); margin-top: 4px; line-height: 1.5;">Final pricing and applicable taxes will be confirmed by our team before any charge is processed.</p>
         </div>
 
         <div style="margin-bottom: 24px;">
@@ -159,6 +186,13 @@ function injectCartHTML() {
   document.getElementById('checkout-btn').addEventListener('click', () => {
     if (cart.length === 0) return;
     closeCart();
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const tax      = subtotal * FL_TAX_RATE;
+    const total    = subtotal + tax;
+    const el = (id) => document.getElementById(id);
+    if (el('checkout-subtotal')) el('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    if (el('checkout-tax'))      el('checkout-tax').textContent      = `$${tax.toFixed(2)}`;
+    if (el('checkout-total'))    el('checkout-total').textContent    = `$${total.toFixed(2)}`;
     document.getElementById('checkout-modal').style.display = 'flex';
   });
 
@@ -196,18 +230,20 @@ export function closeCart() {
   document.getElementById('cart-overlay').style.display = 'none';
 }
 
+const FL_TAX_RATE = 0.07;
+
 function updateCartUI() {
   if (!cartItemsContainer) return;
   
   cartItemsContainer.innerHTML = '';
-  let total = 0;
+  let subtotal = 0;
   let count = 0;
 
   if (cart.length === 0) {
     cartItemsContainer.innerHTML = `<p style="color: var(--color-text-muted); text-align: center; margin-top: 40px;" data-i18n="cart.empty">${t('cart.empty')}</p>`;
   } else {
     cart.forEach((item, index) => {
-      total += item.price * item.qty;
+      subtotal += item.price * item.qty;
       count += item.qty;
       
       const itemEl = document.createElement('div');
@@ -229,8 +265,15 @@ function updateCartUI() {
     });
   }
 
+  const tax   = subtotal * FL_TAX_RATE;
+  const total = subtotal + tax;
+
+  const subtotalEl = document.getElementById('cart-subtotal-amount');
+  const taxEl      = document.getElementById('cart-tax-amount');
+  if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  if (taxEl)      taxEl.textContent      = `$${tax.toFixed(2)}`;
   cartTotalContainer.textContent = `$${total.toFixed(2)}`;
-  if(cartCountBadge) cartCountBadge.textContent = count;
+  if (cartCountBadge) cartCountBadge.textContent = count;
   
   // Re-apply translations for injected content if needed
   // applyTranslations(); 
@@ -265,11 +308,19 @@ async function submitOrderRequest() {
   const origTxt   = submitBtn?.textContent || '';
   if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting…'; }
 
+  const orderSubtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const orderTax      = orderSubtotal * FL_TAX_RATE;
+  const orderTotal    = orderSubtotal + orderTax;
+
   const orderPayload = {
     customer_name:    name,
     customer_email:   email,
     shipping_address: address,
     items:            cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
+    subtotal:         parseFloat(orderSubtotal.toFixed(2)),
+    tax_rate:         FL_TAX_RATE,
+    tax_amount:       parseFloat(orderTax.toFixed(2)),
+    total_with_tax:   parseFloat(orderTotal.toFixed(2)),
     payment_method:   'request_order',
     tc_accepted:      true,
     tc_version:       '1.0',
