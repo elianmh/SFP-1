@@ -2642,6 +2642,7 @@ function renderInquiries() {
           '<option value="' + s + '"' + (i.status === s ? ' selected' : '') + '>' + (STATUS_LABELS[s]) + '</option>'
         ).join('') +
       '</select>' +
+      ' <button class="btn-icon inq-del-btn" data-id="' + esc(i.id) + '" title="Delete inquiry" style="margin-left:6px;background:none;border:none;cursor:pointer;font-size:1rem;color:#c0392b;vertical-align:middle;">🗑</button>' +
     '</td>' +
     '</tr>'
   ).join('');
@@ -2654,6 +2655,14 @@ function renderInquiries() {
       else { toast('Failed to update status.'); loadInquiries(); }
     });
   });
+  tbody.querySelectorAll('.inq-del-btn').forEach(btn => btn.addEventListener('click', () => deleteInquiry(btn.dataset.id)));
+}
+
+async function deleteInquiry(id) {
+  if (!confirm('Delete this inquiry permanently? This cannot be undone.')) return;
+  const r = await authFetch('/api/inquiries/' + id, { method: 'DELETE' });
+  if (r.ok) { toast('Inquiry deleted.'); loadInquiries(); }
+  else { const d = await safeJson(r); toast('Failed to delete inquiry.' + (d?.error ? ' ' + d.error : '')); }
 }
 
 document.getElementById('inq-status-filter').addEventListener('change', loadInquiries);
@@ -2696,16 +2705,19 @@ const loadOrders = loadSafe(async function() {
       <td>
         ${o.archived
           ? `<div style="font-size:0.72rem;color:var(--muted);margin-bottom:6px;" title="${esc(o.archived_reason||'')}">📦 ${esc(o.archived_reason||'Archived')}</div>
-             <button class="btn-icon order-unarchive-btn" data-id="${esc(o.id)}" title="Unarchive" style="font-size:0.75rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;">Unarchive</button>`
+             <button class="btn-icon order-unarchive-btn" data-id="${esc(o.id)}" title="Unarchive" style="font-size:0.75rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;">Unarchive</button>
+             <button class="btn-icon order-del-btn" data-id="${esc(o.id)}" title="Delete permanently" style="margin-left:6px;background:none;border:none;cursor:pointer;font-size:1rem;color:#c0392b;">🗑</button>`
           : `<select class="order-status-sel" data-id="${esc(o.id)}" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:var(--font);font-size:0.75rem;outline:none;margin-bottom:6px;">
               ${allStatuses.map(s=>`<option value="${esc(s)}"${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}
             </select>
-            <button class="btn-icon order-archive-btn" data-id="${esc(o.id)}" title="Archive" style="font-size:0.75rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;">Archive</button>`}
+            <button class="btn-icon order-archive-btn" data-id="${esc(o.id)}" title="Archive" style="font-size:0.75rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);cursor:pointer;">Archive</button>
+            <button class="btn-icon order-del-btn" data-id="${esc(o.id)}" title="Delete permanently" style="margin-left:6px;background:none;border:none;cursor:pointer;font-size:1rem;color:#c0392b;">🗑</button>`}
       </td>
     </tr>`).join('');
   otbody.querySelectorAll('.order-status-sel').forEach(sel => sel.addEventListener('change', () => updateOrderStatus(Number(sel.dataset.id), sel.value)));
   otbody.querySelectorAll('.order-archive-btn').forEach(btn => btn.addEventListener('click', () => archiveOrder(Number(btn.dataset.id))));
   otbody.querySelectorAll('.order-unarchive-btn').forEach(btn => btn.addEventListener('click', () => unarchiveOrder(Number(btn.dataset.id))));
+  otbody.querySelectorAll('.order-del-btn').forEach(btn => btn.addEventListener('click', () => deleteOrder(Number(btn.dataset.id))));
 });
 
 document.getElementById('order-status-filter').addEventListener('change', loadOrders);
@@ -2730,6 +2742,13 @@ async function unarchiveOrder(id) {
   const r = await authFetch(`/api/orders/${id}/unarchive`, { method:'PATCH' });
   if (r.ok) { toast(`Order #${id} restored.`); loadOrders(); }
   else { const d = await safeJson(r); toast('Failed to unarchive order.' + (d?.error ? ' ' + d.error : '')); }
+}
+
+async function deleteOrder(id) {
+  if (!confirm(`Delete order #${id} permanently? This cannot be undone.`)) return;
+  const r = await authFetch(`/api/orders/${id}`, { method:'DELETE' });
+  if (r.ok) { toast(`Order #${id} deleted.`); loadOrders(); }
+  else { const d = await safeJson(r); toast('Failed to delete order.' + (d?.error ? ' ' + d.error : '')); }
 }
 
 // ── REVIEWS ────────────────────────────────────────────────

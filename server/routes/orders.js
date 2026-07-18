@@ -196,6 +196,19 @@ router.patch('/:id/archive', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// ── DELETE /api/orders/:id (admin only) ──────────────────
+router.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await query(`DELETE FROM orders WHERE id=$1 RETURNING id`, [id]);
+    if (!result.rows.length) return res.status(404).json({ error: 'Order not found.' });
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('[API] DELETE /orders/:id error:', err.message);
+    return res.status(500).json({ error: 'Failed to delete order.' });
+  }
+});
+
 // ── PATCH /api/orders/:id/unarchive (admin only) ─────────
 router.patch('/:id/unarchive', requireAuth, requireAdmin, async (req, res) => {
   const { id } = req.params;

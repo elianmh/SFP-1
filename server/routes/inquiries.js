@@ -128,6 +128,19 @@ router.get('/admin', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// ── DELETE /api/inquiries/:id (admin only) ────────────────
+router.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await query(`DELETE FROM inquiries WHERE id=$1 RETURNING id`, [id]);
+    if (!result.rows.length) return res.status(404).json({ error: 'Inquiry not found.' });
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('[API] DELETE /inquiries/:id error:', err.message);
+    return res.status(500).json({ error: 'Failed to delete inquiry.' });
+  }
+});
+
 // ── PATCH /api/inquiries/:id/status (admin only) ─────────
 router.patch('/:id/status', requireAuth, requireAdmin, async (req, res) => {
   const { id } = req.params;
