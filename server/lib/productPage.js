@@ -91,7 +91,7 @@ const T = {
   },
 };
 
-const head = (title, description, canonicalPath, image, lang) => {
+const head = (title, description, canonicalPath, image, lang, cssHref = '/src/style.css') => {
   const enUrl = `${SITE}${canonicalPath}`;
   const esUrl = `${SITE}${canonicalPath}?lang=es`;
   const canonicalUrl = lang === 'es' ? esUrl : enUrl;
@@ -132,7 +132,7 @@ const head = (title, description, canonicalPath, image, lang) => {
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
   </noscript>
   <script src="/palette-loader.js"></script>
-  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="${cssHref}">
 </head>`;
 };
 
@@ -324,7 +324,7 @@ function relatedLinks(p, allProducts, lang) {
 
 // allProducts is needed for related/compatible-accessory cross-links, which
 // need every product's localized name — pass the full catalog array.
-export function renderProductPage(p, allProducts, lang = 'en') {
+export function renderProductPage(p, allProducts, lang = 'en', cssHref = '/src/style.css') {
   const t = T[lang] || T.en;
   const slug = slugFor(p.id);
   const name = lang === 'es' ? (p.name_es || p.name_en) : p.name_en;
@@ -347,7 +347,7 @@ export function renderProductPage(p, allProducts, lang = 'en') {
   const storeHref = `/store.html${langSuffix}`;
   const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
 
-  return `${head(title, metaDescription, `/store/${slug}.html`, mainImage, lang)}
+  return `${head(title, metaDescription, `/store/${slug}.html`, mainImage, lang, cssHref)}
 <body class="page-store">
 ${header(lang)}
 

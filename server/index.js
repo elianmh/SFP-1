@@ -568,7 +568,7 @@ app.get('/store/:slug', async (req, res, next) => {
     }
     const lang = req.query.lang === 'es' ? 'es' : 'en';
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderProductPage(product, products, lang));
+    res.send(renderProductPage(product, products, lang, MAIN_STYLESHEET_HREF));
   } catch (err) {
     console.error('[Server] Failed to render product page:', err.message);
     if (existsSync(filePath)) return res.sendFile(filePath);

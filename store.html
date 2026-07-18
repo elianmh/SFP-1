@@ -938,9 +938,9 @@
       const img = (p.images && p.images[0]) ? p.images[0] : '';
       let actionBtn;
       if (p.status === 'coming_soon') {
-        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me</button>`;
+        actionBtn = `<button class="btn btn-gold" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.openNotifyModal('${p.id}',decodeURIComponent('${encodeURIComponent(name)}'))">Notify Me</button>`;
       } else {
-        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.addToCart('${p.id}','${name.replace(/'/g,"\\'")}',${p.price},'${img}')">Add to Cart</button>`;
+        actionBtn = `<button class="btn btn-outline" style="width:100%;margin-top:auto;" onclick="event.preventDefault();event.stopPropagation();window.addToCart('${p.id}',decodeURIComponent('${encodeURIComponent(name)}'),${p.price},decodeURIComponent('${encodeURIComponent(img)}'))">Add to Cart</button>`;
       }
 
       return `
