@@ -210,12 +210,12 @@ function injectCartHTML() {
               <span>Shipping &amp; handling</span>
               <span style="color: var(--color-gold); font-weight:600;">Contact us</span>
             </div>
-            <div id="checkout-tax-row" class="co-row" style="display:none;">
+            <div class="co-row">
               <span>Estimated tax</span>
               <span id="checkout-tax">$0.00</span>
             </div>
             <div class="co-row total-row">
-              <span id="checkout-total-label">Order Total</span>
+              <span>Total to pay</span>
               <span id="checkout-total" style="color: var(--color-gold);">$0.00</span>
             </div>
           </div>
@@ -302,11 +302,10 @@ function injectCartHTML() {
     if (cart.length === 0) return;
     closeCart();
 
-    const subtotal   = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const totalQty   = cart.reduce((s, i) => s + i.qty, 0);
-    const includeTax = document.getElementById('cart-tax-toggle')?.checked ?? false;
-    const tax        = subtotal * FL_TAX_RATE;
-    const total      = includeTax ? subtotal + tax : subtotal;
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    const tax      = subtotal * FL_TAX_RATE;
+    const total    = subtotal + tax;
     const el = (id) => document.getElementById(id);
 
     // Populate items list
@@ -328,20 +327,11 @@ function injectCartHTML() {
       }).join('');
     }
 
-    // Price rows
+    // Price rows — always show full breakdown
     if (el('checkout-item-count')) el('checkout-item-count').textContent = totalQty;
     if (el('checkout-subtotal'))   el('checkout-subtotal').textContent   = `$${subtotal.toFixed(2)}`;
-
-    const taxRow = el('checkout-tax-row');
-    if (includeTax) {
-      if (el('checkout-tax')) el('checkout-tax').textContent = `$${tax.toFixed(2)}`;
-      if (taxRow) taxRow.style.display = 'flex';
-    } else {
-      if (taxRow) taxRow.style.display = 'none';
-    }
-
-    if (el('checkout-total-label')) el('checkout-total-label').textContent = includeTax ? 'Order Total (incl. tax)' : 'Order Total';
-    if (el('checkout-total'))       el('checkout-total').textContent       = `$${total.toFixed(2)}`;
+    if (el('checkout-tax'))        el('checkout-tax').textContent        = `$${tax.toFixed(2)}`;
+    if (el('checkout-total'))      el('checkout-total').textContent      = `$${total.toFixed(2)}`;
 
     document.getElementById('checkout-modal').style.display = 'flex';
   });
@@ -457,8 +447,7 @@ async function submitOrderRequest() {
   if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting…'; }
 
   const orderSubtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const includeTax    = document.getElementById('cart-tax-toggle')?.checked ?? false;
-  const orderTax      = includeTax ? orderSubtotal * FL_TAX_RATE : 0;
+  const orderTax      = orderSubtotal * FL_TAX_RATE;
   const orderTotal    = orderSubtotal + orderTax;
 
   const orderPayload = {
@@ -467,7 +456,7 @@ async function submitOrderRequest() {
     shipping_address: address,
     items:            cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
     subtotal:         parseFloat(orderSubtotal.toFixed(2)),
-    tax_rate:         includeTax ? FL_TAX_RATE : 0,
+    tax_rate:         FL_TAX_RATE,
     tax_amount:       parseFloat(orderTax.toFixed(2)),
     total_with_tax:   parseFloat(orderTotal.toFixed(2)),
     payment_method:   'request_order',
