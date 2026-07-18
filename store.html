@@ -1185,11 +1185,10 @@
       // Footer CTA
       const actionEl = document.getElementById('pd-footer-action');
       if (p.status === 'coming_soon') {
-        actionEl.innerHTML = `<button class="btn btn-gold" style="width:100%;" onclick="window.openNotifyModal('${p.id}','${name.replace(/'/g,"\\'")}')">Notify Me / Avisarme</button>`;
+        actionEl.innerHTML = `<button class="btn btn-gold" style="width:100%;" onclick="window.openNotifyModal('${p.id}',decodeURIComponent('${encodeURIComponent(name)}'))">Notify Me / Avisarme</button>`;
       } else {
-        const safeName = name.replace(/'/g, "\\'");
         const drawerImg = (p.images && p.images[0]) ? p.images[0] : '';
-        actionEl.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="window.addToCart('${p.id}','${safeName}',${p.price},'${drawerImg}'); closeDrawer();">Add to Cart — ${price}</button>`;
+        actionEl.innerHTML = `<button class="btn btn-outline" style="width:100%;" onclick="window.addToCart('${p.id}',decodeURIComponent('${encodeURIComponent(name)}'),${p.price},decodeURIComponent('${encodeURIComponent(drawerImg)}')); closeDrawer();">Add to Cart — ${price}</button>`;
       }
 
       // Compatible chips
