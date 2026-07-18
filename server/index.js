@@ -552,24 +552,27 @@ app.get('/store/:slug', async (req, res, next) => {
   if (!/^[a-z0-9-]+$/.test(slug)) return next();
   const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
   const filePath = join(base, 'store', `${slug}.html`);
-  if (!existsSync(filePath)) return next();
-  if (!hasExt) return res.redirect(301, `/store/${slug}.html`);
-  // The `.html` file on disk is always the pre-generated English variant
-  // (see scripts/generate-product-pages.mjs). ?lang=es has no static
-  // counterpart, so it's rendered on the fly from the same product row
-  // via the shared productPage renderer, matching how every other
-  // bilingual page (store.html, blog.html, areas/*, etc.) serves its
-  // Spanish variant per-request instead of shipping a second static file.
-  if (req.query.lang !== 'es') return res.sendFile(filePath);
+  if (!hasExt) {
+    if (!existsSync(filePath)) return next();
+    return res.redirect(301, `/store/${slug}.html`);
+  }
+  // Always render dynamically from the DB so admin edits (price, status,
+  // description, images) appear immediately without a static rebuild.
+  // The pre-generated .html files in store/ act as a fallback only.
   try {
     const products = await getCatalogProducts();
     const product = products.find((p) => p.id.toLowerCase() === slug);
-    if (!product) return res.sendFile(filePath);
+    if (!product) {
+      if (existsSync(filePath)) return res.sendFile(filePath);
+      return next();
+    }
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderProductPage(product, products, 'es'));
+    res.send(renderProductPage(product, products, lang));
   } catch (err) {
-    console.error('[Server] Failed to render Spanish product page:', err.message);
-    res.sendFile(filePath);
+    console.error('[Server] Failed to render product page:', err.message);
+    if (existsSync(filePath)) return res.sendFile(filePath);
+    next(err);
   }
 });
 

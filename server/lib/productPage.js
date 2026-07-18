@@ -43,6 +43,8 @@ const T = {
     limitedStock: 'Limited Stock',
     comingSoon: 'Coming Soon',
     sku: 'SKU',
+    addToCart: 'Add to Cart',
+    notifyMe: 'Notify Me',
     viewInStore: 'View in Store',
     requestQuote: 'Request a Quote',
     compatibleAccessories: 'Compatible Accessories',
@@ -67,6 +69,8 @@ const T = {
     limitedStock: 'Stock Limitado',
     comingSoon: 'Próximamente',
     sku: 'SKU',
+    addToCart: 'Agregar al Carrito',
+    notifyMe: 'Avisarme',
     viewInStore: 'Ver en la Tienda',
     requestQuote: 'Solicitar Cotización',
     compatibleAccessories: 'Accesorios Compatibles',
@@ -368,7 +372,10 @@ ${header(lang)}
             ${escText(description)}
           </p>
           <div class="scene-cta" style="margin-top: 30px;">
-            <a href="${storeHref}" class="btn btn-gold">${t.viewInStore}</a>
+            ${p.status === 'coming_soon' || p.cart_action === 'notify_me'
+              ? `<button class="btn btn-gold" onclick="window.openNotifyModal && window.openNotifyModal('${p.id}','${escAttr(name)}')">${t.notifyMe}</button>`
+              : `<button class="btn btn-gold" onclick="window.addToCart && window.addToCart('${p.id}','${escAttr(name)}',${p.price},'${mainImage}')">${t.addToCart} — ${price}</button>`
+            }
             <a href="${contactHref}" class="btn btn-outline">${t.requestQuote}</a>
           </div>
           ${compatibleLinks(p, allProducts, lang)}
