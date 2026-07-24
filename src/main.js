@@ -22,62 +22,54 @@ document.addEventListener('DOMContentLoaded', () => {
   const scenes = document.querySelectorAll('.scroll-scene');
   let totalCinematicHeight = 0;
 
-  // Dual Video Loop Engine — only video-A ships in the initial HTML (with
-  // preload="none" + poster) so the homepage isn't asked to fetch two
-  // copies of the hero clip before the visitor does anything. video-B is
-  // created here, lazily, once video-A actually starts playing, and is
-  // only used for the crossfade handoff.
+  // Boomerang Video Loop — the clip plays forward to the end, then plays
+  // backwards to the start, then forward again. Because the footage never
+  // jumps back to frame 0 there is no visible cut or blink at the loop
+  // point. HTML video can't natively play in reverse, so the reverse leg
+  // steps currentTime backwards on each animation frame.
   if (videoA && videoBg) {
-    let activeVideo = videoA;
-    let nextVideo = null;
-    const crossfadeDuration = 1.0; // 1 second crossfade
-    let didScheduleNext = false;
-
-    function createNextVideo() {
-      const v = document.createElement('video');
-      v.id = 'video-B';
-      v.className = 'dual-video';
-      v.muted = true;
-      v.playsInline = true;
-      v.preload = 'auto';
-      v.src = videoA.currentSrc || videoA.src;
-      videoOverlay ? videoBg.insertBefore(v, videoOverlay) : videoBg.appendChild(v);
-      return v;
-    }
+    videoA.classList.add('active-video');
+    let reversing = false;
+    let lastTs = null;
+    let rafId = null;
 
     videoA.play().catch(e => console.log('Autoplay prevented', e));
 
-    function monitorVideo() {
-      if (!nextVideo && activeVideo.duration > 0 &&
-          activeVideo.currentTime >= (activeVideo.duration - crossfadeDuration * 2)) {
-        // Lazily instantiate the second video shortly before it's needed.
-        nextVideo = createNextVideo();
+    function stepReverse(ts) {
+      if (!reversing) return;
+      if (lastTs !== null) {
+        const dt = (ts - lastTs) / 1000;
+        const next = videoA.currentTime - dt;
+        if (next <= 0.05) {
+          // Reached the start — play forward again.
+          reversing = false;
+          lastTs = null;
+          videoA.currentTime = 0;
+          videoA.play().catch(() => {});
+          return;
+        }
+        videoA.currentTime = next;
       }
-
-      if (nextVideo && !didScheduleNext && activeVideo.duration > 0 &&
-          activeVideo.currentTime >= (activeVideo.duration - crossfadeDuration)) {
-
-        didScheduleNext = true;
-        nextVideo.currentTime = 0;
-        nextVideo.play().catch(e => console.log(e));
-
-        // CSS Transition handles the fade via classes
-        nextVideo.classList.add('active-video');
-        activeVideo.classList.remove('active-video');
-
-        // Wait for crossfade to finish, then pause old video
-        setTimeout(() => {
-          activeVideo.pause();
-          // Swap logic
-          const temp = activeVideo;
-          activeVideo = nextVideo;
-          nextVideo = temp;
-          didScheduleNext = false;
-        }, crossfadeDuration * 1000);
-      }
-      requestAnimationFrame(monitorVideo);
+      lastTs = ts;
+      rafId = requestAnimationFrame(stepReverse);
     }
-    requestAnimationFrame(monitorVideo);
+
+    videoA.addEventListener('ended', () => {
+      // Start the reverse leg from the final frame.
+      reversing = true;
+      lastTs = null;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(stepReverse);
+    });
+
+    // If the tab is hidden mid-reverse, rAF stops; resume cleanly on return.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && reversing) {
+        lastTs = null;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(stepReverse);
+      }
+    });
   }
 
   // Cinematic Scroll Overlay calculation
