@@ -1869,11 +1869,11 @@ ul, ol { list-style: none; }
 
 .materials-track {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 16px;
   width: max-content;
   padding: 8px 16px;
-  animation: materials-scroll 48s linear infinite;
+  animation: materials-scroll 55s linear infinite;
 }
 
 .materials-marquee:hover .materials-track { animation-play-state: paused; }
@@ -1904,9 +1904,9 @@ ul, ol { list-style: none; }
 .material-tile:hover,
 .material-tile:focus-visible,
 .material-tile.is-active {
-  transform: translateY(-6px) scale(1.06);
+  transform: translateY(-4px) scale(1.03);
   z-index: 3;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
 .material-tile img {

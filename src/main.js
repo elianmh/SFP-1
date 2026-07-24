@@ -768,7 +768,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const marquee = document.querySelector('[data-materials-marquee]');
   if (!track || !marquee) return;
 
-  const SHAPES = ['tall', 'square', 'wide', 'landscape'];
+  const SHAPES = ['landscape', 'wide', 'square', 'landscape'];
   function escapeAttr(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
