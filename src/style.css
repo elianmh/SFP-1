@@ -167,7 +167,7 @@ ul, ol { list-style: none; }
   gap: 14px;
   width: max-content;
   will-change: transform;
-  animation: pkg-showcase-scroll-left 34s linear infinite;
+  animation: pkg-showcase-scroll-left 75s linear infinite;
 }
 
 .pkg-showcase-row[data-dir="reverse"] {
@@ -1073,7 +1073,7 @@ ul, ol { list-style: none; }
   user-select: none;
   touch-action: pan-y;
   will-change: transform;
-  animation: catalog-scroll-left 46s linear infinite;
+  animation: catalog-scroll-left 100s linear infinite;
 }
 
 .catalog-row:active { cursor: grabbing; }
@@ -1873,7 +1873,7 @@ ul, ol { list-style: none; }
   gap: 16px;
   width: max-content;
   padding: 8px 16px;
-  animation: materials-scroll 55s linear infinite;
+  animation: materials-scroll 120s linear infinite;
 }
 
 .materials-marquee:hover .materials-track { animation-play-state: paused; }
