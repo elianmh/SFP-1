@@ -8,3 +8,5 @@ The global `@media (prefers-reduced-motion: reduce)` rule sets `animation-durati
 **Why:** A user with OS-level "reduce motion" enabled reported the carousels moving "super fast"; slowing the normal `animation` durations had no effect because the reduced-motion override won.
 
 **How to apply:** Any new infinite `animation: ... linear infinite` marquee must get an explicit `animation-duration` override inside the reduced-motion media block (see section 20 of `src/style.css`). Never let the blanket 0.01ms rule apply to an infinite loop.
+
+Same issue applies to **transitions that mask a mechanical swap**: the hero's two-video crossfade (`.dual-video` opacity 1.5s) collapsed to 0.01ms under reduced motion, turning the loop point into a visible blink. Any fade that hides a source swap needs its own `transition-duration` override in that block too.

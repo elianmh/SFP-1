@@ -1808,6 +1808,11 @@ ul, ol { list-style: none; }
   .materials-track { animation-duration: 120s !important; }
   .catalog-row { animation-duration: 100s !important; }
   .pkg-showcase-row { animation-duration: 75s !important; }
+
+  /* The hero background video loops via a two-video crossfade; if the
+     opacity transition collapses to 0.01ms the swap becomes a visible
+     blink at the end/start of the clip. Keep the 1.5s fade. */
+  .dual-video { transition-duration: 1.5s !important; }
 }
 
 /* 6.5 Materials Mosaic Catalog (.scene-materials) */
