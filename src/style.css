@@ -1801,6 +1801,13 @@ ul, ol { list-style: none; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
+
+  /* Infinite marquees must keep their real duration — shortening them
+     to 0.01ms restarts the loop thousands of times per second and the
+     images flash by frantically. Keep them at their slow, gentle speed. */
+  .materials-track { animation-duration: 120s !important; }
+  .catalog-row { animation-duration: 100s !important; }
+  .pkg-showcase-row { animation-duration: 75s !important; }
 }
 
 /* 6.5 Materials Mosaic Catalog (.scene-materials) */

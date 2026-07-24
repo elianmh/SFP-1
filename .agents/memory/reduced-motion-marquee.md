@@ -1,0 +1,10 @@
+---
+name: Reduced-motion vs infinite marquees
+description: Why carousels looked "crazy fast" for some users and how the reduced-motion CSS must treat infinite marquees.
+---
+
+The global `@media (prefers-reduced-motion: reduce)` rule sets `animation-duration: 0.01ms !important` on everything. For **infinite looping marquees** (materials mosaic, catalog rows, package showcase) this makes the loop restart thousands of times per second — the images flash by frantically instead of stopping.
+
+**Why:** A user with OS-level "reduce motion" enabled reported the carousels moving "super fast"; slowing the normal `animation` durations had no effect because the reduced-motion override won.
+
+**How to apply:** Any new infinite `animation: ... linear infinite` marquee must get an explicit `animation-duration` override inside the reduced-motion media block (see section 20 of `src/style.css`). Never let the blanket 0.01ms rule apply to an infinite loop.
