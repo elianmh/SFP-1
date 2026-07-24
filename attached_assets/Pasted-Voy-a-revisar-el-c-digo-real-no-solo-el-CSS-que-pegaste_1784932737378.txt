@@ -1,0 +1,51 @@
+Voy a revisar el código real (no solo el CSS que pegaste) para darte la causa exacta. Déjame buscar el JS que arma los carruseles.
+
+
+Searched code
+El CSS que pegaste tiene duraciones lentas (120s, 100s, 75s), así que la causa está en otra parte. Déjame ver los HTML/JS que construyen esos carruseles.
+
+
+Searched code, found files
+The node_modules are polluting the search. Let me target the actual source files.
+
+
+Searched code, found files
+Revisé el CSS y aquí está lo importante: el problema no está en el CSS que pegaste. Las duraciones sí son lentas y correctas:
+
+.catalog-row → 100s
+.materials-track → 120s
+.pkg-showcase-row → 75s
+Y el @media (prefers-reduced-motion) también las respeta. Entonces, ¿por qué vuelan? Por cómo funciona el truco del marquee.
+
+La causa
+Todas estas animaciones mueven la fila con porcentaje, no con píxeles:
+
+@keyframes catalog-scroll-left {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+Ese -50% es la mitad del ancho total de la fila. O sea, la fila recorre media fila en 100 segundos. La velocidad real que ve el ojo es:
+
+velocidad (px/s) = (ancho total de la fila ÷ 2) ÷ duración
+Aquí está el detalle contraintuitivo: la velocidad depende del ancho de la fila, y el ancho depende de cuántas imágenes metas (width: max-content). Más imágenes → fila mucho más ancha → con la misma duración fija, más rápido.
+
+Los 100s / 120s / 75s estaban calibrados para cierta cantidad de imágenes. Si ahora hay muchas más (o el JS duplica la lista más veces de la cuenta), cada imagen pasa volando y no se alcanzan a ver. Eso es exactamente el síntoma que describes.
+
+Los 2 sospechosos concretos (esto está en el JS/HTML, no en el CSS)
+La fila tiene demasiadas imágenes para una duración fija → hay que hacer la velocidad constante en px/segundo, no duración fija.
+El JS no duplica las imágenes exactamente 2 veces. El -50% sólo cuadra si hay 2 copias idénticas de la lista. Si hay 1 copia (o 3), el -50% no corresponde a un ciclo limpio → salta y se ve como parpadeo rápido.
+El fix correcto
+En lugar de una duración fija, calcula la duración según el ancho para tener velocidad constante. En el JS que arma el carrusel:
+
+document.querySelectorAll('.catalog-row').forEach(row => {
+  // velocidad fija en px/segundo (baja = lento y suave)
+  const SPEED = 40; // px por segundo
+  const halfWidth = row.scrollWidth / 2;        // una copia
+  const seconds = halfWidth / SPEED;
+  row.style.animationDuration = `${seconds}s`;
+});
+Así, tengas 5 imágenes o 50, siempre se mueven a la misma velocidad calmada.
+
+Para poder darte el arreglo exacto necesito ver el HTML/JS del carrusel (dónde se generan los .catalog-tile / .material-tile y si se duplican). El CSS que pegaste no está en este repo (este proyecto es el de picks deportivos), así que solo pude razonar sobre el CSS.
+
+¿Me pegas el JS/HTML que construye esas filas? Con eso te digo en una línea qué cambiar. Mi apuesta: falta duplicar la lista exactamente ×2, o hay que fijar la velocidad en px/s como arriba.

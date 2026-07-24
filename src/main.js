@@ -12,6 +12,15 @@ import { initCart } from './cart.js';
 // this needs to be re-enabled later.
 
 initI18n();
+
+// Marquee rows scroll 0% → -50% of their own width, so a fixed CSS duration
+// gets faster the more images a row holds. Compute the duration from the
+// row's real width instead so every marquee moves at the same calm px/s.
+export function setMarqueeSpeed(el, pxPerSecond = 40) {
+  if (!el) return;
+  const half = el.scrollWidth / 2;
+  if (half > 0) el.style.setProperty('--marquee-duration', `${Math.max(half / pxPerSecond, 20)}s`);
+}
 // initCart() is handled by DOMContentLoaded inside cart.js or here.
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,54 +31,62 @@ document.addEventListener('DOMContentLoaded', () => {
   const scenes = document.querySelectorAll('.scroll-scene');
   let totalCinematicHeight = 0;
 
-  // Boomerang Video Loop — the clip plays forward to the end, then plays
-  // backwards to the start, then forward again. Because the footage never
-  // jumps back to frame 0 there is no visible cut or blink at the loop
-  // point. HTML video can't natively play in reverse, so the reverse leg
-  // steps currentTime backwards on each animation frame.
+  // Dual Video Loop Engine — only video-A ships in the initial HTML (with
+  // preload="none" + poster) so the homepage isn't asked to fetch two
+  // copies of the hero clip before the visitor does anything. video-B is
+  // created here, lazily, once video-A actually starts playing, and is
+  // only used for the crossfade handoff.
   if (videoA && videoBg) {
-    videoA.classList.add('active-video');
-    let reversing = false;
-    let lastTs = null;
-    let rafId = null;
+    let activeVideo = videoA;
+    let nextVideo = null;
+    const crossfadeDuration = 1.0; // 1 second crossfade
+    let didScheduleNext = false;
+
+    function createNextVideo() {
+      const v = document.createElement('video');
+      v.id = 'video-B';
+      v.className = 'dual-video';
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.src = videoA.currentSrc || videoA.src;
+      videoOverlay ? videoBg.insertBefore(v, videoOverlay) : videoBg.appendChild(v);
+      return v;
+    }
 
     videoA.play().catch(e => console.log('Autoplay prevented', e));
 
-    function stepReverse(ts) {
-      if (!reversing) return;
-      if (lastTs !== null) {
-        const dt = (ts - lastTs) / 1000;
-        const next = videoA.currentTime - dt;
-        if (next <= 0.05) {
-          // Reached the start — play forward again.
-          reversing = false;
-          lastTs = null;
-          videoA.currentTime = 0;
-          videoA.play().catch(() => {});
-          return;
-        }
-        videoA.currentTime = next;
+    function monitorVideo() {
+      if (!nextVideo && activeVideo.duration > 0 &&
+          activeVideo.currentTime >= (activeVideo.duration - crossfadeDuration * 2)) {
+        // Lazily instantiate the second video shortly before it's needed.
+        nextVideo = createNextVideo();
       }
-      lastTs = ts;
-      rafId = requestAnimationFrame(stepReverse);
+
+      if (nextVideo && !didScheduleNext && activeVideo.duration > 0 &&
+          activeVideo.currentTime >= (activeVideo.duration - crossfadeDuration)) {
+
+        didScheduleNext = true;
+        nextVideo.currentTime = 0;
+        nextVideo.play().catch(e => console.log(e));
+
+        // CSS Transition handles the fade via classes
+        nextVideo.classList.add('active-video');
+        activeVideo.classList.remove('active-video');
+
+        // Wait for crossfade to finish, then pause old video
+        setTimeout(() => {
+          activeVideo.pause();
+          // Swap logic
+          const temp = activeVideo;
+          activeVideo = nextVideo;
+          nextVideo = temp;
+          didScheduleNext = false;
+        }, crossfadeDuration * 1000);
+      }
+      requestAnimationFrame(monitorVideo);
     }
-
-    videoA.addEventListener('ended', () => {
-      // Start the reverse leg from the final frame.
-      reversing = true;
-      lastTs = null;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(stepReverse);
-    });
-
-    // If the tab is hidden mid-reverse, rAF stops; resume cleanly on return.
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && reversing) {
-        lastTs = null;
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(stepReverse);
-      }
-    });
+    requestAnimationFrame(monitorVideo);
   }
 
   // Cinematic Scroll Overlay calculation
@@ -339,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!CATALOG_MATERIALS.length) return; // nothing to show — admin hasn't added materials yet
     rows.forEach((row, i) => renderCatalogRow(row.el, buildRowItems(i, rows.length), row.dir));
     rows.forEach((row) => makeRowDraggable(row.el));
+    rows.forEach((row) => setMarqueeSpeed(row.el));
     renderQuoteMaterialsSummary();
     rescrollToHashIfNeeded();
   }
@@ -830,6 +848,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     clone.classList.add('material-tile-clone');
     track.appendChild(clone);
   });
+  setMarqueeSpeed(track);
 
   const selected = new Set();
   const chipsEl = document.getElementById('materialsChips');

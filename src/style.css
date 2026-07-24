@@ -167,7 +167,7 @@ ul, ol { list-style: none; }
   gap: 14px;
   width: max-content;
   will-change: transform;
-  animation: pkg-showcase-scroll-left 75s linear infinite;
+  animation: pkg-showcase-scroll-left var(--marquee-duration, 75s) linear infinite;
 }
 
 .pkg-showcase-row[data-dir="reverse"] {
@@ -1073,7 +1073,7 @@ ul, ol { list-style: none; }
   user-select: none;
   touch-action: pan-y;
   will-change: transform;
-  animation: catalog-scroll-left 100s linear infinite;
+  animation: catalog-scroll-left var(--marquee-duration, 100s) linear infinite;
 }
 
 .catalog-row:active { cursor: grabbing; }
@@ -1805,9 +1805,9 @@ ul, ol { list-style: none; }
   /* Infinite marquees must keep their real duration — shortening them
      to 0.01ms restarts the loop thousands of times per second and the
      images flash by frantically. Keep them at their slow, gentle speed. */
-  .materials-track { animation-duration: 120s !important; }
-  .catalog-row { animation-duration: 100s !important; }
-  .pkg-showcase-row { animation-duration: 75s !important; }
+  .materials-track { animation-duration: var(--marquee-duration, 120s) !important; }
+  .catalog-row { animation-duration: var(--marquee-duration, 100s) !important; }
+  .pkg-showcase-row { animation-duration: var(--marquee-duration, 75s) !important; }
 
   /* The hero background video loops via a two-video crossfade; if the
      opacity transition collapses to 0.01ms the swap becomes a visible
@@ -1885,7 +1885,7 @@ ul, ol { list-style: none; }
   gap: 16px;
   width: max-content;
   padding: 8px 16px;
-  animation: materials-scroll 120s linear infinite;
+  animation: materials-scroll var(--marquee-duration, 120s) linear infinite;
 }
 
 .materials-marquee:hover .materials-track { animation-play-state: paused; }
