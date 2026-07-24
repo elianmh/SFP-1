@@ -1,0 +1,55 @@
+Especificaciones recomendadas para los eventos estándar del píxel de Meta
+
+Es posible que puedas hablar con un Meta Technical Pro para obtener asesoramiento detallado sobre cómo implementar eventos estándar para tu píxel de Meta. Descubre cómo programar una llamada con un Meta Pro.
+Los eventos son las acciones que se llevan a cabo en tu sitio web. Los eventos estándar están predefinidos en Meta para registrar y optimizar conversiones, así como para crear audiencias. A continuación figura una lista de eventos estándar para el píxel de Meta. Para obtener la lista completa de eventos estándar y sus parámetros, visita el sitio de Meta for Developers.
+
+Haz crecer tu empresa con Meta Business Suite
+Explora una manera sencilla de crear y administrar anuncios en Facebook e Instagram.
+
+
+Meta Business Suite
+Eventos estándar
+Acción en el sitio web	Descripción	Código de evento estándar
+Información de pago añadida	Adición de la información de pago de un cliente durante un proceso de finalización de compra (por ejemplo, una persona hace clic en un botón para guardar su información de facturación).	fbq('track', 'AddPaymentInfo');
+Artículo añadido al carrito	Adición de un artículo a un carrito o una cesta de compra (por ejemplo, se produce al hacer clic en el botón “Añadir al carrito” de un sitio web).	fbq('track', 'AddToCart');
+Artículo añadido a la lista de deseos	Adición de artículos a una lista de deseos (por ejemplo, tiene lugar al hacer clic en el botón “Añadir a la lista de deseos” de un sitio web).	fbq('track', 'AddToWishlist');
+Registro completado	Envío de información a cambio de un servicio que proporciona tu negocio (por ejemplo, se produce al apuntarse a una suscripción por correo electrónico).	fbq('track', 'CompleteRegistration');
+Contacto	Contacto entre un cliente y su empresa por teléfono, SMS, correo electrónico, chat u otros medios.	fbq('track', 'Contact');
+Personalización de producto	Personalización de productos mediante una herramienta de configuración u otra aplicación que pertenezca a tu empresa.	fbq('track', 'CustomizeProduct');
+Donación	Donación de fondos realizada a tu organización o tu causa.	fbq('track', 'Donate');
+Búsqueda de ubicación	Una persona encuentra una de tus ubicaciones en la web con intención de visitarla (por ejemplo, se busca un producto y se encuentra en una de tus tiendas locales).	fbq('track', 'FindLocation');
+Pago iniciado	El inicio de un proceso de finalizar compra (por ejemplo, se inicia al hacer clic en un botón de finalización de compra).	fbq('track', 'InitiateCheckout');
+Cliente potencial	El envío de información por parte de un cliente que es consciente de que tu negocio puede ponerse en contacto con él más adelante (por ejemplo, tiene lugar al enviar un formulario o solicitar una versión de prueba).	fbq('track', 'Lead');
+Compra	La finalización de una compra, normalmente al recibir una confirmación del pedido o la compra o un recibo de la transacción (por ejemplo, se produce cuando el cliente llega a la página de agradecimiento o confirmación).	fbq('track', 'Purchase', {value: 0.00, currency: 'USD'});
+Programación	La programación de una cita para visitar una de tus ubicaciones.	fbq('track', 'Schedule');
+Búsqueda	Una búsqueda realizada en tu sitio web, aplicación u otra propiedad (por ejemplo, se produce al realizar una búsqueda de productos o viajes).	fbq('track', 'Search');
+Prueba iniciada	El inicio de pruebas gratuitas de un producto o servicio que ofreces (por ejemplo, el comienzo de una suscripción de prueba).	fbq('track', 'StartTrial', {value: '0.00', currency: 'USD', predicted_ltv: '0.00'});
+Solicitud enviada	El envío de una solicitud para acceder a un producto, servicio o programa que ofreces (por ejemplo, el envío de una solicitud de una tarjeta de crédito, un trabajo o un programa educativo).	fbq('track', 'SubmitApplication');
+Suscripción	El inicio de una suscripción de pago por un producto o un servicio que ofreces.	fbq('track', 'Subscribe', {value: '0.00', currency: 'USD', predicted_ltv: '0.00'});
+Contenido visualizado	Una visita a una página web que te interesa (por ejemplo, se visita un producto o una página de destino); indica si alguien accede a la URL de una página web, pero no lo que ve o hace en ella.	fbq('track', 'ViewContent');
+Nota: El evento de visita a la página se incluye como parte del código base del píxel e indica cuándo una persona llega al sitio web que tiene el código base del píxel instalado.
+
+Ejemplo de un evento estándar
+Aquí tienes un ejemplo del aspecto que tendrá el código de tu sitio web con los eventos estándar instalados:
+
+Diagram showing the implementation of a Meta Pixel standard event in website code.
+Código original de tu sitio web: pega el código del píxel de Meta entre las etiquetas <head> y </head> de tu página web. Es posible que ya tengas código entre las etiquetas de encabezado, en cuyo caso tendrás que colocar el código del píxel debajo, pero antes de </head>.
+Código base del píxel de Meta: el código del píxel tendrá el aspecto que se muestra en el gráfico superior, salvo por el identificador del píxel, que no será 1234567890.
+Código del evento estándar: en el código del píxel de Meta, pega el código del evento estándar pertinente para tu página sobre la etiqueta </script> (por ejemplo, el de artículo añadido al carrito). Tendrás que repetir esta operación con cada página de la que quieras realizar un seguimiento.
+En este caso, la clave es que todas las páginas del sitio web contengan lo que se delimita en la sección 2 (código base), pero el fragmento de código de la sección 3 (código de evento estándar) variará en función de la página.
+
+Descubre cómo configurar e instalar un píxel de Meta.
+
+
+Temas de asistencia habituales
+Información sobre las restricciones publicitarias
+Servicio de ayuda para empresas
+
+Solucionar problemas relacionados con cuentas inhabilitadas o restringidas
+Servicio de ayuda para empresas
+
+Información sobre el inicio de ayuda para empresas de Meta
+Servicio de ayuda para empresas
+
+Solucionar problemas relacionados con errores de pagos en Meta
+Servicio de ayuda para empresas

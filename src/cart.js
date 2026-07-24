@@ -28,6 +28,16 @@ export function initCart() {
     saveCart();
     updateCartUI();
     openCart();
+    // Meta Pixel — standard event: item added to cart
+    if (window.fbq) {
+      window.fbq('track', 'AddToCart', {
+        content_ids: [String(id)],
+        content_name: name,
+        content_type: 'product',
+        value: parseFloat((price || 0).toFixed(2)),
+        currency: 'USD',
+      });
+    }
   };
 }
 
@@ -334,6 +344,17 @@ function injectCartHTML() {
     if (el('checkout-total'))      el('checkout-total').textContent      = `$${total.toFixed(2)}`;
 
     document.getElementById('checkout-modal').style.display = 'flex';
+
+    // Meta Pixel — standard event: checkout started
+    if (window.fbq) {
+      window.fbq('track', 'InitiateCheckout', {
+        content_ids: cart.map(i => String(i.id)),
+        content_type: 'product',
+        num_items: totalQty,
+        value: parseFloat(total.toFixed(2)),
+        currency: 'USD',
+      });
+    }
   });
 
   document.getElementById('download-quote-btn').addEventListener('click', downloadQuotePDF);
@@ -479,6 +500,17 @@ async function submitOrderRequest() {
     }
 
     alert(`Thanks, ${name}! Your order request (#${data.id}) has been received. We'll email you at ${email} to confirm details and payment.`);
+
+    // Meta Pixel — standard event: purchase (order request confirmed)
+    if (window.fbq) {
+      window.fbq('track', 'Purchase', {
+        content_ids: cart.map(i => String(i.id)),
+        content_type: 'product',
+        num_items: cart.reduce((s, i) => s + (i.qty || 1), 0),
+        value: parseFloat(orderTotal.toFixed(2)),
+        currency: 'USD',
+      });
+    }
 
     cart = [];
     saveCart();

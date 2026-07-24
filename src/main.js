@@ -23,6 +23,12 @@ export function setMarqueeSpeed(el, pxPerSecond = 40) {
 }
 // initCart() is handled by DOMContentLoaded inside cart.js or here.
 
+// Meta Pixel — standard event: someone taps a phone link to call the business.
+document.addEventListener('click', (e) => {
+  const tel = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (tel && window.fbq) window.fbq('track', 'Contact', { content_name: 'phone_call_click' });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   /* ─── 1. SEAMLESS DUAL VIDEO LOOP & OVERLAY ─────────────────────────────── */
   const videoA = document.getElementById('video-A');
@@ -528,6 +534,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Submission failed.');
+        // Meta Pixel — standard event: lead form submitted successfully
+        if (window.fbq) {
+          window.fbq('track', 'Lead', {
+            content_name: 'quote_request_form',
+            content_category: payload.package_interest || 'general',
+          });
+        }
       } catch (err) {
         console.warn('[Form] API error (non-blocking):', err.message);
         // Continue to show success even if API unreachable (graceful degradation)

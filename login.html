@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1643598053168828');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login | South Florida Patio</title>
   <meta name="robots" content="noindex, nofollow" />
@@ -445,6 +459,9 @@
       if (!res.ok) throw new Error(data.error || 'Verification failed.');
       localStorage.setItem('sfp_token', data.token);
       localStorage.setItem('sfp_user', JSON.stringify(data.user));
+      // Meta Pixel — standard event: registration counts only after the email
+      // is verified, so unverified signups don't inflate the number.
+      if (window.fbq) window.fbq('track', 'CompleteRegistration', { content_name: 'client_portal_signup', status: 'verified' });
       window.location.href = data.user.role === 'admin' ? '/admin.html' : '/portal.html';
     } catch (err) {
       errEl.textContent = err.message; errEl.style.display = 'block';
