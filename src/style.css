@@ -615,28 +615,6 @@ ul, ol { list-style: none; }
   background: rgba(var(--color-overlay-rgb), 0.55);
 }
 
-/* 7. Scroll Indicator */
-.scroll-indicator {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: rgba(255, 255, 255, 0.4);
-  font-family: var(--font-ui);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.scroll-arrow {
-  animation: bounce 2s ease-in-out infinite;
-  font-size: 18px;
-}
-
 /* Heritage theme: keep the hero video fully visible — no wash, no glow,
    no backdrop chips on top of it. Just brighten the raw footage a bit. */
 [data-palette="heritage"] .video-overlay {
@@ -705,11 +683,6 @@ ul, ol { list-style: none; }
    --color-text-primary (tuned dark for heritage's light body sections). */
 [data-palette="heritage"] .materials-title {
   color: #ffffff;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); opacity: 0.4; }
-  50% { transform: translateY(8px); opacity: 1; }
 }
 
 /* 8. Buttons (.btn) */
