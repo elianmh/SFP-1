@@ -521,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
         source:           'contact_form',
         tc_accepted:      true,
         tc_version:       '1.1',
+        sms_consent:      fd.get('sms_consent') === 'on',
         selected_materials: [...selectedMaterials.values()].map((m) => ({
           id: m.id, name: getMaterialName(m), image: m.image,
         })),

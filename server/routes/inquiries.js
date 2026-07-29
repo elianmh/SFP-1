@@ -15,6 +15,7 @@ router.post('/', async (req, res) => {
     package_interest, timeline, message,
     language = 'en', source = 'contact_form',
     selected_materials = [],
+    sms_consent = false,
   } = req.body;
 
   // Only persist the small, safe subset of fields from each catalog item —
@@ -55,14 +56,15 @@ router.post('/', async (req, res) => {
       `INSERT INTO inquiries
          (contact_id, name, email, phone, zip_code, backyard_size,
           budget_range, package_interest, timeline, message, language, source,
-          selected_materials)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+          selected_materials, sms_consent, sms_consent_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14, CASE WHEN $14 THEN NOW() ELSE NULL END)
        RETURNING *`,
       [
         contactId, name.trim(), emailLower, phone?.trim() || null,
         zip_code || null, backyard_size || null, budget_range || null,
         package_interest || null, timeline || null, message?.trim() || null,
         language, source, JSON.stringify(materialsToStore),
+        sms_consent === true,
       ]
     );
     const inquiry = inqRes.rows[0];

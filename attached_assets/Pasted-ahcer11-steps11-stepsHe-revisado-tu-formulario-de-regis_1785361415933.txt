@@ -1,0 +1,45 @@
+ahcer11 steps11 stepsHe revisado tu formulario de registro de campaña SMS (10DLC) en AD Media Solution, además de tu sitio southfloridapatio.com y las páginas de Política de Privacidad y Términos que tienes vinculadas (que actualmente son las páginas genéricas de leadconnectorhq.com, no de tu negocio). Esto explica por qué falla la revisión:
+1. Opt-in Form Review (Facebook Lead Form) — Falló todo
+El formulario de Facebook Lead Form que usas para captar leads no muestra (o Meta no permite verificar) los elementos requeridos: nombre del negocio, casilla de consentimiento sin premarcar, enlaces a privacidad/términos, instrucciones de opt-out, frecuencia de mensajes, tipo de mensaje y aviso de tarifas. Esto se edita dentro de Facebook Ads Manager (no en este panel), agregando un campo de texto/consentimiento con ese lenguaje antes del campo de teléfono.
+2. Privacy Policy — Pasó 5/7
+Está usando la política genérica de LeadConnector (una empresa externa), no una específica de "South Florida Patio". Le faltan detalles del opt-in SMS de tu negocio y una declaración clara de "no compartimos tus datos de opt-in SMS" específica a tu marca (aunque LeadConnector tiene una cláusula similar, el revisor exige que sea tu propia política, en tu dominio).
+3. Terms of Service — Falló todo
+Mismo problema: son los términos genéricos de LeadConnector, sin descripción de tu programa SMS, instrucciones STOP, contacto de soporte, aviso de tarifas, descargo de responsabilidad de operadoras (carrier), restricción de edad 18+, ni enlace a tu política de privacidad.
+La causa raíz: los carriers (T-Mobile, AT&T, etc.) exigen que la Política de Privacidad y Términos estén alojados en tu propio dominio (southfloridapatio.com) y mencionen explícitamente tu programa de mensajes SMS — no sirve usar las páginas legales genéricas de la plataforma.
+Antes de seguir, necesito saber: ¿tienes acceso para editar el sitio southfloridapatio.com directamente (por ejemplo, WordPress, Wix, Squarespace, o el editor de sitios de GoHighLevel)? Así puedo redactarte el texto exacto de la sección SMS para pegar en tu Política de Privacidad y Términos, y decirte qué actualizar en este formulario (las URLs). El Facebook Lead Form tendrás que ajustarlo tú mismo en Meta Ads Manager, pero puedo darte el texto exacto de consentimiento a incluir ahí también.redactame todos losttterminos y politaiocas q deberia tener para proteger la compania primero q todo y qcumplan cn las restricciones a prueb ade todo5 steps5 stepsYa tengo los datos exactos de tu negocio (South Florida Patio Design Inc., 10990 NW 138 St Unit 17, Hialeah Gardens, FL 33018, tel. +1 786-905-3545). Con esto te dejo redactados los tres documentos que necesitas para pasar la revisión de cumplimiento. Son plantillas robustas basadas en los requisitos estándar de TCPA/10DLC y en cada punto que aparece marcado en rojo en tu revisión — pero aclaro que no soy abogado, así que te recomiendo que un abogado las revise antes de publicarlas, especialmente si tu negocio tiene necesidades legales particulares (garantías, contratos de construcción, etc.).
+1. POLÍTICA DE PRIVACIDAD (Privacy Policy) — publicar en southfloridapatio.com/privacy-policy
+Effective Date: [fecha de publicación]
+South Florida Patio Design Inc. ("Company," "we," "us," or "our") operates southfloridapatio.com. This Privacy Policy explains how we collect, use, and protect your personal information, including information collected through our SMS/text messaging program.
+Information We Collect: name, phone number, email address, mailing/service address, and project details you submit through our website, forms, or Facebook Lead Ads.
+How We Use Your Information: to provide quotes and respond to inquiries; to schedule consultations and installations; to send you SMS/text messages and emails related to your project, promotions, and account updates, only after you have opted in; to improve our website and services.
+SMS Opt-In Program Details: By submitting your phone number through our opt-in form, you consent to receive text messages from South Florida Patio Design Inc. related to quotes, appointment reminders, promotions, and account updates. Message frequency varies. Message and data rates may apply. You can opt out at any time by replying STOP, and get help by replying HELP.
+No Sharing of SMS Opt-In Data (Important): Text messaging originator opt-in data and consent will not be shared with any third parties or affiliates for marketing or promotional purposes, under any circumstance. This information is only shared with subcontractors and messaging platform providers strictly to enable delivery of the SMS service you requested.
+Cookies & Tracking: our website may use cookies and similar technologies to understand site usage and improve user experience. You can control cookies through your browser settings.
+Data Security: we implement reasonable administrative and technical safeguards to protect your personal information from unauthorized access, alteration, or disclosure.
+Your Rights: you may request access to, correction of, or deletion of your personal information, and unsubscribe from SMS or email communications at any time, by contacting us at clients@southfloridapatio.com or +1 786-905-3545.
+Children's Privacy: our services are not directed to individuals under 18, and we do not knowingly collect information from minors.
+Contact Us: South Florida Patio Design Inc., 10990 NW 138 St Unit 17, Hialeah Gardens, FL 33018 — clients@southfloridapatio.com — +1 786-905-3545.
+2. TÉRMINOS Y CONDICIONES / SMS TERMS OF SERVICE — publicar en southfloridapatio.com/terms
+Effective Date: [fecha de publicación]
+SMS Program Description: South Florida Patio Design Inc. offers an SMS messaging program to share appointment reminders, project updates, quotes, and promotional offers related to our patio and pergola design and installation services with customers who opt in.
+Opt-In: you may opt in by submitting your phone number through our website form or Facebook Lead Ad and agreeing to the consent language displayed at that time. Consent is not a condition of any purchase.
+Message Frequency: message frequency varies depending on your interactions with us.
+Message & Data Rates: message and data rates may apply, depending on your mobile carrier and plan.
+Opt-Out Instructions: you can cancel the SMS service at any time by texting STOP. After you send STOP, we will send you a confirmation message and no further messages will be sent, unless you opt in again.
+Help: text HELP at any time for assistance, or contact us directly at clients@southfloridapatio.com or +1 786-905-3545.
+Carrier Liability Disclaimer: carriers are not liable for delayed or undelivered messages. Wireless carriers are not responsible for the products or services offered through this SMS program.
+Age Restriction: this SMS program is only available to individuals who are 18 years of age or older. By opting in, you represent that you are at least 18 years old.
+Privacy: your use of this SMS program and any personal information you provide is governed by our Privacy Policy, available at southfloridapatio.com/privacy-policy.
+Changes to These Terms: we may update these Terms from time to time. Continued use of our SMS program after changes constitutes acceptance of the updated Terms.
+Contact: South Florida Patio Design Inc., 10990 NW 138 St Unit 17, Hialeah Gardens, FL 33018 — clients@southfloridapatio.com — +1 786-905-3545.
+3. TEXTO DE CONSENTIMIENTO (opt-in) PARA EL FACEBOOK LEAD FORM
+Texto para mostrar cerca del campo de teléfono, con un checkbox SIN premarcar:
+"☐ I agree to receive SMS text messages from South Florida Patio Design Inc. about my quote, appointment reminders, and promotional offers. Message frequency varies. Msg & data rates may apply. Reply STOP to unsubscribe, HELP for help. Consent is not a condition of purchase. View our Privacy Policy and Terms."
+(con "Privacy Policy" y "Terms" enlazados a las páginas de arriba)
+Qué hacer ahora:
+
+Publica la Política de Privacidad y los Términos en tu propio dominio (southfloridapatio.com), no en leadconnectorhq.com.
+En el panel de AD Media Solution, actualiza las dos URLs a las nuevas páginas de tu dominio.
+Edita tu Facebook Lead Form en Meta Ads Manager para agregar el checkbox de consentimiento (sin premarcar) con el texto de arriba.
+
+¿Quieres que te ayude a actualizar las URLs de Privacy Policy y Terms & Conditions en el formulario de AD Media Solution una vez publiques las páginas? Puedo hacerlo en cuanto me des las URLs finales.

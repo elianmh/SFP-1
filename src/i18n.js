@@ -153,6 +153,7 @@ export const translations = {
     'contact.step3.package_custom': 'Custom / Not Sure',
     'contact.step3.message': 'Message',
     'contact.step3.tc_html': 'I have read and agree to the <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a>, and consent to be contacted by email about my inquiry.',
+    'contact.step3.sms_html': '(Optional) I agree to receive text messages (SMS) from <strong>SOUTH FLORIDA PATIO DESIGN INC.</strong> at the phone number provided, including replies about my inquiry, appointment reminders, and occasional promotions and offers. Message frequency varies (up to 4 msgs/month). Msg &amp; data rates may apply. Reply STOP to unsubscribe or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Privacy Policy</a> and <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Terms &amp; Conditions</a>.',
     'contact.success.title': 'Inquiry Sent!',
     'contact.success.text': 'We\'ll be in touch within 24 hours to discuss your project.',
 
@@ -570,6 +571,7 @@ export const translations = {
     'contact.step3.package_custom': 'Personalizado / No estoy seguro',
     'contact.step3.message': 'Mensaje',
     'contact.step3.tc_html': 'He leído y acepto los <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Términos y Condiciones</a> y la <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Política de Privacidad</a>, y autorizo que me contacten por correo electrónico sobre mi solicitud.',
+    'contact.step3.sms_html': '(Opcional) Acepto recibir mensajes de texto (SMS) de <strong>SOUTH FLORIDA PATIO DESIGN INC.</strong> al número de teléfono proporcionado, incluyendo respuestas sobre mi consulta, recordatorios de citas y promociones y ofertas ocasionales. La frecuencia de mensajes varía (hasta 4 msgs/mes). Pueden aplicar tarifas de mensajes y datos. Responde STOP para darte de baja o HELP para ayuda. El consentimiento no es una condición de compra. Consulta nuestra <a href="/privacy.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Política de Privacidad</a> y <a href="/terms.html" target="_blank" style="color: var(--color-gold); text-decoration: underline; font-weight: 500;">Términos y Condiciones</a>.',
     'contact.success.title': '¡Solicitud Enviada!',
     'contact.success.text': 'Nos pondremos en contacto en menos de 24 horas.',
 

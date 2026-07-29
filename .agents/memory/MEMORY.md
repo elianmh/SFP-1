@@ -20,4 +20,5 @@
 - [Runtime uploads must go to persistent storage, not disk](runtime-upload-static-serving.md) — container disk is wiped on every redeploy; all admin uploads (images/documents) must go through Object Storage, not multer.diskStorage.
 - [Tile click-to-select vs tap-to-enlarge](tile-click-vs-zoom-affordance.md) — add a separate zoom icon with its own click handler instead of overloading a tile's existing primary click action.
 - [Portfolio section membership flags](portfolio-section-membership-flags.md) — "Our Projects" mosaic and "Recent Work" grid use independent booleans, not one flag deriving the other.
+- [SMS consent A2P compliance](sms-consent-compliance.md) — optional unchecked SMS checkbox + stored consent timestamp; all legal-page SMS wording must stay opt-in-only or carrier review fails.
 - [Reduced-motion vs infinite marquees](reduced-motion-marquee.md) — blanket 0.01ms reduced-motion rule makes infinite carousels flash frantically; marquees need explicit duration overrides.

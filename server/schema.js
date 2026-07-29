@@ -68,6 +68,9 @@ export async function runMigrations() {
   // table already existed in production, so it's a guarded ALTER, not part
   // of the CREATE TABLE above.
   await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS selected_materials JSONB DEFAULT '[]'::jsonb;`);
+  // SMS consent proof for A2P/carrier compliance — records the explicit opt-in and its timestamp.
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS sms_consent BOOLEAN DEFAULT FALSE;`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS sms_consent_at TIMESTAMPTZ;`);
 
   // ── orders ────────────────────────────────────────────────
   await query(`
