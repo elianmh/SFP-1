@@ -202,6 +202,11 @@ const redirectTo = (path) => (req, res) => {
 };
 app.get('/faq',   redirectTo('/faq.html'));
 app.get('/blog',  redirectTo('/blog.html'));
+// SMS 10DLC compliance panels commonly expect /privacy-policy and /terms
+// style URLs — alias every reasonable variant to the canonical .html pages
+// so whatever URL is pasted into a carrier/compliance form resolves.
+app.get(['/privacy', '/privacy-policy'], redirectTo('/privacy.html'));
+app.get(['/terms', '/terms-of-service', '/terms-and-conditions'], redirectTo('/terms.html'));
 
 // ── Legacy /en/ and /es/ path-prefix redirects ────────────
 // This site never used /en/ or /es/ path prefixes for language (it uses

@@ -53,6 +53,9 @@ export default defineConfig({
       '^/store\\.html':    { target: 'http://localhost:3001', changeOrigin: true },
       '^/blog\\.html':     { target: 'http://localhost:3001', changeOrigin: true },
       '^/privacy\\.html':  { target: 'http://localhost:3001', changeOrigin: true },
+      // Compliance-panel friendly aliases (/privacy-policy, /terms, etc.)
+      // are 301-redirected to the canonical .html pages by the API server.
+      '^/(privacy|privacy-policy|terms|terms-of-service|terms-and-conditions)/?$': { target: 'http://localhost:3001', changeOrigin: true },
       '^/terms\\.html':    { target: 'http://localhost:3001', changeOrigin: true },
       '^/faq\\.html':      { target: 'http://localhost:3001', changeOrigin: true },
       '^/financing\\.html':{ target: 'http://localhost:3001', changeOrigin: true },
