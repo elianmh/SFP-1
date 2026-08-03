@@ -1,11 +1,61 @@
 import { Router } from 'express';
+import { createHash, randomBytes } from 'crypto';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { query } from '../db.js';
 import { syncInquiryToNotion } from '../integrations/notion.js';
 import { pushInquiryToGHL } from '../integrations/ghl.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-import { sendInquiryConfirmationEmail, sendInquiryNotificationEmail } from '../lib/email.js';
+import {
+  sendInquiryConfirmationEmail,
+  sendInquiryNotificationEmail,
+  sendInquiryVerificationCodeEmail,
+} from '../lib/email.js';
 
 const router = Router();
+
+// ── Email verification helpers (anti-fake submissions) ─────
+// A 6-digit code is emailed from the company mailbox on submit; the inquiry
+// is flagged email_verified once the visitor types it back. Only the SHA-256
+// hash is stored, and codes expire after 15 minutes.
+const VERIFY_TTL_MINUTES = 15;
+const hashCode = (code) => createHash('sha256').update(String(code || '')).digest('hex');
+const generateCode = () => String(Math.floor(100000 + Math.random() * 900000));
+
+const verifyLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many attempts. Please try again in a few minutes.' },
+  keyGenerator: (req) => ipKeyGenerator(req.ip),
+});
+
+// Stricter cap for resends — each one sends a real email.
+const resendLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many resend requests. Please try again later.' },
+  keyGenerator: (req) => ipKeyGenerator(req.ip),
+});
+
+// Sends the code email FIRST and only persists the new hash if the send
+// succeeded, so a failed resend never invalidates a still-valid older code.
+async function issueInquiryCode(inquiry) {
+  const code = generateCode();
+  const sent = await sendInquiryVerificationCodeEmail(inquiry.email, inquiry.name, code, inquiry.language);
+  if (sent && sent.success) {
+    await query(
+      `UPDATE inquiries
+          SET verify_code_hash = $1,
+              verify_code_expires_at = NOW() + INTERVAL '${VERIFY_TTL_MINUTES} minutes'
+        WHERE id = $2`,
+      [hashCode(code), inquiry.id]
+    );
+  }
+  return sent;
+}
 
 // ── POST /api/inquiries — submit contact form ─────────────
 router.post('/', async (req, res) => {
@@ -56,8 +106,8 @@ router.post('/', async (req, res) => {
       `INSERT INTO inquiries
          (contact_id, name, email, phone, zip_code, backyard_size,
           budget_range, package_interest, timeline, message, language, source,
-          selected_materials, sms_consent, sms_consent_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14, CASE WHEN $14 THEN NOW() ELSE NULL END)
+          selected_materials, sms_consent, sms_consent_at, verify_token)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14, CASE WHEN $14 THEN NOW() ELSE NULL END, $15)
        RETURNING *`,
       [
         contactId, name.trim(), emailLower, phone?.trim() || null,
@@ -65,6 +115,7 @@ router.post('/', async (req, res) => {
         package_interest || null, timeline || null, message?.trim() || null,
         language, source, JSON.stringify(materialsToStore),
         sms_consent === true,
+        randomBytes(24).toString('hex'),
       ]
     );
     const inquiry = inqRes.rows[0];
@@ -98,14 +149,91 @@ router.post('/', async (req, res) => {
       results.forEach((r) => { if (r.status === 'rejected') console.error('[Sync]', r.reason?.message); });
     });
 
+    // Send the verification code synchronously so the frontend knows whether
+    // to show the code-entry step (email configured) or plain success (not).
+    let verification = 'skipped';
+    try {
+      const sent = await issueInquiryCode(inquiry);
+      if (sent && sent.success) verification = 'sent';
+    } catch (e) {
+      console.error('[Verify] Could not send inquiry code:', e.message);
+    }
+
     return res.status(201).json({
       success: true,
       id: inquiry.id,
+      verification,
+      // Opaque token the frontend uses for the verify/resend endpoints —
+      // never expose sequential ids on those public routes.
+      verify_token: verification === 'sent' ? inquiry.verify_token : undefined,
       message: 'Inquiry submitted successfully.',
     });
   } catch (err) {
     console.error('[API] POST /inquiries error:', err.message);
     return res.status(500).json({ error: 'Failed to submit inquiry. Please try again.' });
+  }
+});
+
+// ── POST /api/inquiries/verify — confirm email code ───────
+// Identified by the opaque verify_token (returned at submit), never by id.
+router.post('/verify', verifyLimiter, async (req, res) => {
+  const { token, code } = req.body || {};
+  if (typeof token !== 'string' || !token || !code) {
+    return res.status(400).json({ error: 'Token and code are required.' });
+  }
+  try {
+    const result = await query(
+      `UPDATE inquiries
+          SET email_verified = TRUE,
+              email_verified_at = NOW(),
+              verify_code_hash = NULL,
+              verify_code_expires_at = NULL
+        WHERE verify_token = $1
+          AND email_verified = FALSE
+          AND verify_code_hash = $2
+          AND verify_code_expires_at > NOW()
+        RETURNING id, contact_id`,
+      [token, hashCode(code)]
+    );
+    if (!result.rows.length) {
+      return res.status(400).json({ error: 'Invalid or expired code.' });
+    }
+    query(
+      `INSERT INTO contact_events (contact_id, event_type, event_data)
+       VALUES ($1, 'inquiry_email_verified', $2)`,
+      [result.rows[0].contact_id, JSON.stringify({ inquiry_id: result.rows[0].id })]
+    ).catch(() => {});
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('[API] POST /inquiries/verify error:', err.message);
+    return res.status(500).json({ error: 'Verification failed. Please try again.' });
+  }
+});
+
+// ── POST /api/inquiries/resend-code — resend the code ─────
+router.post('/resend-code', resendLimiter, async (req, res) => {
+  const { token } = req.body || {};
+  if (typeof token !== 'string' || !token) return res.status(400).json({ error: 'Token is required.' });
+  try {
+    const result = await query(
+      `SELECT id, name, email, language, verify_resend_count FROM inquiries
+        WHERE verify_token = $1 AND email_verified = FALSE`,
+      [token]
+    );
+    if (!result.rows.length) return res.status(400).json({ error: 'Nothing to verify for this inquiry.' });
+    const inquiry = result.rows[0];
+    // Hard cap: max 3 resends per inquiry, ever — stops bots/abuse even
+    // across rate-limit windows or distributed IPs.
+    if ((inquiry.verify_resend_count || 0) >= 3) {
+      return res.status(429).json({ error: 'Resend limit reached.', code: 'RESEND_LIMIT' });
+    }
+    const sent = await issueInquiryCode(inquiry);
+    if (!sent || !sent.success) return res.status(500).json({ error: 'Could not send the code. Try again later.' });
+    await query(`UPDATE inquiries SET verify_resend_count = COALESCE(verify_resend_count,0) + 1 WHERE id = $1`, [inquiry.id]);
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('[API] POST /inquiries/resend-code error:', err.message);
+    return res.status(500).json({ error: 'Could not resend code.' });
   }
 });
 

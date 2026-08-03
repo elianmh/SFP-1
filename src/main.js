@@ -527,6 +527,8 @@ document.addEventListener('DOMContentLoaded', () => {
         })),
       };
 
+      let inquiryId = null;
+      let needsVerification = false;
       try {
         const res = await fetch('/api/inquiries', {
           method:  'POST',
@@ -535,6 +537,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Submission failed.');
+        inquiryId = data.id;
+        needsVerification = data.verification === 'sent' && !!data.verify_token;
+        if (needsVerification) {
+          pendingVerifyToken = data.verify_token;
+          try { sessionStorage.setItem('sfp_verify_token', pendingVerifyToken); } catch {}
+        }
         // Meta Pixel — standard event: lead form submitted successfully
         if (window.fbq) {
           window.fbq('track', 'Lead', {
@@ -553,11 +561,26 @@ document.addEventListener('DOMContentLoaded', () => {
       steps.forEach(s => s.style.display = 'none');
       document.querySelector('.form-progress').style.display = 'none';
 
-      // Show success
+      // Show either the email-code verification step (anti-fake-lead check)
+      // or the plain success message when no code email could be sent.
       const successEl = document.getElementById('form-success');
+      if (needsVerification && inquiryId) {
+        const verifyEl = document.getElementById('form-verify');
+        if (verifyEl) verifyEl.style.display = 'block';
+        const codeInput = document.getElementById('verify-code-input');
+        if (codeInput) { codeInput.value = ''; codeInput.focus(); }
+        // Fresh inquiry — restore the resend link in case a previous one hid it
+        const resendEl = document.getElementById('verify-resend-link');
+        if (resendEl) resendEl.style.display = '';
+        return; // success shown after the code is confirmed (or skipped)
+      }
       if (successEl) successEl.style.display = 'block';
+      scheduleFormReset();
+    });
 
-      // Reset after 4s
+    // Show success then reset the whole form back to step 1 after 4s.
+    function scheduleFormReset() {
+      const successEl = document.getElementById('form-success');
       setTimeout(() => {
         contactForm.reset();
         steps.forEach(s => s.style.display = '');
@@ -578,7 +601,94 @@ document.addEventListener('DOMContentLoaded', () => {
 
         goToStep(1);
       }, 4000);
-    });
+    }
+
+    // ── Email code verification (anti-fake submissions) ────
+    // The opaque token also survives a reload within the tab session.
+    let pendingVerifyToken = null;
+    try { pendingVerifyToken = sessionStorage.getItem('sfp_verify_token') || null; } catch {}
+    const verifyBtn    = document.getElementById('verify-code-btn');
+    const verifyInput  = document.getElementById('verify-code-input');
+    const verifyErr    = document.getElementById('verify-error');
+    const resendLink   = document.getElementById('verify-resend-link');
+    const verifyPanel  = document.getElementById('form-verify');
+
+    function showVerifyError(msg) {
+      if (!verifyErr) return;
+      verifyErr.textContent = msg;
+      verifyErr.style.display = 'block';
+    }
+
+    function finishVerification() {
+      if (verifyPanel) verifyPanel.style.display = 'none';
+      if (verifyErr) verifyErr.style.display = 'none';
+      pendingVerifyToken = null;
+      try { sessionStorage.removeItem('sfp_verify_token'); } catch {}
+      const successEl = document.getElementById('form-success');
+      if (successEl) successEl.style.display = 'block';
+      scheduleFormReset();
+    }
+
+    if (verifyBtn) {
+      verifyBtn.addEventListener('click', async () => {
+        const code = (verifyInput?.value || '').trim();
+        const isEs = (document.documentElement.lang || 'en') === 'es';
+        if (!/^\d{6}$/.test(code)) {
+          showVerifyError(isEs ? 'Ingresa el código de 6 dígitos.' : 'Enter the 6-digit code.');
+          return;
+        }
+        if (!pendingVerifyToken) { finishVerification(); return; }
+        verifyBtn.disabled = true;
+        try {
+          const res = await fetch('/api/inquiries/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: pendingVerifyToken, code }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Invalid code.');
+          finishVerification();
+        } catch (err) {
+          showVerifyError(isEs ? 'Código inválido o vencido. Revisa tu correo e intenta de nuevo.' : 'Invalid or expired code. Check your email and try again.');
+        } finally {
+          verifyBtn.disabled = false;
+        }
+      });
+    }
+
+    if (resendLink) {
+      resendLink.addEventListener('click', async (e) => {
+        e.preventDefault();
+        if (!pendingVerifyToken) return;
+        const isEs = (document.documentElement.lang || 'en') === 'es';
+        try {
+          const res = await fetch('/api/inquiries/resend-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: pendingVerifyToken }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            // Hard cap of 3 resends per inquiry (anti-bot)
+            if (data.code === 'RESEND_LIMIT') {
+              resendLink.style.display = 'none';
+              showVerifyError(isEs
+                ? 'Ya se alcanzó el límite de reenvíos. Revisa tu bandeja de spam o envía el formulario de nuevo.'
+                : 'Resend limit reached. Check your spam folder or submit the form again.');
+              return;
+            }
+            throw new Error(data.error || 'Failed.');
+          }
+          if (verifyErr) verifyErr.style.display = 'none';
+          resendLink.textContent = isEs ? 'Código reenviado ✓' : 'Code resent ✓';
+          setTimeout(() => {
+            resendLink.textContent = isEs ? 'Reenviar código' : 'Resend code';
+          }, 4000);
+        } catch {
+          showVerifyError(isEs ? 'No se pudo reenviar el código. Intenta en unos minutos.' : 'Could not resend the code. Try again in a few minutes.');
+        }
+      });
+    }
   }
 
 

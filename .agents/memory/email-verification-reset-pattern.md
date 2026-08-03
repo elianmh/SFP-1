@@ -9,4 +9,6 @@ Accounts created by an admin (bootstrap, admin `create-login`, admin `/users/cre
 
 **Why:** user explicitly scoped verification to "cuando se registren sin google" (only for non-Google self-registration), and Google already verifies email ownership.
 
+Quote-form inquiries have a parallel anti-fake-lead flow: code hash + expiry live on the `inquiries` row itself, and the public verify/resend endpoints identify the inquiry ONLY by an opaque random `verify_token` returned at submit (never sequential ids — otherwise anyone can spam codes / churn other people's verifications). Resend sends the email first and only persists the new hash on send success, so a failed resend never invalidates a still-valid code. Unverified inquiries are still stored (leads aren't dropped), just not flagged `email_verified`.
+
 **How to apply:** when a user signs in via Google and their account (matched by email or google_id) still has `email_verified=false`, flip it to `true` on that login — Google's assertion supersedes the pending code. Any new account-creation path must decide explicitly whether it's "trusted" (admin-created → verified true) or "public self-signup" (→ verified false + must go through the code flow) — don't default silently.

@@ -7,6 +7,7 @@
 // single data model (src/data/serviceAreas.js) drives both languages from
 // one source of truth.
 import { SERVICE_AREAS, BUSINESS } from '../../src/data/serviceAreas.js';
+import { buildSiteFooter } from './siteFooter.js';
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -189,33 +190,7 @@ function header(t, lang) {
 }
 
 function footer(t, lang) {
-  const langSuffix = lang === 'es' ? '?lang=es' : '';
-  const home = lang === 'es' ? '/?lang=es' : '/';
-  const packagesHref = lang === 'es' ? '/?lang=es#packages' : '/#packages';
-  const portfolioHref = lang === 'es' ? '/?lang=es#portfolio' : '/#portfolio';
-  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
-  return `  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="${home}" class="footer-logo">South Florida Patio</a>
-      <address class="footer-copy" style="font-style: normal;">
-        ${BUSINESS.address}, ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.zip}
-        &nbsp;\u00b7&nbsp;
-        <a href="tel:${BUSINESS.phone}" style="color: inherit;">${BUSINESS.phoneDisplay}</a>
-      </address>
-      <span class="footer-copy">${t.footerCopy}</span>
-      <div class="footer-links">
-        <a href="${packagesHref}">${t.navPackages}</a>
-        <a href="${portfolioHref}">${t.navPortfolio}</a>
-        <a href="/areas.html${langSuffix}">${t.navAreas}</a>
-        <a href="/faq.html${langSuffix}">${t.navFaq}</a>
-        <a href="/blog.html${langSuffix}">${t.navBlog}</a>
-        <a href="${contactHref}">${t.navContact}</a>
-        <a href="/privacy.html${langSuffix}">${t.footerPrivacy}</a>
-        <a href="/terms.html${langSuffix}">${t.footerTerms}</a>
-        <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </div>
-    </div>
-  </footer>`;
+  return buildSiteFooter(lang);
 }
 
 function scripts() {

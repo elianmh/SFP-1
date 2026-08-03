@@ -4,6 +4,7 @@
 // (request-time, for the `?lang=es` variant — see the /store/:slug route)
 // so the English and Spanish outputs can never drift out of sync.
 import { BUSINESS } from '../../src/data/serviceAreas.js';
+import { buildSiteFooter } from './siteFooter.js';
 
 const SITE = 'https://southfloridapatio.com';
 
@@ -195,37 +196,7 @@ const header = (lang) => {
   </div>`;
 };
 
-const footer = (lang) => {
-  const t = T[lang] || T.en;
-  const langSuffix = lang === 'es' ? '?lang=es' : '';
-  const home = lang === 'es' ? '/?lang=es' : '/';
-  const packagesHref = lang === 'es' ? '/?lang=es#packages' : '/#packages';
-  const portfolioHref = lang === 'es' ? '/?lang=es#portfolio' : '/#portfolio';
-  const contactHref = lang === 'es' ? '/?lang=es#contact' : '/#contact';
-  return `  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="${home}" class="footer-logo">South Florida Patio</a>
-      <address class="footer-copy" style="font-style: normal;">
-        ${BUSINESS.address}, ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.zip}
-        &nbsp;·&nbsp;
-        <a href="tel:${BUSINESS.phone}" style="color: inherit;">${BUSINESS.phoneDisplay}</a>
-      </address>
-      <span class="footer-copy">${t.footerCopy}</span>
-      <div class="footer-links">
-        <a href="${packagesHref}">${t.navPackages}</a>
-        <a href="${portfolioHref}">${t.navPortfolio}</a>
-        <a href="/areas.html${langSuffix}">${t.navAreas}</a>
-        <a href="/store.html${langSuffix}">${t.navStore}</a>
-        <a href="/faq.html${langSuffix}">${t.navFaq}</a>
-        <a href="/blog.html${langSuffix}">${t.navBlog}</a>
-        <a href="${contactHref}">${t.navContact}</a>
-        <a href="/privacy.html${langSuffix}">${t.footerPrivacy}</a>
-        <a href="/terms.html${langSuffix}">${t.footerTerms}</a>
-        <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer">${t.instagram}</a>
-      </div>
-    </div>
-  </footer>`;
-};
+const footer = (lang) => buildSiteFooter(lang);
 
 const scripts = () => `  <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/cart.js"></script>

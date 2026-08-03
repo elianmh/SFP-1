@@ -185,6 +185,35 @@ export async function sendPasswordResetCodeEmail(to, name, code) {
   return sendEmail({ to, subject: 'Reset your South Florida Patio password', html });
 }
 
+// ── Inquiry verification code — anti-fake-lead check ───────
+// Sent from the company mailbox right after a quote-form submission; the
+// inquiry is only flagged "verified" once the visitor types this code back.
+export async function sendInquiryVerificationCodeEmail(to, name, code, language = 'en') {
+  const isEs = language === 'es';
+  const html = `
+    <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#222;">
+      <h2 style="color:#8a6d3b;">${isEs ? 'Confirma tu solicitud' : 'Confirm your inquiry'}</h2>
+      <p>${isEs ? `Hola ${name || ''},` : `Hi ${name || 'there'},`}</p>
+      <p>${isEs
+        ? 'Usa este código para confirmar tu solicitud de cotización en South Florida Patio:'
+        : 'Use this code to confirm your quote request with South Florida Patio:'}</p>
+      <p style="font-size:32px;font-weight:bold;letter-spacing:6px;text-align:center;
+                background:#f5f0e6;padding:16px;border-radius:8px;color:#8a6d3b;">${code}</p>
+      <p>${isEs
+        ? 'Este código expira en 15 minutos. Si no enviaste una solicitud, puedes ignorar este correo.'
+        : "This code expires in 15 minutes. If you didn't submit a request, you can ignore this email."}</p>
+      <p style="color:#888;font-size:12px;margin-top:24px;">South Florida Patio · southfloridapatio.com</p>
+    </div>
+  `;
+  return sendEmail({
+    to,
+    subject: isEs
+      ? 'Tu código de confirmación — South Florida Patio'
+      : 'Your confirmation code — South Florida Patio',
+    html,
+  });
+}
+
 // ── Inquiry confirmation — sent to the client who submitted ──
 export async function sendInquiryConfirmationEmail(inquiry) {
   if (!inquiry.email) return { skipped: true };

@@ -71,6 +71,19 @@ export async function runMigrations() {
   // SMS consent proof for A2P/carrier compliance — records the explicit opt-in and its timestamp.
   await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS sms_consent BOOLEAN DEFAULT FALSE;`);
   await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS sms_consent_at TIMESTAMPTZ;`);
+  // Anti-fake-lead email verification: a 6-digit code is emailed on submit and
+  // the inquiry is flagged verified once the submitter enters it. Only the
+  // SHA-256 hash of the code is stored.
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS email_verified BOOLEAN DEFAULT FALSE;`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ;`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS verify_code_hash TEXT;`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS verify_code_expires_at TIMESTAMPTZ;`);
+  // Random opaque token identifying the inquiry in the public verify/resend
+  // endpoints — sequential ids must never be accepted there, or anyone could
+  // spam codes / churn other people's verifications.
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS verify_token TEXT;`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS verify_resend_count INTEGER DEFAULT 0;`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_inquiries_verify_token ON inquiries(verify_token);`);
 
   // ── orders ────────────────────────────────────────────────
   await query(`
