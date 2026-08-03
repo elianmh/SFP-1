@@ -642,6 +642,11 @@
               <option value="closed_won" data-i18n-opt="admin.inquiries.won_check">Won ✓</option>
               <option value="closed_lost" data-i18n-opt="admin.inquiries.lost_x">Lost ✗</option>
             </select>
+            <select id="inq-verified-filter" style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:6px 11px;color:var(--text);font-family:var(--font);font-size:0.81rem;outline:none;">
+              <option value="" data-i18n-opt="admin.inquiries.verified_all">All emails</option>
+              <option value="verified" data-i18n-opt="admin.inquiries.verified_yes">✓ Verified</option>
+              <option value="unverified" data-i18n-opt="admin.inquiries.verified_no">Unverified</option>
+            </select>
             <input class="search-bar" id="inq-search" data-i18n="admin.clients.search" placeholder="Search name or email…" style="width:200px" />
           </div>
         </div>
@@ -2617,9 +2622,12 @@ const loadInquiries = loadSafe(async function() {
 
 function renderInquiries() {
   const q = (document.getElementById('inq-search').value || '').toLowerCase();
-  const rows = q
+  const vf = document.getElementById('inq-verified-filter').value;
+  let rows = q
     ? _inquiries.filter(i => (i.name||'').toLowerCase().includes(q) || (i.email||'').toLowerCase().includes(q) || (i.phone||'').toLowerCase().includes(q))
     : _inquiries;
+  if (vf === 'verified')   rows = rows.filter(i => i.email_verified);
+  if (vf === 'unverified') rows = rows.filter(i => !i.email_verified);
   const tbody = document.getElementById('inq-tbody');
   if (!rows.length) {
     tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="ico">📋</div><p>No inquiries yet. When someone fills the landing page form they appear here.</p></div></td></tr>';
@@ -2630,7 +2638,11 @@ function renderInquiries() {
   tbody.innerHTML = rows.map(i =>
     '<tr>' +
     '<td style="font-weight:600">' + esc(i.name||'—') + '</td>' +
-    '<td style="font-size:0.8rem;color:var(--muted)">' + esc(i.email||'—') + (i.phone ? '<br><span style="color:var(--muted)">' + esc(i.phone) + '</span>' : '') + '</td>' +
+    '<td style="font-size:0.8rem;color:var(--muted)">' + esc(i.email||'—') +
+      (i.email_verified
+        ? ' <span class="pill pill-active" title="' + (i.email_verified_at ? 'Verified ' + new Date(i.email_verified_at).toLocaleString() : 'Email verified') + '" style="font-size:0.68rem;padding:2px 7px;vertical-align:middle">✓ Verified</span>'
+        : ' <span class="pill pill-prospect" title="Email not verified" style="font-size:0.68rem;padding:2px 7px;vertical-align:middle">Unverified</span>') +
+      (i.phone ? '<br><span style="color:var(--muted)">' + esc(i.phone) + '</span>' : '') + '</td>' +
     '<td>' + esc(i.package_interest||'—') + '</td>' +
     '<td style="font-size:0.82rem">' + esc(i.budget_range||'—') + '</td>' +
     '<td style="font-size:0.82rem">' + esc(i.timeline||'—') + '</td>' +
@@ -2666,6 +2678,7 @@ async function deleteInquiry(id) {
 }
 
 document.getElementById('inq-status-filter').addEventListener('change', loadInquiries);
+document.getElementById('inq-verified-filter').addEventListener('change', renderInquiries);
 
 let _inqSearchTimer;
 document.getElementById('inq-search').addEventListener('input', e => {
