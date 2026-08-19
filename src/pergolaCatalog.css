@@ -30,6 +30,8 @@
 .catalog-pages { padding:30px 3vw 38px; display:flex; flex-direction:column; }
 .catalog-toolbar { display:flex; justify-content:space-between; align-items:center; color:#859083; font:11px var(--font-ui); letter-spacing:.1em; text-transform:uppercase; }
 .catalog-toolbar button { border:0; background:transparent; color:#667364; font:11px var(--font-ui); cursor:pointer; }
+.catalog-project-gallery { padding:9px 13px; border:1px solid #cbd8c7 !important; background:#fff !important; color:#526654 !important; font:600 9px var(--font-ui) !important; letter-spacing:.12em; transition:background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+.catalog-project-gallery:hover, .catalog-project-gallery:focus-visible { border-color:#405b47 !important; background:#405b47 !important; color:#fff !important; outline:none; transform:translateY(-1px); }
 .catalog-grid { flex:1; display:flex; align-items:center; justify-content:center; padding:25px 0; }
 .catalog-card { width:min(100%,900px); background:#fff; box-shadow:0 10px 30px rgba(53,70,55,.08); }
 .catalog-grid.is-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; justify-content:stretch; gap:14px; }
@@ -68,13 +70,18 @@
 .catalog-lightbox { position:fixed; inset:0; z-index:100; background:rgba(16,24,18,.92); display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:18px; padding:5vh 5vw; }
 .catalog-lightbox[hidden] { display:none; }
 .catalog-lightbox-figure { margin:0; min-width:0; display:grid; justify-items:center; gap:12px; }
-.catalog-lightbox img { max-width:100%; max-height:82vh; object-fit:contain; user-select:none; -webkit-user-drag:none; }
+.catalog-lightbox img { max-width:100%; max-height:68vh; object-fit:contain; user-select:none; -webkit-user-drag:none; }
 .catalog-lightbox button { border:0; color:white; cursor:pointer; }
 #catalog-lightbox-close { position:absolute; top:20px; right:25px; background:transparent; font-size:40px; line-height:1; }
 .catalog-lightbox-nav { width:46px; height:46px; border:1px solid rgba(255,255,255,.45) !important; border-radius:50%; background:rgba(255,255,255,.1); font-size:24px; transition:background .2s ease, opacity .2s ease; }
 .catalog-lightbox-nav:hover:not(:disabled) { background:rgba(255,255,255,.24); }
 .catalog-lightbox-nav:disabled { opacity:.25; cursor:not-allowed; }
 #catalog-lightbox-count { color:rgba(255,255,255,.78); font:600 10px var(--font-ui); letter-spacing:.14em; }
+.catalog-lightbox-thumbs { display:flex; justify-content:center; gap:9px; max-width:min(760px, 72vw); padding:3px; overflow-x:auto; scrollbar-width:thin; }
+.catalog-lightbox-thumb { flex:0 0 auto; width:74px; height:54px; padding:0; border:2px solid transparent !important; background:rgba(255,255,255,.08); opacity:.65; transition:border-color .2s ease, opacity .2s ease, transform .2s ease; }
+.catalog-lightbox-thumb:hover { opacity:1; transform:translateY(-2px); }
+.catalog-lightbox-thumb.active { border-color:#dbe8d3 !important; opacity:1; }
+.catalog-lightbox-thumb img { display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; }
 @media (max-width: 980px) {
   .catalog-grid.is-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .catalog-gallery-card .catalog-card-copy h2 { font-size:21px; }
@@ -94,6 +101,7 @@
   .catalog-gallery-card .catalog-card-copy h2 { font-size:17px; }
   .catalog-gallery-view-photos { margin-bottom:8px; padding:7px 0; font-size:8px; letter-spacing:.08em; }
   .catalog-gallery-card .catalog-card-kicker { font-size:8px; letter-spacing:.1em; }
+  .catalog-project-gallery { padding:8px 10px; font-size:8px !important; letter-spacing:.08em; }
   .catalog-gallery-toggle { margin-top:15px; padding:12px 16px; font-size:9px; }
   .catalog-card-copy { padding:17px 18px 20px; }
   .catalog-card-copy h2 { font-size:25px; }
@@ -102,7 +110,9 @@
   .catalog-photo-count { margin:11px 18px 0; }
   .catalog-lightbox { grid-template-columns:1fr; grid-template-rows:1fr; padding:5vh 16px; gap:0; }
   .catalog-lightbox-figure { grid-column:1; grid-row:1; }
-  .catalog-lightbox img { max-height:80vh; }
+  .catalog-lightbox img { max-height:64vh; }
+  .catalog-lightbox-thumbs { max-width:calc(100vw - 62px); gap:7px; }
+  .catalog-lightbox-thumb { width:62px; height:46px; }
   .catalog-lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; font-size:21px; }
   .catalog-lightbox-prev { left:13px; }
   .catalog-lightbox-next { right:13px; }

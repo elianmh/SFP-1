@@ -571,6 +571,27 @@ ul, ol { list-style: none; }
   margin-inline: auto;
 }
 
+.scene-quote-card {
+  display: inline-block;
+  max-width: min(760px, calc(100vw - 48px));
+  padding: 20px 30px 18px;
+  background: rgba(10, 18, 13, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.scene-quote-card .scene-blockquote {
+  margin-bottom: 16px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+.scene-quote-card .scene-attribution {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
 .scene-attribution {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -1755,6 +1776,7 @@ ul, ol { list-style: none; }
   .scene-title { font-size: clamp(2rem, 8vw, 3rem); }
   .scene-big-text { font-size: clamp(1.8rem, 6vw, 2.5rem); }
   .scene-blockquote { font-size: clamp(1.2rem, 4vw, 1.5rem); }
+  .scene-quote-card { max-width: calc(100vw - 36px); padding: 15px 18px 14px; }
 
   /* Header is shorter on tablet/phone (smaller padding, no nav links), so
      the brand block can sit closer to the top; sizes shrink too so it

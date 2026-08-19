@@ -37,6 +37,16 @@ function renderLightbox() {
   $('catalog-lightbox-image').src = photo.image;
   $('catalog-lightbox-image').alt = text(page, 'title');
   $('catalog-lightbox-count').textContent = photos.length > 1 ? `${state.lightboxPhotoIndex + 1} / ${photos.length}` : '';
+  $('catalog-lightbox-thumbs').innerHTML = photos.map((thumb, index) => `
+    <button
+      class="catalog-lightbox-thumb ${index === state.lightboxPhotoIndex ? 'active' : ''}"
+      type="button"
+      data-lightbox-photo="${index}"
+      aria-label="${state.lang === 'es' ? 'Ver foto' : 'View photo'} ${index + 1}"
+      aria-current="${index === state.lightboxPhotoIndex ? 'true' : 'false'}">
+      <img src="${esc(thumb.image)}" alt="" loading="lazy" />
+    </button>
+  `).join('');
   $('catalog-lightbox-prev').disabled = state.lightboxPhotoIndex === 0;
   $('catalog-lightbox-next').disabled = state.lightboxPhotoIndex === photos.length - 1;
   $('catalog-lightbox').hidden = false;
@@ -54,6 +64,13 @@ function moveLightbox(delta) {
   state.lightboxPhotoIndex = next;
   renderLightbox();
 }
+function selectLightboxPhoto(index) {
+  if (state.lightboxPageIndex === null) return;
+  const photos = imagesFor(state.pages[state.lightboxPageIndex]);
+  if (index < 0 || index >= photos.length) return;
+  state.lightboxPhotoIndex = index;
+  renderLightbox();
+}
 
 const copy = {
   en: {
@@ -62,7 +79,7 @@ const copy = {
     'catalog.book.eyebrow': 'SOUTH FLORIDA PATIO', 'catalog.book.title': 'Pergola Collection',
     'catalog.book.intro': 'Minimalist design.<br>Premium materials.<br>Spaces that transform.',
     'catalog.book.promise': 'We create spaces<br>to enjoy without limits.',
-    'catalog.book.rotate': '↻ Rotate for landscape', 'catalog.book.loading': 'Loading collection…',
+    'catalog.book.projectGallery': 'VIEW PHOTO GALLERY', 'catalog.book.loading': 'Loading collection…',
     'catalog.book.empty': 'The collection is being prepared. Check back soon.',
     'catalog.book.gallery': 'VIEW ALL PERGOLAS', 'catalog.book.single': 'VIEW ONE PERGOLA',
   },
@@ -72,7 +89,7 @@ const copy = {
     'catalog.book.eyebrow': 'SOUTH FLORIDA PATIO', 'catalog.book.title': 'Colección de Pérgolas',
     'catalog.book.intro': 'Diseño minimalista.<br>Materiales premium.<br>Estilo que transforma.',
     'catalog.book.promise': 'Creamos espacios<br>para disfrutar sin límites.',
-    'catalog.book.rotate': '↻ Gira para ver horizontal', 'catalog.book.loading': 'Cargando colección…',
+    'catalog.book.projectGallery': 'VER GALERÍA DE FOTOS', 'catalog.book.loading': 'Cargando colección…',
     'catalog.book.empty': 'La colección se está preparando. Regresa pronto.',
     'catalog.book.gallery': 'VER TODAS LAS PÉRGOLAS', 'catalog.book.single': 'VER UNA PÉRGOLA',
   },
@@ -90,6 +107,7 @@ function render() {
   const grid = $('catalog-grid');
   const page = state.pages[state.index];
   const galleryToggle = $('catalog-gallery-toggle');
+  const projectGalleryButton = $('catalog-project-gallery');
   const controls = document.querySelector('.catalog-controls');
   const hasPages = state.pages.length > 0;
   galleryToggle.style.display = hasPages ? '' : 'none';
@@ -99,6 +117,7 @@ function render() {
     : copy[state.lang]['catalog.book.gallery'];
   grid.classList.toggle('is-gallery', state.gallery);
   controls.classList.toggle('is-hidden', state.gallery || !hasPages);
+  projectGalleryButton.hidden = state.gallery || !page || !imagesFor(page).length;
   $('catalog-status').style.display = page ? 'none' : 'block';
   if (!page) { $('catalog-status').textContent = copy[state.lang]['catalog.book.empty']; grid.innerHTML = ''; return; }
   $('catalog-page-count').textContent = state.gallery
@@ -227,6 +246,10 @@ $('catalog-grid').addEventListener('click', (e) => {
 $('catalog-lightbox-close').addEventListener('click', closeLightbox);
 $('catalog-lightbox-prev').addEventListener('click', () => moveLightbox(-1));
 $('catalog-lightbox-next').addEventListener('click', () => moveLightbox(1));
+$('catalog-lightbox-thumbs').addEventListener('click', (e) => {
+  const thumbnail = e.target.closest('[data-lightbox-photo]');
+  if (thumbnail) selectLightboxPhoto(Number(thumbnail.dataset.lightboxPhoto));
+});
 $('catalog-lightbox').addEventListener('click', (e) => { if (e.target.id === 'catalog-lightbox') closeLightbox(); });
 let lightboxTouchStartX = 0;
 $('catalog-lightbox').addEventListener('touchstart', (e) => { lightboxTouchStartX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
@@ -235,13 +258,17 @@ $('catalog-lightbox').addEventListener('touchend', (e) => {
   if (Math.abs(distance) < 45) return;
   moveLightbox(distance < 0 ? 1 : -1);
 }, { passive: true });
+$('catalog-project-gallery').addEventListener('click', () => {
+  const page = state.pages[state.index];
+  const photos = imagesFor(page);
+  if (photos.length) openLightbox(state.index, Math.min(state.photoIndex, photos.length - 1));
+});
 $('catalog-lang').addEventListener('click', () => {
   state.lang = state.lang === 'es' ? 'en' : 'es';
   try { localStorage.setItem('sfp_lang', state.lang); } catch {}
   applyCopy();
   syncPageUrl();
 });
-$('catalog-rotate').addEventListener('click', () => document.body.classList.toggle('catalog-landscape'));
 document.addEventListener('keydown', (e) => {
   if (state.lightboxPageIndex !== null) {
     if (e.key === 'ArrowLeft') moveLightbox(-1);
