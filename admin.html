@@ -403,6 +403,7 @@
   <button class="nav-item" data-tab="products"><span class="ico">🛍</span> <span data-i18n="admin.nav.products">Products</span></button>
   <button class="nav-item" data-tab="portfolio"><span class="ico">🏡</span> <span data-i18n="admin.nav.portfolio">Portfolio</span></button>
   <button class="nav-item" data-tab="catalog"><span class="ico">🧱</span> <span data-i18n="admin.nav.catalog">Catálogo</span></button>
+   <button class="nav-item" data-tab="pergola-catalog"><span class="ico">📖</span> <span>Pergola Collection</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.contact">Contact</div>
   <button class="nav-item" data-tab="clients"><span class="ico">👥</span> <span data-i18n="admin.nav.clients">Clients</span></button>
   <button class="nav-item" data-tab="inquiries"><span class="ico">📋</span> <span data-i18n="admin.nav.inquiries">Inquiries</span></button>
@@ -588,6 +589,24 @@
         <table>
           <thead><tr><th style="width:36px"><input type="checkbox" id="catalog-select-all" /></th><th>Image</th><th>Name (EN)</th><th>Name (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
           <tbody id="catalog-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PERGOLA COLLECTION (public editorial catalog) -->
+    <div class="tab-panel" id="tab-pergola-catalog">
+      <div class="table-wrap" style="margin-bottom:20px;padding:18px">
+        <span class="table-title" style="display:block;margin-bottom:8px">Pergola Collection</span>
+        <p style="font-size:0.85rem;color:var(--muted);margin:0">These are the pages shown in the public Pergola Collection. The first active page opens first. Images are stored safely in persistent storage; deleting a page never deletes the original image file.</p>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">Collection Pages (<span id="pergola-catalog-count">0</span>)</span>
+          <button class="btn btn-gold btn-sm" id="add-pergola-page-btn">+ Add Pergola</button>
+        </div>
+        <table>
+          <thead><tr><th>Image</th><th>Title (EN)</th><th>Title (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <tbody id="pergola-catalog-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -1050,6 +1069,38 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="pergola-catalog-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="pergola-modal-title">Add Pergola Page</span>
+      <button class="modal-close" id="pergola-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field"><label>Title (EN) *</label><input id="pc-title-en" /></div>
+        <div class="field"><label>Title (ES)</label><input id="pc-title-es" /></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Description (EN)</label><textarea id="pc-description-en" rows="4"></textarea></div>
+        <div class="field"><label>Description (ES)</label><textarea id="pc-description-es" rows="4"></textarea></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Status</label><select id="pc-status"><option value="active">Active</option><option value="hidden">Hidden</option></select></div>
+        <div class="field"><label>Sort Order</label><input id="pc-sort" type="number" step="1" value="0" /></div>
+      </div>
+      <div class="field full">
+        <label>Photo *</label>
+        <div class="upload-area"><input type="file" id="pc-img-upload" accept="image/*" /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Click to upload or replace photo</div><div class="upload-hint">PNG, JPG, WebP · Max 15MB</div></div>
+        <div class="image-preview-grid" id="pc-img-preview-grid"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="pergola-modal-cancel">Cancel</button>
+      <button class="btn btn-gold" id="pergola-save-btn">Save Pergola Page</button>
+    </div>
+  </div>
+</div>
+
 <!-- Create User Modal -->
 <div class="modal-overlay" id="user-modal">
   <div class="modal" style="max-width:440px;">
@@ -1358,6 +1409,7 @@ function loadTab(tab) {
   else if (tab === 'products') loadProducts();
   else if (tab === 'portfolio') loadPortfolio();
   else if (tab === 'catalog')  loadCatalog();
+  else if (tab === 'pergola-catalog') loadPergolaCatalog();
   else if (tab === 'clients')    loadClients();
   else if (tab === 'inquiries')  loadInquiries();
   else if (tab === 'orders')     loadOrders();
@@ -3494,6 +3546,110 @@ async function deleteExpense(id) {
   const r = await authFetch(`/api/admin/expenses/${id}`, { method: 'DELETE' });
   if (r.ok) { toast('Gasto eliminado.'); loadFinance(); }
   else toast('Failed to delete expense.');
+}
+
+// ── PERGOLA COLLECTION (public catalog book) ───────────────
+let pergolaCatalogPages = [];
+let editingPergolaPageId = null;
+let pendingPergolaImage = null;
+let pergolaImagePath = null;
+
+const loadPergolaCatalog = loadSafe(async function() {
+  const r = await authFetch('/api/catalog/admin/pergolas');
+  const data = await safeJson(r);
+  if (!r.ok || data?.error) { toast(data?.error || 'Failed to load pergola collection.'); return; }
+  pergolaCatalogPages = data.pages || [];
+  document.getElementById('pergola-catalog-count').textContent = pergolaCatalogPages.length;
+  renderPergolaCatalog();
+});
+
+function renderPergolaCatalog() {
+  const tbody = document.getElementById('pergola-catalog-tbody');
+  if (!pergolaCatalogPages.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">📖</div><p>No pergola pages yet. Add the first page to start your collection.</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = pergolaCatalogPages.map((p) => `
+    <tr>
+      <td>${p.image ? `<img class="product-thumb" src="${esc(p.image)}" />` : '<div class="product-no-img">No img</div>'}</td>
+      <td>${esc(p.title)}</td>
+      <td>${esc(p.title_es || '')}</td>
+      <td><span class="pill ${p.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(p.status)}</span></td>
+      <td style="font-family:monospace;color:var(--muted)">${esc(p.sort_order)}</td>
+      <td><div class="action-btns">
+        <button class="btn btn-outline btn-sm btn-icon pc-edit" data-id="${esc(p.id)}" title="Edit">✏️</button>
+        <button class="btn btn-danger btn-sm btn-icon pc-del" data-id="${esc(p.id)}" title="Delete page">🗑</button>
+      </div></td>
+    </tr>`).join('');
+  tbody.querySelectorAll('.pc-edit').forEach((b) => b.addEventListener('click', () => openPergolaModal(pergolaCatalogPages.find((p) => String(p.id) === b.dataset.id))));
+  tbody.querySelectorAll('.pc-del').forEach((b) => b.addEventListener('click', () => deletePergolaPage(b.dataset.id)));
+}
+
+function openPergolaModal(page = null) {
+  editingPergolaPageId = page?.id || null;
+  pendingPergolaImage = null;
+  pergolaImagePath = page?.image || null;
+  document.getElementById('pergola-modal-title').textContent = page ? 'Edit Pergola Page' : 'Add Pergola Page';
+  document.getElementById('pc-title-en').value = page?.title || '';
+  document.getElementById('pc-title-es').value = page?.title_es || '';
+  document.getElementById('pc-description-en').value = page?.description || '';
+  document.getElementById('pc-description-es').value = page?.description_es || '';
+  document.getElementById('pc-status').value = page?.status || 'active';
+  document.getElementById('pc-sort').value = page?.sort_order ?? (pergolaCatalogPages.length ? Math.max(...pergolaCatalogPages.map((p) => Number(p.sort_order) || 0)) + 1 : 0);
+  renderPergolaPreview();
+  document.getElementById('pergola-catalog-modal').classList.add('open');
+}
+function closePergolaModal() { document.getElementById('pergola-catalog-modal').classList.remove('open'); }
+function renderPergolaPreview() {
+  const grid = document.getElementById('pc-img-preview-grid');
+  grid.innerHTML = pergolaImagePath ? `<div class="img-prev-wrap"><img class="img-prev" src="${esc(pergolaImagePath)}" /></div>` : '';
+}
+document.getElementById('add-pergola-page-btn').addEventListener('click', () => openPergolaModal());
+document.getElementById('pergola-modal-close').addEventListener('click', closePergolaModal);
+document.getElementById('pergola-modal-cancel').addEventListener('click', closePergolaModal);
+document.getElementById('pc-img-upload').addEventListener('change', (e) => {
+  pendingPergolaImage = e.target.files?.[0] || null;
+  if (pendingPergolaImage) {
+    const reader = new FileReader();
+    reader.onload = () => { pergolaImagePath = reader.result; renderPergolaPreview(); };
+    reader.readAsDataURL(pendingPergolaImage);
+  }
+});
+document.getElementById('pergola-save-btn').addEventListener('click', async () => {
+  const title = document.getElementById('pc-title-en').value.trim();
+  if (!title) { toast('English title is required.'); return; }
+  const saveBtn = document.getElementById('pergola-save-btn');
+  saveBtn.disabled = true;
+  try {
+    if (pendingPergolaImage) {
+      const fd = new FormData(); fd.append('image', pendingPergolaImage);
+      const upload = await fetch(`${API}/api/catalog/admin/pergolas/upload`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd });
+      const upData = await safeJson(upload);
+      if (!upload.ok || !upData?.path) throw new Error(upData?.error || 'Image upload failed.');
+      pergolaImagePath = upData.path;
+    }
+    if (!pergolaImagePath) throw new Error('A photo is required.');
+    const body = {
+      title, title_es: document.getElementById('pc-title-es').value.trim(),
+      description: document.getElementById('pc-description-en').value.trim(),
+      description_es: document.getElementById('pc-description-es').value.trim(),
+      image: pergolaImagePath, status: document.getElementById('pc-status').value,
+      sort_order: Number(document.getElementById('pc-sort').value) || 0,
+    };
+    const path = editingPergolaPageId ? `/api/catalog/admin/pergolas/${editingPergolaPageId}` : '/api/catalog/admin/pergolas';
+    const result = await authFetch(path, { method: editingPergolaPageId ? 'PUT' : 'POST', body: JSON.stringify(body) });
+    const resultData = await safeJson(result);
+    if (!result.ok) throw new Error(resultData?.error || 'Save failed.');
+    closePergolaModal(); await loadPergolaCatalog(); toast('Pergola page saved.');
+  } catch (err) {
+    toast(err.message || 'Could not save pergola page.');
+  } finally { saveBtn.disabled = false; }
+});
+async function deletePergolaPage(id) {
+  if (!confirm('Delete this pergola page? The image itself stays safely stored and can still be used elsewhere.')) return;
+  const r = await authFetch(`/api/catalog/admin/pergolas/${id}`, { method: 'DELETE' });
+  if (r.ok) { await loadPergolaCatalog(); toast('Pergola page deleted.'); }
+  else toast('Could not delete pergola page.');
 }
 
 // Boot: load default tab (or hash tab) after ALL consts are initialised

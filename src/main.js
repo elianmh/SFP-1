@@ -893,10 +893,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-/* MATERIALS MOSAIC CATALOG — "Our Projects"
-   Tiles pull from the Portfolio admin: any project with "Show in
-   Recent Work" unchecked shows up here instead (see
-   /api/portfolio/projects, field showInRecent). */
+/* PERGOLA COLLECTION MOSAIC — "Our Projects"
+   Tiles pull from the public pergola collection and link directly to
+   the corresponding page in the editorial catalog. */
 document.addEventListener('DOMContentLoaded', async () => {
   const track = document.querySelector('[data-materials-track]');
   const marquee = document.querySelector('[data-materials-marquee]');
@@ -907,29 +906,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  let allProjects = [];
+  let pergolaPages = [];
   try {
-    const res = await fetch('/api/portfolio/projects');
+    const res = await fetch('/api/catalog/pergolas');
     if (res.ok) {
       const data = await res.json();
-      allProjects = data.projects || [];
+      pergolaPages = data.pages || [];
     }
   } catch (_) { /* leave empty; section will just show nothing */ }
 
   const lang = document.documentElement.lang || 'en';
-  const mosaicProjects = allProjects.filter((p) => p.showInProjects === true);
+  const catalogUrl = (id) => `/catalogo.html?lang=${encodeURIComponent(lang)}&page=${encodeURIComponent(id)}`;
+  const zoomLabel = lang === 'es' ? 'Ver imagen ampliada' : 'View larger image';
 
-  track.innerHTML = mosaicProjects.map((p, i) => {
-    const name = lang === 'es' ? (p.name_es || p.name) : p.name;
+  track.innerHTML = pergolaPages.map((p, i) => {
+    const name = lang === 'es' ? (p.title_es || p.title) : p.title;
     const shape = SHAPES[i % SHAPES.length];
     return `
-      <button type="button" class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}" data-image="${escapeAttr(p.image)}">
-        <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
-        <span class="material-tile-check">&check;</span>
-        <span class="material-tile-zoom" aria-hidden="true">
+      <div class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}" data-image="${escapeAttr(p.image)}">
+        <a class="material-tile-link" href="${escapeAttr(catalogUrl(p.id))}" aria-label="${escapeAttr(name)}">
+          <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
+        </a>
+        <button type="button" class="material-tile-zoom" aria-label="${escapeAttr(zoomLabel)}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </span>
-      </button>`;
+        </button>
+      </div>`;
   }).join('');
 
   // ── Lightbox: tap the zoom corner to view the photo a bit bigger ──
@@ -959,7 +960,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-  if (!mosaicProjects.length) {
+  if (!pergolaPages.length) {
     marquee.style.display = 'none';
     return;
   }
@@ -969,77 +970,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     const clone = tile.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     clone.setAttribute('tabindex', '-1');
+    clone.querySelectorAll('a, button').forEach((element) => element.setAttribute('tabindex', '-1'));
     clone.classList.add('material-tile-clone');
     track.appendChild(clone);
   });
   setMarqueeSpeed(track);
 
-  const selected = new Set();
-  const chipsEl = document.getElementById('materialsChips');
-  const trayEl = document.getElementById('materialsSelection');
-  const clearBtn = document.getElementById('materialsClear');
-
-  function syncTray() {
-    if (!trayEl) return;
-    trayEl.classList.toggle('has-items', selected.size > 0);
-  }
-
-  function addChip(name) {
-    if (!chipsEl) return;
-    const chip = document.createElement('span');
-    chip.className = 'materials-chip';
-    chip.dataset.name = name;
-    const label = document.createElement('span');
-    label.textContent = name;
-    chip.appendChild(label);
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.setAttribute('aria-label', 'Remove ' + name);
-    removeBtn.textContent = 'x';
-    removeBtn.addEventListener('click', () => toggleTile(name, false));
-    chip.appendChild(removeBtn);
-    chipsEl.appendChild(chip);
-  }
-
-  function removeChip(name) {
-    if (!chipsEl) return;
-    const chip = chipsEl.querySelector('[data-name="' + CSS.escape(name) + '"]');
-    if (chip) chip.remove();
-  }
-
-  function toggleTile(name, forceState) {
-    const isSelected = selected.has(name);
-    const nextState = typeof forceState === 'boolean' ? forceState : !isSelected;
-    const tiles = track.querySelectorAll('.material-tile[data-name="' + CSS.escape(name) + '"]:not(.material-tile-clone)');
-    tiles.forEach((t) => t.classList.toggle('selected', nextState));
-
-    if (nextState) {
-      selected.add(name);
-      addChip(name);
-    } else {
-      selected.delete(name);
-      removeChip(name);
-    }
-    syncTray();
-  }
-
   originalTiles.forEach((tile) => {
-    tile.addEventListener('click', (e) => {
-      if (e.target.closest('.material-tile-zoom')) {
-        e.preventDefault();
-        e.stopPropagation();
-        openLightbox(tile.dataset.image, tile.dataset.name);
-        return;
-      }
-      const name = tile.dataset.name;
-      if (!name) return;
-      toggleTile(name);
-    });
+    const zoom = tile.querySelector('.material-tile-zoom');
+    const openTileLightbox = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(tile.dataset.image, tile.dataset.name);
+    };
+    zoom.addEventListener('click', openTileLightbox);
   });
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      Array.from(selected).forEach((name) => toggleTile(name, false));
-    });
-  }
 });

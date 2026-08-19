@@ -641,6 +641,67 @@ ul, ol { list-style: none; }
   background: rgba(var(--color-overlay-rgb), 0.55);
 }
 
+.hero-catalog-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 204px;
+  min-height: 58px;
+  padding: 16px 34px 16px 38px;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: #ffffff;
+  border: 1px solid rgba(255, 210, 133, 0.72);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 196, 96, 0.32), rgba(111, 59, 18, 0.48)),
+    rgba(10, 15, 12, 0.32);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 0 1px rgba(244, 146, 58, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s ease,
+    background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-catalog-link::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+}
+
+.hero-catalog-link:hover,
+.hero-catalog-link:focus-visible {
+  color: #ffffff;
+  border-color: rgba(255, 226, 170, 0.96);
+  background:
+    linear-gradient(135deg, rgba(255, 190, 78, 0.55), rgba(122, 66, 20, 0.62)),
+    rgba(10, 15, 12, 0.34);
+  transform: translateY(-4px) scale(1.035);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.3),
+    0 0 26px rgba(244, 146, 58, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  outline: none;
+}
+
+.hero-catalog-link:hover::before,
+.hero-catalog-link:focus-visible::before {
+  transform: translateX(130%);
+}
+
 /* Heritage theme: keep the hero video fully visible — no wash, no glow,
    no backdrop chips on top of it. Just brighten the raw footage a bit. */
 [data-palette="heritage"] .video-overlay {
@@ -1682,6 +1743,12 @@ ul, ol { list-style: none; }
   .hero-title { font-size: clamp(1.15rem, 6.4vw, 1.5rem); letter-spacing: 1.5px; }
   .hero-subtitle { font-size: 10px; letter-spacing: 1.5px; }
   .hero-quicklinks { margin-top: 16px; margin-bottom: 24px; }
+  .hero-catalog-link {
+    min-width: min(220px, 82vw);
+    min-height: 54px;
+    padding: 14px 26px 14px 30px;
+    font-size: 0.92rem;
+  }
   .contact-card { padding: 24px 16px; }
   .section-title { font-size: 2rem; }
   .scene-big-text { font-size: clamp(1.5rem, 7vw, 2rem); }
@@ -2041,11 +2108,17 @@ ul, ol { list-style: none; }
 .material-tile[data-shape="landscape"] { aspect-ratio: 4 / 3; }
 
 .material-tile:hover,
-.material-tile:focus-visible,
+.material-tile:focus-within,
 .material-tile.is-active {
   transform: translateY(-4px) scale(1.03);
   z-index: 3;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.material-tile-link {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .material-tile img {
@@ -2070,10 +2143,13 @@ ul, ol { list-style: none; }
   justify-content: center;
   opacity: 0;
   transition: opacity 0.25s ease;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
 .material-tile:hover .material-tile-zoom,
-.material-tile:focus-visible .material-tile-zoom {
+.material-tile:focus-within .material-tile-zoom {
   opacity: 1;
 }
 

@@ -878,5 +878,30 @@ export async function runMigrations() {
     }
   }
 
+  // First-time migration from the content that is already live: the new
+  // editorial collection starts from published portfolio images/titles, but
+  // is independent once created so edits never alter the original portfolio.
+  const pergolaCount = await query(`SELECT COUNT(*)::int AS n FROM pergola_catalog_pages`);
+  if (pergolaCount.rows[0].n === 0) {
+    const published = await query(`
+      SELECT slug, name, name_es, image, sort_order FROM portfolio_projects
+      WHERE status = 'active' ORDER BY sort_order ASC, id ASC
+    `);
+    for (const p of published.rows) {
+      await query(`
+        INSERT INTO pergola_catalog_pages
+          (slug, title, title_es, description, description_es, image, sort_order, status)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,'active')
+        ON CONFLICT (slug) DO NOTHING
+      `, [
+        `collection-${p.slug}`, p.name, p.name_es || p.name,
+        'A considered outdoor living space designed around your home, light, and everyday rituals.',
+        'Un espacio exterior pensado alrededor de tu hogar, la luz y tus momentos cotidianos.',
+        p.image, p.sort_order,
+      ]);
+    }
+    if (published.rows.length) console.log(`[DB] Seeded ${published.rows.length} pergola pages from published portfolio.`);
+  }
+
   console.log('[DB] Migrations complete ✓');
 }

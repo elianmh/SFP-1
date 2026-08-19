@@ -76,6 +76,7 @@ export default defineConfig({
         privacy:  'privacy.html',
         terms:    'terms.html',
         financing:'financing.html',
+        pergolaCatalog: 'catalogo.html',
         funnel:   'funnel.html',
         notFound: '404.html',
         ...productInputs,

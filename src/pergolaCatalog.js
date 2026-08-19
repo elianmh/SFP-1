@@ -1,4 +1,6 @@
-const state = { pages: [], index: 0, lang: new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en' };
+const requestedLang = new URLSearchParams(location.search).get('lang');
+const savedLang = (() => { try { return localStorage.getItem('sfp_lang'); } catch { return null; } })();
+const state = { pages: [], index: 0, lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en' };
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const text = (page, key) => state.lang === 'es' ? (page[`${key}_es`] || page[key]) : page[key];
@@ -54,20 +56,34 @@ function render() {
   $('catalog-next').disabled = state.index === state.pages.length - 1;
   $('catalog-dots').innerHTML = state.pages.map((_, i) => `<button class="${i === state.index ? 'active' : ''}" data-page="${i}" aria-label="${i + 1}"></button>`).join('');
 }
+function syncPageUrl() {
+  const page = state.pages[state.index];
+  if (!page) return;
+  const url = new URL(location.href);
+  url.searchParams.set('page', page.id);
+  url.searchParams.set('lang', state.lang);
+  history.replaceState({}, '', url);
+}
 async function load() {
   try {
     const response = await fetch('/api/catalog/pergolas');
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
     state.pages = data.pages || [];
+    const requestedPage = new URLSearchParams(location.search).get('page');
+    const requestedIndex = state.pages.findIndex((page) =>
+      String(page.id) === requestedPage || String(page.slug) === requestedPage
+    );
+    if (requestedIndex >= 0) state.index = requestedIndex;
     render();
+    syncPageUrl();
   } catch {
     $('catalog-status').textContent = state.lang === 'es' ? 'No se pudo cargar el catálogo.' : 'The catalog could not be loaded.';
   }
 }
-$('catalog-prev').addEventListener('click', () => { if (state.index) { state.index--; render(); } });
-$('catalog-next').addEventListener('click', () => { if (state.index < state.pages.length - 1) { state.index++; render(); } });
-$('catalog-dots').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { state.index = Number(b.dataset.page); render(); } });
+$('catalog-prev').addEventListener('click', () => { if (state.index) { state.index--; render(); syncPageUrl(); } });
+$('catalog-next').addEventListener('click', () => { if (state.index < state.pages.length - 1) { state.index++; render(); syncPageUrl(); } });
+$('catalog-dots').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { state.index = Number(b.dataset.page); render(); syncPageUrl(); } });
 $('catalog-grid').addEventListener('click', (e) => {
   const button = e.target.closest('[data-lightbox]');
   if (!button) return;
@@ -78,8 +94,9 @@ $('catalog-lightbox-close').addEventListener('click', () => { $('catalog-lightbo
 $('catalog-lightbox').addEventListener('click', (e) => { if (e.target.id === 'catalog-lightbox') e.currentTarget.hidden = true; });
 $('catalog-lang').addEventListener('click', () => {
   state.lang = state.lang === 'es' ? 'en' : 'es';
-  const url = new URL(location.href); url.searchParams.set('lang', state.lang); history.replaceState({}, '', url);
+  try { localStorage.setItem('sfp_lang', state.lang); } catch {}
   applyCopy();
+  syncPageUrl();
 });
 $('catalog-rotate').addEventListener('click', () => document.body.classList.toggle('catalog-landscape'));
 document.addEventListener('keydown', (e) => {
