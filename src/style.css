@@ -816,6 +816,27 @@ ul, ol { list-style: none; }
   color: var(--color-gold);
 }
 
+/* The hero CTA sits directly over the moving video. Keep its outline style,
+   but give it a stable dark surface so the label never blends into the
+   bright pool and lighting behind it. */
+.scene-content-hero .scene-cta .btn-outline {
+  background: rgba(8, 18, 13, 0.72);
+  border-color: rgba(255, 210, 133, 0.9);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+              0 8px 24px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.scene-content-hero .scene-cta .btn-outline:hover {
+  background: rgba(64, 91, 71, 0.94);
+  border-color: #ffd285;
+  color: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
 .btn-lg {
   padding: 18px 48px;
   font-size: 14px;
@@ -1054,6 +1075,27 @@ ul, ol { list-style: none; }
   margin-top: 10px;
   margin-bottom: 8px;
   max-width: 480px;
+}
+
+/* These cinematic sections sit over the fixed hero video. Some palettes
+   intentionally use dark text for light body surfaces, so keep this copy
+   light and shadowed for reliable contrast over both foliage and highlights. */
+.portfolio-section .section-label,
+.scene-materials .materials-eyebrow {
+  color: #ffd27a;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+}
+
+.portfolio-section .section-title,
+.scene-materials .materials-title {
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.78);
+}
+
+.portfolio-section .portfolio-subtitle,
+.scene-materials .materials-sub {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
 }
 
 .portfolio-grid {

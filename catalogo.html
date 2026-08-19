@@ -11,7 +11,9 @@
 </head>
 <body class="pergola-catalog-page">
   <header class="catalog-site-header">
-    <a class="catalog-brand" href="/"><span>✣</span> SOUTH FLORIDA<br />PATIO</a>
+    <a class="catalog-brand" href="/" aria-label="South Florida Patio">
+      <img class="catalog-brand-logo" src="/logo-hero.png" alt="South Florida Patio" />
+    </a>
     <nav>
       <a href="/catalogo.html" data-i18n="catalog.book.nav">PERGOLAS</a>
       <a href="/packages.html" data-i18n="catalog.book.collections">COLLECTIONS</a>
@@ -28,7 +30,7 @@
       <span class="catalog-rule"></span>
       <p data-i18n="catalog.book.intro">Minimalist design.<br />Premium materials.<br />Spaces that transform.</p>
       <div class="catalog-intro-bottom">
-        <span>✣</span>
+        <img class="catalog-intro-logo" src="/logo-hero.png" alt="" aria-hidden="true" />
         <p data-i18n="catalog.book.promise">We create spaces<br />to enjoy without limits.</p>
         <a href="/#contact" data-i18n="hero.cta1">DESIGN YOUR PERGOLA →</a>
       </div>
@@ -45,6 +47,7 @@
         <div id="catalog-dots"></div>
         <button id="catalog-next" type="button" aria-label="Next page">→</button>
       </div>
+      <button id="catalog-gallery-toggle" class="catalog-gallery-toggle" type="button" aria-pressed="false" data-i18n="catalog.book.gallery">VIEW ALL PERGOLAS</button>
     </section>
   </main>
   <div class="catalog-lightbox" id="catalog-lightbox" hidden>
