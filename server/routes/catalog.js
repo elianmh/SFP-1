@@ -11,6 +11,7 @@ const ALLOWED_MIME = {
 };
 
 const uploadMaterialImage = createMemoryUploader(ALLOWED_MIME, 10);
+const uploadPergolaImage = createMemoryUploader(ALLOWED_MIME, 15);
 
 function slugify(name, fallback) {
   const base = String(name || '').toLowerCase().trim()
@@ -19,6 +20,115 @@ function slugify(name, fallback) {
 }
 
 const router = Router();
+
+// ── Public: active pergola collection pages ─────────────────
+router.get('/pergolas', async (_req, res) => {
+  try {
+    const result = await query(`
+      SELECT id, slug, title, title_es, description, description_es, image, sort_order
+      FROM pergola_catalog_pages
+      WHERE status = 'active'
+      ORDER BY sort_order ASC, id ASC
+    `);
+    res.json({ pages: result.rows });
+  } catch (err) {
+    console.error('[Catalog] get pergola pages error:', err.message);
+    res.status(500).json({ error: 'Could not load pergola catalog.' });
+  }
+});
+
+// ── Admin: pergola collection pages ─────────────────────────
+router.get('/admin/pergolas', requireAuth, requireAdmin, async (_req, res) => {
+  try {
+    const result = await query(`
+      SELECT id, slug, title, title_es, description, description_es, image,
+             sort_order, status, created_at, updated_at
+      FROM pergola_catalog_pages ORDER BY sort_order ASC, id ASC
+    `);
+    res.json({ pages: result.rows });
+  } catch (err) {
+    console.error('[Catalog] admin pergola list error:', err.message);
+    res.status(500).json({ error: 'Could not load pergola catalog.' });
+  }
+});
+
+router.post('/admin/pergolas', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { title, title_es, description, description_es, image, sort_order, status } = req.body || {};
+    if (!title?.trim() || !image?.trim()) {
+      return res.status(400).json({ error: 'English title and image are required.' });
+    }
+    const takenResult = await query(`SELECT slug FROM pergola_catalog_pages`);
+    const taken = new Set(takenResult.rows.map((r) => r.slug));
+    let slug = slugify(title, 'pergola');
+    let n = 2;
+    while (taken.has(slug)) slug = `${slugify(title, 'pergola')}-${n++}`;
+    const pageStatus = ['active', 'hidden'].includes(status) ? status : 'active';
+    const result = await query(`
+      INSERT INTO pergola_catalog_pages
+        (slug, title, title_es, description, description_es, image, sort_order, status)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *
+    `, [
+      slug, title.trim(), title_es?.trim() || title.trim(),
+      description?.trim() || '', description_es?.trim() || description?.trim() || '',
+      image.trim(), Number.isFinite(Number(sort_order)) ? Number(sort_order) : 0, pageStatus,
+    ]);
+    res.status(201).json({ ok: true, page: result.rows[0] });
+  } catch (err) {
+    console.error('[Catalog] admin pergola create error:', err.message);
+    res.status(500).json({ error: 'Could not create pergola page.' });
+  }
+});
+
+router.put('/admin/pergolas/:id', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { title, title_es, description, description_es, image, sort_order, status } = req.body || {};
+    const pageStatus = ['active', 'hidden'].includes(status) ? status : null;
+    const result = await query(`
+      UPDATE pergola_catalog_pages
+      SET title=COALESCE($1,title), title_es=COALESCE($2,title_es),
+          description=COALESCE($3,description), description_es=COALESCE($4,description_es),
+          image=COALESCE($5,image), sort_order=COALESCE($6,sort_order),
+          status=COALESCE($7,status), updated_at=NOW()
+      WHERE id=$8 RETURNING *
+    `, [
+      title?.trim() || null, title_es?.trim() || null,
+      description !== undefined ? String(description).trim() : null,
+      description_es !== undefined ? String(description_es).trim() : null,
+      image?.trim() || null,
+      sort_order !== undefined && sort_order !== '' ? Number(sort_order) : null,
+      pageStatus, req.params.id,
+    ]);
+    if (!result.rowCount) return res.status(404).json({ error: 'Pergola page not found.' });
+    res.json({ ok: true, page: result.rows[0] });
+  } catch (err) {
+    console.error('[Catalog] admin pergola update error:', err.message);
+    res.status(500).json({ error: 'Could not update pergola page.' });
+  }
+});
+
+router.delete('/admin/pergolas/:id', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const result = await query(`DELETE FROM pergola_catalog_pages WHERE id=$1`, [req.params.id]);
+    if (!result.rowCount) return res.status(404).json({ error: 'Pergola page not found.' });
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[Catalog] admin pergola delete error:', err.message);
+    res.status(500).json({ error: 'Could not delete pergola page.' });
+  }
+});
+
+router.post('/admin/pergolas/upload', requireAuth, requireAdmin,
+  uploadPergolaImage.single('image'), async (req, res) => {
+    if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
+    try {
+      const path = await saveUploadedFile(req.file, 'catalog/pergolas', 'pergola', ALLOWED_MIME);
+      res.json({ ok: true, path });
+    } catch (err) {
+      console.error('[Catalog] pergola upload error:', err.message);
+      res.status(500).json({ error: 'Could not save pergola image.' });
+    }
+  });
 
 // ── Public: active materials for the homepage catalog mosaic ──
 router.get('/materials', async (_req, res) => {

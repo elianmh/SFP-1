@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pergola Collection | South Florida Patio</title>
+  <meta name="description" content="Explore the South Florida Patio pergola collection." />
+  <link rel="canonical" href="https://southfloridapatio.com/catalogo.html" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/pergolaCatalog.css" />
+</head>
+<body class="pergola-catalog-page">
+  <header class="catalog-site-header">
+    <a class="catalog-brand" href="/"><span>✣</span> SOUTH FLORIDA<br />PATIO</a>
+    <nav>
+      <a href="/catalogo.html" data-i18n="catalog.book.nav">PERGOLAS</a>
+      <a href="/packages.html" data-i18n="catalog.book.collections">COLLECTIONS</a>
+      <a href="/#contact" data-i18n="nav.contact">CONTACT</a>
+      <a class="catalog-quote" href="/#contact" data-i18n="hero.cta1">GET A QUOTE</a>
+    </nav>
+    <button class="catalog-lang" id="catalog-lang" type="button">ES</button>
+  </header>
+
+  <main class="catalog-book-shell">
+    <section class="catalog-intro">
+      <p class="catalog-eyebrow" data-i18n="catalog.book.eyebrow">SOUTH FLORIDA PATIO</p>
+      <h1 data-i18n="catalog.book.title">Pergola Collection</h1>
+      <span class="catalog-rule"></span>
+      <p data-i18n="catalog.book.intro">Minimalist design.<br />Premium materials.<br />Spaces that transform.</p>
+      <div class="catalog-intro-bottom">
+        <span>✣</span>
+        <p data-i18n="catalog.book.promise">We create spaces<br />to enjoy without limits.</p>
+        <a href="/#contact" data-i18n="hero.cta1">DESIGN YOUR PERGOLA →</a>
+      </div>
+    </section>
+    <section class="catalog-pages" aria-live="polite">
+      <div class="catalog-toolbar">
+        <span id="catalog-page-count">1 / 1</span>
+        <button id="catalog-rotate" type="button" data-i18n="catalog.book.rotate">↻ Rotate for landscape</button>
+      </div>
+      <div id="catalog-status" class="catalog-status" data-i18n="catalog.book.loading">Loading collection…</div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+      <div class="catalog-controls">
+        <button id="catalog-prev" type="button" aria-label="Previous page">←</button>
+        <div id="catalog-dots"></div>
+        <button id="catalog-next" type="button" aria-label="Next page">→</button>
+      </div>
+    </section>
+  </main>
+  <div class="catalog-lightbox" id="catalog-lightbox" hidden>
+    <button id="catalog-lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="catalog-lightbox-image" alt="" />
+  </div>
+  <script type="module" src="/src/pergolaCatalog.js"></script>
+  <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a483f00c579066080d59166" data-source="WEB_USER"></script>
+</body>
+</html>

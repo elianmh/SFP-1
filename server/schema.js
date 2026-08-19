@@ -791,6 +791,27 @@ export async function runMigrations() {
     }
   }
 
+  // ── pergola_catalog_pages ────────────────────────────────
+  // Editorial pergola collection, intentionally separate from the material
+  // mosaic and the ecommerce products. Images live in Object Storage.
+  await query(`
+    CREATE TABLE IF NOT EXISTS pergola_catalog_pages (
+      id              SERIAL PRIMARY KEY,
+      slug            VARCHAR(120) UNIQUE NOT NULL,
+      title           VARCHAR(200) NOT NULL,
+      title_es        VARCHAR(200),
+      description     TEXT,
+      description_es  TEXT,
+      image           VARCHAR(500) NOT NULL,
+      sort_order      INTEGER DEFAULT 0,
+      status          VARCHAR(20) DEFAULT 'active',
+      created_at      TIMESTAMPTZ DEFAULT NOW(),
+      updated_at      TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_pergola_catalog_pages_status
+    ON pergola_catalog_pages(status, sort_order);`);
+
   // ── portfolio_projects ───────────────────────────────────
   // Homepage "Portfolio" section — named recent builds/projects, shown
   // above the Catalog mosaic. Admin-managed via /api/portfolio/admin.
