@@ -613,6 +613,7 @@ ul, ol { list-style: none; }
 
 .hero-quicklinks {
   display: flex;
+  width: 100%;
   gap: 12px;
   justify-content: center;
   margin-top: 28px;
@@ -647,7 +648,9 @@ ul, ol { list-style: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 204px;
+  width: 416px;
+  max-width: 100%;
+  min-width: 0;
   min-height: 58px;
   padding: 16px 34px 16px 38px;
   overflow: hidden;
@@ -657,7 +660,7 @@ ul, ol { list-style: none; }
   letter-spacing: 0.28em;
   color: #ffffff;
   border: 1px solid rgba(255, 210, 133, 0.72);
-  border-radius: 999px;
+  border-radius: 0;
   background:
     linear-gradient(135deg, rgba(255, 196, 96, 0.32), rgba(111, 59, 18, 0.48)),
     rgba(10, 15, 12, 0.32);
@@ -1744,7 +1747,8 @@ ul, ol { list-style: none; }
   .hero-subtitle { font-size: 10px; letter-spacing: 1.5px; }
   .hero-quicklinks { margin-top: 16px; margin-bottom: 24px; }
   .hero-catalog-link {
-    min-width: min(220px, 82vw);
+    width: min(100%, 416px);
+    min-width: 0;
     min-height: 54px;
     padding: 14px 26px 14px 30px;
     font-size: 0.92rem;
