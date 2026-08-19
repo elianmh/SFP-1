@@ -221,6 +221,19 @@
     .img-prev-wrap { position: relative; }
     .img-prev { width: 80px; height: 60px; object-fit: contain; background: #f9fafb; border-radius: 6px; padding: 2px; border: 1px solid var(--border); }
     .img-remove { position: absolute; top: -6px; right: -6px; background: #dc2626; border: none; color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; cursor: pointer; line-height: 18px; text-align: center; }
+    .pergola-photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:10px; }
+    .pergola-photo-card { position:relative; overflow:hidden; border:1px solid var(--border); border-radius:8px; background:#f9fafb; }
+    .pergola-photo-card.is-cover { border:2px solid var(--accent); }
+    .pergola-photo-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#eef0ee; }
+    .pergola-photo-meta { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:7px; }
+    .pergola-photo-label { font-size:.62rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+    .pergola-photo-card.is-cover .pergola-photo-label { color:var(--accent); }
+    .pergola-photo-actions { display:flex; gap:3px; }
+    .pergola-photo-actions button { width:23px; height:23px; padding:0; border:1px solid var(--border); border-radius:4px; background:#fff; color:var(--text); cursor:pointer; font-size:.72rem; line-height:1; }
+    .pergola-photo-actions button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+    .pergola-photo-actions button:disabled { opacity:.35; cursor:not-allowed; }
+    .pergola-photo-actions .pc-remove-photo:hover:not(:disabled) { border-color:#dc2626; color:#dc2626; }
+    .pergola-photo-empty { grid-column:1/-1; color:var(--muted); font-size:.8rem; padding:10px 0; }
 
     .client-detail { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 18px; display: none; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .detail-section-title { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; margin-top: 18px; font-weight: 600; }
@@ -1089,9 +1102,9 @@
         <div class="field"><label>Sort Order</label><input id="pc-sort" type="number" step="1" value="0" /></div>
       </div>
       <div class="field full">
-        <label>Photo *</label>
-        <div class="upload-area"><input type="file" id="pc-img-upload" accept="image/*" /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Click to upload or replace photo</div><div class="upload-hint">PNG, JPG, WebP · Max 15MB</div></div>
-        <div class="image-preview-grid" id="pc-img-preview-grid"></div>
+        <label>Gallery Photos *</label>
+        <div class="upload-area"><input type="file" id="pc-img-upload" accept="image/*" multiple /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Click to add one or more photos</div><div class="upload-hint">PNG, JPG, WebP · Max 15MB each. Choose a cover and set the order below.</div></div>
+        <div class="pergola-photo-grid" id="pc-img-preview-grid"></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -3551,8 +3564,7 @@ async function deleteExpense(id) {
 // ── PERGOLA COLLECTION (public catalog book) ───────────────
 let pergolaCatalogPages = [];
 let editingPergolaPageId = null;
-let pendingPergolaImage = null;
-let pergolaImagePath = null;
+let pergolaPhotoEntries = [];
 
 const loadPergolaCatalog = loadSafe(async function() {
   const r = await authFetch('/api/catalog/admin/pergolas');
@@ -3571,7 +3583,7 @@ function renderPergolaCatalog() {
   }
   tbody.innerHTML = pergolaCatalogPages.map((p) => `
     <tr>
-      <td>${p.image ? `<img class="product-thumb" src="${esc(p.image)}" />` : '<div class="product-no-img">No img</div>'}</td>
+      <td>${p.image ? `<img class="product-thumb" src="${esc(p.image)}" />` : '<div class="product-no-img">No img</div>'}<div style="font-size:.68rem;color:var(--muted);margin-top:3px">${Array.isArray(p.images) ? p.images.length : 1} photo${Array.isArray(p.images) && p.images.length !== 1 ? 's' : ''}</div></td>
       <td>${esc(p.title)}</td>
       <td>${esc(p.title_es || '')}</td>
       <td><span class="pill ${p.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(p.status)}</span></td>
@@ -3585,10 +3597,29 @@ function renderPergolaCatalog() {
   tbody.querySelectorAll('.pc-del').forEach((b) => b.addEventListener('click', () => deletePergolaPage(b.dataset.id)));
 }
 
+function normalisePergolaPhotos(page) {
+  const photos = Array.isArray(page?.images) && page.images.length
+    ? page.images
+    : (page?.image ? [{ image: page.image, is_cover: true, sort_order: 0 }] : []);
+  return [...photos]
+    .sort((a, b) => Number(Boolean(b.is_cover)) - Number(Boolean(a.is_cover)) || Number(a.sort_order || 0) - Number(b.sort_order || 0))
+    .map((photo) => ({ ...photo, is_cover: Boolean(photo.is_cover) }));
+}
+function clearPergolaPhotoPreviews() {
+  pergolaPhotoEntries.forEach((photo) => {
+    if (photo.preview?.startsWith('blob:')) URL.revokeObjectURL(photo.preview);
+  });
+}
+function updatePergolaPageInMemory(page) {
+  if (!page?.id) return;
+  const index = pergolaCatalogPages.findIndex((item) => String(item.id) === String(page.id));
+  if (index >= 0) pergolaCatalogPages[index] = page;
+}
+
 function openPergolaModal(page = null) {
+  clearPergolaPhotoPreviews();
   editingPergolaPageId = page?.id || null;
-  pendingPergolaImage = null;
-  pergolaImagePath = page?.image || null;
+  pergolaPhotoEntries = normalisePergolaPhotos(page);
   document.getElementById('pergola-modal-title').textContent = page ? 'Edit Pergola Page' : 'Add Pergola Page';
   document.getElementById('pc-title-en').value = page?.title || '';
   document.getElementById('pc-title-es').value = page?.title_es || '';
@@ -3596,50 +3627,165 @@ function openPergolaModal(page = null) {
   document.getElementById('pc-description-es').value = page?.description_es || '';
   document.getElementById('pc-status').value = page?.status || 'active';
   document.getElementById('pc-sort').value = page?.sort_order ?? (pergolaCatalogPages.length ? Math.max(...pergolaCatalogPages.map((p) => Number(p.sort_order) || 0)) + 1 : 0);
+  document.getElementById('pc-img-upload').value = '';
   renderPergolaPreview();
   document.getElementById('pergola-catalog-modal').classList.add('open');
 }
-function closePergolaModal() { document.getElementById('pergola-catalog-modal').classList.remove('open'); }
+function closePergolaModal() {
+  clearPergolaPhotoPreviews();
+  document.getElementById('pergola-catalog-modal').classList.remove('open');
+}
 function renderPergolaPreview() {
   const grid = document.getElementById('pc-img-preview-grid');
-  grid.innerHTML = pergolaImagePath ? `<div class="img-prev-wrap"><img class="img-prev" src="${esc(pergolaImagePath)}" /></div>` : '';
+  if (!pergolaPhotoEntries.length) {
+    grid.innerHTML = '<p class="pergola-photo-empty">Add at least one image. The cover photo is used in the main catalog grid.</p>';
+    return;
+  }
+  grid.innerHTML = pergolaPhotoEntries.map((photo, index) => {
+    const source = photo.image || photo.preview;
+    const label = photo.is_cover ? 'Cover' : 'Gallery photo';
+    return `
+      <article class="pergola-photo-card ${photo.is_cover ? 'is-cover' : ''}">
+        <img src="${esc(source)}" alt="" />
+        <div class="pergola-photo-meta">
+          <span class="pergola-photo-label">${label}</span>
+          <div class="pergola-photo-actions">
+            <button type="button" class="pc-cover-photo" data-index="${index}" title="Use as cover" aria-label="Use as cover" ${photo.is_cover ? 'disabled' : ''}>★</button>
+            <button type="button" class="pc-move-photo" data-index="${index}" data-direction="-1" title="Move left" aria-label="Move left" ${index === 0 ? 'disabled' : ''}>←</button>
+            <button type="button" class="pc-move-photo" data-index="${index}" data-direction="1" title="Move right" aria-label="Move right" ${index === pergolaPhotoEntries.length - 1 ? 'disabled' : ''}>→</button>
+            <button type="button" class="pc-remove-photo" data-index="${index}" title="Remove from gallery" aria-label="Remove from gallery">×</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+  grid.querySelectorAll('.pc-cover-photo').forEach((button) => button.addEventListener('click', () => setPergolaCover(Number(button.dataset.index))));
+  grid.querySelectorAll('.pc-move-photo').forEach((button) => button.addEventListener('click', () => movePergolaPhoto(Number(button.dataset.index), Number(button.dataset.direction))));
+  grid.querySelectorAll('.pc-remove-photo').forEach((button) => button.addEventListener('click', () => removePergolaPhoto(Number(button.dataset.index))));
+}
+async function setPergolaCover(index) {
+  const photo = pergolaPhotoEntries[index];
+  if (!photo) return;
+  pergolaPhotoEntries.forEach((item) => { item.is_cover = item === photo; });
+  if (editingPergolaPageId && photo.id) {
+    const r = await authFetch(`/api/catalog/admin/pergolas/${editingPergolaPageId}/images/${photo.id}/cover`, { method: 'PUT' });
+    const data = await safeJson(r);
+    if (!r.ok) { toast(data?.error || 'Could not set the cover photo.'); return; }
+    updatePergolaPageInMemory(data.page);
+    pergolaPhotoEntries = normalisePergolaPhotos(data.page);
+  }
+  renderPergolaPreview();
+}
+async function movePergolaPhoto(index, direction) {
+  const swapIndex = index + direction;
+  if (swapIndex < 0 || swapIndex >= pergolaPhotoEntries.length) return;
+  [pergolaPhotoEntries[index], pergolaPhotoEntries[swapIndex]] = [pergolaPhotoEntries[swapIndex], pergolaPhotoEntries[index]];
+  if (editingPergolaPageId && pergolaPhotoEntries.every((photo) => photo.id)) {
+    const r = await authFetch(`/api/catalog/admin/pergolas/${editingPergolaPageId}/images/order`, {
+      method: 'PUT',
+      body: JSON.stringify({ ids: pergolaPhotoEntries.map((photo) => photo.id) }),
+    });
+    const data = await safeJson(r);
+    if (!r.ok) { toast(data?.error || 'Could not reorder the gallery.'); return; }
+    updatePergolaPageInMemory(data.page);
+    pergolaPhotoEntries = normalisePergolaPhotos(data.page);
+  }
+  renderPergolaPreview();
+}
+async function removePergolaPhoto(index) {
+  const photo = pergolaPhotoEntries[index];
+  if (!photo) return;
+  if (!photo.id) {
+    if (photo.preview?.startsWith('blob:')) URL.revokeObjectURL(photo.preview);
+    pergolaPhotoEntries.splice(index, 1);
+    if (!pergolaPhotoEntries.some((entry) => entry.is_cover) && pergolaPhotoEntries[0]) pergolaPhotoEntries[0].is_cover = true;
+    renderPergolaPreview();
+    return;
+  }
+  const savedPhotos = pergolaPhotoEntries.filter((entry) => entry.id);
+  if (savedPhotos.length <= 1) {
+    toast('Add and save another photo before removing the last gallery photo.');
+    return;
+  }
+  const r = await authFetch(`/api/catalog/admin/pergolas/${editingPergolaPageId}/images/${photo.id}`, { method: 'DELETE' });
+  const data = await safeJson(r);
+  if (!r.ok) { toast(data?.error || 'Could not remove the gallery photo.'); return; }
+  updatePergolaPageInMemory(data.page);
+  pergolaPhotoEntries = normalisePergolaPhotos(data.page);
+  renderPergolaPreview();
+}
+async function uploadPergolaPhoto(file) {
+  const fd = new FormData();
+  fd.append('image', file);
+  const upload = await authFetch('/api/catalog/admin/pergolas/upload', { method: 'POST', body: fd });
+  const data = await safeJson(upload);
+  if (!upload.ok || !data?.path) throw new Error(data?.error || 'Image upload failed.');
+  return data.path;
 }
 document.getElementById('add-pergola-page-btn').addEventListener('click', () => openPergolaModal());
 document.getElementById('pergola-modal-close').addEventListener('click', closePergolaModal);
 document.getElementById('pergola-modal-cancel').addEventListener('click', closePergolaModal);
 document.getElementById('pc-img-upload').addEventListener('change', (e) => {
-  pendingPergolaImage = e.target.files?.[0] || null;
-  if (pendingPergolaImage) {
-    const reader = new FileReader();
-    reader.onload = () => { pergolaImagePath = reader.result; renderPergolaPreview(); };
-    reader.readAsDataURL(pendingPergolaImage);
-  }
+  const newPhotos = Array.from(e.target.files || []).map((file) => ({
+    file,
+    preview: URL.createObjectURL(file),
+    is_cover: !pergolaPhotoEntries.some((photo) => photo.is_cover),
+  }));
+  pergolaPhotoEntries.push(...newPhotos);
+  e.target.value = '';
+  renderPergolaPreview();
 });
 document.getElementById('pergola-save-btn').addEventListener('click', async () => {
   const title = document.getElementById('pc-title-en').value.trim();
   if (!title) { toast('English title is required.'); return; }
+  if (!pergolaPhotoEntries.length) { toast('Add at least one photo.'); return; }
   const saveBtn = document.getElementById('pergola-save-btn');
   saveBtn.disabled = true;
   try {
-    if (pendingPergolaImage) {
-      const fd = new FormData(); fd.append('image', pendingPergolaImage);
-      const upload = await fetch(`${API}/api/catalog/admin/pergolas/upload`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd });
-      const upData = await safeJson(upload);
-      if (!upload.ok || !upData?.path) throw new Error(upData?.error || 'Image upload failed.');
-      pergolaImagePath = upData.path;
-    }
-    if (!pergolaImagePath) throw new Error('A photo is required.');
     const body = {
       title, title_es: document.getElementById('pc-title-es').value.trim(),
       description: document.getElementById('pc-description-en').value.trim(),
       description_es: document.getElementById('pc-description-es').value.trim(),
-      image: pergolaImagePath, status: document.getElementById('pc-status').value,
+      status: document.getElementById('pc-status').value,
       sort_order: Number(document.getElementById('pc-sort').value) || 0,
     };
-    const path = editingPergolaPageId ? `/api/catalog/admin/pergolas/${editingPergolaPageId}` : '/api/catalog/admin/pergolas';
-    const result = await authFetch(path, { method: editingPergolaPageId ? 'PUT' : 'POST', body: JSON.stringify(body) });
-    const resultData = await safeJson(result);
-    if (!result.ok) throw new Error(resultData?.error || 'Save failed.');
+    let pageId = editingPergolaPageId;
+    if (!pageId) {
+      const cover = pergolaPhotoEntries.find((photo) => photo.is_cover) || pergolaPhotoEntries[0];
+      cover.image = cover.image || await uploadPergolaPhoto(cover.file);
+      const result = await authFetch('/api/catalog/admin/pergolas', {
+        method: 'POST',
+        body: JSON.stringify({ ...body, image: cover.image }),
+      });
+      const resultData = await safeJson(result);
+      if (!result.ok || !resultData?.page) throw new Error(resultData?.error || 'Save failed.');
+      pageId = resultData.page.id;
+      const createdCover = normalisePergolaPhotos(resultData.page).find((photo) => photo.image === cover.image);
+      cover.id = createdCover?.id;
+    } else {
+      const result = await authFetch(`/api/catalog/admin/pergolas/${pageId}`, { method: 'PUT', body: JSON.stringify(body) });
+      const resultData = await safeJson(result);
+      if (!result.ok || !resultData?.page) throw new Error(resultData?.error || 'Save failed.');
+    }
+
+    for (const photo of pergolaPhotoEntries) {
+      if (photo.id) continue;
+      photo.image = photo.image || await uploadPergolaPhoto(photo.file);
+      const add = await authFetch(`/api/catalog/admin/pergolas/${pageId}/images`, {
+        method: 'POST',
+        body: JSON.stringify({ image: photo.image, is_cover: Boolean(photo.is_cover) }),
+      });
+      const addData = await safeJson(add);
+      if (!add.ok || !addData?.image) throw new Error(addData?.error || 'Could not add gallery photo.');
+      photo.id = addData.image.id;
+    }
+    if (pergolaPhotoEntries.every((photo) => photo.id)) {
+      const order = await authFetch(`/api/catalog/admin/pergolas/${pageId}/images/order`, {
+        method: 'PUT',
+        body: JSON.stringify({ ids: pergolaPhotoEntries.map((photo) => photo.id) }),
+      });
+      const orderData = await safeJson(order);
+      if (!order.ok) throw new Error(orderData?.error || 'Could not order the gallery.');
+    }
     closePergolaModal(); await loadPergolaCatalog(); toast('Pergola page saved.');
   } catch (err) {
     toast(err.message || 'Could not save pergola page.');

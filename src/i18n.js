@@ -65,7 +65,7 @@ export const translations = {
     'hero.title': 'South Florida Patio',
     'hero.tagline': 'Bioclimatic Architecture',
     'hero.cta1': 'Request a Quote',
-    'hero.cta2': 'View Packages',
+    'hero.cta2': 'Design Packages',
     'hero.video_credit': 'Stock video for illustrative purposes only',
 
     // Tagline
@@ -439,7 +439,7 @@ export const translations = {
     // Nav
     'nav.packages': 'Paquetes',
     'nav.portfolio': 'Portafolio',
-    'nav.catalog': 'Materiales',
+    'nav.catalog': 'Catálogo',
     'nav.engineering': 'Ingeniería',
     'nav.contact': 'Contacto',
     'nav.store': 'Catálogo',
@@ -501,7 +501,7 @@ export const translations = {
     'hero.title': 'South Florida Patio',
     'hero.tagline': 'Arquitectura Bioclimática',
     'hero.cta1': 'Solicitar Cotización',
-    'hero.cta2': 'Ver Paquetes',
+    'hero.cta2': 'Paquetes de Diseño',
     'hero.video_credit': 'Video de stock, solo con fines ilustrativos',
 
     // Tagline
@@ -564,7 +564,7 @@ export const translations = {
     'portfolio.label': 'Portafolio',
     'portfolio.title': 'Trabajo Reciente',
     'portfolio.subtitle': 'Algunas de nuestras pérgolas y construcciones exteriores recientes.',
-    'catalog.label': 'Materiales',
+    'catalog.label': 'Catálogo',
     'catalog.title': 'Nuestros Materiales',
     'catalog.subtitle': 'Toca los materiales que te gusten y los adjuntaremos a tu solicitud de cotización.',
     'catalog.stack.label': 'seleccionados',

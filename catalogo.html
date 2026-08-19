@@ -50,9 +50,14 @@
       <button id="catalog-gallery-toggle" class="catalog-gallery-toggle" type="button" aria-pressed="false" data-i18n="catalog.book.gallery">VIEW ALL PERGOLAS</button>
     </section>
   </main>
-  <div class="catalog-lightbox" id="catalog-lightbox" hidden>
-    <button id="catalog-lightbox-close" type="button" aria-label="Close">×</button>
-    <img id="catalog-lightbox-image" alt="" />
+  <div class="catalog-lightbox" id="catalog-lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded project photo">
+    <button id="catalog-lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+    <button id="catalog-lightbox-prev" class="catalog-lightbox-nav catalog-lightbox-prev" type="button" aria-label="Previous photo">←</button>
+    <figure class="catalog-lightbox-figure">
+      <img id="catalog-lightbox-image" alt="" />
+      <figcaption id="catalog-lightbox-count"></figcaption>
+    </figure>
+    <button id="catalog-lightbox-next" class="catalog-lightbox-nav catalog-lightbox-next" type="button" aria-label="Next photo">→</button>
   </div>
   <script type="module" src="/src/pergolaCatalog.js"></script>
   <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a483f00c579066080d59166" data-source="WEB_USER"></script>

@@ -250,10 +250,9 @@ ul, ol { list-style: none; }
 }
 
 .site-header.header-scrolled::before {
-  background: linear-gradient(to bottom,
-    rgba(var(--color-overlay-rgb), 0.92) 0%,
-    rgba(var(--color-overlay-rgb), 0.82) 55%,
-    rgba(var(--color-overlay-rgb), 0) 100%);
+  /* Keep the compact scrolled header transparent instead of turning into
+     a solid palette-colored bar over the page content. */
+  opacity: 0;
 }
 
 .header-inner {

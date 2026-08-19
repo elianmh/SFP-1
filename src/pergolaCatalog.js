@@ -1,10 +1,59 @@
 const requestedLang = new URLSearchParams(location.search).get('lang');
 const requestedView = new URLSearchParams(location.search).get('view');
 const savedLang = (() => { try { return localStorage.getItem('sfp_lang'); } catch { return null; } })();
-const state = { pages: [], index: 0, gallery: requestedView === 'gallery', lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en' };
+const state = {
+  pages: [],
+  index: 0,
+  photoIndex: 0,
+  lightboxPageIndex: null,
+  lightboxPhotoIndex: 0,
+  gallery: requestedView === 'gallery',
+  lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en',
+};
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const text = (page, key) => state.lang === 'es' ? (page[`${key}_es`] || page[key]) : page[key];
+const imagesFor = (page) => {
+  const images = Array.isArray(page?.images) && page.images.length ? page.images : (page?.image ? [{ image: page.image, is_cover: true }] : []);
+  return [...images]
+    .filter((photo) => typeof photo?.image === 'string' && photo.image)
+    .sort((a, b) => Number(Boolean(b.is_cover)) - Number(Boolean(a.is_cover)) || Number(a.sort_order || 0) - Number(b.sort_order || 0));
+};
+
+function selectPage(index) {
+  state.index = index;
+  state.photoIndex = 0;
+}
+function closeLightbox() {
+  state.lightboxPageIndex = null;
+  $('catalog-lightbox').hidden = true;
+}
+function renderLightbox() {
+  const page = state.pages[state.lightboxPageIndex];
+  const photos = imagesFor(page);
+  if (!page || !photos.length) return closeLightbox();
+  state.lightboxPhotoIndex = Math.max(0, Math.min(state.lightboxPhotoIndex, photos.length - 1));
+  const photo = photos[state.lightboxPhotoIndex];
+  $('catalog-lightbox-image').src = photo.image;
+  $('catalog-lightbox-image').alt = text(page, 'title');
+  $('catalog-lightbox-count').textContent = photos.length > 1 ? `${state.lightboxPhotoIndex + 1} / ${photos.length}` : '';
+  $('catalog-lightbox-prev').disabled = state.lightboxPhotoIndex === 0;
+  $('catalog-lightbox-next').disabled = state.lightboxPhotoIndex === photos.length - 1;
+  $('catalog-lightbox').hidden = false;
+}
+function openLightbox(pageIndex, photoIndex = 0) {
+  state.lightboxPageIndex = pageIndex;
+  state.lightboxPhotoIndex = photoIndex;
+  renderLightbox();
+}
+function moveLightbox(delta) {
+  if (state.lightboxPageIndex === null) return;
+  const photos = imagesFor(state.pages[state.lightboxPageIndex]);
+  const next = state.lightboxPhotoIndex + delta;
+  if (next < 0 || next >= photos.length) return;
+  state.lightboxPhotoIndex = next;
+  renderLightbox();
+}
 
 const copy = {
   en: {
@@ -56,24 +105,64 @@ function render() {
     ? `${state.pages.length} ${state.lang === 'es' ? 'PÉRGOLAS' : 'PERGOLAS'}`
     : `${state.index + 1} / ${state.pages.length}`;
   if (state.gallery) {
-    grid.innerHTML = state.pages.map((galleryPage, i) => `
-      <article class="catalog-gallery-card" data-gallery-page="${i}">
-        <button class="catalog-image-button" type="button" data-lightbox="${esc(galleryPage.image)}">
-          <img src="${esc(galleryPage.image)}" alt="${esc(text(galleryPage, 'title'))}" loading="lazy" />
-          <span>⤢</span>
-        </button>
-        <div class="catalog-card-copy">
-          <h2>${esc(text(galleryPage, 'title'))}</h2>
-          <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
-        </div>
-      </article>`).join('');
+    grid.innerHTML = state.pages.map((galleryPage, i) => {
+      const photos = imagesFor(galleryPage);
+      const cover = photos[0]?.image;
+      const photoCount = photos.length;
+      const photoLabel = state.lang === 'es'
+        ? `VER ${photoCount} ${photoCount === 1 ? 'FOTO' : 'FOTOS'}`
+        : `VIEW ${photoCount} ${photoCount === 1 ? 'PHOTO' : 'PHOTOS'}`;
+      return `
+        <article class="catalog-gallery-card" data-gallery-page="${i}">
+          ${cover ? `
+            <button class="catalog-image-button" type="button" data-open-lightbox="${i}" data-photo-index="0" aria-label="View ${esc(text(galleryPage, 'title'))} photos">
+              <img src="${esc(cover)}" alt="${esc(text(galleryPage, 'title'))}" loading="lazy" />
+              <span>⤢</span>
+            </button>` : ''}
+          <div class="catalog-card-copy">
+            <h2>${esc(text(galleryPage, 'title'))}</h2>
+            <button class="catalog-gallery-view-photos" type="button" data-open-lightbox="${i}" data-photo-index="0" aria-label="${photoLabel}">
+              ${photoLabel} <span aria-hidden="true">→</span>
+            </button>
+            <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
+          </div>
+        </article>`;
+    }).join('');
   } else {
+    const photos = imagesFor(page);
+    if (!photos.length) {
+      grid.innerHTML = `
+        <article class="catalog-card">
+          <div class="catalog-card-copy">
+            <h2>${esc(text(page, 'title'))}</h2>
+            <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
+            <p>${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
+          </div>
+        </article>`;
+      $('catalog-prev').disabled = state.index === 0;
+      $('catalog-next').disabled = state.index === state.pages.length - 1;
+      $('catalog-dots').innerHTML = state.pages.map((_, i) => `<button class="${i === state.index ? 'active' : ''}" data-page="${i}" aria-label="${i + 1}"></button>`).join('');
+      return;
+    }
+    state.photoIndex = Math.max(0, Math.min(state.photoIndex, photos.length - 1));
+    const selectedPhoto = photos[state.photoIndex];
+    const photoCount = photos.length === 1
+      ? (state.lang === 'es' ? '1 FOTO DEL PROYECTO' : '1 PROJECT PHOTO')
+      : `${photos.length} ${state.lang === 'es' ? 'FOTOS DEL PROYECTO' : 'PROJECT PHOTOS'}`;
     grid.innerHTML = `
       <article class="catalog-card">
-        <button class="catalog-image-button" type="button" data-lightbox="${esc(page.image)}">
-          <img src="${esc(page.image)}" alt="${esc(text(page, 'title'))}" />
+        <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${state.photoIndex}" aria-label="Expand ${esc(text(page, 'title'))} photo">
+          <img src="${esc(selectedPhoto.image)}" alt="${esc(text(page, 'title'))}" />
           <span>⤢</span>
         </button>
+        ${photos.length > 1 ? `
+          <div class="catalog-photo-thumbs" aria-label="${state.lang === 'es' ? 'Fotos del proyecto' : 'Project photos'}">
+            ${photos.map((photo, index) => `
+              <button class="catalog-photo-thumb ${index === state.photoIndex ? 'active' : ''}" type="button" data-select-photo="${index}" aria-label="${state.lang === 'es' ? 'Ver foto' : 'View photo'} ${index + 1}">
+                <img src="${esc(photo.image)}" alt="" loading="lazy" />
+              </button>`).join('')}
+          </div>` : ''}
+        <p class="catalog-photo-count">${photoCount}</p>
         <div class="catalog-card-copy">
           <h2>${esc(text(page, 'title'))}</h2>
           <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
@@ -112,29 +201,40 @@ async function load() {
     $('catalog-status').textContent = state.lang === 'es' ? 'No se pudo cargar el catálogo.' : 'The catalog could not be loaded.';
   }
 }
-$('catalog-prev').addEventListener('click', () => { if (state.index) { state.index--; render(); syncPageUrl(); } });
-$('catalog-next').addEventListener('click', () => { if (state.index < state.pages.length - 1) { state.index++; render(); syncPageUrl(); } });
-$('catalog-dots').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { state.index = Number(b.dataset.page); render(); syncPageUrl(); } });
+$('catalog-prev').addEventListener('click', () => { if (state.index) { selectPage(state.index - 1); render(); syncPageUrl(); } });
+$('catalog-next').addEventListener('click', () => { if (state.index < state.pages.length - 1) { selectPage(state.index + 1); render(); syncPageUrl(); } });
+$('catalog-dots').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { selectPage(Number(b.dataset.page)); render(); syncPageUrl(); } });
 $('catalog-gallery-toggle').addEventListener('click', () => { state.gallery = !state.gallery; render(); syncPageUrl(); });
 $('catalog-grid').addEventListener('click', (e) => {
-  const button = e.target.closest('[data-lightbox]');
-  if (button) {
-    $('catalog-lightbox-image').src = button.dataset.lightbox;
-    $('catalog-lightbox').hidden = false;
+  const thumbnail = e.target.closest('[data-select-photo]');
+  if (thumbnail) {
+    state.photoIndex = Number(thumbnail.dataset.selectPhoto);
+    render();
     return;
   }
+  const button = e.target.closest('[data-open-lightbox]');
+  if (button) return openLightbox(Number(button.dataset.openLightbox), Number(button.dataset.photoIndex || 0));
   if (state.gallery) {
     const card = e.target.closest('[data-gallery-page]');
     if (card) {
-      state.index = Number(card.dataset.galleryPage);
+      selectPage(Number(card.dataset.galleryPage));
       state.gallery = false;
       render();
       syncPageUrl();
     }
   }
 });
-$('catalog-lightbox-close').addEventListener('click', () => { $('catalog-lightbox').hidden = true; });
-$('catalog-lightbox').addEventListener('click', (e) => { if (e.target.id === 'catalog-lightbox') e.currentTarget.hidden = true; });
+$('catalog-lightbox-close').addEventListener('click', closeLightbox);
+$('catalog-lightbox-prev').addEventListener('click', () => moveLightbox(-1));
+$('catalog-lightbox-next').addEventListener('click', () => moveLightbox(1));
+$('catalog-lightbox').addEventListener('click', (e) => { if (e.target.id === 'catalog-lightbox') closeLightbox(); });
+let lightboxTouchStartX = 0;
+$('catalog-lightbox').addEventListener('touchstart', (e) => { lightboxTouchStartX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
+$('catalog-lightbox').addEventListener('touchend', (e) => {
+  const distance = (e.changedTouches[0]?.clientX || 0) - lightboxTouchStartX;
+  if (Math.abs(distance) < 45) return;
+  moveLightbox(distance < 0 ? 1 : -1);
+}, { passive: true });
 $('catalog-lang').addEventListener('click', () => {
   state.lang = state.lang === 'es' ? 'en' : 'es';
   try { localStorage.setItem('sfp_lang', state.lang); } catch {}
@@ -143,9 +243,15 @@ $('catalog-lang').addEventListener('click', () => {
 });
 $('catalog-rotate').addEventListener('click', () => document.body.classList.toggle('catalog-landscape'));
 document.addEventListener('keydown', (e) => {
+  if (state.lightboxPageIndex !== null) {
+    if (e.key === 'ArrowLeft') moveLightbox(-1);
+    if (e.key === 'ArrowRight') moveLightbox(1);
+    if (e.key === 'Escape') closeLightbox();
+    return;
+  }
   if (!state.gallery && e.key === 'ArrowLeft') $('catalog-prev').click();
   if (!state.gallery && e.key === 'ArrowRight') $('catalog-next').click();
-  if (e.key === 'Escape') $('catalog-lightbox-close').click();
+  if (e.key === 'Escape') closeLightbox();
 });
 applyCopy();
 load();

@@ -812,6 +812,24 @@ export async function runMigrations() {
   await query(`CREATE INDEX IF NOT EXISTS idx_pergola_catalog_pages_status
     ON pergola_catalog_pages(status, sort_order);`);
 
+  // Each editorial page can have an ordered gallery. The page-level `image`
+  // remains the cover for existing consumers, while this table owns the
+  // gallery membership only (never the underlying Object Storage file).
+  await query(`
+    CREATE TABLE IF NOT EXISTS pergola_catalog_images (
+      id              SERIAL PRIMARY KEY,
+      pergola_page_id INTEGER NOT NULL REFERENCES pergola_catalog_pages(id) ON DELETE CASCADE,
+      image           VARCHAR(500) NOT NULL,
+      sort_order      INTEGER NOT NULL DEFAULT 0,
+      is_cover        BOOLEAN NOT NULL DEFAULT false,
+      created_at      TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_pergola_catalog_images_page
+    ON pergola_catalog_images(pergola_page_id, sort_order, id);`);
+  await query(`CREATE UNIQUE INDEX IF NOT EXISTS idx_pergola_catalog_images_one_cover
+    ON pergola_catalog_images(pergola_page_id) WHERE is_cover;`);
+
   // ── portfolio_projects ───────────────────────────────────
   // Homepage "Portfolio" section — named recent builds/projects, shown
   // above the Catalog mosaic. Admin-managed via /api/portfolio/admin.
@@ -901,6 +919,21 @@ export async function runMigrations() {
       ]);
     }
     if (published.rows.length) console.log(`[DB] Seeded ${published.rows.length} pergola pages from published portfolio.`);
+  }
+
+  // Backfill every existing page independently. A blanket "gallery table is
+  // empty" guard would skip pages added after an earlier deploy, so only add
+  // the legacy cover where that specific page has no gallery rows yet.
+  const galleryBackfill = await query(`
+    INSERT INTO pergola_catalog_images (pergola_page_id, image, sort_order, is_cover)
+    SELECT p.id, p.image, 0, true
+    FROM pergola_catalog_pages p
+    WHERE NOT EXISTS (
+      SELECT 1 FROM pergola_catalog_images i WHERE i.pergola_page_id = p.id
+    );
+  `);
+  if (galleryBackfill.rowCount) {
+    console.log(`[DB] Added existing covers to ${galleryBackfill.rowCount} pergola galleries.`);
   }
 
   console.log('[DB] Migrations complete ✓');
