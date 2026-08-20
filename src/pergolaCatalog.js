@@ -12,7 +12,6 @@ const state = {
   mobileStacked: mobileViewport.matches,
   gallery: requestedView === 'gallery',
   detail: requestedView === 'project' && Boolean(requestedPage),
-  detailGridScale: mobileViewport.matches ? 2 : 3,
   lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en',
 };
 const $ = (id) => document.getElementById(id);
@@ -110,6 +109,20 @@ function applyCopy() {
   $('catalog-lang').textContent = state.lang === 'es' ? 'EN' : 'ES';
   render();
 }
+const editorialCopy = {
+  en: [
+    { eyebrow: 'BY THE WATER', title: 'A room that opens to the view.', body: 'The structure draws the eye toward the water while creating a sheltered place to gather, cook and unwind.' },
+    { eyebrow: 'MATERIAL & LIGHT', title: 'Warmth, shade and open sky.', body: 'Textured wood, clean lines and shifting daylight give the outdoor space its own quiet rhythm.' },
+    { eyebrow: 'MADE FOR LIVING', title: 'Everyday moments, elevated.', body: 'From an early coffee to a long dinner, each angle is designed to feel effortless and connected.' },
+    { eyebrow: 'MIAMI VIBES', title: 'Built around the way you live outside.', body: 'A relaxed composition of pool, patio and pergola makes the landscape feel like another room of the home.' },
+  ],
+  es: [
+    { eyebrow: 'JUNTO AL AGUA', title: 'Un espacio que se abre hacia la vista.', body: 'La estructura dirige la mirada al agua y crea un lugar protegido para reunirse, cocinar y descansar.' },
+    { eyebrow: 'MATERIAL Y LUZ', title: 'Calidez, sombra y cielo abierto.', body: 'La madera texturizada, las líneas limpias y la luz cambiante dan al exterior un ritmo sereno.' },
+    { eyebrow: 'HECHO PARA VIVIR', title: 'Momentos cotidianos, mejorados.', body: 'Desde el café de la mañana hasta una cena larga, cada ángulo está pensado para sentirse natural y conectado.' },
+    { eyebrow: 'MIAMI VIBES', title: 'Diseñado para vivir más al aire libre.', body: 'Una composición relajada de piscina, patio y pérgola hace que el paisaje se sienta como otra habitación del hogar.' },
+  ],
+};
 function editorialPhoto(page, photo, index, extraClass = '') {
   return `
     <figure class="catalog-detail-photo ${extraClass}">
@@ -121,42 +134,95 @@ function editorialPhoto(page, photo, index, extraClass = '') {
     </figure>
   `;
 }
-function buildEditorialSections(page, photos) {
-  return photos.map((photo, index) => `
-    <div class="catalog-editorial-section is-single is-single-pattern-${(index % 6) + 1}">
-      ${editorialPhoto(page, photo, index)}
-    </div>
-  `).join('');
-}
-function buildAppleGallery(page, photos, offset) {
-  const zoomInLabel = state.lang === 'es' ? 'Aumentar tamaño de celdas' : 'Make tiles larger';
-  const zoomOutLabel = state.lang === 'es' ? 'Reducir tamaño de celdas' : 'Make tiles smaller';
-  const galleryLabel = state.lang === 'es' ? 'Galería visual' : 'Visual gallery';
-  const photoLabel = state.lang === 'es' ? 'fotos' : 'photos';
+function editorialText(copyIndex, extraClass = '') {
+  const entry = editorialCopy[state.lang][copyIndex % editorialCopy[state.lang].length];
   return `
-    <section class="catalog-apple-gallery" aria-label="${galleryLabel}">
-      <div class="catalog-apple-gallery-heading">
-        <div>
-          <p class="catalog-editorial-eyebrow">${state.lang === 'es' ? 'LA HISTORIA CONTINÚA' : 'THE STORY CONTINUES'}</p>
-          <h3>${state.lang === 'es' ? 'Detalles para descubrir' : 'Details to discover'}</h3>
-          <p>${photos.length} ${photoLabel}</p>
-        </div>
-        <div class="catalog-grid-zoom" role="group" aria-label="${state.lang === 'es' ? 'Tamaño de la cuadrícula' : 'Grid size'}">
-          <button type="button" data-grid-zoom="out" aria-label="${zoomOutLabel}" title="${zoomOutLabel}">−</button>
-          <span aria-live="polite">${state.detailGridScale} ×</span>
-          <button type="button" data-grid-zoom="in" aria-label="${zoomInLabel}" title="${zoomInLabel}">＋</button>
-        </div>
-      </div>
-      <div class="catalog-apple-grid" data-grid-scale="${state.detailGridScale}" style="--grid-columns:${state.detailGridScale}">
-        ${photos.map((photo, index) => editorialPhoto(
-          page,
-          photo,
-          offset + index,
-          `catalog-grid-tile is-grid-pattern-${index + 1}`
-        )).join('')}
-      </div>
+    <section class="catalog-editorial-copy ${extraClass}">
+      <p class="catalog-editorial-eyebrow">${entry.eyebrow}</p>
+      <h3>${entry.title}</h3>
+      <p>${entry.body}</p>
     </section>
   `;
+}
+function buildEditorialSections(page, photos) {
+  const sections = [];
+  let cursor = 0;
+  let copyIndex = 0;
+  const photo = (index, className = '') => editorialPhoto(page, photos[index], index, className);
+
+  if (photos.length >= 3) {
+    sections.push(`
+      <section class="catalog-story-section is-opening">
+        <div class="catalog-story-opening-images">
+          ${photo(0, 'is-opening-left')}
+          ${photo(1, 'is-opening-right')}
+        </div>
+        ${editorialText(copyIndex++, 'is-opening-copy')}
+        <div class="catalog-story-feature">
+          ${photo(2, 'is-opening-feature')}
+        </div>
+      </section>
+    `);
+    cursor = 3;
+  } else if (photos.length === 2) {
+    sections.push(`
+      <section class="catalog-story-section is-opening is-opening-compact">
+        <div class="catalog-story-opening-images">
+          ${photo(0, 'is-opening-left')}
+          ${photo(1, 'is-opening-right')}
+        </div>
+        ${editorialText(copyIndex++, 'is-opening-copy')}
+      </section>
+    `);
+    cursor = 2;
+  } else if (photos.length === 1) {
+    sections.push(`
+      <section class="catalog-story-section is-solo-feature">
+        ${photo(0, 'is-solo-photo')}
+        ${editorialText(copyIndex++, 'is-solo-copy')}
+      </section>
+    `);
+    cursor = 1;
+  }
+
+  while (cursor < photos.length) {
+    const remaining = photos.length - cursor;
+    if (remaining >= 4) {
+      const start = cursor;
+      sections.push(`
+        <section class="catalog-story-section is-collage">
+          <div class="catalog-story-collage">
+            ${photo(start, 'is-collage-a')}
+            ${photo(start + 1, 'is-collage-b')}
+            ${editorialText(copyIndex++, 'is-collage-copy')}
+            ${photo(start + 2, 'is-collage-c')}
+            ${photo(start + 3, 'is-collage-d')}
+          </div>
+        </section>
+      `);
+      cursor += 4;
+    } else if (remaining >= 2) {
+      const start = cursor;
+      sections.push(`
+        <section class="catalog-story-section is-split">
+          <div class="catalog-story-split-main">${photo(start, 'is-split-main-photo')}</div>
+          ${editorialText(copyIndex++, 'is-split-copy')}
+          <div class="catalog-story-split-detail">${photo(start + 1, 'is-split-detail-photo')}</div>
+        </section>
+      `);
+      cursor += 2;
+    } else {
+      sections.push(`
+        <section class="catalog-story-section is-solo-feature">
+          ${photo(cursor, 'is-solo-photo')}
+          ${editorialText(copyIndex++, 'is-solo-copy')}
+        </section>
+      `);
+      cursor += 1;
+    }
+  }
+
+  return sections.join('');
 }
 function render() {
   const grid = $('catalog-grid');
@@ -189,8 +255,6 @@ function render() {
     : state.lang === 'es' ? 'Colección de Pérgolas | South Florida Patio' : 'Pergola Collection | South Florida Patio';
   if (state.detail) {
     const photos = imagesFor(page);
-    const editorialPhotos = photos.slice(0, Math.min(6, photos.length));
-    const gridPhotos = photos.slice(6);
     grid.innerHTML = `
       <article class="catalog-project-detail">
         <div class="catalog-project-detail-heading">
@@ -199,10 +263,9 @@ function render() {
           <p>${esc(text(page, 'description'))}</p>
         </div>
         <div class="catalog-project-detail-photos">
-          ${photos.length ? buildEditorialSections(page, editorialPhotos) : `
+          ${photos.length ? buildEditorialSections(page, photos) : `
             <p class="catalog-detail-empty">${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
           `}
-          ${gridPhotos.length > 0 ? buildAppleGallery(page, gridPhotos, editorialPhotos.length) : ''}
         </div>
       </article>`;
     return;
@@ -321,15 +384,6 @@ $('catalog-project-back').addEventListener('click', () => {
   syncPageUrl();
 });
 $('catalog-grid').addEventListener('click', (e) => {
-  const gridZoom = e.target.closest('[data-grid-zoom]');
-  if (gridZoom) {
-    const minScale = state.mobileStacked ? 1 : 2;
-    const maxScale = 5;
-    const direction = gridZoom.dataset.gridZoom === 'in' ? -1 : 1;
-    state.detailGridScale = Math.max(minScale, Math.min(maxScale, state.detailGridScale + direction));
-    render();
-    return;
-  }
   const thumbnail = e.target.closest('[data-select-photo]');
   if (thumbnail) {
     state.photoIndex = Number(thumbnail.dataset.selectPhoto);
@@ -386,7 +440,6 @@ $('catalog-lang').addEventListener('click', () => {
 });
 mobileViewport.addEventListener('change', () => {
   state.mobileStacked = mobileViewport.matches;
-  state.detailGridScale = Math.min(state.detailGridScale, mobileViewport.matches ? 2 : 5);
   render();
 });
 document.addEventListener('keydown', (e) => {
