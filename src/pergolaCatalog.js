@@ -139,6 +139,7 @@ const copy = {
     'catalog.book.empty': 'The collection is being prepared. Check back soon.',
     'catalog.book.gallery': 'VIEW ALL PERGOLAS', 'catalog.book.single': 'VIEW ONE PERGOLA',
     'catalog.book.projectBack': '← VIEW ALL PERGOLAS', 'catalog.book.viewProject': 'VIEW PROJECT',
+     'catalog.book.previousProject': 'PREVIOUS PROJECT', 'catalog.book.nextProject': 'NEXT PROJECT',
      'catalog.book.zoomIn': 'Zoom in', 'catalog.book.zoomOut': 'Zoom out', 'catalog.book.zoomReset': 'Reset zoom',
   },
   es: {
@@ -151,6 +152,7 @@ const copy = {
     'catalog.book.empty': 'La colección se está preparando. Regresa pronto.',
     'catalog.book.gallery': 'VER TODAS LAS PÉRGOLAS', 'catalog.book.single': 'VER UNA PÉRGOLA',
     'catalog.book.projectBack': '← VER TODAS LAS PÉRGOLAS', 'catalog.book.viewProject': 'VER PROYECTO',
+     'catalog.book.previousProject': 'PROYECTO ANTERIOR', 'catalog.book.nextProject': 'SIGUIENTE PROYECTO',
      'catalog.book.zoomIn': 'Acercar', 'catalog.book.zoomOut': 'Alejar', 'catalog.book.zoomReset': 'Restablecer zoom',
   },
 };
@@ -167,6 +169,10 @@ function applyCopy() {
   $('catalog-lightbox-zoom-out').title = copy[state.lang]['catalog.book.zoomOut'];
   $('catalog-lightbox-zoom-reset').setAttribute('aria-label', copy[state.lang]['catalog.book.zoomReset']);
   $('catalog-lightbox-zoom-reset').title = copy[state.lang]['catalog.book.zoomReset'];
+  $('catalog-prev-label').textContent = copy[state.lang]['catalog.book.previousProject'];
+  $('catalog-next-label').textContent = copy[state.lang]['catalog.book.nextProject'];
+  $('catalog-detail-prev-label').textContent = copy[state.lang]['catalog.book.previousProject'];
+  $('catalog-detail-next-label').textContent = copy[state.lang]['catalog.book.nextProject'];
   render();
 }
 const editorialCopy = {
@@ -290,9 +296,11 @@ function render() {
   const galleryToggle = $('catalog-gallery-toggle');
   const projectGalleryButton = $('catalog-project-gallery');
   const projectBack = $('catalog-project-back');
+  const projectNavigation = $('catalog-detail-navigation');
   const controls = document.querySelector('.catalog-controls');
   const hasPages = state.pages.length > 0;
   const shouldShowGallery = !state.detail && (state.gallery || state.mobileStacked);
+  const showProjectNavigation = !shouldShowGallery && hasPages;
   galleryToggle.style.display = state.mobileStacked || state.detail ? 'none' : (hasPages ? '' : 'none');
   galleryToggle.setAttribute('aria-pressed', String(shouldShowGallery));
   galleryToggle.innerHTML = shouldShowGallery
@@ -300,9 +308,12 @@ function render() {
     : copy[state.lang]['catalog.book.gallery'];
   grid.classList.toggle('is-gallery', shouldShowGallery);
   grid.classList.toggle('is-detail', state.detail);
-  controls.classList.toggle('is-hidden', shouldShowGallery || state.detail || !hasPages);
+  controls.classList.toggle('is-hidden', !hasPages || showProjectNavigation);
   projectGalleryButton.hidden = shouldShowGallery || state.detail || !page || !imagesFor(page).length;
   projectBack.hidden = !state.detail;
+  projectNavigation.hidden = !showProjectNavigation;
+  $('catalog-detail-prev').disabled = state.index === 0;
+  $('catalog-detail-next').disabled = state.index === state.pages.length - 1;
   $('catalog-status').style.display = page ? 'none' : 'block';
   if (!page) { $('catalog-status').textContent = copy[state.lang]['catalog.book.empty']; grid.innerHTML = ''; return; }
   $('catalog-page-count').textContent = state.detail
@@ -321,6 +332,10 @@ function render() {
           <p class="catalog-card-kicker">${state.lang === 'es' ? 'PROYECTO DE PÉRGOLA' : 'PERGOLA PROJECT'}</p>
           <h2>${esc(text(page, 'title'))}</h2>
           <p>${esc(text(page, 'description'))}</p>
+          <button class="catalog-project-photo-count" type="button" data-open-lightbox="${state.index}" data-photo-index="0">
+            ${state.lang === 'es' ? `VER ${photos.length} ${photos.length === 1 ? 'FOTO' : 'FOTOS'}` : `VIEW ${photos.length} ${photos.length === 1 ? 'PHOTO' : 'PHOTOS'}`}
+            <span aria-hidden="true">→</span>
+          </button>
            ${tierSeal(page)}
         </div>
         <div class="catalog-project-detail-photos">
@@ -404,6 +419,13 @@ function render() {
   $('catalog-next').disabled = state.index === state.pages.length - 1;
   $('catalog-dots').innerHTML = state.pages.map((_, i) => `<button class="${i === state.index ? 'active' : ''}" data-page="${i}" aria-label="${i + 1}"></button>`).join('');
 }
+function moveProject(delta) {
+  const nextIndex = state.index + delta;
+  if (nextIndex < 0 || nextIndex >= state.pages.length) return;
+  selectPage(nextIndex);
+  render();
+  syncPageUrl();
+}
 function syncPageUrl() {
   const page = state.pages[state.index];
   const url = new URL(location.href);
@@ -437,8 +459,10 @@ async function load() {
     $('catalog-status').textContent = state.lang === 'es' ? 'No se pudo cargar el catálogo.' : 'The catalog could not be loaded.';
   }
 }
-$('catalog-prev').addEventListener('click', () => { if (state.index) { selectPage(state.index - 1); render(); syncPageUrl(); } });
-$('catalog-next').addEventListener('click', () => { if (state.index < state.pages.length - 1) { selectPage(state.index + 1); render(); syncPageUrl(); } });
+$('catalog-prev').addEventListener('click', () => moveProject(-1));
+$('catalog-next').addEventListener('click', () => moveProject(1));
+$('catalog-detail-prev').addEventListener('click', () => moveProject(-1));
+$('catalog-detail-next').addEventListener('click', () => moveProject(1));
 $('catalog-dots').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { selectPage(Number(b.dataset.page)); render(); syncPageUrl(); } });
 $('catalog-gallery-toggle').addEventListener('click', () => { state.gallery = !state.gallery; render(); syncPageUrl(); });
 $('catalog-project-back').addEventListener('click', () => {

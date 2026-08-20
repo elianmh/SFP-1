@@ -38,15 +38,19 @@
     <section class="catalog-pages" aria-live="polite">
       <div class="catalog-toolbar">
         <button id="catalog-project-back" class="catalog-project-back" type="button" hidden data-i18n="catalog.book.projectBack">← VIEW ALL PERGOLAS</button>
+        <div id="catalog-detail-navigation" class="catalog-detail-navigation" hidden aria-label="Project navigation">
+          <button id="catalog-detail-prev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span><span id="catalog-detail-prev-label">PREVIOUS PROJECT</span></button>
+          <button id="catalog-detail-next" type="button" aria-label="Next project"><span id="catalog-detail-next-label">NEXT PROJECT</span><span aria-hidden="true">→</span></button>
+        </div>
         <span id="catalog-page-count">1 / 1</span>
         <button id="catalog-project-gallery" class="catalog-project-gallery" type="button" data-i18n="catalog.book.projectGallery">VIEW PHOTO GALLERY</button>
       </div>
       <div id="catalog-status" class="catalog-status" data-i18n="catalog.book.loading">Loading collection…</div>
       <div id="catalog-grid" class="catalog-grid"></div>
       <div class="catalog-controls is-hidden">
-        <button id="catalog-prev" type="button" aria-label="Previous page">←</button>
+         <button id="catalog-prev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span><span id="catalog-prev-label">PREVIOUS PROJECT</span></button>
         <div id="catalog-dots"></div>
-        <button id="catalog-next" type="button" aria-label="Next page">→</button>
+         <button id="catalog-next" type="button" aria-label="Next project"><span id="catalog-next-label">NEXT PROJECT</span><span aria-hidden="true">→</span></button>
       </div>
       <button id="catalog-gallery-toggle" class="catalog-gallery-toggle" type="button" aria-pressed="false" data-i18n="catalog.book.gallery">VIEW ALL PERGOLAS</button>
     </section>
