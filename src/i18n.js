@@ -3,7 +3,7 @@ export const translations = {
     // Nav
     'nav.packages': 'Packages',
     'nav.portfolio': 'Portfolio',
-    'nav.catalog': 'Catalog',
+    'nav.catalog': 'Materials',
     'nav.engineering': 'Engineering',
     'nav.contact': 'Contact',
     'nav.store': 'Patio Shopping',
@@ -128,7 +128,7 @@ export const translations = {
     'portfolio.label': 'Portfolio',
     'portfolio.title': 'Recent Work',
     'portfolio.subtitle': 'A few of our recently completed pergolas and outdoor builds.',
-    'catalog.label': 'Catalog',
+    'catalog.label': 'Materials',
     'catalog.title': 'Materials Catalog',
     'catalog.subtitle': 'Tap the materials you like — we\'ll attach them to your quote request.',
     'catalog.stack.label': 'selected',
@@ -250,6 +250,7 @@ export const translations = {
     'store.title': 'Patio Shopping',
     'store.pageTitle': 'Outdoor Kitchen Appliances &amp; Grills',
     'store.subtitle': 'Patio Shopping &middot; Exclusive High-Ticket Outdoor Appliances',
+    'store.banner.default': 'This is a sample catalog. Online checkout is not live yet.',
 
     // Store Filters
     'store.filter.btn': 'Filters',
@@ -439,10 +440,10 @@ export const translations = {
     // Nav
     'nav.packages': 'Paquetes',
     'nav.portfolio': 'Portafolio',
-    'nav.catalog': 'Catálogo',
+    'nav.catalog': 'Materiales',
     'nav.engineering': 'Ingeniería',
     'nav.contact': 'Contacto',
-    'nav.store': 'Catálogo',
+    'nav.store': 'Patio Shopping',
     'nav.areas': 'Zonas de Servicio',
     'nav.faq': 'Preguntas Frecuentes',
     'nav.home': 'Inicio',
@@ -564,8 +565,8 @@ export const translations = {
     'portfolio.label': 'Portafolio',
     'portfolio.title': 'Trabajo Reciente',
     'portfolio.subtitle': 'Algunas de nuestras pérgolas y construcciones exteriores recientes.',
-    'catalog.label': 'Catálogo',
-    'catalog.title': 'Nuestros Materiales',
+    'catalog.label': 'Materiales',
+    'catalog.title': 'Catálogo de Materiales',
     'catalog.subtitle': 'Toca los materiales que te gusten y los adjuntaremos a tu solicitud de cotización.',
     'catalog.stack.label': 'seleccionados',
     'catalog.summary.label': 'Materiales seleccionados',
@@ -686,6 +687,7 @@ export const translations = {
     'store.title': 'Catálogo Exclusivo',
     'store.pageTitle': 'Electrodomésticos y Parrillas para Exterior',
     'store.subtitle': 'Catálogo Exclusivo &middot; Equipos Outdoor de Alta Gama',
+    'store.banner.default': 'Este es un catálogo de muestra. La compra en línea aún no está activa.',
 
     // Store Filters
     'store.filter.btn': 'Filtros',
@@ -712,7 +714,7 @@ export const translations = {
     'store.add_cart': 'Agregar al Carrito',
     'store.cat.all': 'Todos',
     'store.cat.grills': 'Parrillas y Planchas',
-    'store.cat.accessories': 'Accesorios',
+    'store.cat.accessories': 'Accessories',
     'store.cat.drawers': 'Cajones y Puertas',
     'store.cat.new': 'Novedades',
     'store.detail.compat': 'Compatible Con',

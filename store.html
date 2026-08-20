@@ -784,11 +784,11 @@
 
         <!-- Category pills -->
         <div class="filters" id="category-filters">
-          <button class="filter-btn active" data-cat="all">All</button>
-          <button class="filter-btn" data-cat="Grills &amp; Griddles">Grills &amp; Griddles</button>
-          <button class="filter-btn" data-cat="Accessories">Accessories</button>
-          <button class="filter-btn" data-cat="Drawers &amp; Doors">Drawers &amp; Doors</button>
-          <button class="filter-btn" data-status="new">New Arrivals</button>
+          <button class="filter-btn active" data-cat="all" data-i18n="store.cat.all">All</button>
+          <button class="filter-btn" data-cat="Grills &amp; Griddles" data-i18n="store.cat.grills">Grills &amp; Griddles</button>
+          <button class="filter-btn" data-cat="Accessories" data-i18n="store.cat.accessories">Accessories</button>
+          <button class="filter-btn" data-cat="Drawers &amp; Doors" data-i18n="store.cat.drawers">Drawers &amp; Doors</button>
+          <button class="filter-btn" data-status="new" data-i18n="store.cat.new">New Arrivals</button>
         </div>
 
         <div class="results-meta" id="results-meta"></div>
@@ -934,7 +934,7 @@
   <script type="module" src="/src/cart.js"></script>
 
   <script type="module">
-    import { langHref } from '/src/i18n.js';
+    import { langHref, t } from '/src/i18n.js';
 
     // ── State ──────────────────────────────────────────────
     let allProducts = [];
@@ -960,21 +960,27 @@
 
     // ── Store Banner ─────────────────────────────────────
     async function loadStoreBanner() {
+      const el = document.getElementById('store-banner');
+      el.textContent = '';
+      el.style.display = 'none';
       try {
         const res = await fetch('/api/settings');
         const data = await res.json();
         const banner = data?.store_banner;
         if (!banner || !banner.enabled) return;
         const lang = document.documentElement.lang || 'en';
-        const text = (lang === 'es' ? banner.text_es : banner.text_en) || banner.text_en || banner.text_es;
+        // Never use the other language as a fallback: that made the English
+        // page display Spanish when only the Spanish admin field was filled.
+        const text = (lang === 'es' ? banner.text_es : banner.text_en) || t('store.banner.default');
         if (!text) return;
-        const el = document.getElementById('store-banner');
         el.textContent = `⚠ ${text}`;
         el.style.display = 'flex';
       } catch (err) {
         console.error('[Store] Failed to load banner settings:', err.message);
       }
     }
+
+    window.addEventListener('sfp:langchange', loadStoreBanner);
 
     // ── Populate subcategory dropdown ──────────────────────
     function populateSubcats() {
