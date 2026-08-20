@@ -146,6 +146,9 @@
     .pill-new      { background: #dcfce7;  color: #166534; }
     .pill-soon     { background: #f3f4f6;  color: #9ca3af; }
     .pill-inactive { background: #f3f4f6;  color: #9ca3af; }
+    .pergola-tier-pill.tier-luxury { background: #f8e6ae; color: #6e4707; }
+    .pergola-tier-pill.tier-medium { background: #e8eef0; color: #40555b; }
+    .pergola-tier-pill.tier-basic  { background: #eef3ea; color: #52634f; }
 
     /* ── Modals ── */
     .modal-overlay {
@@ -186,6 +189,7 @@
 
     /* ── Form fields ── */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-row.pergola-tier-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1/-1; }
     .field label { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
@@ -357,6 +361,7 @@
 
       /* Form */
       .form-row { grid-template-columns: 1fr; }
+      .form-row.pergola-tier-fields { grid-template-columns: 1fr; }
 
       /* Modal → near-fullscreen bottom sheet */
       .modal-overlay { align-items: flex-end; padding: 0; }
@@ -618,7 +623,7 @@
           <button class="btn btn-gold btn-sm" id="add-pergola-page-btn">+ Add Pergola</button>
         </div>
         <table>
-          <thead><tr><th>Image</th><th>Title (EN)</th><th>Title (ES)</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Image</th><th>Title (EN)</th><th>Title (ES)</th><th>Tier</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
           <tbody id="pergola-catalog-tbody"></tbody>
         </table>
       </div>
@@ -1097,7 +1102,8 @@
         <div class="field"><label>Description (EN)</label><textarea id="pc-description-en" rows="4"></textarea></div>
         <div class="field"><label>Description (ES)</label><textarea id="pc-description-es" rows="4"></textarea></div>
       </div>
-      <div class="form-row">
+      <div class="form-row pergola-tier-fields">
+        <div class="field"><label>Tier</label><select id="pc-tier"><option value="basic">Basic</option><option value="medium">Medium</option><option value="luxury">Luxury</option></select></div>
         <div class="field"><label>Status</label><select id="pc-status"><option value="active">Active</option><option value="hidden">Hidden</option></select></div>
         <div class="field"><label>Sort Order</label><input id="pc-sort" type="number" step="1" value="0" /></div>
       </div>
@@ -3578,21 +3584,26 @@ const loadPergolaCatalog = loadSafe(async function() {
 function renderPergolaCatalog() {
   const tbody = document.getElementById('pergola-catalog-tbody');
   if (!pergolaCatalogPages.length) {
-    tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="ico">📖</div><p>No pergola pages yet. Add the first page to start your collection.</p></div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="ico">📖</div><p>No pergola pages yet. Add the first page to start your collection.</p></div></td></tr>';
     return;
   }
-  tbody.innerHTML = pergolaCatalogPages.map((p) => `
+  tbody.innerHTML = pergolaCatalogPages.map((p) => {
+    const tier = ['basic', 'medium', 'luxury'].includes(p.tier) ? p.tier : 'basic';
+    const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
+    return `
     <tr>
       <td>${p.image ? `<img class="product-thumb" src="${esc(p.image)}" />` : '<div class="product-no-img">No img</div>'}<div style="font-size:.68rem;color:var(--muted);margin-top:3px">${Array.isArray(p.images) ? p.images.length : 1} photo${Array.isArray(p.images) && p.images.length !== 1 ? 's' : ''}</div></td>
       <td>${esc(p.title)}</td>
       <td>${esc(p.title_es || '')}</td>
+      <td><span class="pill pergola-tier-pill tier-${tier}">${tierLabel}</span></td>
       <td><span class="pill ${p.status === 'active' ? 'pill-active' : 'pill-inactive'}">${esc(p.status)}</span></td>
       <td style="font-family:monospace;color:var(--muted)">${esc(p.sort_order)}</td>
       <td><div class="action-btns">
         <button class="btn btn-outline btn-sm btn-icon pc-edit" data-id="${esc(p.id)}" title="Edit">✏️</button>
         <button class="btn btn-danger btn-sm btn-icon pc-del" data-id="${esc(p.id)}" title="Delete page">🗑</button>
       </div></td>
-    </tr>`).join('');
+    </tr>`;
+  }).join('');
   tbody.querySelectorAll('.pc-edit').forEach((b) => b.addEventListener('click', () => openPergolaModal(pergolaCatalogPages.find((p) => String(p.id) === b.dataset.id))));
   tbody.querySelectorAll('.pc-del').forEach((b) => b.addEventListener('click', () => deletePergolaPage(b.dataset.id)));
 }
@@ -3625,6 +3636,7 @@ function openPergolaModal(page = null) {
   document.getElementById('pc-title-es').value = page?.title_es || '';
   document.getElementById('pc-description-en').value = page?.description || '';
   document.getElementById('pc-description-es').value = page?.description_es || '';
+  document.getElementById('pc-tier').value = page?.tier || 'basic';
   document.getElementById('pc-status').value = page?.status || 'active';
   document.getElementById('pc-sort').value = page?.sort_order ?? (pergolaCatalogPages.length ? Math.max(...pergolaCatalogPages.map((p) => Number(p.sort_order) || 0)) + 1 : 0);
   document.getElementById('pc-img-upload').value = '';
@@ -3745,6 +3757,7 @@ document.getElementById('pergola-save-btn').addEventListener('click', async () =
       title, title_es: document.getElementById('pc-title-es').value.trim(),
       description: document.getElementById('pc-description-en').value.trim(),
       description_es: document.getElementById('pc-description-es').value.trim(),
+      tier: document.getElementById('pc-tier').value,
       status: document.getElementById('pc-status').value,
       sort_order: Number(document.getElementById('pc-sort').value) || 0,
     };

@@ -12,11 +12,18 @@ const ALLOWED_MIME = {
 
 const uploadMaterialImage = createMemoryUploader(ALLOWED_MIME, 10);
 const uploadPergolaImage = createMemoryUploader(ALLOWED_MIME, 15);
+const PERGOLA_TIERS = ['basic', 'medium', 'luxury'];
 
 function slugify(name, fallback) {
   const base = String(name || '').toLowerCase().trim()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   return base || fallback || `material-${Date.now()}`;
+}
+function normalizePergolaTier(value, fallback = null) {
+  if (value === undefined || value === null) return fallback;
+  const tier = String(value).trim().toLowerCase();
+  if (!tier) return null;
+  return PERGOLA_TIERS.includes(tier) ? tier : null;
 }
 
 const router = Router();
@@ -39,7 +46,7 @@ async function withTransaction(work) {
 async function getPergolaPages(whereClause = '', params = []) {
   const result = await query(`
     SELECT p.id, p.slug, p.title, p.title_es, p.description, p.description_es,
-           p.image, p.sort_order, p.status, p.created_at, p.updated_at,
+           p.image, p.tier, p.sort_order, p.status, p.created_at, p.updated_at,
            COALESCE(
              json_agg(
                json_build_object(
@@ -87,6 +94,8 @@ router.post('/admin/pergolas', requireAuth, requireAdmin, async (req, res) => {
     if (!title?.trim() || !image?.trim()) {
       return res.status(400).json({ error: 'English title and image are required.' });
     }
+    const tier = normalizePergolaTier(req.body?.tier, 'basic');
+    if (!tier) return res.status(400).json({ error: 'Tier must be Basic, Medium, or Luxury.' });
     const pageId = await withTransaction(async (client) => {
       const takenResult = await client.query(`SELECT slug FROM pergola_catalog_pages`);
       const taken = new Set(takenResult.rows.map((row) => row.slug));
@@ -96,12 +105,12 @@ router.post('/admin/pergolas', requireAuth, requireAdmin, async (req, res) => {
       const pageStatus = ['active', 'hidden'].includes(status) ? status : 'active';
       const result = await client.query(`
         INSERT INTO pergola_catalog_pages
-          (slug, title, title_es, description, description_es, image, sort_order, status)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *
+          (slug, title, title_es, description, description_es, image, sort_order, status, tier)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *
       `, [
         slug, title.trim(), title_es?.trim() || title.trim(),
         description?.trim() || '', description_es?.trim() || description?.trim() || '',
-        image.trim(), Number.isFinite(Number(sort_order)) ? Number(sort_order) : 0, pageStatus,
+        image.trim(), Number.isFinite(Number(sort_order)) ? Number(sort_order) : 0, pageStatus, tier,
       ]);
       const page = result.rows[0];
       await client.query(`
@@ -121,21 +130,26 @@ router.put('/admin/pergolas/:id', requireAuth, requireAdmin, async (req, res) =>
   try {
     const { title, title_es, description, description_es, image, sort_order, status } = req.body || {};
     const pageStatus = ['active', 'hidden'].includes(status) ? status : null;
+    const tierProvided = Object.prototype.hasOwnProperty.call(req.body || {}, 'tier');
+    const tier = normalizePergolaTier(req.body?.tier);
+    if (tierProvided && !tier) {
+      return res.status(400).json({ error: 'Tier must be Basic, Medium, or Luxury.' });
+    }
     const pageId = await withTransaction(async (client) => {
       const result = await client.query(`
         UPDATE pergola_catalog_pages
         SET title=COALESCE($1,title), title_es=COALESCE($2,title_es),
             description=COALESCE($3,description), description_es=COALESCE($4,description_es),
-            image=COALESCE($5,image), sort_order=COALESCE($6,sort_order),
-            status=COALESCE($7,status), updated_at=NOW()
-        WHERE id=$8 RETURNING *
+             image=COALESCE($5,image), sort_order=COALESCE($6,sort_order),
+             status=COALESCE($7,status), tier=COALESCE($8,tier), updated_at=NOW()
+        WHERE id=$9 RETURNING *
       `, [
         title?.trim() || null, title_es?.trim() || null,
         description !== undefined ? String(description).trim() : null,
         description_es !== undefined ? String(description_es).trim() : null,
         image?.trim() || null,
         sort_order !== undefined && sort_order !== '' ? Number(sort_order) : null,
-        pageStatus, req.params.id,
+        pageStatus, tier, req.params.id,
       ]);
       if (!result.rowCount) return null;
       const id = result.rows[0].id;

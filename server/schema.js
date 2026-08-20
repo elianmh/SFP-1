@@ -811,6 +811,14 @@ export async function runMigrations() {
   `);
   await query(`CREATE INDEX IF NOT EXISTS idx_pergola_catalog_pages_status
     ON pergola_catalog_pages(status, sort_order);`);
+  // The commercial tier is an editorial choice made in the admin panel.
+  // Existing and newly created pages start as Basic until an admin upgrades
+  // them according to their customization and technology.
+  await query(`ALTER TABLE pergola_catalog_pages
+    ADD COLUMN IF NOT EXISTS tier VARCHAR(20) NOT NULL DEFAULT 'basic';`);
+  await query(`UPDATE pergola_catalog_pages
+    SET tier = 'basic'
+    WHERE tier IS NULL OR tier NOT IN ('basic', 'medium', 'luxury');`);
 
   // Each editorial page can have an ordered gallery. The page-level `image`
   // remains the cover for existing consumers, while this table owns the
@@ -908,8 +916,8 @@ export async function runMigrations() {
     for (const p of published.rows) {
       await query(`
         INSERT INTO pergola_catalog_pages
-          (slug, title, title_es, description, description_es, image, sort_order, status)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,'active')
+          (slug, title, title_es, description, description_es, image, sort_order, status, tier)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,'active','basic')
         ON CONFLICT (slug) DO NOTHING
       `, [
         `collection-${p.slug}`, p.name, p.name_es || p.name,

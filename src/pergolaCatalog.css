@@ -63,12 +63,19 @@
 .catalog-card-copy { padding:22px 28px 26px; }
 .catalog-card-copy h2 { margin:0 0 8px; color:#405b47; font:400 30px Georgia,serif; }
 .catalog-card-kicker { color:#9a9e91; font:600 9px var(--font-ui); letter-spacing:.18em; }
-.catalog-card-copy > p:last-child { max-width:650px; color:#778176; font:14px/1.7 var(--font-body); white-space:pre-line; }
+.catalog-card-copy > p:not(.catalog-card-kicker) { max-width:650px; color:#778176; font:14px/1.7 var(--font-body); white-space:pre-line; }
+.catalog-tier-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.catalog-tier-caption { color:#8a9485; font:600 8px var(--font-ui); letter-spacing:.16em; text-transform:uppercase; }
+.catalog-tier-seal { display:inline-flex; align-items:center; min-height:25px; padding:0 10px; border:1px solid; border-radius:999px; font:700 9px/1 var(--font-ui); letter-spacing:.15em; text-transform:uppercase; }
+.catalog-tier-luxury { border-color:#b7882f; background:linear-gradient(135deg,#f7e3a5,#bd8b2f 52%,#f3d98e); color:#573b08; box-shadow:0 4px 12px rgba(165,113,23,.2); }
+.catalog-tier-medium { border-color:#83949a; background:#eef2f1; color:#40555b; }
+.catalog-tier-basic { border-color:#97a38f; background:#f4f6f1; color:#52634f; }
+.catalog-project-detail-heading .catalog-tier-row { margin-top:20px; }
 .catalog-grid.is-detail { display:block; padding:25px 0 40px; }
 .catalog-project-detail { width:min(100%,900px); margin:0 auto; background:var(--sfp-paper); padding:clamp(24px,4vw,58px); }
 .catalog-project-detail-heading { padding:0 0 24px; }
 .catalog-project-detail-heading h2 { margin:7px 0 10px; color:var(--sfp-forest); font:400 clamp(32px,4vw,52px)/1.05 Georgia,serif; }
-.catalog-project-detail-heading > p:last-child { max-width:680px; margin:0; color:var(--sfp-body-muted); font:14px/1.7 var(--sfp-font-body); white-space:pre-line; }
+.catalog-project-detail-heading > p:not(.catalog-card-kicker) { max-width:680px; margin:0; color:var(--sfp-body-muted); font:14px/1.7 var(--sfp-font-body); white-space:pre-line; }
 .catalog-project-detail-photos { display:flex; flex-direction:column; gap:clamp(56px,9vw,var(--sfp-space-2xl)); }
 .catalog-story-section { width:100%; }
 .catalog-detail-photo { margin:0; }
@@ -115,13 +122,13 @@
 #catalog-dots button { width:7px; height:7px; border:0; padding:0; background:#ccd6ca; border-radius:50%; cursor:pointer; }
 #catalog-dots button.active { background:#526b57; transform:scale(1.35); }
 .catalog-status { margin:auto; color:#778176; font:14px var(--font-body); text-align:center; }
-.catalog-lightbox { position:fixed; inset:0; z-index:100; background:rgba(16,24,18,.92); display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:18px; padding:5vh 5vw; }
+.catalog-lightbox { position:fixed; inset:0; z-index:100; background:rgba(16,24,18,.92); display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; justify-items:stretch; gap:18px; padding:5vh 5vw; }
 .catalog-lightbox[hidden] { display:none; }
-.catalog-lightbox-figure { width:min(100%,1100px); margin:0; min-width:0; display:grid; justify-items:center; gap:12px; }
-.catalog-lightbox-image-stage { width:100%; height:min(68vh,720px); display:grid; place-items:center; overflow:hidden; background:rgba(0,0,0,.16); cursor:zoom-in; touch-action:none; }
+.catalog-lightbox-figure { width:100%; max-width:1100px; justify-self:center; margin:0; min-width:0; display:grid; justify-items:center; gap:12px; }
+.catalog-lightbox-image-stage { width:100%; height:min(68vh,720px); min-height:0; display:grid; place-items:center; overflow:hidden; background:rgba(0,0,0,.16); cursor:zoom-in; touch-action:none; }
 .catalog-lightbox-image-stage.is-zoomed { cursor:grab; }
 .catalog-lightbox-image-stage.is-panning { cursor:grabbing; }
-.catalog-lightbox img { display:block; max-width:100%; max-height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none; transition:transform .18s ease-out; will-change:transform; }
+.catalog-lightbox img { display:block; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none; transition:transform .18s ease-out; will-change:transform; }
 .catalog-lightbox button { border:0; color:white; cursor:pointer; }
 #catalog-lightbox-close { position:absolute; top:20px; right:25px; background:transparent; font-size:40px; line-height:1; }
 .catalog-lightbox-nav { width:46px; height:46px; border:1px solid rgba(255,255,255,.45) !important; border-radius:50%; background:rgba(255,255,255,.1); font-size:24px; transition:background .2s ease, opacity .2s ease; }
