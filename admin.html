@@ -3974,7 +3974,7 @@ document.getElementById('pc-upload-area').addEventListener('click', () => {
     title: 'Choose pergola gallery photos',
     selectedPaths: pergolaPhotoEntries.map((photo) => photo.image).filter(Boolean),
     onChoose: addPergolaMedia,
-  }));
+  });
 });
 document.getElementById('pc-img-upload').addEventListener('change', async (e) => {
   const files = Array.from(e.target.files || []);
