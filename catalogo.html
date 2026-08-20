@@ -55,8 +55,15 @@
     <button id="catalog-lightbox-close" type="button" aria-label="Close photo viewer">×</button>
     <button id="catalog-lightbox-prev" class="catalog-lightbox-nav catalog-lightbox-prev" type="button" aria-label="Previous photo">←</button>
     <figure class="catalog-lightbox-figure">
-      <img id="catalog-lightbox-image" alt="" />
+      <div class="catalog-lightbox-image-stage">
+        <img id="catalog-lightbox-image" alt="" draggable="false" />
+      </div>
       <figcaption id="catalog-lightbox-count"></figcaption>
+      <div class="catalog-lightbox-zoom-controls" role="group" aria-label="Photo zoom controls">
+        <button id="catalog-lightbox-zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="catalog-lightbox-zoom-reset" type="button" aria-label="Reset zoom">1×</button>
+        <button id="catalog-lightbox-zoom-in" type="button" aria-label="Zoom in">+</button>
+      </div>
       <div id="catalog-lightbox-thumbs" class="catalog-lightbox-thumbs" aria-label="Project photo thumbnails"></div>
     </figure>
     <button id="catalog-lightbox-next" class="catalog-lightbox-nav catalog-lightbox-next" type="button" aria-label="Next photo">→</button>

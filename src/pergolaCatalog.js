@@ -9,6 +9,9 @@ const state = {
   photoIndex: 0,
   lightboxPageIndex: null,
   lightboxPhotoIndex: 0,
+  lightboxZoom: 1,
+  lightboxPanX: 0,
+  lightboxPanY: 0,
   mobileStacked: mobileViewport.matches,
   gallery: requestedView === 'gallery',
   detail: requestedView === 'project' && Boolean(requestedPage),
@@ -30,7 +33,43 @@ function selectPage(index) {
 }
 function closeLightbox() {
   state.lightboxPageIndex = null;
+  resetLightboxZoom();
   $('catalog-lightbox').hidden = true;
+}
+const LIGHTBOX_MIN_ZOOM = 1;
+const LIGHTBOX_MAX_ZOOM = 4;
+function clampLightboxPan() {
+  const image = $('catalog-lightbox-image');
+  const maxX = Math.max(0, (image.clientWidth * (state.lightboxZoom - 1)) / 2);
+  const maxY = Math.max(0, (image.clientHeight * (state.lightboxZoom - 1)) / 2);
+  state.lightboxPanX = Math.max(-maxX, Math.min(maxX, state.lightboxPanX));
+  state.lightboxPanY = Math.max(-maxY, Math.min(maxY, state.lightboxPanY));
+}
+function updateLightboxZoomUI() {
+  const image = $('catalog-lightbox-image');
+  const zoomReset = $('catalog-lightbox-zoom-reset');
+  const stage = document.querySelector('.catalog-lightbox-image-stage');
+  image.style.transform = `translate3d(${state.lightboxPanX}px, ${state.lightboxPanY}px, 0) scale(${state.lightboxZoom})`;
+  image.classList.toggle('is-zoomed', state.lightboxZoom > 1);
+  stage.classList.toggle('is-zoomed', state.lightboxZoom > 1);
+  zoomReset.textContent = `${state.lightboxZoom}×`;
+  $('catalog-lightbox-zoom-out').disabled = state.lightboxZoom <= LIGHTBOX_MIN_ZOOM;
+  $('catalog-lightbox-zoom-in').disabled = state.lightboxZoom >= LIGHTBOX_MAX_ZOOM;
+  zoomReset.disabled = state.lightboxZoom === LIGHTBOX_MIN_ZOOM && state.lightboxPanX === 0 && state.lightboxPanY === 0;
+}
+function setLightboxZoom(nextZoom) {
+  state.lightboxZoom = Math.max(LIGHTBOX_MIN_ZOOM, Math.min(LIGHTBOX_MAX_ZOOM, Number(nextZoom.toFixed(2))));
+  clampLightboxPan();
+  updateLightboxZoomUI();
+}
+function resetLightboxZoom() {
+  state.lightboxZoom = LIGHTBOX_MIN_ZOOM;
+  state.lightboxPanX = 0;
+  state.lightboxPanY = 0;
+  if ($('catalog-lightbox-image')) updateLightboxZoomUI();
+}
+function changeLightboxZoom(delta) {
+  setLightboxZoom(state.lightboxZoom + delta);
 }
 function renderLightbox() {
   const page = state.pages[state.lightboxPageIndex];
@@ -38,6 +77,7 @@ function renderLightbox() {
   if (!page || !photos.length) return closeLightbox();
   state.lightboxPhotoIndex = Math.max(0, Math.min(state.lightboxPhotoIndex, photos.length - 1));
   const photo = photos[state.lightboxPhotoIndex];
+  resetLightboxZoom();
   $('catalog-lightbox-image').src = photo.image;
   $('catalog-lightbox-image').alt = text(page, 'title');
   $('catalog-lightbox-count').textContent = photos.length > 1 ? `${state.lightboxPhotoIndex + 1} / ${photos.length}` : '';
@@ -66,6 +106,7 @@ function moveLightbox(delta) {
   const next = state.lightboxPhotoIndex + delta;
   if (next < 0 || next >= photos.length) return;
   state.lightboxPhotoIndex = next;
+  resetLightboxZoom();
   renderLightbox();
 }
 function selectLightboxPhoto(index) {
@@ -73,6 +114,7 @@ function selectLightboxPhoto(index) {
   const photos = imagesFor(state.pages[state.lightboxPageIndex]);
   if (index < 0 || index >= photos.length) return;
   state.lightboxPhotoIndex = index;
+  resetLightboxZoom();
   renderLightbox();
 }
 
@@ -87,6 +129,7 @@ const copy = {
     'catalog.book.empty': 'The collection is being prepared. Check back soon.',
     'catalog.book.gallery': 'VIEW ALL PERGOLAS', 'catalog.book.single': 'VIEW ONE PERGOLA',
     'catalog.book.projectBack': '← VIEW ALL PERGOLAS', 'catalog.book.viewProject': 'VIEW PROJECT',
+     'catalog.book.zoomIn': 'Zoom in', 'catalog.book.zoomOut': 'Zoom out', 'catalog.book.zoomReset': 'Reset zoom',
   },
   es: {
     'catalog.book.nav': 'PÉRGOLAS', 'catalog.book.collections': 'COLECCIONES',
@@ -98,6 +141,7 @@ const copy = {
     'catalog.book.empty': 'La colección se está preparando. Regresa pronto.',
     'catalog.book.gallery': 'VER TODAS LAS PÉRGOLAS', 'catalog.book.single': 'VER UNA PÉRGOLA',
     'catalog.book.projectBack': '← VER TODAS LAS PÉRGOLAS', 'catalog.book.viewProject': 'VER PROYECTO',
+     'catalog.book.zoomIn': 'Acercar', 'catalog.book.zoomOut': 'Alejar', 'catalog.book.zoomReset': 'Restablecer zoom',
   },
 };
 function applyCopy() {
@@ -107,6 +151,12 @@ function applyCopy() {
     if (value) el.innerHTML = value;
   });
   $('catalog-lang').textContent = state.lang === 'es' ? 'EN' : 'ES';
+  $('catalog-lightbox-zoom-in').setAttribute('aria-label', copy[state.lang]['catalog.book.zoomIn']);
+  $('catalog-lightbox-zoom-in').title = copy[state.lang]['catalog.book.zoomIn'];
+  $('catalog-lightbox-zoom-out').setAttribute('aria-label', copy[state.lang]['catalog.book.zoomOut']);
+  $('catalog-lightbox-zoom-out').title = copy[state.lang]['catalog.book.zoomOut'];
+  $('catalog-lightbox-zoom-reset').setAttribute('aria-label', copy[state.lang]['catalog.book.zoomReset']);
+  $('catalog-lightbox-zoom-reset').title = copy[state.lang]['catalog.book.zoomReset'];
   render();
 }
 const editorialCopy = {
@@ -415,14 +465,55 @@ $('catalog-grid').addEventListener('click', (e) => {
 $('catalog-lightbox-close').addEventListener('click', closeLightbox);
 $('catalog-lightbox-prev').addEventListener('click', () => moveLightbox(-1));
 $('catalog-lightbox-next').addEventListener('click', () => moveLightbox(1));
+$('catalog-lightbox-zoom-in').addEventListener('click', () => changeLightboxZoom(.5));
+$('catalog-lightbox-zoom-out').addEventListener('click', () => changeLightboxZoom(-.5));
+$('catalog-lightbox-zoom-reset').addEventListener('click', resetLightboxZoom);
 $('catalog-lightbox-thumbs').addEventListener('click', (e) => {
   const thumbnail = e.target.closest('[data-lightbox-photo]');
   if (thumbnail) selectLightboxPhoto(Number(thumbnail.dataset.lightboxPhoto));
 });
 $('catalog-lightbox').addEventListener('click', (e) => { if (e.target.id === 'catalog-lightbox') closeLightbox(); });
+const lightboxImageStage = document.querySelector('.catalog-lightbox-image-stage');
+const lightboxImage = $('catalog-lightbox-image');
+let lightboxPointer = null;
+lightboxImageStage.addEventListener('wheel', (e) => {
+  if (state.lightboxPageIndex === null) return;
+  e.preventDefault();
+  changeLightboxZoom(e.deltaY < 0 ? .25 : -.25);
+}, { passive:false });
+lightboxImage.addEventListener('dblclick', () => {
+  setLightboxZoom(state.lightboxZoom > 1 ? 1 : 2);
+});
+lightboxImageStage.addEventListener('pointerdown', (e) => {
+  if (state.lightboxZoom <= 1) return;
+  lightboxPointer = { id:e.pointerId, x:e.clientX, y:e.clientY };
+  lightboxImageStage.classList.add('is-panning');
+  lightboxImageStage.setPointerCapture?.(e.pointerId);
+  e.preventDefault();
+});
+lightboxImageStage.addEventListener('pointermove', (e) => {
+  if (!lightboxPointer || lightboxPointer.id !== e.pointerId) return;
+  state.lightboxPanX += e.clientX - lightboxPointer.x;
+  state.lightboxPanY += e.clientY - lightboxPointer.y;
+  lightboxPointer.x = e.clientX;
+  lightboxPointer.y = e.clientY;
+  clampLightboxPan();
+  updateLightboxZoomUI();
+});
+function stopLightboxPan(e) {
+  if (!lightboxPointer || lightboxPointer.id !== e.pointerId) return;
+  lightboxPointer = null;
+  lightboxImageStage.classList.remove('is-panning');
+}
+lightboxImageStage.addEventListener('pointerup', stopLightboxPan);
+lightboxImageStage.addEventListener('pointercancel', stopLightboxPan);
 let lightboxTouchStartX = 0;
-$('catalog-lightbox').addEventListener('touchstart', (e) => { lightboxTouchStartX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
+$('catalog-lightbox').addEventListener('touchstart', (e) => {
+  if (state.lightboxZoom > 1) return;
+  lightboxTouchStartX = e.changedTouches[0]?.clientX || 0;
+}, { passive: true });
 $('catalog-lightbox').addEventListener('touchend', (e) => {
+  if (state.lightboxZoom > 1) return;
   const distance = (e.changedTouches[0]?.clientX || 0) - lightboxTouchStartX;
   if (Math.abs(distance) < 45) return;
   moveLightbox(distance < 0 ? 1 : -1);
@@ -444,6 +535,9 @@ mobileViewport.addEventListener('change', () => {
 });
 document.addEventListener('keydown', (e) => {
   if (state.lightboxPageIndex !== null) {
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); changeLightboxZoom(.5); return; }
+    if (e.key === '-' || e.key === '_') { e.preventDefault(); changeLightboxZoom(-.5); return; }
+    if (e.key === '0') { e.preventDefault(); resetLightboxZoom(); return; }
     if (e.key === 'ArrowLeft') moveLightbox(-1);
     if (e.key === 'ArrowRight') moveLightbox(1);
     if (e.key === 'Escape') closeLightbox();
