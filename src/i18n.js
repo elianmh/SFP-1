@@ -66,6 +66,7 @@ export const translations = {
     'hero.tagline': 'Bioclimatic Architecture',
     'hero.cta1': 'Request a Quote',
     'hero.cta2': 'Design Packages',
+    'hero.catalogLink': 'Catalog',
     'hero.video_credit': 'Stock video for illustrative purposes only',
 
     // Tagline
@@ -503,6 +504,7 @@ export const translations = {
     'hero.tagline': 'Arquitectura Bioclimática',
     'hero.cta1': 'Solicitar Cotización',
     'hero.cta2': 'Paquetes de Diseño',
+    'hero.catalogLink': 'Catálogo',
     'hero.video_credit': 'Video de stock, solo con fines ilustrativos',
 
     // Tagline
