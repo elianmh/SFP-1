@@ -155,6 +155,8 @@
       position: fixed; inset: 0; background: rgba(0,0,0,0.45);
       z-index: 200; display: none; align-items: center; justify-content: center;
     }
+    /* The shared picker can open on top of another form modal. */
+    #media-picker-modal { z-index: 400; }
     .modal-overlay.open { display: flex; }
     .photo-lightbox-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.85);
@@ -1133,7 +1135,7 @@
     <div class="modal-body">
       <div class="media-picker-toolbar">
         <input class="search-bar" id="media-picker-search" placeholder="Search image name…" style="flex:1;min-width:180px" />
-        <button class="btn btn-outline btn-sm" id="media-picker-upload-btn" type="button">Upload new</button>
+        <button class="btn btn-outline btn-sm" id="media-picker-upload-btn" type="button">Upload new photos</button>
         <input type="file" id="media-picker-upload-input" accept="image/*" multiple style="display:none" />
       </div>
       <div class="media-picker-grid" id="media-picker-grid"></div>
@@ -1167,7 +1169,7 @@
       </div>
       <div class="field full">
         <label>Gallery Photos *</label>
-        <div class="upload-area" id="pc-upload-area"><input type="file" id="pc-img-upload" accept="image/*" multiple /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Choose from Media Library or add new photos</div><div class="upload-hint">Choose a cover and set the order below.</div></div>
+        <div class="upload-area" id="pc-upload-area"><input type="file" id="pc-img-upload" accept="image/*" multiple /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Choose from Media Library or upload new photos</div><div class="upload-hint">The picker lets you select existing images or upload new ones. Choose a cover and set the order below.</div></div>
         <div class="pergola-photo-grid" id="pc-img-preview-grid"></div>
       </div>
     </div>
