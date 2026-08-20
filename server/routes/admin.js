@@ -49,12 +49,66 @@ function sanitizeSlug(raw) {
 // Multer setup for product image uploads — buffered in memory, then written
 // to the persistent Object Storage bucket (see saveUploadedFile below).
 const upload = createMemoryUploader(ALLOWED_MIME, 10);
+const uploadMedia = createMemoryUploader(ALLOWED_MIME, 15);
 
 // Video MIME whitelist for site-wide background videos (e.g. the Packages
 // page header). Kept separate from ALLOWED_MIME/upload above since videos
 // need a much larger size cap than product photos.
 const ALLOWED_VIDEO_MIME = { 'video/mp4': 'mp4', 'video/webm': 'webm' };
 const uploadVideo = createMemoryUploader(ALLOWED_VIDEO_MIME, 100);
+
+// ── Shared media library ────────────────────────────────────
+// The library stores only searchable metadata. Image files are always
+// written to persistent Object Storage and can safely be referenced by more
+// than one page, so no delete route is exposed here.
+router.get('/media', async (req, res) => {
+  try {
+    const search = String(req.query.q || '').trim().slice(0, 120);
+    const limit = Math.max(1, Math.min(Number(req.query.limit) || 120, 200));
+    const params = [];
+    let where = '';
+    if (search) {
+      params.push(`%${search}%`);
+      where = `WHERE path ILIKE $1 OR original_name ILIKE $1`;
+    }
+    params.push(limit);
+    const result = await query(`
+      SELECT id, path, original_name, mime_type, file_size, source, created_at
+      FROM media_library
+      ${where}
+      ORDER BY created_at DESC, id DESC
+      LIMIT $${params.length}
+    `, params);
+    return res.json({ media: result.rows });
+  } catch (err) {
+    console.error('[Admin] GET /media error:', err.message);
+    return res.status(500).json({ error: 'Could not load the media library.' });
+  }
+});
+
+router.post('/media/upload', (req, res) => {
+  uploadMedia.array('images', 20)(req, res, async (err) => {
+    if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
+    if (!req.files?.length) return res.status(400).json({ error: 'Choose at least one image.' });
+    try {
+      const media = [];
+      for (const file of req.files) {
+        const path = await saveUploadedFile(file, 'media', 'image', ALLOWED_MIME);
+        const inserted = await query(`
+          INSERT INTO media_library (path, original_name, mime_type, file_size, source)
+          VALUES ($1, $2, $3, $4, 'library')
+          ON CONFLICT (path) DO UPDATE SET path = EXCLUDED.path
+          RETURNING id, path, original_name, mime_type, file_size, source, created_at
+        `, [path, String(file.originalname || '').slice(0, 255) || null, file.mimetype, file.size]);
+        media.push(inserted.rows[0]);
+      }
+      return res.status(201).json({ ok: true, media });
+    } catch (uploadErr) {
+      console.error('[Admin] POST /media/upload error:', uploadErr.message);
+      return res.status(500).json({ error: 'Could not save the uploaded images.' });
+    }
+  });
+});
 
 // Product catalog is stored in Postgres (see server/schema.js `products`
 // table) — not in public/api/catalog.json. The JSON file is only used as a

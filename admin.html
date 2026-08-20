@@ -238,6 +238,21 @@
     .pergola-photo-actions button:disabled { opacity:.35; cursor:not-allowed; }
     .pergola-photo-actions .pc-remove-photo:hover:not(:disabled) { border-color:#dc2626; color:#dc2626; }
     .pergola-photo-empty { grid-column:1/-1; color:var(--muted); font-size:.8rem; padding:10px 0; }
+    .media-library-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+    .media-library-card { overflow:hidden; border:1px solid var(--border); border-radius:9px; background:#fff; min-width:0; }
+    .media-library-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#f3f4f6; }
+    .media-library-card .media-library-name { padding:8px 9px; font-size:.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .media-picker { max-width:920px; }
+    .media-picker-toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .media-picker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; max-height:48vh; overflow-y:auto; padding:2px; }
+    .media-picker-card { position:relative; padding:0; border:2px solid transparent; border-radius:8px; background:#f8faf8; cursor:pointer; overflow:hidden; text-align:left; }
+    .media-picker-card:hover { border-color:#a7c4af; }
+    .media-picker-card.selected { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-light); }
+    .media-picker-card img { display:block; width:100%; aspect-ratio:1.2; object-fit:cover; background:#e5e7eb; }
+    .media-picker-card span { display:block; padding:6px 7px; font-size:.66rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .media-picker-check { position:absolute; top:7px; right:7px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; display:none; align-items:center; justify-content:center; font-weight:800; font-size:.75rem; }
+    .media-picker-card.selected .media-picker-check { display:flex; }
+    .media-empty { grid-column:1/-1; padding:36px 18px; text-align:center; color:var(--muted); font-size:.84rem; }
 
     .client-detail { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 18px; display: none; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .detail-section-title { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; margin-top: 18px; font-weight: 600; }
@@ -431,6 +446,7 @@
   <button class="nav-item" data-tab="reviews"><span class="ico">⭐</span> <span data-i18n="admin.nav.reviews">Reviews</span></button>
   <button class="nav-item" data-tab="users"><span class="ico">🔑</span> <span data-i18n="admin.nav.users">Users</span></button>
   <div class="sidebar-label" data-i18n="admin.nav.content">Contenido</div>
+  <button class="nav-item" data-tab="media"><span class="ico">🖼️</span> <span>Media Library</span></button>
   <button class="nav-item" data-tab="blog"><span class="ico">📝</span> <span data-i18n="admin.nav.blog">Blog</span></button>
   <button class="nav-item" data-tab="site-reviews"><span class="ico">💫</span> <span data-i18n="admin.nav.site_reviews">Reviews del Sitio</span></button>
   <button class="nav-item" data-tab="faq"><span class="ico">❓</span> <span data-i18n="admin.nav.faq">FAQ</span></button>
@@ -626,6 +642,26 @@
           <thead><tr><th>Image</th><th>Title (EN)</th><th>Title (ES)</th><th>Tier</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead>
           <tbody id="pergola-catalog-tbody"></tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <!-- MEDIA LIBRARY -->
+    <div class="tab-panel" id="tab-media">
+      <div class="table-wrap" style="padding:18px;margin-bottom:20px">
+        <span class="table-title" style="display:block;margin-bottom:8px">Media Library</span>
+        <p style="font-size:0.85rem;color:var(--muted);margin:0">Upload once and reuse photos in Blog, Materials, and Pergola galleries. Removing a photo from a page never removes it from this library or Object Storage.</p>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <span class="table-title">All images (<span id="media-library-count">0</span>)</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input class="search-bar" id="media-library-search" placeholder="Search image name…" />
+            <button class="btn btn-gold btn-sm" id="media-library-upload-btn" type="button">+ Upload images</button>
+            <input type="file" id="media-library-upload-input" accept="image/*" multiple style="display:none" />
+          </div>
+        </div>
+        <div id="media-library-grid" class="media-library-grid" style="padding:18px"></div>
       </div>
     </div>
 
@@ -1074,8 +1110,8 @@
         <div class="upload-area" id="cm-upload-area">
           <input type="file" id="cm-img-upload" accept="image/*" />
           <div style="font-size:1.5rem;margin-bottom:6px;">📷</div>
-          <div style="font-size:0.88rem;">Click to upload a photo</div>
-          <div class="upload-hint">PNG, JPG, WebP · Max 10MB</div>
+          <div style="font-size:0.88rem;">Choose from Media Library or upload a photo</div>
+          <div class="upload-hint">Reuse any image already in the library</div>
         </div>
         <div class="image-preview-grid" id="cm-img-preview-grid"></div>
       </div>
@@ -1083,6 +1119,28 @@
     <div class="modal-foot">
       <button class="btn btn-outline" id="catalog-modal-cancel">Cancel</button>
       <button class="btn btn-gold" id="catalog-save-btn">Save Material</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shared Media Picker -->
+<div class="modal-overlay" id="media-picker-modal">
+  <div class="modal media-picker">
+    <div class="modal-head">
+      <span class="modal-title" id="media-picker-title">Choose image</span>
+      <button class="modal-close" id="media-picker-close" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="media-picker-toolbar">
+        <input class="search-bar" id="media-picker-search" placeholder="Search image name…" style="flex:1;min-width:180px" />
+        <button class="btn btn-outline btn-sm" id="media-picker-upload-btn" type="button">Upload new</button>
+        <input type="file" id="media-picker-upload-input" accept="image/*" multiple style="display:none" />
+      </div>
+      <div class="media-picker-grid" id="media-picker-grid"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" id="media-picker-cancel" type="button">Cancel</button>
+      <button class="btn btn-gold" id="media-picker-apply" type="button">Use selected</button>
     </div>
   </div>
 </div>
@@ -1109,7 +1167,7 @@
       </div>
       <div class="field full">
         <label>Gallery Photos *</label>
-        <div class="upload-area"><input type="file" id="pc-img-upload" accept="image/*" multiple /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Click to add one or more photos</div><div class="upload-hint">PNG, JPG, WebP · Max 15MB each. Choose a cover and set the order below.</div></div>
+        <div class="upload-area" id="pc-upload-area"><input type="file" id="pc-img-upload" accept="image/*" multiple /><div style="font-size:1.5rem;margin-bottom:6px;">📷</div><div style="font-size:0.88rem;">Choose from Media Library or add new photos</div><div class="upload-hint">Choose a cover and set the order below.</div></div>
         <div class="pergola-photo-grid" id="pc-img-preview-grid"></div>
       </div>
     </div>
@@ -1400,6 +1458,171 @@ function loadSafe(fn) {
   };
 }
 
+// ── SHARED MEDIA LIBRARY ────────────────────────────────────
+let mediaLibraryItems = [];
+let mediaPickerState = null;
+let mediaLibrarySearchTimer;
+let mediaPickerSearchTimer;
+
+function mediaDisplayName(media) {
+  if (media.original_name) return media.original_name;
+  const filename = (media.path || '').split('/').pop() || 'Untitled image';
+  try { return decodeURIComponent(filename); } catch { return filename; }
+}
+
+async function fetchMediaLibrary(search = '') {
+  const params = new URLSearchParams({ limit: '200' });
+  if (search.trim()) params.set('q', search.trim());
+  const res = await authFetch(`/api/admin/media?${params.toString()}`);
+  const data = await safeJson(res);
+  if (!res.ok || !data?.media) throw new Error(data?.error || 'Could not load images.');
+  return data.media;
+}
+
+async function uploadMediaFiles(files) {
+  if (!files?.length) return [];
+  const formData = new FormData();
+  files.forEach((file) => formData.append('images', file));
+  const res = await authFetch('/api/admin/media/upload', { method: 'POST', body: formData });
+  const data = await safeJson(res);
+  if (!res.ok || !data?.media) throw new Error(data?.error || 'Image upload failed.');
+  return data.media;
+}
+
+function renderMediaLibrary() {
+  const grid = document.getElementById('media-library-grid');
+  document.getElementById('media-library-count').textContent = mediaLibraryItems.length;
+  if (!mediaLibraryItems.length) {
+    grid.innerHTML = '<div class="media-empty">No images found. Upload photos to build your reusable library.</div>';
+    return;
+  }
+  grid.innerHTML = mediaLibraryItems.map((media) => `
+    <article class="media-library-card">
+      <img src="${esc(media.path)}" alt="" loading="lazy" />
+      <div class="media-library-name" title="${esc(mediaDisplayName(media))}">${esc(mediaDisplayName(media))}</div>
+    </article>
+  `).join('');
+}
+
+const loadMediaLibrary = loadSafe(async function(search = document.getElementById('media-library-search').value) {
+  document.getElementById('media-library-grid').innerHTML = '<div class="media-empty">Loading images…</div>';
+  mediaLibraryItems = await fetchMediaLibrary(search);
+  renderMediaLibrary();
+});
+
+function renderMediaPicker() {
+  const grid = document.getElementById('media-picker-grid');
+  const state = mediaPickerState;
+  if (!state) return;
+  if (!state.items.length) {
+    grid.innerHTML = '<div class="media-empty">No matching images. Upload a new image or adjust your search.</div>';
+    return;
+  }
+  grid.innerHTML = state.items.map((media) => `
+    <button class="media-picker-card ${state.selectedPaths.has(media.path) ? 'selected' : ''}" type="button" data-path="${esc(media.path)}" aria-pressed="${state.selectedPaths.has(media.path)}">
+      <img src="${esc(media.path)}" alt="" loading="lazy" />
+      <span>${esc(mediaDisplayName(media))}</span>
+      <b class="media-picker-check">✓</b>
+    </button>
+  `).join('');
+  grid.querySelectorAll('.media-picker-card').forEach((button) => {
+    button.addEventListener('click', () => {
+      const path = button.dataset.path;
+      if (state.selectedPaths.has(path)) state.selectedPaths.delete(path);
+      else {
+        if (!state.multiple) state.selectedPaths.clear();
+        state.selectedPaths.add(path);
+      }
+      renderMediaPicker();
+    });
+  });
+}
+
+async function loadMediaPicker(search = document.getElementById('media-picker-search').value) {
+  if (!mediaPickerState) return;
+  document.getElementById('media-picker-grid').innerHTML = '<div class="media-empty">Loading images…</div>';
+  mediaPickerState.items = await fetchMediaLibrary(search);
+  renderMediaPicker();
+}
+
+function closeMediaPicker() {
+  document.getElementById('media-picker-modal').classList.remove('open');
+  mediaPickerState = null;
+}
+
+async function openMediaPicker({ multiple = false, selectedPaths = [], title = 'Choose image', onChoose }) {
+  mediaPickerState = { multiple, selectedPaths: new Set(selectedPaths.filter(Boolean)), items: [], onChoose };
+  document.getElementById('media-picker-title').textContent = title;
+  document.getElementById('media-picker-search').value = '';
+  document.getElementById('media-picker-apply').textContent = multiple ? 'Use selected images' : 'Use selected image';
+  document.getElementById('media-picker-modal').classList.add('open');
+  try {
+    await loadMediaPicker('');
+  } catch (err) {
+    document.getElementById('media-picker-grid').innerHTML = `<div class="media-empty">${esc(err.message || 'Could not load images.')}</div>`;
+  }
+}
+
+document.getElementById('media-library-upload-btn').addEventListener('click', () => document.getElementById('media-library-upload-input').click());
+document.getElementById('media-library-upload-input').addEventListener('change', async (event) => {
+  const files = [...event.target.files];
+  event.target.value = '';
+  if (!files.length) return;
+  const button = document.getElementById('media-library-upload-btn');
+  button.textContent = 'Uploading…'; button.disabled = true;
+  try {
+    const uploaded = await uploadMediaFiles(files);
+    toast(`${uploaded.length} image${uploaded.length === 1 ? '' : 's'} added to the Media Library.`);
+    await loadMediaLibrary();
+  } catch (err) {
+    toast(err.message || 'Could not upload images.');
+  } finally {
+    button.textContent = '+ Upload images'; button.disabled = false;
+  }
+});
+document.getElementById('media-library-search').addEventListener('input', (event) => {
+  clearTimeout(mediaLibrarySearchTimer);
+  mediaLibrarySearchTimer = setTimeout(() => loadMediaLibrary(event.target.value), 250);
+});
+document.getElementById('media-picker-close').addEventListener('click', closeMediaPicker);
+document.getElementById('media-picker-cancel').addEventListener('click', closeMediaPicker);
+document.getElementById('media-picker-modal').addEventListener('click', (event) => {
+  if (event.target.id === 'media-picker-modal') closeMediaPicker();
+});
+document.getElementById('media-picker-search').addEventListener('input', (event) => {
+  clearTimeout(mediaPickerSearchTimer);
+  mediaPickerSearchTimer = setTimeout(() => {
+    loadMediaPicker(event.target.value).catch((err) => toast(err.message || 'Could not search images.'));
+  }, 250);
+});
+document.getElementById('media-picker-upload-btn').addEventListener('click', () => document.getElementById('media-picker-upload-input').click());
+document.getElementById('media-picker-upload-input').addEventListener('change', async (event) => {
+  const files = [...event.target.files];
+  event.target.value = '';
+  if (!files.length || !mediaPickerState) return;
+  const button = document.getElementById('media-picker-upload-btn');
+  button.textContent = 'Uploading…'; button.disabled = true;
+  try {
+    const uploaded = await uploadMediaFiles(files);
+    uploaded.forEach((media) => mediaPickerState.selectedPaths.add(media.path));
+    document.getElementById('media-picker-search').value = '';
+    await loadMediaPicker('');
+    toast(`${uploaded.length} new image${uploaded.length === 1 ? '' : 's'} ready to use.`);
+  } catch (err) {
+    toast(err.message || 'Could not upload images.');
+  } finally {
+    button.textContent = 'Upload new'; button.disabled = false;
+  }
+});
+document.getElementById('media-picker-apply').addEventListener('click', () => {
+  const state = mediaPickerState;
+  if (!state) return;
+  const paths = [...state.selectedPaths];
+  if (!paths.length) { toast('Select at least one image.'); return; }
+  closeMediaPicker();
+  state.onChoose(paths);
+});
+
 function toast(msg, dur=3000) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
@@ -1429,6 +1652,7 @@ function loadTab(tab) {
   else if (tab === 'portfolio') loadPortfolio();
   else if (tab === 'catalog')  loadCatalog();
   else if (tab === 'pergola-catalog') loadPergolaCatalog();
+  else if (tab === 'media') loadMediaLibrary();
   else if (tab === 'clients')    loadClients();
   else if (tab === 'inquiries')  loadInquiries();
   else if (tab === 'orders')     loadOrders();
@@ -2166,16 +2390,12 @@ document.getElementById('catalog-bulk-upload').addEventListener('change', async 
   for (const file of files) {
     btn.textContent = `Uploading ${ok + fail + 1}/${files.length}…`;
     try {
-      const fd = new FormData(); fd.append('image', file);
-      const upRes = await fetch(`${API}/api/catalog/admin/upload`, {
-        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
-      });
-      const upData = await safeJson(upRes);
-      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Upload failed.');
+      const [media] = await uploadMediaFiles([file]);
+      if (!media?.path) throw new Error('Upload failed.');
       const name = filenameToTitle(file.name);
       const createRes = await authFetch('/api/catalog/admin', {
         method: 'POST',
-        body: JSON.stringify({ name, name_es: name, image: upData.path, sort_order: nextOrder, status: 'active' }),
+        body: JSON.stringify({ name, name_es: name, image: media.path, sort_order: nextOrder, status: 'active' }),
       });
       if (!createRes.ok) throw new Error('Create failed.');
       nextOrder += 1;
@@ -2220,41 +2440,45 @@ function closeCatalogModal() {
 
 const cmUploadArea = document.getElementById('cm-upload-area');
 const cmImgInput   = document.getElementById('cm-img-upload');
-cmUploadArea.addEventListener('click', () => cmImgInput.click());
-cmImgInput.addEventListener('change', () => {
-  const file = cmImgInput.files[0];
-  if (!file) return;
-  pendingCatalogImage = file;
+function renderCatalogImagePreview() {
   const grid = document.getElementById('cm-img-preview-grid');
   grid.innerHTML = '';
+  if (!catalogImagePath) return;
   const wrap = document.createElement('div'); wrap.className = 'img-prev-wrap';
-  const img  = document.createElement('img');  img.className = 'img-prev'; img.src = URL.createObjectURL(file);
+  const img = document.createElement('img'); img.className = 'img-prev'; img.src = catalogImagePath;
   wrap.appendChild(img); grid.appendChild(wrap);
+}
+cmUploadArea.addEventListener('click', () => {
+  openMediaPicker({
+    title: 'Choose material photo',
+    selectedPaths: [catalogImagePath],
+    onChoose: ([path]) => {
+      catalogImagePath = path;
+      pendingCatalogImage = null;
+      renderCatalogImagePreview();
+    },
+  });
+});
+cmImgInput.addEventListener('change', async () => {
+  const file = cmImgInput.files[0];
+  if (!file) return;
   cmImgInput.value = '';
-  if (!editingCatalogId) {
-    const nameField = document.getElementById('cm-name-en');
-    if (!nameField.value.trim()) nameField.value = filenameToTitle(file.name);
-    document.getElementById('cm-sort').value = nextSortOrder(catalogMaterials);
-  }
+  try {
+    const [media] = await uploadMediaFiles([file]);
+    catalogImagePath = media.path;
+    pendingCatalogImage = null;
+    renderCatalogImagePreview();
+  } catch (err) { toast(err.message || 'Could not upload image.'); }
 });
 
 document.getElementById('catalog-save-btn').addEventListener('click', async () => {
   const nameEn = document.getElementById('cm-name-en').value.trim();
   if (!nameEn) { toast('Name (EN) is required.'); return; }
-  if (!pendingCatalogImage && !catalogImagePath) { toast('A photo is required.'); return; }
+  if (!catalogImagePath) { toast('A photo is required.'); return; }
   const btn = document.getElementById('catalog-save-btn');
   btn.textContent = 'Saving…'; btn.disabled = true;
   try {
-    let imagePath = catalogImagePath;
-    if (pendingCatalogImage) {
-      const fd = new FormData(); fd.append('image', pendingCatalogImage);
-      const upRes = await fetch(`${API}/api/catalog/admin/upload`, {
-        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
-      });
-      const upData = await safeJson(upRes);
-      if (!upRes.ok || !upData?.path) throw new Error(upData?.error || 'Image upload failed.');
-      imagePath = upData.path;
-    }
+    const imagePath = catalogImagePath;
     const body = {
       name: nameEn,
       name_es: document.getElementById('cm-name-es').value.trim() || nameEn,
@@ -3138,30 +3362,26 @@ function updateBpCoverPreview(url) {
   }
 }
 
-document.getElementById('bp-upload-area').addEventListener('click', () => document.getElementById('bp-img-upload').click());
+document.getElementById('bp-upload-area').addEventListener('click', () => {
+  openMediaPicker({
+    title: 'Choose blog cover image',
+    selectedPaths: [document.getElementById('bp-cover').value.trim()],
+    onChoose: ([path]) => {
+      document.getElementById('bp-cover').value = path;
+      updateBpCoverPreview(path);
+    },
+  });
+});
 document.getElementById('bp-img-upload').addEventListener('change', async () => {
   const file = document.getElementById('bp-img-upload').files[0];
   if (!file) return;
-  const uploadArea = document.getElementById('bp-upload-area');
-  uploadArea.querySelector('div').textContent = 'Uploading…';
   try {
-    const fd = new FormData();
-    fd.append('image', file);
-    const r = await fetch('/api/blog/admin/upload-image', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-      body: fd,
-    });
-    const data = await r.json();
-    if (r.ok && data.path) {
-      document.getElementById('bp-cover').value = data.path;
-      updateBpCoverPreview(data.path);
-      toast('Photo uploaded.');
-    } else {
-      toast(data.error || 'Upload failed.');
-    }
-  } catch {
-    toast('Upload failed. Check your connection.');
+    const [media] = await uploadMediaFiles([file]);
+    document.getElementById('bp-cover').value = media.path;
+    updateBpCoverPreview(media.path);
+    toast('Photo uploaded.');
+  } catch (err) {
+    toast(err.message || 'Upload failed. Check your connection.');
   }
   document.getElementById('bp-img-upload').value = '';
 });
@@ -3726,25 +3946,46 @@ async function removePergolaPhoto(index) {
   renderPergolaPreview();
 }
 async function uploadPergolaPhoto(file) {
-  const fd = new FormData();
-  fd.append('image', file);
-  const upload = await authFetch('/api/catalog/admin/pergolas/upload', { method: 'POST', body: fd });
-  const data = await safeJson(upload);
-  if (!upload.ok || !data?.path) throw new Error(data?.error || 'Image upload failed.');
-  return data.path;
+  const [media] = await uploadMediaFiles([file]);
+  if (!media?.path) throw new Error('Image upload failed.');
+  return media.path;
+}
+function addPergolaMedia(paths) {
+  const existingPaths = new Set(pergolaPhotoEntries.map((photo) => photo.image).filter(Boolean));
+  let added = 0;
+  paths.forEach((path) => {
+    if (existingPaths.has(path)) return;
+    pergolaPhotoEntries.push({
+      image: path,
+      is_cover: !pergolaPhotoEntries.some((photo) => photo.is_cover),
+    });
+    existingPaths.add(path);
+    added += 1;
+  });
+  renderPergolaPreview();
+  if (!added) toast('Those images are already in this gallery.');
 }
 document.getElementById('add-pergola-page-btn').addEventListener('click', () => openPergolaModal());
 document.getElementById('pergola-modal-close').addEventListener('click', closePergolaModal);
 document.getElementById('pergola-modal-cancel').addEventListener('click', closePergolaModal);
-document.getElementById('pc-img-upload').addEventListener('change', (e) => {
-  const newPhotos = Array.from(e.target.files || []).map((file) => ({
-    file,
-    preview: URL.createObjectURL(file),
-    is_cover: !pergolaPhotoEntries.some((photo) => photo.is_cover),
+document.getElementById('pc-upload-area').addEventListener('click', () => {
+  openMediaPicker({
+    multiple: true,
+    title: 'Choose pergola gallery photos',
+    selectedPaths: pergolaPhotoEntries.map((photo) => photo.image).filter(Boolean),
+    onChoose: addPergolaMedia,
   }));
-  pergolaPhotoEntries.push(...newPhotos);
+});
+document.getElementById('pc-img-upload').addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []);
   e.target.value = '';
-  renderPergolaPreview();
+  if (!files.length) return;
+  try {
+    const media = await uploadMediaFiles(files);
+    addPergolaMedia(media.map((item) => item.path));
+  } catch (err) {
+    toast(err.message || 'Could not upload gallery images.');
+  }
 });
 document.getElementById('pergola-save-btn').addEventListener('click', async () => {
   const title = document.getElementById('pc-title-en').value.trim();

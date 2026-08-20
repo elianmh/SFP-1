@@ -944,5 +944,49 @@ export async function runMigrations() {
     console.log(`[DB] Added existing covers to ${galleryBackfill.rowCount} pergola galleries.`);
   }
 
+  // ── media_library ──────────────────────────────────────────
+  // A shared, reference-only index of admin images. The file bytes remain
+  // in Object Storage; this table makes a photo discoverable and reusable
+  // across Blog, Materials, and Pergola galleries without ever tying an
+  // image's lifetime to one page.
+  await query(`
+    CREATE TABLE IF NOT EXISTS media_library (
+      id            SERIAL PRIMARY KEY,
+      path          TEXT NOT NULL UNIQUE,
+      original_name VARCHAR(255),
+      mime_type     VARCHAR(100),
+      file_size     INTEGER,
+      source        VARCHAR(50) NOT NULL DEFAULT 'library',
+      created_at    TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await query(`CREATE INDEX IF NOT EXISTS idx_media_library_created_at ON media_library(created_at DESC);`);
+  await query(`CREATE INDEX IF NOT EXISTS idx_media_library_source ON media_library(source);`);
+
+  // Existing image references were created before the central library
+  // existed. Index them independently so a non-empty source never prevents
+  // later content areas from being added to the shared picker.
+  await query(`
+    INSERT INTO media_library (path, source)
+    SELECT image, 'material'
+    FROM catalog_materials
+    WHERE image IS NOT NULL AND BTRIM(image) <> ''
+    ON CONFLICT (path) DO NOTHING;
+  `);
+  await query(`
+    INSERT INTO media_library (path, source)
+    SELECT cover_image, 'blog'
+    FROM blog_posts
+    WHERE cover_image IS NOT NULL AND BTRIM(cover_image) <> ''
+    ON CONFLICT (path) DO NOTHING;
+  `);
+  await query(`
+    INSERT INTO media_library (path, source)
+    SELECT image, 'pergola'
+    FROM pergola_catalog_images
+    WHERE image IS NOT NULL AND BTRIM(image) <> ''
+    ON CONFLICT (path) DO NOTHING;
+  `);
+
   console.log('[DB] Migrations complete ✓');
 }
