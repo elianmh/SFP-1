@@ -1,6 +1,7 @@
 const requestedLang = new URLSearchParams(location.search).get('lang');
 const requestedView = new URLSearchParams(location.search).get('view');
-const requestedPage = new URLSearchParams(location.search).get('page');
+const cleanProjectRoute = location.pathname.match(/^\/pergolas\/([a-z0-9-]+)\.html$/i);
+const requestedPage = cleanProjectRoute?.[1] || new URLSearchParams(location.search).get('page');
 const savedLang = (() => { try { return localStorage.getItem('sfp_lang'); } catch { return null; } })();
 const mobileViewport = window.matchMedia('(max-width: 760px)');
 const state = {
@@ -14,11 +15,15 @@ const state = {
   lightboxPanY: 0,
   mobileStacked: mobileViewport.matches,
   gallery: requestedView === 'gallery',
-  detail: requestedView === 'project' && Boolean(requestedPage),
+  detail: Boolean(cleanProjectRoute) || (requestedView === 'project' && Boolean(requestedPage)),
   lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en',
 };
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const projectUrl = (page) => {
+  const langSuffix = state.lang === 'es' ? '?lang=es' : '';
+  return `/pergolas/${encodeURIComponent(page.slug)}.html${langSuffix}`;
+};
 const text = (page, key) => state.lang === 'es' ? (page[`${key}_es`] || page[key]) : page[key];
 const imagesFor = (page) => {
   const images = Array.isArray(page?.images) && page.images.length ? page.images : (page?.image ? [{ image: page.image, is_cover: true }] : []);
@@ -308,8 +313,21 @@ function render() {
     : copy[state.lang]['catalog.book.gallery'];
   grid.classList.toggle('is-gallery', shouldShowGallery);
   grid.classList.toggle('is-detail', state.detail);
-  controls.classList.toggle('is-hidden', !hasPages || showProjectNavigation);
+  // The old footer pager is redundant in the full-grid view and makes it
+  // look as though "next project" changes the whole collection. Project
+  // navigation lives with the one-project/magazine experience instead.
+  controls.classList.add('is-hidden');
   projectGalleryButton.hidden = shouldShowGallery || state.detail || !page || !imagesFor(page).length;
+  if (!projectGalleryButton.hidden) {
+    const photoTotal = imagesFor(page).length;
+    projectGalleryButton.innerHTML = state.lang === 'es'
+      ? `VER ${photoTotal} ${photoTotal === 1 ? 'FOTO' : 'FOTOS'} <span aria-hidden="true">→</span>`
+      : `VIEW ${photoTotal} ${photoTotal === 1 ? 'PHOTO' : 'PHOTOS'} <span aria-hidden="true">→</span>`;
+    projectGalleryButton.setAttribute(
+      'aria-label',
+      state.lang === 'es' ? 'Ver el proyecto completo' : 'View the full project'
+    );
+  }
   projectBack.hidden = !state.detail;
   projectNavigation.hidden = !showProjectNavigation;
   $('catalog-detail-prev').disabled = state.index === 0;
@@ -343,6 +361,15 @@ function render() {
             <p class="catalog-detail-empty">${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
           `}
         </div>
+        <nav class="catalog-detail-inline-navigation" aria-label="${state.lang === 'es' ? 'Navegación entre proyectos' : 'Project navigation'}">
+          <button type="button" data-move-project="-1" ${state.index === 0 ? 'disabled' : ''}>
+            <span aria-hidden="true">←</span> ${copy[state.lang]['catalog.book.previousProject']}
+          </button>
+          <a href="/catalogo.html${state.lang === 'es' ? '?lang=es&view=gallery' : '?view=gallery'}">${copy[state.lang]['catalog.book.projectBack']}</a>
+          <button type="button" data-move-project="1" ${state.index === state.pages.length - 1 ? 'disabled' : ''}>
+            ${copy[state.lang]['catalog.book.nextProject']} <span aria-hidden="true">→</span>
+          </button>
+        </nav>
       </article>`;
     return;
   }
@@ -363,9 +390,9 @@ function render() {
             </button>` : ''}
           <div class="catalog-card-copy">
             <h2>${esc(text(galleryPage, 'title'))}</h2>
-            <button class="catalog-gallery-view-photos" type="button" data-enter-project="${i}" aria-label="${state.lang === 'es' ? 'Ver proyecto' : 'View project'}">
+            <a class="catalog-gallery-view-photos" href="${esc(projectUrl(galleryPage))}" data-enter-project="${i}" aria-label="${state.lang === 'es' ? 'Ver proyecto' : 'View project'}">
               ${photoLabel} <span aria-hidden="true">→</span>
-            </button>
+            </a>
             <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
              ${tierSeal(galleryPage)}
           </div>
@@ -406,7 +433,10 @@ function render() {
                 <img src="${esc(photo.image)}" alt="" loading="lazy" />
               </button>`).join('')}
           </div>` : ''}
-        <p class="catalog-photo-count">${photoCount}</p>
+     <button class="catalog-project-photo-count catalog-project-enter-detail" type="button" data-enter-project="${state.index}" aria-label="${state.lang === 'es' ? 'Ver todas las fotos del proyecto' : 'View all project photos'}">
+       ${state.lang === 'es' ? `VER ${photos.length} ${photos.length === 1 ? 'FOTO' : 'FOTOS'}` : `VIEW ${photos.length} ${photos.length === 1 ? 'PHOTO' : 'PHOTOS'}`}
+       <span aria-hidden="true">→</span>
+     </button>
         <div class="catalog-card-copy">
           <h2>${esc(text(page, 'title'))}</h2>
           <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
@@ -429,16 +459,17 @@ function moveProject(delta) {
 function syncPageUrl() {
   const page = state.pages[state.index];
   const url = new URL(location.href);
-  url.searchParams.set('lang', state.lang);
   if (state.detail && page) {
-    url.searchParams.set('page', page.id);
-    url.searchParams.set('view', 'project');
+    url.pathname = `/pergolas/${encodeURIComponent(page.slug)}.html`;
+    url.search = state.lang === 'es' ? '?lang=es' : '';
   } else if (state.gallery || state.mobileStacked) {
-    url.searchParams.delete('page');
-    url.searchParams.set('view', 'gallery');
+    url.pathname = '/catalogo.html';
+    url.search = state.lang === 'es' ? '?lang=es&view=gallery' : '?view=gallery';
   } else if (page) {
-    url.searchParams.set('page', page.id);
-    url.searchParams.delete('view');
+    url.pathname = '/catalogo.html';
+    url.search = state.lang === 'es'
+      ? `?lang=es&page=${encodeURIComponent(page.id)}`
+      : `?page=${encodeURIComponent(page.id)}`;
   }
   history.replaceState({}, '', url);
 }
@@ -472,6 +503,11 @@ $('catalog-project-back').addEventListener('click', () => {
   syncPageUrl();
 });
 $('catalog-grid').addEventListener('click', (e) => {
+  const projectMove = e.target.closest('[data-move-project]');
+  if (projectMove) {
+    moveProject(Number(projectMove.dataset.moveProject));
+    return;
+  }
   const thumbnail = e.target.closest('[data-select-photo]');
   if (thumbnail) {
     state.photoIndex = Number(thumbnail.dataset.selectPhoto);
@@ -482,6 +518,9 @@ $('catalog-grid').addEventListener('click', (e) => {
   if (button) return openLightbox(Number(button.dataset.openLightbox), Number(button.dataset.photoIndex || 0));
   const enterButton = e.target.closest('[data-enter-project]');
   if (enterButton) {
+    // Gallery cards use crawlable anchors. Let the browser request the
+    // server-rendered detail page so the URL also works without JavaScript.
+    if (enterButton.tagName === 'A') return;
     selectPage(Number(enterButton.dataset.enterProject));
     state.detail = true;
     state.gallery = false;
@@ -557,9 +596,10 @@ $('catalog-lightbox').addEventListener('touchend', (e) => {
   moveLightbox(distance < 0 ? 1 : -1);
 }, { passive: true });
 $('catalog-project-gallery').addEventListener('click', () => {
-  const page = state.pages[state.index];
-  const photos = imagesFor(page);
-  if (photos.length) openLightbox(state.index, Math.min(state.photoIndex, photos.length - 1));
+  state.detail = true;
+  state.gallery = false;
+  render();
+  syncPageUrl();
 });
 $('catalog-lang').addEventListener('click', () => {
   state.lang = state.lang === 'es' ? 'en' : 'es';
@@ -581,8 +621,8 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
     return;
   }
-  if (!state.gallery && !state.mobileStacked && e.key === 'ArrowLeft') $('catalog-prev').click();
-  if (!state.gallery && !state.mobileStacked && e.key === 'ArrowRight') $('catalog-next').click();
+  if (!state.gallery && !state.mobileStacked && e.key === 'ArrowLeft') moveProject(-1);
+  if (!state.gallery && !state.mobileStacked && e.key === 'ArrowRight') moveProject(1);
   if (e.key === 'Escape') closeLightbox();
 });
 applyCopy();

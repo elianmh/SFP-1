@@ -23,3 +23,4 @@
 - [Portfolio section membership flags](portfolio-section-membership-flags.md) — "Our Projects" mosaic and "Recent Work" grid use independent booleans, not one flag deriving the other.
 - [SMS consent A2P compliance](sms-consent-compliance.md) — optional unchecked SMS checkbox + stored consent timestamp; all legal-page SMS wording must stay opt-in-only or carrier review fails.
 - [Reduced-motion vs infinite marquees](reduced-motion-marquee.md) — blanket 0.01ms reduced-motion rule makes infinite carousels flash frantically; marquees need explicit duration overrides.
+- [Crawlable pergola project pages](crawlable-pergola-project-pages.md) — active pergolas use server-rendered clean detail URLs plus sitemap entries; catalog query strings are not their SEO canonical.

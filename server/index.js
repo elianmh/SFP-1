@@ -14,6 +14,7 @@ import { renderFaqPage } from './lib/faqPage.js';
 import { renderPageWithLang } from './lib/pageSeo.js';
 import { renderStorePage } from './lib/storePage.js';
 import { renderProductPage } from './lib/productPage.js';
+import { renderPergolaDetailPage } from './lib/pergolaPage.js';
 import { renderBodyI18n } from './lib/bodyI18n.js';
 import { renderAreaPage, renderAreaHubPage } from './lib/areaPage.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
@@ -423,6 +424,30 @@ async function getCatalogProducts() {
   const result = await query(`SELECT * FROM products ORDER BY sort_order, id`);
   return result.rows.map(rowToCatalogProduct);
 }
+async function getPublishedPergolaPages() {
+  const result = await query(`
+    SELECT p.id, p.slug, p.title, p.title_es, p.description, p.description_es,
+           p.image, p.tier, p.sort_order,
+           COALESCE(
+             json_agg(
+               json_build_object(
+                 'id', i.id,
+                 'image', i.image,
+                 'sort_order', i.sort_order,
+                 'is_cover', i.is_cover
+               )
+               ORDER BY i.is_cover DESC, i.sort_order ASC, i.id ASC
+             ) FILTER (WHERE i.id IS NOT NULL),
+             '[]'::json
+           ) AS images
+    FROM pergola_catalog_pages p
+    LEFT JOIN pergola_catalog_images i ON i.pergola_page_id = p.id
+    WHERE p.status = 'active'
+    GROUP BY p.id
+    ORDER BY p.sort_order ASC, p.id ASC
+  `);
+  return result.rows;
+}
 function getStoreInfo() {
   const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..', 'public');
   try {
@@ -470,6 +495,35 @@ async function renderStoreRoute(req, res, next) {
 }
 app.get('/store.html', renderStoreRoute);
 
+// ── Crawlable pergola project pages: /pergolas/<slug>.html ──────────────
+// The interactive catalog remains available at /catalogo.html, while each
+// active project receives a complete HTML page with its own canonical URL,
+// images, project-to-project links, language alternates and structured data.
+// This lets search engines discover the work without needing to run client JS.
+app.get('/pergolas/:slug', async (req, res, next) => {
+  const raw = req.params.slug;
+  const hasExt = raw.endsWith('.html');
+  const slug = hasExt ? raw.slice(0, -5) : raw;
+  if (!/^[a-z0-9-]+$/.test(slug)) return next();
+  try {
+    const pages = await getPublishedPergolaPages();
+    const page = pages.find((candidate) => candidate.slug === slug);
+    if (!page) return next();
+    if (!hasExt) {
+      const suffix = req.query.lang === 'es' ? '?lang=es' : '';
+      return res.redirect(301, `/pergolas/${slug}.html${suffix}`);
+    }
+    const lang = req.query.lang === 'es' ? 'es' : 'en';
+    const base = isProd ? join(__dirname, '..', 'dist') : join(__dirname, '..');
+    const template = readFileSync(join(base, 'catalogo.html'), 'utf8');
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(renderPergolaDetailPage(template, page, pages, lang));
+  } catch (err) {
+    console.error('[Server] Failed to render pergola project page:', err.message);
+    next(err);
+  }
+});
+
 // /setup disabled — admin is provisioned via ADMIN_EMAIL + ADMIN_PASSWORD env/secret at startup
 app.get('/setup',  (_req, res) => res.redirect('/login'));
 
@@ -495,6 +549,10 @@ app.get('/sitemap.xml', async (_req, res) => {
       // <loc> entry.
       bilingualPages.push(...products.map((p) => `/store/${p.id.toLowerCase()}.html`));
     } catch (_) { /* catalog not available — skip product URLs */ }
+    try {
+      const pergolaPages = await getPublishedPergolaPages();
+      bilingualPages.push(...pergolaPages.map((page) => `/pergolas/${page.slug}.html`));
+    } catch (_) { /* pergola catalog not available — skip project URLs */ }
     const postsResult = await query(
       `SELECT slug FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC NULLS LAST`
     );

@@ -916,7 +916,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (_) { /* leave empty; section will just show nothing */ }
 
   const lang = document.documentElement.lang || 'en';
-  const catalogUrl = (id) => `/catalogo.html?lang=${encodeURIComponent(lang)}&page=${encodeURIComponent(id)}`;
+  const catalogUrl = (page) => `/pergolas/${encodeURIComponent(page.slug)}.html${lang === 'es' ? '?lang=es' : ''}`;
   const zoomLabel = lang === 'es' ? 'Ver imagen ampliada' : 'View larger image';
 
   track.innerHTML = pergolaPages.map((p, i) => {
@@ -924,7 +924,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const shape = SHAPES[i % SHAPES.length];
     return `
       <div class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}" data-image="${escapeAttr(p.image)}">
-        <a class="material-tile-link" href="${escapeAttr(catalogUrl(p.id))}" aria-label="${escapeAttr(name)}">
+        <a class="material-tile-link" href="${escapeAttr(catalogUrl(p))}" aria-label="${escapeAttr(name)}">
           <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
         </a>
         <button type="button" class="material-tile-zoom" aria-label="${escapeAttr(zoomLabel)}">

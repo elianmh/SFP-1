@@ -39,6 +39,9 @@ export default defineConfig({
       '^/areas\\.html': { target: 'http://localhost:3001', changeOrigin: true },
       '^/areas/.*\\.html': { target: 'http://localhost:3001', changeOrigin: true },
       '^/areas/[a-z0-9-]+$': { target: 'http://localhost:3001', changeOrigin: true },
+       // Pergola project pages are rendered per request from Postgres so
+       // each clean, crawlable project URL has real page content in dev too.
+       '^/pergolas/[a-z0-9-]+(?:\\.html)?$': { target: 'http://localhost:3001', changeOrigin: true },
       // Product detail pages (/store/<sku>.html) are static files on disk
       // for English, but the API server renders the ?lang=es variant on
       // the fly (server/lib/productPage.js) — proxy only requests that
