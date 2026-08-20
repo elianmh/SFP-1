@@ -96,7 +96,7 @@
   .catalog-intro h1 { margin:30px 0 16px; font-size:44px; }
   .catalog-intro-bottom { display:none; }
   .catalog-pages { padding:20px 18px 30px; min-height:calc(100vh - 362px); }
-  .catalog-grid.is-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:18px 0; }
+  .catalog-grid.is-gallery { grid-template-columns:1fr; gap:14px; padding:18px 0; }
   .catalog-gallery-card .catalog-card-copy { padding:10px 11px 12px; }
   .catalog-gallery-card .catalog-card-copy h2 { font-size:17px; }
   .catalog-gallery-view-photos { margin-bottom:8px; padding:7px 0; font-size:8px; letter-spacing:.08em; }

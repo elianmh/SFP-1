@@ -1,12 +1,14 @@
 const requestedLang = new URLSearchParams(location.search).get('lang');
 const requestedView = new URLSearchParams(location.search).get('view');
 const savedLang = (() => { try { return localStorage.getItem('sfp_lang'); } catch { return null; } })();
+const mobileViewport = window.matchMedia('(max-width: 760px)');
 const state = {
   pages: [],
   index: 0,
   photoIndex: 0,
   lightboxPageIndex: null,
   lightboxPhotoIndex: 0,
+  mobileStacked: mobileViewport.matches,
   gallery: requestedView === 'gallery',
   lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en',
 };
@@ -110,20 +112,21 @@ function render() {
   const projectGalleryButton = $('catalog-project-gallery');
   const controls = document.querySelector('.catalog-controls');
   const hasPages = state.pages.length > 0;
-  galleryToggle.style.display = hasPages ? '' : 'none';
-  galleryToggle.setAttribute('aria-pressed', String(state.gallery));
-  galleryToggle.innerHTML = state.gallery
+  const shouldShowGallery = state.gallery || state.mobileStacked;
+  galleryToggle.style.display = state.mobileStacked ? 'none' : (hasPages ? '' : 'none');
+  galleryToggle.setAttribute('aria-pressed', String(shouldShowGallery));
+  galleryToggle.innerHTML = shouldShowGallery
     ? copy[state.lang]['catalog.book.single']
     : copy[state.lang]['catalog.book.gallery'];
-  grid.classList.toggle('is-gallery', state.gallery);
-  controls.classList.toggle('is-hidden', state.gallery || !hasPages);
-  projectGalleryButton.hidden = state.gallery || !page || !imagesFor(page).length;
+  grid.classList.toggle('is-gallery', shouldShowGallery);
+  controls.classList.toggle('is-hidden', shouldShowGallery || !hasPages);
+  projectGalleryButton.hidden = shouldShowGallery || !page || !imagesFor(page).length;
   $('catalog-status').style.display = page ? 'none' : 'block';
   if (!page) { $('catalog-status').textContent = copy[state.lang]['catalog.book.empty']; grid.innerHTML = ''; return; }
-  $('catalog-page-count').textContent = state.gallery
+  $('catalog-page-count').textContent = shouldShowGallery
     ? `${state.pages.length} ${state.lang === 'es' ? 'PÉRGOLAS' : 'PERGOLAS'}`
     : `${state.index + 1} / ${state.pages.length}`;
-  if (state.gallery) {
+  if (shouldShowGallery) {
     grid.innerHTML = state.pages.map((galleryPage, i) => {
       const photos = imagesFor(galleryPage);
       const cover = photos[0]?.image;
@@ -269,6 +272,10 @@ $('catalog-lang').addEventListener('click', () => {
   applyCopy();
   syncPageUrl();
 });
+mobileViewport.addEventListener('change', () => {
+  state.mobileStacked = mobileViewport.matches;
+  render();
+});
 document.addEventListener('keydown', (e) => {
   if (state.lightboxPageIndex !== null) {
     if (e.key === 'ArrowLeft') moveLightbox(-1);
@@ -276,8 +283,8 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
     return;
   }
-  if (!state.gallery && e.key === 'ArrowLeft') $('catalog-prev').click();
-  if (!state.gallery && e.key === 'ArrowRight') $('catalog-next').click();
+  if (!state.gallery && !state.mobileStacked && e.key === 'ArrowLeft') $('catalog-prev').click();
+  if (!state.gallery && !state.mobileStacked && e.key === 'ArrowRight') $('catalog-next').click();
   if (e.key === 'Escape') closeLightbox();
 });
 applyCopy();
