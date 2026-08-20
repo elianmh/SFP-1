@@ -1,5 +1,6 @@
 const requestedLang = new URLSearchParams(location.search).get('lang');
 const requestedView = new URLSearchParams(location.search).get('view');
+const requestedPage = new URLSearchParams(location.search).get('page');
 const savedLang = (() => { try { return localStorage.getItem('sfp_lang'); } catch { return null; } })();
 const mobileViewport = window.matchMedia('(max-width: 760px)');
 const state = {
@@ -10,6 +11,7 @@ const state = {
   lightboxPhotoIndex: 0,
   mobileStacked: mobileViewport.matches,
   gallery: requestedView === 'gallery',
+  detail: requestedView === 'project' && Boolean(requestedPage),
   lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en',
 };
 const $ = (id) => document.getElementById(id);
@@ -84,6 +86,7 @@ const copy = {
     'catalog.book.projectGallery': 'VIEW PHOTO GALLERY', 'catalog.book.loading': 'Loading collection…',
     'catalog.book.empty': 'The collection is being prepared. Check back soon.',
     'catalog.book.gallery': 'VIEW ALL PERGOLAS', 'catalog.book.single': 'VIEW ONE PERGOLA',
+    'catalog.book.projectBack': '← VIEW ALL PERGOLAS', 'catalog.book.viewProject': 'VIEW PROJECT',
   },
   es: {
     'catalog.book.nav': 'PÉRGOLAS', 'catalog.book.collections': 'COLECCIONES',
@@ -94,6 +97,7 @@ const copy = {
     'catalog.book.projectGallery': 'VER GALERÍA DE FOTOS', 'catalog.book.loading': 'Cargando colección…',
     'catalog.book.empty': 'La colección se está preparando. Regresa pronto.',
     'catalog.book.gallery': 'VER TODAS LAS PÉRGOLAS', 'catalog.book.single': 'VER UNA PÉRGOLA',
+    'catalog.book.projectBack': '← VER TODAS LAS PÉRGOLAS', 'catalog.book.viewProject': 'VER PROYECTO',
   },
 };
 function applyCopy() {
@@ -110,22 +114,55 @@ function render() {
   const page = state.pages[state.index];
   const galleryToggle = $('catalog-gallery-toggle');
   const projectGalleryButton = $('catalog-project-gallery');
+  const projectBack = $('catalog-project-back');
   const controls = document.querySelector('.catalog-controls');
   const hasPages = state.pages.length > 0;
-  const shouldShowGallery = state.gallery || state.mobileStacked;
-  galleryToggle.style.display = state.mobileStacked ? 'none' : (hasPages ? '' : 'none');
+  const shouldShowGallery = !state.detail && (state.gallery || state.mobileStacked);
+  galleryToggle.style.display = state.mobileStacked || state.detail ? 'none' : (hasPages ? '' : 'none');
   galleryToggle.setAttribute('aria-pressed', String(shouldShowGallery));
   galleryToggle.innerHTML = shouldShowGallery
     ? copy[state.lang]['catalog.book.single']
     : copy[state.lang]['catalog.book.gallery'];
   grid.classList.toggle('is-gallery', shouldShowGallery);
-  controls.classList.toggle('is-hidden', shouldShowGallery || !hasPages);
-  projectGalleryButton.hidden = shouldShowGallery || !page || !imagesFor(page).length;
+  grid.classList.toggle('is-detail', state.detail);
+  controls.classList.toggle('is-hidden', shouldShowGallery || state.detail || !hasPages);
+  projectGalleryButton.hidden = shouldShowGallery || state.detail || !page || !imagesFor(page).length;
+  projectBack.hidden = !state.detail;
   $('catalog-status').style.display = page ? 'none' : 'block';
   if (!page) { $('catalog-status').textContent = copy[state.lang]['catalog.book.empty']; grid.innerHTML = ''; return; }
-  $('catalog-page-count').textContent = shouldShowGallery
-    ? `${state.pages.length} ${state.lang === 'es' ? 'PÉRGOLAS' : 'PERGOLAS'}`
-    : `${state.index + 1} / ${state.pages.length}`;
+  $('catalog-page-count').textContent = state.detail
+    ? `${state.index + 1} / ${state.pages.length}`
+    : shouldShowGallery
+      ? `${state.pages.length} ${state.lang === 'es' ? 'PÉRGOLAS' : 'PERGOLAS'}`
+      : `${state.index + 1} / ${state.pages.length}`;
+  document.title = state.detail
+    ? `${text(page, 'title')} | South Florida Patio`
+    : state.lang === 'es' ? 'Colección de Pérgolas | South Florida Patio' : 'Pergola Collection | South Florida Patio';
+  if (state.detail) {
+    const photos = imagesFor(page);
+    grid.innerHTML = `
+      <article class="catalog-project-detail">
+        <div class="catalog-project-detail-heading">
+          <p class="catalog-card-kicker">${state.lang === 'es' ? 'PROYECTO DE PÉRGOLA' : 'PERGOLA PROJECT'}</p>
+          <h2>${esc(text(page, 'title'))}</h2>
+          <p>${esc(text(page, 'description'))}</p>
+        </div>
+        <div class="catalog-project-detail-photos">
+          ${photos.length ? photos.map((photo, index) => `
+            <figure class="catalog-detail-photo">
+              <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${index}" aria-label="${state.lang === 'es' ? 'Ampliar foto' : 'Expand photo'} ${index + 1}">
+                <img src="${esc(photo.image)}" alt="${esc(text(page, 'title'))} — ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}" />
+                <span>⤢</span>
+              </button>
+              <figcaption>${String(index + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}</figcaption>
+            </figure>
+          `).join('') : `
+            <p class="catalog-detail-empty">${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
+          `}
+        </div>
+      </article>`;
+    return;
+  }
   if (shouldShowGallery) {
     grid.innerHTML = state.pages.map((galleryPage, i) => {
       const photos = imagesFor(galleryPage);
@@ -143,7 +180,7 @@ function render() {
             </button>` : ''}
           <div class="catalog-card-copy">
             <h2>${esc(text(galleryPage, 'title'))}</h2>
-            <button class="catalog-gallery-view-photos" type="button" data-open-lightbox="${i}" data-photo-index="0" aria-label="${photoLabel}">
+            <button class="catalog-gallery-view-photos" type="button" data-enter-project="${i}" aria-label="${state.lang === 'es' ? 'Ver proyecto' : 'View project'}">
               ${photoLabel} <span aria-hidden="true">→</span>
             </button>
             <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
@@ -198,12 +235,18 @@ function render() {
 }
 function syncPageUrl() {
   const page = state.pages[state.index];
-  if (!page) return;
   const url = new URL(location.href);
-  url.searchParams.set('page', page.id);
   url.searchParams.set('lang', state.lang);
-  if (state.gallery) url.searchParams.set('view', 'gallery');
-  else url.searchParams.delete('view');
+  if (state.detail && page) {
+    url.searchParams.set('page', page.id);
+    url.searchParams.set('view', 'project');
+  } else if (state.gallery || state.mobileStacked) {
+    url.searchParams.delete('page');
+    url.searchParams.set('view', 'gallery');
+  } else if (page) {
+    url.searchParams.set('page', page.id);
+    url.searchParams.delete('view');
+  }
   history.replaceState({}, '', url);
 }
 async function load() {
@@ -212,11 +255,11 @@ async function load() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
     state.pages = data.pages || [];
-    const requestedPage = new URLSearchParams(location.search).get('page');
     const requestedIndex = state.pages.findIndex((page) =>
       String(page.id) === requestedPage || String(page.slug) === requestedPage
     );
     if (requestedIndex >= 0) state.index = requestedIndex;
+    else if (state.detail) state.detail = false;
     render();
     syncPageUrl();
   } catch {
@@ -227,6 +270,12 @@ $('catalog-prev').addEventListener('click', () => { if (state.index) { selectPag
 $('catalog-next').addEventListener('click', () => { if (state.index < state.pages.length - 1) { selectPage(state.index + 1); render(); syncPageUrl(); } });
 $('catalog-dots').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { selectPage(Number(b.dataset.page)); render(); syncPageUrl(); } });
 $('catalog-gallery-toggle').addEventListener('click', () => { state.gallery = !state.gallery; render(); syncPageUrl(); });
+$('catalog-project-back').addEventListener('click', () => {
+  state.detail = false;
+  state.gallery = true;
+  render();
+  syncPageUrl();
+});
 $('catalog-grid').addEventListener('click', (e) => {
   const thumbnail = e.target.closest('[data-select-photo]');
   if (thumbnail) {
@@ -236,10 +285,20 @@ $('catalog-grid').addEventListener('click', (e) => {
   }
   const button = e.target.closest('[data-open-lightbox]');
   if (button) return openLightbox(Number(button.dataset.openLightbox), Number(button.dataset.photoIndex || 0));
+  const enterButton = e.target.closest('[data-enter-project]');
+  if (enterButton) {
+    selectPage(Number(enterButton.dataset.enterProject));
+    state.detail = true;
+    state.gallery = false;
+    render();
+    syncPageUrl();
+    return;
+  }
   if (state.gallery) {
     const card = e.target.closest('[data-gallery-page]');
     if (card) {
       selectPage(Number(card.dataset.galleryPage));
+      state.detail = true;
       state.gallery = false;
       render();
       syncPageUrl();
