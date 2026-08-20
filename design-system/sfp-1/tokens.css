@@ -1,0 +1,39 @@
+:root {
+  --sfp-bg-primary: #0a2f17;
+  --sfp-bg-secondary: #0d3a1c;
+  --sfp-bg-card: #123f22;
+  --sfp-accent: #f4923a;
+  --sfp-accent-hover: #ffab5c;
+  --sfp-text-on-dark: #f7f2e4;
+  --sfp-text-on-dark-secondary: #b9cdb8;
+  --sfp-text-on-dark-muted: #5f7d63;
+
+  --sfp-catalog-surface: #f7f7f3;
+  --sfp-paper: #ffffff;
+  --sfp-ink: #27372b;
+  --sfp-forest: #405b47;
+  --sfp-forest-muted: #526654;
+  --sfp-body-muted: #778176;
+  --sfp-line: #e5e7dd;
+  --sfp-image-placeholder: #e7ebe4;
+
+  --sfp-font-display: 'Clash Display', sans-serif;
+  --sfp-font-heading: 'Raleway', sans-serif;
+  --sfp-font-body: 'Outfit', sans-serif;
+  --sfp-font-ui: 'Instrument Sans', sans-serif;
+  --sfp-font-mono: 'Fragment Mono', monospace;
+
+  --sfp-space-xs: 4px;
+  --sfp-space-sm: 8px;
+  --sfp-space-md: 16px;
+  --sfp-space-lg: 32px;
+  --sfp-space-xl: 64px;
+  --sfp-space-2xl: 128px;
+  --sfp-radius-sm: 6px;
+  --sfp-radius-md: 12px;
+  --sfp-radius-lg: 20px;
+  --sfp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sfp-duration-fast: 0.2s;
+  --sfp-duration-normal: 0.4s;
+  --sfp-duration-slow: 0.8s;
+}
