@@ -63,12 +63,20 @@
 .catalog-card-kicker { color:#9a9e91; font:600 9px var(--font-ui); letter-spacing:.18em; }
 .catalog-card-copy > p:last-child { max-width:650px; color:#778176; font:14px/1.7 var(--font-body); white-space:pre-line; }
 .catalog-grid.is-detail { display:block; padding:25px 0 40px; }
-.catalog-project-detail { width:min(100%,900px); margin:0 auto; }
+.catalog-project-detail { width:min(100%,900px); margin:0 auto; background:#fff; padding:clamp(24px,4vw,58px); }
 .catalog-project-detail-heading { padding:0 0 24px; }
 .catalog-project-detail-heading h2 { margin:7px 0 10px; color:#405b47; font:400 clamp(32px,4vw,52px)/1.05 Georgia,serif; }
 .catalog-project-detail-heading > p:last-child { max-width:680px; margin:0; color:#778176; font:14px/1.7 var(--font-body); white-space:pre-line; }
-.catalog-project-detail-photos { display:flex; flex-direction:column; gap:clamp(42px,7vw,96px); }
+.catalog-project-detail-photos { display:flex; flex-direction:column; gap:clamp(90px,12vw,190px); }
 .catalog-editorial-section { display:flex; gap:clamp(18px,3vw,42px); align-items:center; }
+.catalog-editorial-section.is-single { display:block; }
+.catalog-editorial-section.is-single .catalog-detail-photo { width:88%; margin:0 auto; }
+.catalog-editorial-section.is-single-pattern-1 .catalog-detail-photo { margin-left:0; }
+.catalog-editorial-section.is-single-pattern-2 .catalog-detail-photo { width:92%; margin-right:0; }
+.catalog-editorial-section.is-single-pattern-3 .catalog-detail-photo { width:78%; margin-left:7%; }
+.catalog-editorial-section.is-single-pattern-4 .catalog-detail-photo { width:94%; margin-left:3%; }
+.catalog-editorial-section.is-single-pattern-5 .catalog-detail-photo { width:82%; margin-right:4%; }
+.catalog-editorial-section.is-single-pattern-6 .catalog-detail-photo { width:90%; margin-left:5%; }
 .catalog-editorial-section.is-hero { display:block; }
 .catalog-editorial-section.is-feature { width:88%; margin-inline:auto; }
 .catalog-editorial-section.is-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -78,6 +86,8 @@
 .catalog-editorial-section.is-mosaic .catalog-detail-photo { min-width:0; }
 .catalog-detail-photo { margin:0; }
 .catalog-detail-photo .catalog-image-button img { aspect-ratio:auto; max-height:none; object-fit:contain; background:#edf0eb; }
+.catalog-editorial-section.is-single .catalog-image-button { aspect-ratio:4 / 3; }
+.catalog-editorial-section.is-single .catalog-image-button img { width:100%; height:100%; aspect-ratio:4 / 3; object-fit:cover; }
 .catalog-editorial-section.is-pair .catalog-detail-photo .catalog-image-button img,
 .catalog-editorial-section.is-mosaic .catalog-detail-photo .catalog-image-button img { height:100%; min-height:240px; object-fit:cover; }
 .catalog-editorial-section.is-mosaic .catalog-detail-photo .catalog-image-button,
@@ -161,11 +171,18 @@
   .catalog-photo-thumb { width:62px; height:46px; }
   .catalog-photo-count { margin:11px 18px 0; }
   .catalog-grid.is-detail { padding:18px 0 30px; }
+  .catalog-project-detail { padding:22px 16px 30px; }
   .catalog-project-detail-heading { padding-bottom:18px; }
   .catalog-project-detail-heading h2 { font-size:34px; }
   .catalog-project-detail-heading > p:last-child { font-size:13px; }
-  .catalog-project-detail-photos { gap:42px; }
-  .catalog-editorial-section.is-feature { width:100%; }
+  .catalog-project-detail-photos { gap:76px; }
+  .catalog-editorial-section.is-single .catalog-detail-photo,
+  .catalog-editorial-section.is-single-pattern-1 .catalog-detail-photo,
+  .catalog-editorial-section.is-single-pattern-2 .catalog-detail-photo,
+  .catalog-editorial-section.is-single-pattern-3 .catalog-detail-photo,
+  .catalog-editorial-section.is-single-pattern-4 .catalog-detail-photo,
+  .catalog-editorial-section.is-single-pattern-5 .catalog-detail-photo,
+  .catalog-editorial-section.is-single-pattern-6 .catalog-detail-photo { width:100%; margin-inline:0; }
   .catalog-editorial-section.is-pair,
   .catalog-editorial-section.is-mosaic { grid-template-columns:1fr; gap:18px; }
   .catalog-editorial-section.is-mosaic .catalog-detail-photo:first-child { grid-row:auto; }
