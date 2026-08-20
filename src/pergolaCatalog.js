@@ -32,14 +32,10 @@ const imagesFor = (page) => {
     .sort((a, b) => Number(Boolean(b.is_cover)) - Number(Boolean(a.is_cover)) || Number(a.sort_order || 0) - Number(b.sort_order || 0));
 };
 const tierFor = (page) => ['basic', 'medium', 'luxury'].includes(page?.tier) ? page.tier : 'basic';
-const tierSeal = (page) => {
+const tierBadge = (page) => {
   const tier = tierFor(page);
   const label = tier.charAt(0).toUpperCase() + tier.slice(1);
-  const context = state.lang === 'es' ? 'Nivel de pérgola' : 'Pergola tier';
-  return `<div class="catalog-tier-row">
-    <span class="catalog-tier-caption">${context}</span>
-    <span class="catalog-tier-seal catalog-tier-${tier}">${label}</span>
-  </div>`;
+  return `<span class="catalog-tier-seal catalog-tier-${tier}">${label}</span>`;
 };
 
 function selectPage(index) {
@@ -348,13 +344,15 @@ function render() {
       <article class="catalog-project-detail">
         <div class="catalog-project-detail-heading">
           <p class="catalog-card-kicker">${state.lang === 'es' ? 'PROYECTO DE PÉRGOLA' : 'PERGOLA PROJECT'}</p>
-          <h2>${esc(text(page, 'title'))}</h2>
+           <div class="catalog-title-with-tier">
+             <h2>${esc(text(page, 'title'))}</h2>
+             ${tierBadge(page)}
+           </div>
           <p>${esc(text(page, 'description'))}</p>
           <button class="catalog-project-photo-count" type="button" data-open-lightbox="${state.index}" data-photo-index="0">
             ${state.lang === 'es' ? `VER ${photos.length} ${photos.length === 1 ? 'FOTO' : 'FOTOS'}` : `VIEW ${photos.length} ${photos.length === 1 ? 'PHOTO' : 'PHOTOS'}`}
             <span aria-hidden="true">→</span>
           </button>
-           ${tierSeal(page)}
         </div>
         <div class="catalog-project-detail-photos">
           ${photos.length ? buildEditorialSections(page, photos) : `
@@ -389,12 +387,14 @@ function render() {
               <span>⤢</span>
             </button>` : ''}
           <div class="catalog-card-copy">
-            <h2>${esc(text(galleryPage, 'title'))}</h2>
+             <div class="catalog-title-with-tier">
+               <h2>${esc(text(galleryPage, 'title'))}</h2>
+               ${tierBadge(galleryPage)}
+             </div>
             <a class="catalog-gallery-view-photos" href="${esc(projectUrl(galleryPage))}" data-enter-project="${i}" aria-label="${state.lang === 'es' ? 'Ver proyecto' : 'View project'}">
               ${photoLabel} <span aria-hidden="true">→</span>
             </a>
             <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
-             ${tierSeal(galleryPage)}
           </div>
         </article>`;
     }).join('');
@@ -404,9 +404,11 @@ function render() {
       grid.innerHTML = `
         <article class="catalog-card">
           <div class="catalog-card-copy">
-            <h2>${esc(text(page, 'title'))}</h2>
+             <div class="catalog-title-with-tier">
+               <h2>${esc(text(page, 'title'))}</h2>
+               ${tierBadge(page)}
+             </div>
             <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
-            ${tierSeal(page)}
             <p>${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
           </div>
         </article>`;
@@ -438,10 +440,12 @@ function render() {
        <span aria-hidden="true">→</span>
      </button>
         <div class="catalog-card-copy">
-          <h2>${esc(text(page, 'title'))}</h2>
+           <div class="catalog-title-with-tier">
+             <h2>${esc(text(page, 'title'))}</h2>
+             ${tierBadge(page)}
+           </div>
           <p class="catalog-card-kicker">${state.lang === 'es' ? 'LÍNEA DE PÉRGOLA' : 'PERGOLA LINE'}</p>
           <p>${esc(text(page, 'description'))}</p>
-          ${tierSeal(page)}
         </div>
       </article>`;
   }

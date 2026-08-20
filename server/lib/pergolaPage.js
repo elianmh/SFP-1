@@ -33,6 +33,8 @@ function projectMarkup(page, allPages, lang) {
   const title = pageText(page, 'title', lang);
   const description = pageText(page, 'description', lang);
   const photos = imagesFor(page);
+  const tier = ['basic', 'medium', 'luxury'].includes(page.tier) ? page.tier : 'basic';
+  const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
   const projectLabel = lang === 'es' ? 'PROYECTO DE PÉRGOLA' : 'PERGOLA PROJECT';
   const galleryLabel = lang === 'es'
     ? `VER ${photos.length} ${photos.length === 1 ? 'FOTO' : 'FOTOS'}`
@@ -45,7 +47,10 @@ function projectMarkup(page, allPages, lang) {
   return `<article class="catalog-project-detail">
     <div class="catalog-project-detail-heading">
       <p class="catalog-card-kicker">${projectLabel}</p>
-      <h2>${esc(title)}</h2>
+      <div class="catalog-title-with-tier">
+        <h2>${esc(title)}</h2>
+        <span class="catalog-tier-seal catalog-tier-${tier}">${esc(tierLabel)}</span>
+      </div>
       ${description ? `<p>${esc(description)}</p>` : ''}
       <a class="catalog-project-photo-count" href="#project-photos">${galleryLabel}<span aria-hidden="true">↓</span></a>
     </div>

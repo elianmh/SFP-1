@@ -74,15 +74,18 @@
 .catalog-photo-count { margin:13px 28px 0; color:#84907e; font:600 9px var(--font-ui); letter-spacing:.14em; text-transform:uppercase; }
 .catalog-card-copy { padding:22px 28px 26px; }
 .catalog-card-copy h2 { margin:0 0 8px; color:#405b47; font:400 30px Georgia,serif; }
+.catalog-title-with-tier { display:flex; align-items:center; flex-wrap:wrap; gap:11px; }
+.catalog-title-with-tier h2 { margin:0; }
+.catalog-gallery-card .catalog-title-with-tier { align-items:baseline; margin-bottom:6px; }
+.catalog-gallery-card .catalog-title-with-tier h2 { font-size:18px; }
 .catalog-card-kicker { color:#9a9e91; font:600 9px var(--font-ui); letter-spacing:.18em; }
 .catalog-card-copy > p:not(.catalog-card-kicker) { max-width:650px; color:#778176; font:14px/1.7 var(--font-body); white-space:pre-line; }
-.catalog-tier-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px; }
-.catalog-tier-caption { color:#8a9485; font:600 8px var(--font-ui); letter-spacing:.16em; text-transform:uppercase; }
 .catalog-tier-seal { display:inline-flex; align-items:center; min-height:25px; padding:0 10px; border:1px solid; border-radius:999px; font:700 9px/1 var(--font-ui); letter-spacing:.15em; text-transform:uppercase; }
 .catalog-tier-luxury { border-color:#b7882f; background:linear-gradient(135deg,#f7e3a5,#bd8b2f 52%,#f3d98e); color:#573b08; box-shadow:0 4px 12px rgba(165,113,23,.2); }
 .catalog-tier-medium { border-color:#83949a; background:#eef2f1; color:#40555b; }
 .catalog-tier-basic { border-color:#97a38f; background:#f4f6f1; color:#52634f; }
-.catalog-project-detail-heading .catalog-tier-row { margin-top:20px; }
+.catalog-project-detail-heading .catalog-title-with-tier { align-items:center; gap:14px; margin:7px 0 10px; }
+.catalog-project-detail-heading .catalog-title-with-tier h2 { margin:0; }
 .catalog-grid.is-detail { display:block; padding:25px 0 40px; }
 .catalog-project-detail { width:min(100%,900px); margin:0 auto; background:var(--sfp-paper); padding:clamp(24px,4vw,58px); }
 .catalog-project-detail-heading { padding:0 0 24px; }
