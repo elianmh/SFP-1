@@ -109,6 +109,77 @@ function applyCopy() {
   $('catalog-lang').textContent = state.lang === 'es' ? 'EN' : 'ES';
   render();
 }
+const editorialCopy = {
+  en: [
+    { eyebrow: 'MIAMI VIBES', title: 'Outdoor living, tuned to the rhythm of Miami.', body: 'An open-air room shaped by water, warm timber and the changing light of the day.' },
+    { eyebrow: 'A PLACE TO GATHER', title: 'Room for long afternoons.', body: 'Every detail is composed to make the transition from poolside to dinner feel effortless.' },
+    { eyebrow: 'IN BALANCE', title: 'Warm materials. Open sky.', body: 'The architecture frames the view while the palette keeps the atmosphere calm, tactile and inviting.' },
+    { eyebrow: 'THE SOUTH FLORIDA WAY', title: 'Designed for the moments between moments.', body: 'A setting that works beautifully in the quiet hours and comes alive when friends arrive.' },
+  ],
+  es: [
+    { eyebrow: 'MIAMI VIBES', title: 'La vida al aire libre al ritmo de Miami.', body: 'Un espacio abierto definido por el agua, la madera cálida y la luz cambiante del día.' },
+    { eyebrow: 'UN LUGAR PARA REUNIRSE', title: 'Espacio para tardes sin prisa.', body: 'Cada detalle hace que pasar de la piscina a la cena se sienta natural y sencillo.' },
+    { eyebrow: 'EN EQUILIBRIO', title: 'Materiales cálidos. Cielo abierto.', body: 'La arquitectura enmarca la vista mientras la paleta mantiene una atmósfera serena y acogedora.' },
+    { eyebrow: 'EL ESTILO DEL SUR DE FLORIDA', title: 'Diseñado para los momentos entre momentos.', body: 'Un escenario que funciona en las horas tranquilas y cobra vida cuando llegan los invitados.' },
+  ],
+};
+function editorialPhoto(page, photo, index) {
+  return `
+    <figure class="catalog-detail-photo">
+      <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${index}" aria-label="${state.lang === 'es' ? 'Ampliar foto' : 'Expand photo'} ${index + 1}">
+        <img src="${esc(photo.image)}" alt="${esc(text(page, 'title'))} — ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}" />
+        <span>⤢</span>
+      </button>
+      <figcaption>${String(index + 1).padStart(2, '0')} / ${String(state.pages[state.index] ? imagesFor(state.pages[state.index]).length : 0).padStart(2, '0')}</figcaption>
+    </figure>
+  `;
+}
+function editorialText(copyIndex) {
+  const copy = editorialCopy[state.lang][copyIndex % editorialCopy[state.lang].length];
+  return `
+    <section class="catalog-editorial-copy">
+      <p class="catalog-editorial-eyebrow">${copy.eyebrow}</p>
+      <h3>${copy.title}</h3>
+      <p>${copy.body}</p>
+    </section>
+  `;
+}
+function buildEditorialSections(page, photos) {
+  const sections = [];
+  let cursor = 0;
+  let copyIndex = 0;
+  const addPhotos = (type, count) => {
+    if (cursor >= photos.length) return;
+    const sectionPhotos = photos.slice(cursor, cursor + count);
+    cursor += sectionPhotos.length;
+    sections.push({
+      type,
+      content: sectionPhotos.map((photo, offset) => editorialPhoto(page, photo, cursor - sectionPhotos.length + offset)).join(''),
+    });
+  };
+  const addText = () => {
+    if (cursor < photos.length) {
+      sections.push({ type: 'copy', content: editorialText(copyIndex++) });
+    }
+  };
+  addPhotos('hero', 1);
+  addText();
+  addPhotos('pair', 2);
+  addText();
+  addPhotos('feature', 1);
+  addPhotos('mosaic', 3);
+  addText();
+  addPhotos('pair', 2);
+  addPhotos('feature', 1);
+  addPhotos('pair', 2);
+  addText();
+  addPhotos('feature', 1);
+  return sections.map((section) => `
+    <div class="catalog-editorial-section is-${section.type}">
+      ${section.content}
+    </div>
+  `).join('');
+}
 function render() {
   const grid = $('catalog-grid');
   const page = state.pages[state.index];
@@ -148,15 +219,7 @@ function render() {
           <p>${esc(text(page, 'description'))}</p>
         </div>
         <div class="catalog-project-detail-photos">
-          ${photos.length ? photos.map((photo, index) => `
-            <figure class="catalog-detail-photo">
-              <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${index}" aria-label="${state.lang === 'es' ? 'Ampliar foto' : 'Expand photo'} ${index + 1}">
-                <img src="${esc(photo.image)}" alt="${esc(text(page, 'title'))} — ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}" />
-                <span>⤢</span>
-              </button>
-              <figcaption>${String(index + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}</figcaption>
-            </figure>
-          `).join('') : `
+          ${photos.length ? buildEditorialSections(page, photos) : `
             <p class="catalog-detail-empty">${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
           `}
         </div>
