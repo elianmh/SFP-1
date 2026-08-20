@@ -12,6 +12,7 @@ const state = {
   mobileStacked: mobileViewport.matches,
   gallery: requestedView === 'gallery',
   detail: requestedView === 'project' && Boolean(requestedPage),
+  detailGridScale: mobileViewport.matches ? 2 : 3,
   lang: requestedLang === 'es' || (!requestedLang && savedLang === 'es') ? 'es' : 'en',
 };
 const $ = (id) => document.getElementById(id);
@@ -123,9 +124,9 @@ const editorialCopy = {
     { eyebrow: 'EL ESTILO DEL SUR DE FLORIDA', title: 'Diseñado para los momentos entre momentos.', body: 'Un escenario que funciona en las horas tranquilas y cobra vida cuando llegan los invitados.' },
   ],
 };
-function editorialPhoto(page, photo, index) {
+function editorialPhoto(page, photo, index, extraClass = '') {
   return `
-    <figure class="catalog-detail-photo">
+    <figure class="catalog-detail-photo ${extraClass}">
       <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${index}" aria-label="${state.lang === 'es' ? 'Ampliar foto' : 'Expand photo'} ${index + 1}">
         <img src="${esc(photo.image)}" alt="${esc(text(page, 'title'))} — ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}" />
         <span>⤢</span>
@@ -180,6 +181,36 @@ function buildEditorialSections(page, photos) {
     </div>
   `).join('');
 }
+function buildAppleGallery(page, photos, offset) {
+  const zoomInLabel = state.lang === 'es' ? 'Aumentar tamaño de celdas' : 'Make tiles larger';
+  const zoomOutLabel = state.lang === 'es' ? 'Reducir tamaño de celdas' : 'Make tiles smaller';
+  const galleryLabel = state.lang === 'es' ? 'Galería visual' : 'Visual gallery';
+  const photoLabel = state.lang === 'es' ? 'fotos' : 'photos';
+  return `
+    <section class="catalog-apple-gallery" aria-label="${galleryLabel}">
+      <div class="catalog-apple-gallery-heading">
+        <div>
+          <p class="catalog-editorial-eyebrow">${state.lang === 'es' ? 'LA HISTORIA CONTINÚA' : 'THE STORY CONTINUES'}</p>
+          <h3>${state.lang === 'es' ? 'Detalles para descubrir' : 'Details to discover'}</h3>
+          <p>${photos.length} ${photoLabel}</p>
+        </div>
+        <div class="catalog-grid-zoom" role="group" aria-label="${state.lang === 'es' ? 'Tamaño de la cuadrícula' : 'Grid size'}">
+          <button type="button" data-grid-zoom="out" aria-label="${zoomOutLabel}" title="${zoomOutLabel}">−</button>
+          <span aria-live="polite">${state.detailGridScale} ×</span>
+          <button type="button" data-grid-zoom="in" aria-label="${zoomInLabel}" title="${zoomInLabel}">＋</button>
+        </div>
+      </div>
+      <div class="catalog-apple-grid" data-grid-scale="${state.detailGridScale}" style="--grid-columns:${state.detailGridScale}">
+        ${photos.map((photo, index) => editorialPhoto(
+          page,
+          photo,
+          offset + index,
+          `catalog-grid-tile is-grid-pattern-${index + 1}`
+        )).join('')}
+      </div>
+    </section>
+  `;
+}
 function render() {
   const grid = $('catalog-grid');
   const page = state.pages[state.index];
@@ -211,6 +242,8 @@ function render() {
     : state.lang === 'es' ? 'Colección de Pérgolas | South Florida Patio' : 'Pergola Collection | South Florida Patio';
   if (state.detail) {
     const photos = imagesFor(page);
+    const editorialPhotos = photos.slice(0, Math.min(6, photos.length));
+    const gridPhotos = photos.slice(6);
     grid.innerHTML = `
       <article class="catalog-project-detail">
         <div class="catalog-project-detail-heading">
@@ -219,9 +252,10 @@ function render() {
           <p>${esc(text(page, 'description'))}</p>
         </div>
         <div class="catalog-project-detail-photos">
-          ${photos.length ? buildEditorialSections(page, photos) : `
+          ${photos.length ? buildEditorialSections(page, editorialPhotos) : `
             <p class="catalog-detail-empty">${state.lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>
           `}
+          ${gridPhotos.length > 0 ? buildAppleGallery(page, gridPhotos, editorialPhotos.length) : ''}
         </div>
       </article>`;
     return;
@@ -340,6 +374,15 @@ $('catalog-project-back').addEventListener('click', () => {
   syncPageUrl();
 });
 $('catalog-grid').addEventListener('click', (e) => {
+  const gridZoom = e.target.closest('[data-grid-zoom]');
+  if (gridZoom) {
+    const minScale = state.mobileStacked ? 1 : 2;
+    const maxScale = 5;
+    const direction = gridZoom.dataset.gridZoom === 'in' ? -1 : 1;
+    state.detailGridScale = Math.max(minScale, Math.min(maxScale, state.detailGridScale + direction));
+    render();
+    return;
+  }
   const thumbnail = e.target.closest('[data-select-photo]');
   if (thumbnail) {
     state.photoIndex = Number(thumbnail.dataset.selectPhoto);
@@ -396,6 +439,7 @@ $('catalog-lang').addEventListener('click', () => {
 });
 mobileViewport.addEventListener('change', () => {
   state.mobileStacked = mobileViewport.matches;
+  state.detailGridScale = Math.min(state.detailGridScale, mobileViewport.matches ? 2 : 5);
   render();
 });
 document.addEventListener('keydown', (e) => {

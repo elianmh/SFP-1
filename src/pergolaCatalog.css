@@ -90,6 +90,27 @@
 .catalog-editorial-copy h3 { margin:0 0 13px; color:#405b47; font:400 clamp(28px,3.2vw,44px)/1.08 Georgia,serif; }
 .catalog-editorial-copy > p:last-child { margin:0; color:#778176; font:14px/1.75 var(--font-body); }
 .catalog-detail-empty { color:#778176; font:14px var(--font-body); }
+.catalog-apple-gallery { padding-top:clamp(12px,2vw,28px); border-top:1px solid #dce4d7; }
+.catalog-apple-gallery-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:22px; }
+.catalog-apple-gallery-heading h3 { margin:0 0 5px; color:#405b47; font:400 clamp(26px,3vw,40px)/1.08 Georgia,serif; }
+.catalog-apple-gallery-heading > div:first-child > p:last-child { margin:0; color:#899388; font:11px var(--font-ui); letter-spacing:.12em; text-transform:uppercase; }
+.catalog-grid-zoom { display:flex; align-items:center; gap:8px; padding:4px; border:1px solid #dce4d7; border-radius:999px; background:#fff; }
+.catalog-grid-zoom button { width:32px; height:32px; border:0; border-radius:50%; background:#edf2eb; color:#405b47; font:20px/1 var(--font-ui); cursor:pointer; }
+.catalog-grid-zoom button:hover, .catalog-grid-zoom button:focus-visible { background:#405b47; color:#fff; outline:none; }
+.catalog-grid-zoom span { min-width:34px; color:#526654; font:600 10px var(--font-ui); letter-spacing:.08em; text-align:center; }
+.catalog-apple-grid { display:grid; grid-template-columns:repeat(var(--grid-columns),minmax(0,1fr)); gap:10px; transition:grid-template-columns .28s ease; }
+.catalog-apple-grid .catalog-grid-tile { min-width:0; overflow:hidden; background:#edf0eb; }
+.catalog-apple-grid .catalog-image-button { height:100%; cursor:zoom-in; }
+.catalog-apple-grid .catalog-image-button img { width:100%; height:clamp(130px,18vw,250px); aspect-ratio:1; object-fit:cover; transition:transform .45s ease, filter .45s ease; }
+.catalog-apple-grid .catalog-grid-tile:hover .catalog-image-button img { transform:scale(1.035); filter:saturate(1.06); }
+.catalog-apple-grid .catalog-detail-photo figcaption { padding:6px 8px 8px; background:#edf0eb; }
+.catalog-apple-grid .is-grid-pattern-1 { border-radius:18px 3px 3px 3px; }
+.catalog-apple-grid .is-grid-pattern-2 { border-radius:3px 18px 3px 3px; }
+.catalog-apple-grid .is-grid-pattern-3 { border-radius:3px 3px 18px 3px; }
+.catalog-apple-grid .is-grid-pattern-4 { border-radius:3px 3px 3px 18px; }
+.catalog-apple-grid .is-grid-pattern-5 { border-radius:18px 3px; }
+.catalog-apple-grid .is-grid-pattern-6 { border-radius:3px 18px; }
+.catalog-apple-grid .is-grid-pattern-7 { border-radius:50% 3px 50% 3px; }
 .catalog-controls { display:flex; justify-content:center; align-items:center; gap:16px; }
 .catalog-controls > button { border:1px solid #dce4d7; background:#e9efe3; color:#526654; border-radius:50%; width:38px; height:38px; cursor:pointer; font-size:18px; }
 .catalog-controls > button:disabled { opacity:.35; cursor:not-allowed; }
@@ -153,6 +174,15 @@
   .catalog-editorial-copy { padding:0 6px; }
   .catalog-editorial-copy h3 { font-size:31px; }
   .catalog-editorial-copy > p:last-child { font-size:13px; }
+  .catalog-apple-gallery { padding-top:12px; }
+  .catalog-apple-gallery-heading { align-items:flex-start; margin-bottom:16px; }
+  .catalog-apple-gallery-heading h3 { font-size:29px; }
+  .catalog-grid-zoom button { width:28px; height:28px; font-size:18px; }
+  .catalog-grid-zoom span { min-width:28px; }
+  .catalog-apple-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .catalog-apple-grid[data-grid-scale="1"] { grid-template-columns:1fr; }
+  .catalog-apple-grid .catalog-image-button img { height:auto; min-height:0; }
+  .catalog-apple-grid .catalog-detail-photo figcaption { font-size:8px; }
   .catalog-lightbox { grid-template-columns:1fr; grid-template-rows:1fr; padding:5vh 16px; gap:0; }
   .catalog-lightbox-figure { grid-column:1; grid-row:1; }
   .catalog-lightbox img { max-height:64vh; }
