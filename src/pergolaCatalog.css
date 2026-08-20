@@ -61,6 +61,7 @@
 .catalog-controls.is-hidden { display:none; }
 .catalog-image-button { display:block; width:100%; border:0; padding:0; position:relative; cursor:zoom-in; background:#e7ebe4; }
 .catalog-image-button img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+.catalog-card > .catalog-image-button img { height:auto; aspect-ratio:auto; object-fit:contain; }
 .catalog-image-button span { position:absolute; right:16px; bottom:14px; width:34px; height:34px; border-radius:50%; background:#e7eee0; color:#526654; display:grid; place-items:center; font-size:18px; }
 .catalog-photo-thumbs { display:flex; gap:9px; padding:13px 18px 0; overflow-x:auto; scrollbar-width:thin; }
 .catalog-photo-thumb { flex:0 0 auto; width:74px; height:54px; border:2px solid transparent; padding:0; cursor:pointer; background:#e7ebe4; opacity:.72; transition:border-color .2s ease, opacity .2s ease, transform .2s ease; }
