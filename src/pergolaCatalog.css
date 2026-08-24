@@ -151,7 +151,7 @@
 .catalog-lightbox { position:fixed; inset:0; z-index:100; background:rgba(16,24,18,.92); display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; justify-items:stretch; gap:18px; padding:5vh 5vw; }
 .catalog-lightbox[hidden] { display:none; }
 .catalog-lightbox-figure { width:100%; max-width:1100px; justify-self:center; margin:0; min-width:0; display:grid; justify-items:center; gap:12px; }
-.catalog-lightbox-image-stage { width:100%; height:min(68vh,720px); min-height:0; display:grid; place-items:center; overflow:hidden; background:rgba(0,0,0,.16); cursor:zoom-in; touch-action:none; }
+.catalog-lightbox-image-stage { width:100%; height:min(68vh,720px); min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:rgba(0,0,0,.16); cursor:zoom-in; touch-action:none; }
 .catalog-lightbox-image-stage.is-zoomed { cursor:grab; }
 .catalog-lightbox-image-stage.is-panning { cursor:grabbing; }
 .catalog-lightbox img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none; transition:transform .18s ease-out; will-change:transform; }
