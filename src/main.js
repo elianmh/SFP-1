@@ -56,7 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
       v.muted = true;
       v.playsInline = true;
       v.preload = 'auto';
-      v.src = videoA.currentSrc || videoA.src;
+      videoA.querySelectorAll('source').forEach((source) => {
+        v.appendChild(source.cloneNode());
+      });
       videoOverlay ? videoBg.insertBefore(v, videoOverlay) : videoBg.appendChild(v);
       return v;
     }

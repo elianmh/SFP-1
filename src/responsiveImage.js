@@ -6,6 +6,14 @@ const escapeAttribute = (value) => String(value ?? '')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
 
+export function optimizedStaticImageUrl(url) {
+  const source = String(url ?? '');
+  return source.replace(
+    /^(\/images\/.+)\.(?:png|jpe?g)([?#].*)?$/i,
+    '$1.webp$2',
+  );
+}
+
 export function optimizedImageSources(url) {
   const source = String(url ?? '');
   // Do not infer variants for legacy files or third-party images. The width
@@ -32,8 +40,9 @@ export function responsiveImageAttributes(url, {
   fetchPriority,
   decoding = 'async',
 } = {}) {
-  const sources = optimizedImageSources(url);
-  const src = escapeAttribute(url);
+  const optimizedUrl = optimizedStaticImageUrl(url);
+  const sources = optimizedImageSources(optimizedUrl);
+  const src = escapeAttribute(optimizedUrl);
   const srcset = sources ? ` srcset="${escapeAttribute(sources.srcset)}"` : '';
   const sizeAttr = sources && sizes ? ` sizes="${escapeAttribute(sizes)}"` : '';
   const loadingAttr = loading ? ` loading="${loading}"` : '';

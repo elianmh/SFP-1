@@ -150,7 +150,10 @@
        clip. video-B is created lazily in src/main.js right before it's
        needed for the crossfade handoff. -->
   <div class="video-bg">
-    <video id="video-A" class="dual-video active-video" muted playsinline preload="none" poster="/images/runway-poster.jpg" src="/videos/runway.mp4"></video>
+    <video id="video-A" class="dual-video active-video" muted playsinline preload="none" poster="/images/runway-poster.webp">
+      <source src="/videos/runway.webm" type="video/webm">
+      <source src="/videos/runway.mp4" type="video/mp4">
+    </video>
     <div class="video-overlay"></div>
     <span class="video-credit" data-i18n="hero.video_credit">Stock video for illustrative purposes only</span>
   </div>
@@ -284,7 +287,7 @@
       <h2 class="section-title" data-i18n="packages.title">Choose Your Outdoor Experience</h2>
       <p class="packages-disclaimer" data-i18n="packages.disclaimer">Pricing shown is for design services only. Construction is quoted separately after your design is finalized.</p>
       <div class="packages-grid">
-        <article class="package-card" id="package-card-essential" style="background-image: url('/images/oasis.png');" onclick="window.location.href='/packages.html'">
+        <article class="package-card" id="package-card-essential" style="background-image: url('/images/oasis.webp');" onclick="window.location.href='/packages.html'">
           <div class="package-overlay">
             <h3 class="package-name" data-i18n="packages.oasis.name">Essential</h3>
             <p class="package-desc" data-i18n="packages.oasis.desc">The clarity you need to get started.</p>
@@ -292,7 +295,7 @@
             <a href="/packages.html" class="btn btn-outline package-btn" data-i18n="packages.oasis.cta">Select Essential</a>
           </div>
         </article>
-        <article class="package-card package-popular" id="package-card-signature" style="background-image: url('/images/escape.png');" onclick="window.location.href='/packages.html'">
+        <article class="package-card package-popular" id="package-card-signature" style="background-image: url('/images/escape.webp');" onclick="window.location.href='/packages.html'">
           <span class="popular-badge" data-i18n="popular">Popular</span>
           <div class="package-overlay">
             <h3 class="package-name" data-i18n="packages.escape.name">Signature</h3>
@@ -301,7 +304,7 @@
             <a href="/packages.html" class="btn btn-gold package-btn" data-i18n="packages.escape.cta">Select Signature</a>
           </div>
         </article>
-        <article class="package-card" id="package-card-master-plan" style="background-image: url('/images/resort.png');" onclick="window.location.href='/packages.html'">
+        <article class="package-card" id="package-card-master-plan" style="background-image: url('/images/resort.webp');" onclick="window.location.href='/packages.html'">
           <div class="package-overlay">
             <h3 class="package-name" data-i18n="packages.resort.name">Master Plan</h3>
             <p class="package-desc" data-i18n="packages.resort.desc">The full experience. Your outdoor, no compromises.</p>
