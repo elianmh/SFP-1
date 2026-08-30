@@ -3,6 +3,22 @@ import { query } from './db.js';
 export async function runMigrations() {
   console.log('[DB] Running schema migrations...');
 
+  // Shared by every application instance so rate-limit quotas cannot be
+  // reset merely by a load balancer sending the next request elsewhere.
+  await query(`
+    CREATE TABLE IF NOT EXISTS rate_limit_counters (
+      namespace    TEXT        NOT NULL,
+      key          TEXT        NOT NULL,
+      total_hits   INTEGER     NOT NULL DEFAULT 0,
+      reset_at     TIMESTAMPTZ NOT NULL,
+      PRIMARY KEY (namespace, key)
+    );
+  `);
+  await query(`
+    CREATE INDEX IF NOT EXISTS idx_rate_limit_counters_reset_at
+    ON rate_limit_counters(reset_at);
+  `);
+
   // ── contacts ─────────────────────────────────────────────
   await query(`
     CREATE TABLE IF NOT EXISTS contacts (

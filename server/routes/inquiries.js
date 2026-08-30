@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { createHash, randomBytes } from 'crypto';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { createDistributedRateLimiter, createRateLimitHandler } from '../middleware/requestSecurity.js';
 import { query } from '../db.js';
 import { syncInquiryToNotion } from '../integrations/notion.js';
 import { pushInquiryToGHL } from '../integrations/ghl.js';
@@ -21,23 +21,19 @@ const VERIFY_TTL_MINUTES = 15;
 const hashCode = (code) => createHash('sha256').update(String(code || '')).digest('hex');
 const generateCode = () => String(Math.floor(100000 + Math.random() * 900000));
 
-const verifyLimiter = rateLimit({
+const verifyLimiter = createDistributedRateLimiter({
+  namespace: 'inquiry-verification',
   windowMs: 10 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many attempts. Please try again in a few minutes.' },
-  keyGenerator: (req) => ipKeyGenerator(req.ip),
+  limit: 10,
+  handler: createRateLimitHandler('Too many attempts. Please try again in a few minutes.'),
 });
 
 // Stricter cap for resends — each one sends a real email.
-const resendLimiter = rateLimit({
+const resendLimiter = createDistributedRateLimiter({
+  namespace: 'inquiry-verification-resend',
   windowMs: 10 * 60 * 1000,
-  max: 3,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many resend requests. Please try again later.' },
-  keyGenerator: (req) => ipKeyGenerator(req.ip),
+  limit: 3,
+  handler: createRateLimitHandler('Too many resend requests. Please try again later.'),
 });
 
 // Sends the code email FIRST and only persists the new hash if the send

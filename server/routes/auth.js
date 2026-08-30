@@ -1,9 +1,10 @@
 import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import { randomBytes, createHash } from 'crypto';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { ipKeyGenerator } from 'express-rate-limit';
 import { query } from '../db.js';
 import { signToken, requireAuth, requireAdmin } from '../middleware/auth.js';
+import { createDistributedRateLimiter, createRateLimitHandler } from '../middleware/requestSecurity.js';
 import { sendVerificationCodeEmail, sendPasswordResetCodeEmail } from '../lib/email.js';
 
 const router = Router();
@@ -14,16 +15,15 @@ const CODE_TTL_MINUTES = 15;
 // Limits brute-force attempts on sensitive auth endpoints to 5 requests
 // per 15 minutes per IP+email combo. Successful requests aren't skipped,
 // so this also caps how many codes/resets a single client can trigger.
-const authLimiter = rateLimit({
+const authLimiter = createDistributedRateLimiter({
+  namespace: 'auth-attempts',
   windowMs: 15 * 60 * 1000,
-  max: 5,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many attempts. Please try again in a few minutes.' },
+  limit: 5,
   keyGenerator: (req) => {
     const email = (req.body && req.body.email) ? String(req.body.email).trim().toLowerCase() : '';
     return `${ipKeyGenerator(req.ip)}:${email}`;
   },
+  handler: createRateLimitHandler('Too many attempts. Please try again in a few minutes.'),
 });
 
 // Separate limiter for actually submitting a reset code + new password.
@@ -32,16 +32,15 @@ const authLimiter = rateLimit({
 // through the shared quota and lock a user out of resetting their
 // password before they even get a chance to enter the code. Gives 3
 // tries to enter the code correctly per 15 minutes, per IP+email.
-const resetPasswordLimiter = rateLimit({
+const resetPasswordLimiter = createDistributedRateLimiter({
+  namespace: 'auth-password-reset',
   windowMs: 15 * 60 * 1000,
-  max: 3,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many attempts. Please try again in a few minutes.' },
+  limit: 3,
   keyGenerator: (req) => {
     const email = (req.body && req.body.email) ? String(req.body.email).trim().toLowerCase() : '';
     return `${ipKeyGenerator(req.ip)}:${email}`;
   },
+  handler: createRateLimitHandler('Too many attempts. Please try again in a few minutes.'),
 });
 
 // ── One-time code helpers ──────────────────────────────────

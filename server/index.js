@@ -666,6 +666,12 @@ if (isProd) {
 // ── Global error handler ─────────────────────────────────
 app.use((err, _req, res, _next) => {
   console.error('[Server] Unhandled error:', err.message);
+  if (err.code === 'RATE_LIMIT_STORE_UNAVAILABLE') {
+    res.set('Retry-After', '5');
+    return res.status(503).json({
+      error: 'Request protection is temporarily unavailable. Please try again shortly.',
+    });
+  }
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'File too large. Max 10MB.' });
   res.status(500).json({ error: 'Internal server error.' });
 });
