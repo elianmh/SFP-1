@@ -1,3 +1,5 @@
+import { responsiveImageAttributes } from '../../src/responsiveImage.js';
+
 // Renders a standalone, crawlable HTML page for a single published blog
 // post at /blog/<slug>. Reuses the blog.html shell (nav/footer/css/sidebar
 // widgets) but swaps in per-post metadata and server-rendered article
@@ -153,7 +155,11 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
   );
 
   const coverHtml = post.cover_image
-    ? `<img class="post-article-cover" src="${esc(post.cover_image)}" alt="${attrEsc(post.title)}" />`
+    ? `<img class="post-article-cover" ${responsiveImageAttributes(post.cover_image, {
+      sizes: '(max-width: 760px) 100vw, 800px',
+      loading: 'eager',
+      fetchPriority: 'high',
+    })} alt="${attrEsc(post.title)}" />`
     : '';
 
   const reviewsHtml = reviews.length

@@ -5,6 +5,7 @@
 // so the English and Spanish outputs can never drift out of sync.
 import { BUSINESS } from '../../src/data/serviceAreas.js';
 import { buildSiteFooter } from './siteFooter.js';
+import { responsiveImageAttributes } from '../../src/responsiveImage.js';
 
 const SITE = 'https://southfloridapatio.com';
 
@@ -325,7 +326,11 @@ export function renderProductPage(p, allProducts, lang = 'en', cssHref = '/src/s
   const schema = JSON.stringify(productSchema(p, lang));
   const breadcrumbLdJson = JSON.stringify(breadcrumbSchema(p, lang, name));
   const gallery = (p.images || [])
-    .map((img) => `<img src="${img}" alt="${escAttr(name)}" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:12px;" />`)
+    .map((img, index) => `<img ${responsiveImageAttributes(img, {
+      sizes: '(max-width: 760px) 100vw, 50vw',
+      loading: index === 0 ? 'eager' : 'lazy',
+      fetchPriority: index === 0 ? 'high' : undefined,
+    })} alt="${escAttr(name)}" style="width:100%;border-radius:12px;margin-bottom:12px;" />`)
     .join('\n        ');
   const price = `$${p.price.toFixed(2)}`;
   const statusLabel = p.status === 'coming_soon' ? t.comingSoon

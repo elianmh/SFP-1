@@ -12,6 +12,15 @@ export function registerObjectStorageRoutes(app) {
 
   app.get("/public-objects/:filePath(*)", async (req, res) => {
     const filePath = req.params.filePath;
+    const safeParts = String(filePath || "").split("/");
+    if (
+      !filePath
+      || filePath.length > 1024
+      || !/^[a-zA-Z0-9._/-]+$/.test(filePath)
+      || safeParts.some((part) => !part || part === "." || part === "..")
+    ) {
+      return res.status(400).json({ error: "Invalid file path" });
+    }
     try {
       const file = await objectStorageService.searchPublicObject(filePath);
       if (!file) {

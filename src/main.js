@@ -4,6 +4,7 @@
 
 import { initI18n, t } from './i18n.js';
 import { initCart } from './cart.js';
+import { responsiveImageAttributes } from './responsiveImage.js';
 // NOTE: the old custom chat.js floating widget is intentionally disabled —
 // it rendered its own button in the same bottom-right corner as the
 // LeadConnector chat widget script tag now injected on every page, so the
@@ -235,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = escapeHtml(getMaterialName(m));
     return `
       <div class="catalog-tile" data-id="${m.id}">
-        <img src="${m.image}" alt="${name}" loading="lazy" draggable="false" />
+        <img ${responsiveImageAttributes(m.image, { sizes: '220px' })} alt="${name}" draggable="false" />
         <div class="catalog-tile-label">${name}</div>
         <div class="catalog-tile-check">&#10003;</div>
       </div>`;
@@ -322,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
       thumbsEl.innerHTML = shown.map((m, i) => `
         <div class="catalog-stack-thumb" data-id="${m.id}"
              style="left:${i * 6}px; transform: rotate(${(i - (shown.length - 1) / 2) * 6}deg); z-index:${i};">
-          <img src="${m.image}" alt="" />
+          <img ${responsiveImageAttributes(m.image, { sizes: '56px' })} alt="" />
         </div>`).join('');
       thumbsEl.querySelectorAll('.catalog-stack-thumb').forEach((thumb) => {
         thumb.addEventListener('click', () => toggleMaterialSelection(thumb.dataset.id));
@@ -341,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     summaryEl.innerHTML = items.map((m) => {
       const name = escapeHtml(getMaterialName(m));
-      return `<div class="csm-thumb" title="${name}"><img src="${m.image}" alt="${name}" /></div>`;
+      return `<div class="csm-thumb" title="${name}"><img ${responsiveImageAttributes(m.image, { sizes: '64px' })} alt="${name}" /></div>`;
     }).join('');
   }
 
@@ -386,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = escapeHtml(getProjectName(p));
       return `
         <article class="portfolio-item">
-          <img src="${p.image}" alt="${name}" loading="lazy" />
+          <img ${responsiveImageAttributes(p.image, { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${name}" />
           <div class="portfolio-overlay"><span class="portfolio-name">${name}</span></div>
         </article>`;
     }).join('');
@@ -741,7 +742,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const safeTitle   = p.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
         const safeExcerpt = p.excerpt ? p.excerpt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
         const imgHtml = p.cover_image
-          ? '<img class="blog-card-img" src="' + p.cover_image + '" alt="' + safeTitle + '" loading="lazy" />'
+          ? '<img class="blog-card-img" ' + responsiveImageAttributes(p.cover_image, { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw' }) + ' alt="' + safeTitle + '" />'
           : '<div class="blog-card-img-placeholder">🌿</div>';
         const safeSlug = encodeURIComponent(p.slug || '');
         return '<a class="blog-card" href="/blog/' + safeSlug + '">' +
@@ -830,7 +831,7 @@ document.addEventListener('DOMContentLoaded', () => {
       list.innerHTML = sorted.map(r => {
         const name = (r.name || '').replace(/</g, '&lt;');
         const photos = Array.isArray(r.photos) && r.photos.length
-          ? '<div class="review-bubble-photos">' + r.photos.map((p, i) => '<img src="' + p + '" alt="Photo ' + (i + 1) + ' from ' + (name || 'customer') + '\u2019s South Florida Patio review" loading="lazy" />').join('') + '</div>'
+          ? '<div class="review-bubble-photos">' + r.photos.map((p, i) => '<img ' + responsiveImageAttributes(p, { sizes: '160px' }) + ' alt="Photo ' + (i + 1) + ' from ' + (name || 'customer') + '\u2019s South Florida Patio review" />').join('') + '</div>'
           : '';
         const text = (r.content || '').replace(/</g, '&lt;');
         return '<div class="review-bubble">' +
@@ -925,7 +926,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `
       <div class="material-tile" data-shape="${shape}" data-name="${escapeAttr(name)}" data-image="${escapeAttr(p.image)}">
         <a class="material-tile-link" href="${escapeAttr(catalogUrl(p))}" aria-label="${escapeAttr(name)}">
-          <img src="${escapeAttr(p.image)}" alt="${escapeAttr(name)}" loading="lazy">
+          <img ${responsiveImageAttributes(p.image, { sizes: '180px' })} alt="${escapeAttr(name)}">
         </a>
         <button type="button" class="material-tile-zoom" aria-label="${escapeAttr(zoomLabel)}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>

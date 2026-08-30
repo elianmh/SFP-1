@@ -1,3 +1,5 @@
+import { responsiveImageAttributes } from '../../src/responsiveImage.js';
+
 // Server-renders the published post list into the initial HTML for the
 // blog archive (/blog.html, /blog.html?lang=es). Search engines and
 // non-rendering AI crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.) only
@@ -76,7 +78,7 @@ export function renderBlogArchivePage(template, posts, lang = 'en') {
       : `<span class="post-type-badge badge-client">${esc(strings.clientBadge)}</span>`;
     const date = formatDate(p.published_at || p.created_at, lang);
     const cover = p.cover_image
-      ? `<img class="post-cover" src="${esc(p.cover_image)}" alt="${esc(p.title)}" loading="lazy" />`
+      ? `<img class="post-cover" ${responsiveImageAttributes(p.cover_image, { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw' })} alt="${esc(p.title)}" />`
       : '<div class="post-cover-placeholder">🏡</div>';
     return `<div class="post-card" data-slug="${esc(p.slug)}">
       ${cover}

@@ -32,6 +32,8 @@ import catalogRoutes  from './routes/catalog.js';
 import portfolioRoutes from './routes/portfolio.js';
 import webhookRoutes  from './routes/webhooks.js';
 import { registerObjectStorageRoutes } from './replit_integrations/object_storage/index.js';
+import { configureRequestSecurity } from './middleware/requestSecurity.js';
+import { optimizeExistingImages } from '../scripts/optimize-existing-images.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -99,8 +101,11 @@ app.use(cors({
   origin: isProd ? false : ['http://localhost:5000', 'http://0.0.0.0:5000'],
   credentials: true,
 }));
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+configureRequestSecurity(app);
+// Multipart uploads have their own limits. Ordinary JSON/form requests should
+// never be large enough to justify retaining 10 MB per connection.
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
 // Request logger (dev only)
 if (!isProd) {
@@ -742,6 +747,18 @@ async function start() {
         }
       }
       console.log('');
+      // Existing production uploads predate the responsive image pipeline.
+      // Start serving first, then migrate them in the background so deployment
+      // health checks are never delayed. The job is content-addressed and
+      // idempotent; after the first successful run it finds no candidates.
+      if (isProd) {
+        const timer = setTimeout(() => {
+          optimizeExistingImages().catch((error) => {
+            console.error('[Images] Background optimization failed:', error.message);
+          });
+        }, 5_000);
+        timer.unref();
+      }
     });
   } catch (err) {
     console.error('[Server] Failed to start:', err.message);

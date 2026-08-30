@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-import { createMemoryUploader, saveUploadedFile, objectStorageService } from '../lib/objectStorageUpload.js';
+import { createMemoryUploader, saveUploadedFile, saveUploadedImage, objectStorageService } from '../lib/objectStorageUpload.js';
 
 const router = Router();
 
@@ -49,7 +49,9 @@ function sanitizeSlug(raw) {
 // Multer setup for product image uploads — buffered in memory, then written
 // to the persistent Object Storage bucket (see saveUploadedFile below).
 const upload = createMemoryUploader(ALLOWED_MIME, 10);
-const uploadMedia = createMemoryUploader(ALLOWED_MIME, 15);
+// Six 10 MB files keeps the request's worst-case in-memory footprint bounded
+// to 60 MB while still supporting useful batch uploads.
+const uploadMedia = createMemoryUploader(ALLOWED_MIME, 10, 6);
 
 // Video MIME whitelist for site-wide background videos (e.g. the Packages
 // page header). Kept separate from ALLOWED_MIME/upload above since videos
@@ -87,19 +89,19 @@ router.get('/media', async (req, res) => {
 });
 
 router.post('/media/upload', (req, res) => {
-  uploadMedia.array('images', 20)(req, res, async (err) => {
+  uploadMedia.array('images', 6)(req, res, async (err) => {
     if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
     if (!req.files?.length) return res.status(400).json({ error: 'Choose at least one image.' });
     try {
       const media = [];
       for (const file of req.files) {
-        const path = await saveUploadedFile(file, 'media', 'image', ALLOWED_MIME);
+        const optimized = await saveUploadedImage(file, 'media', 'image');
         const inserted = await query(`
           INSERT INTO media_library (path, original_name, mime_type, file_size, source)
           VALUES ($1, $2, $3, $4, 'library')
           ON CONFLICT (path) DO UPDATE SET path = EXCLUDED.path
           RETURNING id, path, original_name, mime_type, file_size, source, created_at
-        `, [path, String(file.originalname || '').slice(0, 255) || null, file.mimetype, file.size]);
+        `, [optimized.path, String(file.originalname || '').slice(0, 255) || null, optimized.mimeType, optimized.fileSize]);
         media.push(inserted.rows[0]);
       }
       return res.status(201).json({ ok: true, media });
@@ -268,7 +270,7 @@ router.post('/products/:id/images', upload.single('image'), async (req, res) => 
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
   try {
     const slug = sanitizeSlug(req.params.id || `product-${Date.now()}`);
-    const imgPath = await saveUploadedFile(req.file, 'products', slug, ALLOWED_MIME);
+    const { path: imgPath } = await saveUploadedImage(req.file, 'products', slug);
     const result = await query(
       `UPDATE products SET images = images || $1::jsonb, updated_at = NOW() WHERE id = $2 RETURNING id`,
       [JSON.stringify([imgPath]), req.params.id]
@@ -886,7 +888,7 @@ router.post('/users/create', async (req, res) => {
 router.post('/settings/upload-image', upload.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
   try {
-    const imgPath = await saveUploadedFile(req.file, 'site', 'bg', ALLOWED_MIME);
+    const { path: imgPath } = await saveUploadedImage(req.file, 'site', 'bg');
     return res.json({ success: true, path: imgPath });
   } catch (err) {
     console.error('[Admin] POST /settings/upload-image error:', err.message);

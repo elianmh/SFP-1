@@ -1,3 +1,5 @@
+import { responsiveImageAttributes } from './responsiveImage.js';
+
 const requestedLang = new URLSearchParams(location.search).get('lang');
 const requestedView = new URLSearchParams(location.search).get('view');
 const cleanProjectRoute = location.pathname.match(/^\/pergolas\/([a-z0-9-]+)\.html$/i);
@@ -99,7 +101,7 @@ function renderLightbox() {
       data-lightbox-photo="${index}"
       aria-label="${state.lang === 'es' ? 'Ver foto' : 'View photo'} ${index + 1}"
       aria-current="${index === state.lightboxPhotoIndex ? 'true' : 'false'}">
-      <img src="${esc(thumb.image)}" alt="" loading="lazy" />
+      <img ${responsiveImageAttributes(thumb.image, { sizes: '74px' })} alt="" />
     </button>
   `).join('');
   $('catalog-lightbox-prev').disabled = state.lightboxPhotoIndex === 0;
@@ -194,7 +196,7 @@ function editorialPhoto(page, photo, index, extraClass = '') {
   return `
     <figure class="catalog-detail-photo ${extraClass}">
       <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${index}" aria-label="${state.lang === 'es' ? 'Ampliar foto' : 'Expand photo'} ${index + 1}">
-        <img src="${esc(photo.image)}" alt="${esc(text(page, 'title'))} — ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}" />
+        <img ${responsiveImageAttributes(photo.image, { sizes: '(max-width: 760px) 100vw, 800px', loading: index === 0 ? 'eager' : 'lazy', fetchPriority: index === 0 ? 'high' : undefined })} alt="${esc(text(page, 'title'))} — ${index + 1}" />
         <span>⤢</span>
       </button>
       <figcaption>${String(index + 1).padStart(2, '0')} / ${String(state.pages[state.index] ? imagesFor(state.pages[state.index]).length : 0).padStart(2, '0')}</figcaption>
@@ -383,7 +385,7 @@ function render() {
         <article class="catalog-gallery-card" data-gallery-page="${i}">
           ${cover ? `
             <button class="catalog-image-button" type="button" data-open-lightbox="${i}" data-photo-index="0" aria-label="View ${esc(text(galleryPage, 'title'))} photos">
-              <img src="${esc(cover)}" alt="${esc(text(galleryPage, 'title'))}" loading="lazy" />
+               <img ${responsiveImageAttributes(cover, { sizes: '(max-width: 760px) 100vw, (max-width: 980px) 50vw, 25vw' })} alt="${esc(text(galleryPage, 'title'))}" />
               <span>⤢</span>
             </button>` : ''}
           <div class="catalog-card-copy">
@@ -425,14 +427,14 @@ function render() {
     grid.innerHTML = `
       <article class="catalog-card">
         <button class="catalog-image-button" type="button" data-open-lightbox="${state.index}" data-photo-index="${state.photoIndex}" aria-label="Expand ${esc(text(page, 'title'))} photo">
-          <img src="${esc(selectedPhoto.image)}" alt="${esc(text(page, 'title'))}" />
+           <img ${responsiveImageAttributes(selectedPhoto.image, { sizes: '(max-width: 760px) 100vw, 900px', loading: 'eager', fetchPriority: 'high' })} alt="${esc(text(page, 'title'))}" />
           <span>⤢</span>
         </button>
         ${photos.length > 1 ? `
           <div class="catalog-photo-thumbs" aria-label="${state.lang === 'es' ? 'Fotos del proyecto' : 'Project photos'}">
             ${photos.map((photo, index) => `
               <button class="catalog-photo-thumb ${index === state.photoIndex ? 'active' : ''}" type="button" data-select-photo="${index}" aria-label="${state.lang === 'es' ? 'Ver foto' : 'View photo'} ${index + 1}">
-                <img src="${esc(photo.image)}" alt="" loading="lazy" />
+                 <img ${responsiveImageAttributes(photo.image, { sizes: '74px' })} alt="" />
               </button>`).join('')}
           </div>` : ''}
      <button class="catalog-project-photo-count catalog-project-enter-detail" type="button" data-enter-project="${state.index}" aria-label="${state.lang === 'es' ? 'Ver todas las fotos del proyecto' : 'View all project photos'}">

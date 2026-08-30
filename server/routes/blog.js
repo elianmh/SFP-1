@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-import { createMemoryUploader, saveUploadedFile } from '../lib/objectStorageUpload.js';
+import { createMemoryUploader, saveUploadedImage } from '../lib/objectStorageUpload.js';
 
 const ALLOWED_MIME = {
   'image/jpeg': 'jpg',
@@ -154,7 +154,7 @@ router.post('/reviews/upload-photo', (req, res) => {
     if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
     if (!req.file) return res.status(400).json({ error: 'No photo uploaded.' });
     try {
-      const path = await saveUploadedFile(req.file, 'reviews', 'review', ALLOWED_MIME);
+      const { path } = await saveUploadedImage(req.file, 'reviews', 'review');
       res.json({ ok: true, path });
     } catch (e) {
       console.error('[Blog] review photo upload error:', e.message);
@@ -219,7 +219,7 @@ router.post('/admin/upload-image', requireAuth, requireAdmin, (req, res) => {
     if (err) return res.status(400).json({ error: err.message || 'Upload failed.' });
     if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
     try {
-      const path = await saveUploadedFile(req.file, 'blog', 'post', ALLOWED_MIME);
+      const { path } = await saveUploadedImage(req.file, 'blog', 'post');
       res.json({ ok: true, path });
     } catch (e) {
       console.error('[Blog] cover image upload error:', e.message);

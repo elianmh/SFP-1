@@ -73,17 +73,38 @@ export class ObjectStorageService {
 
   // Uploads a buffer directly to a subfolder under the first public search path.
   // Returns the site-relative URL the file can be served from (/public-objects/<subfolder>/<filename>).
-  async uploadPublicBuffer(buffer, subfolder, filename, contentType) {
+  async uploadPublicBuffer(buffer, subfolder, filename, contentType, options = {}) {
     const [basePath] = this.getPublicObjectSearchPaths();
     const fullPath = `${basePath}/${subfolder}/${filename}`;
     const { bucketName, objectName } = parseObjectPath(fullPath);
     const bucket = objectStorageClient.bucket(bucketName);
     const file = bucket.file(objectName);
-    await file.save(buffer, {
-      contentType: contentType || "application/octet-stream",
-      resumable: false,
-    });
-    return `/public-objects/${subfolder}/${filename}`;
+    const publicUrl = `/public-objects/${subfolder}/${filename}`;
+    try {
+      // Generation-match is atomic. Content-addressed filenames make an
+      // already-existing object equivalent to a successful idempotent write.
+      await file.save(buffer, {
+        contentType: contentType || "application/octet-stream",
+        metadata: { cacheControl: options.cacheControl || "public, max-age=31536000, immutable" },
+        resumable: false,
+        ...(options.ifNotExists ? { preconditionOpts: { ifGenerationMatch: 0 } } : {}),
+      });
+      return publicUrl;
+    } catch (error) {
+      if (options.ifNotExists && Number(error?.code) === 412) return publicUrl;
+      throw error;
+    }
+  }
+
+  // Used by maintenance jobs. Only accepts public URLs, never arbitrary bucket paths.
+  async downloadPublicBuffer(publicUrl) {
+    if (!publicUrl || !publicUrl.startsWith("/public-objects/")) {
+      throw new Error("Only /public-objects URLs may be downloaded");
+    }
+    const file = await this.searchPublicObject(publicUrl.slice("/public-objects/".length));
+    if (!file) throw new ObjectNotFoundError();
+    const [buffer] = await file.download();
+    return buffer;
   }
 
   // Deletes a public object previously uploaded via uploadPublicBuffer, given its
@@ -118,11 +139,22 @@ export class ObjectStorageService {
   async downloadObject(file, res, cacheTtlSec = 31536000) {
     try {
       const [metadata] = await file.getMetadata();
+      const etag = formatEtag(metadata.etag);
+      const lastModified = metadata.updated ? new Date(metadata.updated) : null;
       res.set({
         "Content-Type": metadata.contentType || "application/octet-stream",
         "Content-Length": metadata.size,
-        "Cache-Control": `public, max-age=${cacheTtlSec}`,
+        "Cache-Control": metadata.cacheControl || `public, max-age=${cacheTtlSec}, immutable`,
+        ...(etag ? { ETag: etag } : {}),
+        ...(lastModified ? { "Last-Modified": lastModified.toUTCString() } : {}),
       });
+      if (
+        (etag && reqMatchesEtag(res.req, etag))
+        || (!res.req?.headers?.['if-none-match'] && lastModified && reqModifiedSince(res.req, lastModified))
+      ) {
+        res.removeHeader("Content-Length");
+        return res.status(304).end();
+      }
       const stream = file.createReadStream();
       stream.on("error", (err) => {
         console.error("[ObjectStorage] Stream error:", err);
@@ -143,6 +175,25 @@ export class ObjectStorageService {
     const { bucketName, objectName } = parseObjectPath(fullPath);
     return signObjectURL({ bucketName, objectName, method: "PUT", ttlSec: 900 });
   }
+}
+
+function formatEtag(value) {
+  if (!value) return null;
+  const etag = String(value).trim();
+  return etag.startsWith('"') || etag.startsWith('W/"') ? etag : `"${etag}"`;
+}
+
+function reqMatchesEtag(req, etag) {
+  const value = req?.headers?.['if-none-match'];
+  const weakValue = (tag) => String(tag || '').trim().replace(/^W\//, '');
+  return value === '*' || String(value || '').split(',').some((tag) => weakValue(tag) === weakValue(etag));
+}
+
+function reqModifiedSince(req, lastModified) {
+  const value = req?.headers?.['if-modified-since'];
+  if (!value) return false;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) && lastModified.getTime() <= timestamp + 999;
 }
 
 async function signObjectURL({ bucketName, objectName, method, ttlSec }) {

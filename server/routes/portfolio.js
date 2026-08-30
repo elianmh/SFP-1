@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-import { createMemoryUploader, saveUploadedFile } from '../lib/objectStorageUpload.js';
+import { createMemoryUploader, saveUploadedImage } from '../lib/objectStorageUpload.js';
 
 const ALLOWED_MIME = {
   'image/jpeg': 'jpg',
@@ -191,7 +191,7 @@ router.post('/admin/bulk-status', requireAuth, requireAdmin, async (req, res) =>
 router.post('/admin/upload', requireAuth, requireAdmin, uploadProjectImage.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
   try {
-    const path = await saveUploadedFile(req.file, 'portfolio', 'project', ALLOWED_MIME);
+    const { path } = await saveUploadedImage(req.file, 'portfolio', 'project');
     res.json({ ok: true, path });
   } catch (err) {
     console.error('[Portfolio] upload error:', err.message);

@@ -935,6 +935,7 @@
 
   <script type="module">
     import { langHref, t } from '/src/i18n.js';
+    import { responsiveImageAttributes } from '/src/responsiveImage.js';
 
     // ── State ──────────────────────────────────────────────
     let allProducts = [];
@@ -1030,12 +1031,12 @@
           ${(() => {
             if (p.images && p.images.length >= 2) {
               return `<div class="product-img-wrap">
-                <img class="product-img-1" src="${p.images[0]}" alt="${name}" loading="lazy" />
-                <img class="product-img-2" src="${p.images[1]}" alt="${name}" loading="lazy" />
+                <img class="product-img-1" ${responsiveImageAttributes(p.images[0], { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${name}" />
+                <img class="product-img-2" ${responsiveImageAttributes(p.images[1], { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${name}" />
               </div>`;
             } else if (p.images && p.images.length === 1) {
               return `<div class="product-img-wrap">
-                <img class="product-img-1" src="${p.images[0]}" alt="${name}" loading="lazy" />
+                <img class="product-img-1" ${responsiveImageAttributes(p.images[0], { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${name}" />
               </div>`;
             } else {
               return `<div class="product-img"></div>`;
@@ -1291,12 +1292,12 @@
       let galleryHTML = '';
       if (p.images && p.images.length > 0) {
         const thumbs = p.images.map((src, i) =>
-          `<img src="${src}" class="pd-thumb${i === 0 ? ' active' : ''}" data-full="${src}" alt="${name} view ${i+1}" loading="lazy" />`
+          `<img ${responsiveImageAttributes(src, { sizes: '72px' })} class="pd-thumb${i === 0 ? ' active' : ''}" data-full="${src}" alt="${name} view ${i+1}" />`
         ).join('');
         galleryHTML = `
           <div class="pd-gallery">
             <div class="pd-main-img-wrap">
-              <img id="pd-main-img" src="${p.images[0]}" alt="${name}" class="pd-main-img" />
+              <img id="pd-main-img" ${responsiveImageAttributes(p.images[0], { sizes: '(max-width: 760px) 100vw, 700px', loading: 'eager', fetchPriority: 'high' })} alt="${name}" class="pd-main-img" />
             </div>
             ${p.images.length > 1 ? `<div class="pd-thumbs">${thumbs}</div>` : ''}
           </div>`;

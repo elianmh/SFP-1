@@ -1,3 +1,5 @@
+import { responsiveImageAttributes } from '../../src/responsiveImage.js';
+
 const SITE = 'https://southfloridapatio.com';
 
 const esc = (value) => String(value ?? '')
@@ -57,7 +59,11 @@ function projectMarkup(page, allPages, lang) {
     <div class="catalog-project-detail-photos" id="project-photos">
       ${photos.map((photo, index) => `
         <figure class="catalog-detail-photo is-solo-photo">
-          <img src="${esc(photo.image)}" alt="${esc(`${title} — ${index + 1}`)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+          <img ${responsiveImageAttributes(photo.image, {
+            sizes: '(max-width: 760px) 100vw, 800px',
+            loading: index === 0 ? 'eager' : 'lazy',
+            fetchPriority: index === 0 ? 'high' : undefined,
+          })} alt="${esc(`${title} — ${index + 1}`)}" />
           <figcaption>${String(index + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}</figcaption>
         </figure>
       `).join('') || `<p class="catalog-detail-empty">${lang === 'es' ? 'Las fotos de este proyecto se están preparando.' : 'Project photos are being prepared.'}</p>`}

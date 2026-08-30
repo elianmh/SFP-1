@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { getClient, query } from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-import { createMemoryUploader, saveUploadedFile } from '../lib/objectStorageUpload.js';
+import { createMemoryUploader, saveUploadedImage } from '../lib/objectStorageUpload.js';
 
 const ALLOWED_MIME = {
   'image/jpeg': 'jpg',
@@ -318,7 +318,7 @@ router.post('/admin/pergolas/upload', requireAuth, requireAdmin,
   uploadPergolaImage.single('image'), async (req, res) => {
     if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
     try {
-      const path = await saveUploadedFile(req.file, 'catalog/pergolas', 'pergola', ALLOWED_MIME);
+      const { path } = await saveUploadedImage(req.file, 'catalog/pergolas', 'pergola');
       res.json({ ok: true, path });
     } catch (err) {
       console.error('[Catalog] pergola upload error:', err.message);
@@ -486,7 +486,7 @@ router.post('/admin/bulk-status', requireAuth, requireAdmin, async (req, res) =>
 router.post('/admin/upload', requireAuth, requireAdmin, uploadMaterialImage.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded.' });
   try {
-    const path = await saveUploadedFile(req.file, 'catalog', 'material', ALLOWED_MIME);
+    const { path } = await saveUploadedImage(req.file, 'catalog', 'material');
     res.json({ ok: true, path });
   } catch (err) {
     console.error('[Catalog] upload error:', err.message);

@@ -1,3 +1,5 @@
+import { responsiveImageAttributes } from '../../src/responsiveImage.js';
+
 // Server-renders the full product catalog into the initial HTML for
 // /store.html (and /store.html?lang=es), so search engines and non-rendering
 // AI crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.) — which never run the
@@ -37,12 +39,12 @@ function cardHTML(p, lang) {
   let imgBlock;
   if (p.images && p.images.length >= 2) {
     imgBlock = `<div class="product-img-wrap">
-                <img class="product-img-1" src="${esc(p.images[0])}" alt="${esc(name)}" loading="lazy" />
-                <img class="product-img-2" src="${esc(p.images[1])}" alt="${esc(name)}" loading="lazy" />
+                <img class="product-img-1" ${responsiveImageAttributes(p.images[0], { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${esc(name)}" />
+                <img class="product-img-2" ${responsiveImageAttributes(p.images[1], { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${esc(name)}" />
               </div>`;
   } else if (p.images && p.images.length === 1) {
     imgBlock = `<div class="product-img-wrap">
-                <img class="product-img-1" src="${esc(p.images[0])}" alt="${esc(name)}" loading="lazy" />
+                <img class="product-img-1" ${responsiveImageAttributes(p.images[0], { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw' })} alt="${esc(name)}" />
               </div>`;
   } else {
     imgBlock = `<div class="product-img"></div>`;
