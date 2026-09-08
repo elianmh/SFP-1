@@ -1,0 +1,294 @@
+Quiero rediseñar y optimizar el landing page de South Florida Patio Design para convertir tráfico de Meta Ads en leads calificados para proyectos high-ticket de pérgolas y outdoor living en South Florida.
+
+URL actual:
+https://southfloridapatio.com
+
+Objetivo principal:
+Aumentar la calidad de los leads y mejorar el avance hacia citas, propuestas y contratos. No quiero maximizar formularios baratos ni atraer solicitudes para una cubierta básica de bajo presupuesto.
+
+Posicionamiento:
+South Florida Patio Design diseña y construye pérgolas de aluminio y espacios exteriores personalizados para propietarios que buscan una transformación de alto nivel, buenos acabados, integración arquitectónica, durabilidad y un proyecto ejecutado profesionalmente.
+
+El landing debe comunicar desde el primer pantallazo que la compañía trabaja con proyectos personalizados y presupuestos de construcción desde aproximadamente $15,000 o más. Este monto debe quedar preparado para modificarse si el negocio decide que el mínimo correcto es $20,000, $25,000 u otra cantidad.
+
+No hacer promesas no verificadas como:
+- Duplicar el valor de la propiedad.
+- Aumentar el valor de la casa en $50,000–$80,000.
+- Garantizar un retorno financiero específico.
+- Afirmar que un proyecto es “obra de arte” sin mostrar evidencia visual real.
+
+Crear una página premium, clara, rápida y orientada a conversión con esta estructura:
+
+1. HERO SECTION
+
+Título sugerido:
+“Design the patio everyone wants to gather in.”
+
+Subtítulo:
+“Custom aluminum pergolas and outdoor-living spaces designed around your home, your lifestyle and the way you want to enjoy South Florida.”
+
+Mensaje de calificación:
+“For homeowners planning a custom outdoor project from $15,000+.”
+
+Botón principal:
+“Evaluate My Project”
+
+Botón secundario:
+“View Our Projects”
+
+Agregar una imagen o video real de un proyecto terminado de South Florida Patio Design. No usar imágenes de stock si existe material propio. La imagen debe mostrar:
+- El proyecto terminado.
+- La relación visual entre la pérgola y la casa.
+- Muebles, iluminación o cocina exterior cuando existan.
+- Detalles de acabados.
+- Una sensación de uso real del espacio.
+
+2. PRICE EXPECTATION BLOCK
+
+Agregar una sección inmediatamente después del hero:
+
+“Custom projects require custom planning.”
+
+Explicar de forma elegante que el costo depende de:
+- Tamaño.
+- Diseño.
+- Materiales.
+- Acabados.
+- Integración con la propiedad.
+- Permisos, ingeniería y requisitos de HOA cuando correspondan.
+- Elementos adicionales como iluminación, screens, cocina exterior o BBQ.
+
+Mostrar:
+“Construction projects typically begin around $15,000+.”
+Dejar el número editable en el CMS.
+
+Aclarar visualmente que los servicios de diseño y la construcción pueden tener alcances y precios diferentes. No permitir que un precio pequeño de diseño cree la expectativa de que toda la construcción cuesta lo mismo.
+
+3. PROJECT SHOWCASE
+
+Crear una sección con tres proyectos reales de South Florida Patio Design.
+
+Cada proyecto debe incluir:
+- Nombre del proyecto.
+- Ciudad.
+- Tipo de proyecto.
+- Alcance realizado.
+- Fotografías reales.
+- Rango de inversión, solamente si está aprobado internamente.
+- Tiempo aproximado de ejecución, solamente si es verificable.
+- Una breve explicación del problema que el proyecto resolvió.
+
+Ejemplo:
+“Modern Outdoor Living — Miami”
+“Custom aluminum pergola with integrated outdoor entertaining area.”
+“Designed for family gatherings, shade and a stronger connection between the home and patio.”
+
+No inventar precios, resultados, materiales o características técnicas.
+
+4. WHY SOUTH FLORIDA PATIO DESIGN
+
+Usar beneficios concretos en lugar de adjetivos genéricos:
+
+- Custom design for the property.
+- Aluminum construction suitable for South Florida conditions.
+- Professional planning and project coordination.
+- Review of engineering, permits and HOA requirements when applicable.
+- Detailed finish and installation process.
+- One clear process from consultation to completed project.
+
+Cada beneficio debe explicar brevemente cómo ayuda al propietario.
+
+5. WHO THIS IS FOR
+
+Crear una sección de calificación positiva:
+
+“This may be the right fit if you are…”
+
+- Planning a custom outdoor-living project.
+- Looking for a long-term, professionally executed solution.
+- Interested in design, finishes and a space connected to the architecture of your home.
+- Prepared to consider an investment from the published minimum.
+- Located within the service area.
+- Ready to discuss the project, scope and timeline.
+
+Evitar lenguaje agresivo como:
+“If you only want four columns, this is not for you.”
+Usar una calificación elegante y profesional.
+
+6. WHO THIS IS NOT FOR
+
+Presentarlo con tacto:
+
+“This may not be the right fit if you are only looking for:
+- A temporary shade solution.
+- A basic low-cost cover.
+- A project below the minimum construction investment.
+- A quote without discussing the property, scope and requirements.”
+
+El objetivo es filtrar expectativas, no insultar ni descalificar al visitante.
+
+7. PROCESS SECTION
+
+Crear un proceso de cuatro pasos:
+
+Step 1 — Tell us what you want to create.
+Step 2 — Review your property, scope and investment range.
+Step 3 — Develop the right design and project plan.
+Step 4 — Move forward with construction, permitting and coordination as applicable.
+
+Cada paso debe tener una explicación breve y clara.
+
+8. QUALIFICATION FORM
+
+Crear un formulario corto pero calificado con estos campos:
+
+- Full name.
+- Phone number.
+- Email.
+- City.
+- ZIP code.
+- Project type:
+  - Custom pergola.
+  - Pergola with outdoor kitchen or BBQ.
+  - Patio transformation.
+  - Replacement or upgrade.
+  - Not sure yet.
+- Expected investment:
+  - Under $15,000.
+  - $15,000–$29,999.
+  - $30,000–$49,999.
+  - $50,000+.
+- Desired timeline:
+  - As soon as possible.
+  - 1–2 months.
+  - 3–6 months.
+  - Just researching.
+- What do you want to accomplish with the space?
+- Upload photos or measurements, if technically possible.
+
+El campo de presupuesto debe aparecer antes del envío del formulario. El visitante debe entender el nivel de inversión antes de solicitar una consulta.
+
+9. FORM CTA
+
+Usar este texto:
+
+“Tell us about your project and investment range. We will review whether the scope, location and next steps are a good fit.”
+
+Botón:
+“Evaluate My Project”
+
+Después del envío:
+- Mostrar página de confirmación.
+- Informar que el equipo revisará la información.
+- Ofrecer dos opciones de horario para una llamada o consulta.
+- Mostrar botón de WhatsApp.
+- Enviar el lead al CRM con campaign, ad set, ad, UTM y respuestas del formulario.
+
+10. CRM AND TRACKING
+
+Implementar correctamente:
+- UTM source.
+- UTM medium.
+- UTM campaign.
+- UTM content.
+- Meta campaign ID.
+- Meta ad set ID.
+- Meta ad ID.
+- Lead source.
+- Budget range.
+- ZIP code.
+- Project type.
+- Timeline.
+
+Conectar el formulario con LeadConnector y conservar todas las respuestas en el CRM.
+
+Crear etapas:
+- New Lead.
+- Contactado.
+- Qualified Lead.
+- Cita Agendada.
+- Proposal Sent.
+- Vendido.
+- Closed.
+- Perdido.
+
+Registrar también la razón de pérdida:
+- Below budget.
+- Outside service area.
+- No response.
+- Basic cover only.
+- No timeline.
+- Price objection.
+- Chose competitor.
+- Project postponed.
+
+11. FOLLOW-UP AUTOMATION
+
+Crear un seguimiento inmediato y profesional:
+
+Mensaje inicial:
+“Thank you for sharing your project with South Florida Patio Design. We received your information and will review the scope, location and investment range. What is the best time to speak with you?”
+
+No enviar respuestas genéricas solamente. El seguimiento debe confirmar:
+- Proyecto.
+- Ubicación.
+- Presupuesto.
+- Tiempo para comenzar.
+- Próximo paso.
+
+La meta es contactar el lead dentro de cinco minutos durante horario comercial.
+
+12. DESIGN REQUIREMENTS
+
+La página debe sentirse:
+- Premium.
+- Moderna.
+- Arquitectónica.
+- Clara.
+- Profesional.
+- Con mucho espacio visual.
+- Con fotografías reales grandes.
+- Sin exceso de texto.
+- Sin descuentos agresivos.
+- Sin sensación de servicio barato.
+
+Usar una paleta coherente con la marca y botones visibles, pero no invasivos.
+
+13. MOBILE REQUIREMENTS
+
+Optimizar primero para celular:
+- Hero rápido.
+- Botón “Evaluate My Project” visible.
+- Formulario fácil de completar.
+- Imágenes comprimidas.
+- WhatsApp visible sin cubrir el contenido.
+- Carga rápida.
+- No usar animaciones pesadas.
+- No esconder el rango de inversión en mobile.
+
+14. CONVERSION EVENTS
+
+Preparar estos eventos:
+- Landing page view.
+- Form start.
+- Form submit.
+- Qualified Lead.
+- Appointment Scheduled.
+- Proposal Sent.
+- Sold.
+- Closed.
+
+No marcar todos los formularios como Qualified Lead automáticamente. Solo hacerlo cuando el registro cumpla las reglas comerciales definidas.
+
+15. FINAL REVIEW
+
+Antes de publicar, comprobar:
+- El mínimo de inversión es correcto.
+- Todos los proyectos mostrados son reales.
+- Los rangos de precio están aprobados.
+- La política de privacidad funciona.
+- El formulario envía datos a LeadConnector.
+- Las UTMs llegan al CRM.
+- La conexión CRM con Meta está activa.
+- La página carga correctamente en celular.
+- El equipo sabe responder los leads en menos de cinco minutos.

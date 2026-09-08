@@ -66,6 +66,21 @@ export const PAGE_META = {
       ogDescription: 'Cómo South Florida Patio recopila, usa y protege tu información personal.',
     },
   },
+  about: {
+    path: '/about.html',
+    en: {
+      title: 'About Our Outdoor Living Company | South Florida Patio',
+      description: 'Meet South Florida Patio, a bilingual Florida team designing durable aluminum pergolas, outdoor kitchens, and complete outdoor living spaces.',
+      ogTitle: 'About South Florida Patio',
+      ogDescription: 'Learn how our Florida team plans durable pergolas, outdoor kitchens, and complete outdoor living spaces.',
+    },
+    es: {
+      title: 'Conoce Nuestra Empresa de Patios | South Florida Patio',
+      description: 'Conoce a South Florida Patio, un equipo bilingüe que diseña pérgolas de aluminio, cocinas exteriores y espacios de patio duraderos en Florida.',
+      ogTitle: 'Conoce South Florida Patio',
+      ogDescription: 'Descubre cómo nuestro equipo diseña pérgolas, cocinas exteriores y espacios de patio completos para Florida.',
+    },
+  },
   terms: {
     path: '/terms.html',
     en: {

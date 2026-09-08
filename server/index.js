@@ -34,6 +34,11 @@ import webhookRoutes  from './routes/webhooks.js';
 import { registerObjectStorageRoutes } from './replit_integrations/object_storage/index.js';
 import { configureRequestSecurity } from './middleware/requestSecurity.js';
 import { optimizeExistingImages } from '../scripts/optimize-existing-images.js';
+import {
+  getAgentFriendly404Markdown,
+  getAgentMarkdown,
+  selectDocumentRepresentation,
+} from './lib/agentMarkdown.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -213,6 +218,28 @@ app.get('/blog',  redirectTo('/blog.html'));
 // so whatever URL is pasted into a carrier/compliance form resolves.
 app.get(['/privacy', '/privacy-policy'], redirectTo('/privacy.html'));
 app.get(['/terms', '/terms-of-service', '/terms-and-conditions'], redirectTo('/terms.html'));
+app.get('/about', redirectTo('/about.html'));
+
+// ── Agent-friendly Markdown content negotiation ────────────
+// Primary public documents have a concise Markdown representation at the
+// same canonical URL. Vary: Accept prevents CDNs from mixing HTML and
+// Markdown cache entries. Unsupported media types receive a real 406.
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method)) return next();
+  const markdown = getAgentMarkdown(req.path);
+  if (!markdown) return next();
+
+  res.vary('Accept');
+  const representation = selectDocumentRepresentation(req.get('Accept'));
+  if (!representation) {
+    return res.status(406).type('text/plain; charset=utf-8')
+      .send('Not Acceptable. Available representations: text/html, text/markdown.');
+  }
+  if (representation === 'markdown') {
+    return res.status(200).type('text/markdown; charset=utf-8').send(markdown);
+  }
+  next();
+});
 
 // ── Legacy /en/ and /es/ path-prefix redirects ────────────
 // This site never used /en/ or /es/ path prefixes for language (it uses
@@ -360,6 +387,7 @@ app.get('/blog.html', renderBlogArchiveRoute);
 const STATIC_LANG_PAGES = {
   '/':             'index.html',
   '/packages.html':'packages.html',
+  '/about.html':   'about.html',
   '/privacy.html': 'privacy.html',
   '/terms.html':   'terms.html',
   '/financing.html':'financing.html',
@@ -367,6 +395,7 @@ const STATIC_LANG_PAGES = {
 const STATIC_LANG_KEYS = {
   '/':             'index',
   '/packages.html':'packages',
+  '/about.html':   'about',
   '/privacy.html': 'privacy',
   '/terms.html':   'terms',
   '/financing.html':'financing',
@@ -541,7 +570,7 @@ app.get('/sitemap.xml', async (_req, res) => {
     // annotations pointing search engines at both language targets;
     // everything else is listed as a single language-neutral URL.
     const bilingualPages = [
-      '/', '/packages.html', '/store.html', '/privacy.html', '/terms.html', '/financing.html', '/blog.html', '/faq.html',
+      '/', '/packages.html', '/about.html', '/store.html', '/privacy.html', '/terms.html', '/financing.html', '/blog.html', '/faq.html',
       '/areas.html', ...SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`),
     ];
     const monolingualPages = [];
@@ -658,7 +687,12 @@ app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not f
 if (isProd) {
   const dist = join(__dirname, '..', 'dist');
   app.use(express.static(dist));
-  app.get('*', (_req, res) => {
+  app.get('*', (req, res) => {
+    res.vary('Accept');
+    if (selectDocumentRepresentation(req.get('Accept')) === 'markdown') {
+      return res.status(404).type('text/markdown; charset=utf-8')
+        .send(getAgentFriendly404Markdown());
+    }
     res.status(404).sendFile(join(dist, '404.html'));
   });
 }

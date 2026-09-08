@@ -71,7 +71,8 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "GeneralContractor",
+    "@type": ["Organization", "GeneralContractor"],
+    "@id": "https://southfloridapatio.com/#organization",
     "name": "South Florida Patio",
     "legalName": "South Florida Patio Design Inc",
     "description": "Custom aluminum pergolas, metal pergolas and modern bioclimatic outdoor kitchens engineered for the Florida sun.",
@@ -79,6 +80,15 @@
     "logo": "https://southfloridapatio.com/logo-hero.png",
     "url": "https://southfloridapatio.com/",
     "telephone": "+1-786-905-3545",
+    "email": "clients@southfloridapatio.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-786-905-3545",
+      "email": "clients@southfloridapatio.com",
+      "contactType": "customer service",
+      "areaServed": "US-FL",
+      "availableLanguage": ["English", "Spanish"]
+    },
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -118,8 +128,15 @@
       for (const s of scripts) {
         try {
           const data = JSON.parse(s.textContent);
-          if (data['@type'] === 'GeneralContractor') {
-            data.aggregateRating = {
+          const entity = Array.isArray(data['@graph'])
+            ? data['@graph'].find((item) => {
+                const types = Array.isArray(item['@type']) ? item['@type'] : [item['@type']];
+                return types.includes('GeneralContractor');
+              })
+            : data;
+          const types = Array.isArray(entity?.['@type']) ? entity['@type'] : [entity?.['@type']];
+          if (types.includes('GeneralContractor')) {
+            entity.aggregateRating = {
               '@type': 'AggregateRating',
               ratingValue: average,
               reviewCount: count,
@@ -610,6 +627,7 @@
         <div class="footer-col">
           <h4 class="footer-col-title" data-i18n="footer.col.company">Company</h4>
           <ul>
+            <li><a href="/about.html">About Us</a></li>
             <li><a href="/#contact" data-i18n="nav.contact">Contact</a></li>
             <li><a href="/login.html" data-i18n="footer.link.login">Client Login</a></li>
             <li><a href="/privacy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
