@@ -514,6 +514,22 @@ ul, ol { list-style: none; }
   text-shadow: 0 2px 16px rgba(0,0,0,0.5);
 }
 
+/* Gentle, staggered motion for the hero's supporting copy. */
+.hero-subtitle,
+.hero-positioning,
+.hero-qualification {
+  animation: hero-soft-bounce 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-positioning { animation-delay: -1.1s; }
+.hero-qualification { animation-delay: -2.2s; }
+
+@keyframes hero-soft-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
 .scene-tagline {
   font-family: var(--font-ui);
   font-size: 14px;
@@ -2074,6 +2090,9 @@ ul, ol { list-style: none; }
      opacity transition collapses to 0.01ms the swap becomes a visible
      blink at the end/start of the clip. Keep the 1.5s fade. */
   .dual-video { transition-duration: 1.5s !important; }
+  .hero-subtitle,
+  .hero-positioning,
+  .hero-qualification { animation: none !important; }
 }
 
 /* 6.5 Materials Mosaic Catalog (.scene-materials) */
