@@ -100,6 +100,19 @@ export async function runMigrations() {
   await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS verify_token TEXT;`);
   await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS verify_resend_count INTEGER DEFAULT 0;`);
   await query(`CREATE INDEX IF NOT EXISTS idx_inquiries_verify_token ON inquiries(verify_token);`);
+  // Qualification and campaign attribution captured by the high-ticket
+  // landing page. Individual columns keep the values searchable/exportable
+  // for CRM follow-up instead of burying them inside one opaque JSON object.
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS city VARCHAR(120);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS project_type VARCHAR(120);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS project_goal TEXT;`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS utm_source VARCHAR(200);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS utm_medium VARCHAR(200);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS utm_campaign VARCHAR(300);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS utm_content VARCHAR(300);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS meta_campaign_id VARCHAR(200);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS meta_ad_set_id VARCHAR(200);`);
+  await query(`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS meta_ad_id VARCHAR(200);`);
 
   // ── orders ────────────────────────────────────────────────
   await query(`
@@ -293,10 +306,13 @@ export async function runMigrations() {
         WHERE id = p_contact_id AND phone IS NOT NULL AND phone <> ''
       );
 
-      -- Budget signals
-      IF v_last_budget IN ('160k+', '120k-160k', '80k-120k') THEN
+      -- Budget signals. Current homepage ranges are scored first; legacy
+      -- values remain supported so older inquiries keep their meaning.
+      IF v_last_budget IN ('50k-plus', '160k+', '120k-160k', '80k-120k') THEN
+        v_score := v_score + 25;
+      ELSIF v_last_budget IN ('30k-50k', '40k-80k') THEN
         v_score := v_score + 20;
-      ELSIF v_last_budget IN ('40k-80k', '20k-40k') THEN
+      ELSIF v_last_budget IN ('15k-30k', '20k-40k') THEN
         v_score := v_score + 10;
       END IF;
 

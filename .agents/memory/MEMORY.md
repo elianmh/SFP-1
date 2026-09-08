@@ -24,3 +24,4 @@
 - [SMS consent A2P compliance](sms-consent-compliance.md) — optional unchecked SMS checkbox + stored consent timestamp; all legal-page SMS wording must stay opt-in-only or carrier review fails.
 - [Reduced-motion vs infinite marquees](reduced-motion-marquee.md) — blanket 0.01ms reduced-motion rule makes infinite carousels flash frantically; marquees need explicit duration overrides.
 - [Crawlable pergola project pages](crawlable-pergola-project-pages.md) — active pergolas use server-rendered clean detail URLs plus sitemap entries; catalog query strings are not their SEO canonical.
+- [Lead qualification range synchronization](lead-qualification-range-sync.md) — budget ranges must change in the form, server validation, CRM sync, and scoring function together.

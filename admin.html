@@ -841,6 +841,17 @@
         <span id="appearance-cards-msg" style="font-size:0.8rem;color:var(--muted);display:block;margin-top:12px"></span>
       </div>
 
+      <div class="table-wrap" style="padding:18px;margin-bottom:20px">
+        <span class="table-title" style="display:block;margin-bottom:8px">Calificación de proyectos</span>
+        <p style="font-size:0.85rem;color:var(--muted);margin:0 0 14px">Este monto aparece en la portada como inversión mínima orientativa para construcción. Los paquetes de diseño se cotizan por separado.</p>
+        <div class="field" style="max-width:280px">
+          <label for="appearance-minimum-investment">Inversión mínima de construcción (USD)</label>
+          <input id="appearance-minimum-investment" type="number" min="1000" max="1000000" step="1000" value="15000" />
+        </div>
+        <button class="btn btn-gold btn-sm" id="appearance-minimum-save" type="button">Guardar inversión mínima</button>
+        <span id="appearance-minimum-msg" style="font-size:0.8rem;color:var(--muted);margin-left:10px"></span>
+      </div>
+
       <div class="table-wrap" style="padding:18px">
         <span class="table-title" style="display:block;margin-bottom:14px" data-i18n="admin.appearance.video_title">Video de Fondo — Página de Paquetes</span>
         <video id="appearance-video-preview" src="/videos/packages-hero.mp4" muted loop autoplay playsinline style="width:100%;max-width:420px;border-radius:8px;display:block;margin-bottom:12px;background:#000"></video>
@@ -1762,6 +1773,32 @@ const loadAppearance = loadSafe(async function() {
   if (cardImages.master_plan) document.getElementById('appearance-master-plan-preview').src = cardImages.master_plan;
   const heroVideo = data?.settings?.packages_hero_video?.url;
   if (heroVideo) document.getElementById('appearance-video-preview').src = heroVideo;
+  const minimum = Number(data?.settings?.lead_qualification?.minimum_construction_investment);
+  document.getElementById('appearance-minimum-investment').value = Number.isFinite(minimum) && minimum >= 1000 ? minimum : 15000;
+});
+
+document.getElementById('appearance-minimum-save').addEventListener('click', async () => {
+  const amount = Number(document.getElementById('appearance-minimum-investment').value);
+  const msgEl = document.getElementById('appearance-minimum-msg');
+  if (!Number.isFinite(amount) || amount < 1000 || amount > 1000000) {
+    toast('Ingresa un monto entre $1,000 y $1,000,000.');
+    return;
+  }
+  msgEl.textContent = 'Guardando…';
+  try {
+    const res = await authFetch('/api/admin/settings/lead_qualification', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value: { minimum_construction_investment: Math.round(amount) } }),
+    });
+    const data = await safeJson(res);
+    if (!res.ok || data?.error) throw new Error(data?.error || 'No se pudo guardar.');
+    msgEl.textContent = 'Guardado ✓';
+    setTimeout(() => { msgEl.textContent = ''; }, 2500);
+  } catch (err) {
+    msgEl.textContent = '';
+    toast(err.message || 'No se pudo guardar.');
+  }
 });
 
 function wireAppearanceImageField(key, previewId, inputId, btnId) {

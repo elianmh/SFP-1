@@ -31,6 +31,80 @@ document.addEventListener('click', (e) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  /* ─── Conversion narrative ─────────────────────────────────────────────
+     Keeps the existing API-driven portfolio and inquiry flow, while making
+     the first visit read like a considered architectural consultation. */
+  const safeText = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+  const storyAnchor = document.querySelector('#packages');
+  const story = document.createElement('div');
+  story.className = 'conversion-story';
+  let featuredProjects = [];
+  let minimumInvestment = 15000;
+  const renderStory = () => { story.innerHTML = `
+    <section class="conversion-block investment-band" id="investment">
+      <div>
+        <div class="conversion-kicker">${t('landing.investment.kicker')}</div><h2 class="conversion-heading">${t('landing.investment.title')}</h2><p class="conversion-intro">${t('landing.investment.intro')}</p>
+      </div>
+      <div>
+        <div class="investment-label">${t('landing.investment.label')}</div>
+        <div class="investment-number" data-min-investment>$${minimumInvestment.toLocaleString('en-US')}+</div>
+        <p class="investment-note">${t('landing.investment.note')}</p>
+      </div>
+    </section>
+    <section class="conversion-block project-showcase" id="featured-projects">
+      <div class="conversion-kicker">${t('landing.projects.kicker')}</div><h2 class="conversion-heading">${t('landing.projects.title')}</h2><p class="conversion-intro">${t('landing.projects.intro')}</p>
+      <div class="project-grid" data-featured-projects><div class="project-card"><div class="project-card-copy"><p>${t('landing.loading')}</p></div></div></div>
+    </section>
+    <section class="conversion-block">
+      <div class="conversion-kicker">${t('landing.studio.kicker')}</div><h2 class="conversion-heading">${t('landing.studio.title')}</h2>
+      <div class="studio-grid">
+        <div class="studio-point"><b>${t('landing.studio.b1')}</b><p>${t('landing.studio.d1')}</p></div><div class="studio-point"><b>${t('landing.studio.b2')}</b><p>${t('landing.studio.d2')}</p></div><div class="studio-point"><b>${t('landing.studio.b3')}</b><p>${t('landing.studio.d3')}</p></div><div class="studio-point"><b>${t('landing.studio.b4')}</b><p>${t('landing.studio.d4')}</p></div>
+      </div>
+    </section>
+    <section class="conversion-block" id="fit">
+      <div class="fit-layout">
+        <div><div class="conversion-kicker">${t('landing.fit.kicker')}</div><h2 class="conversion-heading">${t('landing.fit.title')}</h2><ul class="fit-list"><li>${t('landing.fit.li1')}</li><li>${t('landing.fit.li2')}</li><li>${t('landing.fit.li3')}</li><li>${t('landing.fit.li4')}</li></ul></div>
+        <div><div class="conversion-kicker">${t('landing.fit.before')}</div><h2 class="conversion-heading">${t('landing.fit.beforeTitle')}</h2><p class="conversion-intro">${t('landing.fit.beforeText')}</p></div>
+      </div>
+    </section>
+    <section class="conversion-block">
+      <div class="conversion-kicker">${t('landing.process.kicker')}</div><h2 class="conversion-heading">${t('landing.process.title')}</h2>
+      <div class="process-rail">
+        <div class="process-step"><span>01</span><h3>${t('landing.process.1t')}</h3><p>${t('landing.process.1d')}</p></div><div class="process-step"><span>02</span><h3>${t('landing.process.2t')}</h3><p>${t('landing.process.2d')}</p></div><div class="process-step"><span>03</span><h3>${t('landing.process.3t')}</h3><p>${t('landing.process.3d')}</p></div><div class="process-step"><span>04</span><h3>${t('landing.process.4t')}</h3><p>${t('landing.process.4d')}</p></div>
+      </div>
+    </section>`;
+  };
+  renderStory();
+  if (storyAnchor) storyAnchor.parentNode.insertBefore(story, storyAnchor);
+
+  const renderFeatured = (projects) => {
+    featuredProjects = projects;
+    const grid = story.querySelector('[data-featured-projects]');
+    if (!grid || !projects.length) return;
+    grid.innerHTML = projects.slice(0, 3).map((p, index) => `
+      <article class="project-card">
+        <img ${responsiveImageAttributes(p.image, { sizes: '(max-width: 700px) 100vw, 50vw' })} alt="${safeText(p.name || t('landing.projects.title'))}" />
+        <div class="project-card-copy"><span class="project-card-meta">${safeText(p.city || '')}${p.type ? ` · ${safeText(p.type)}` : ''}</span><h3>${safeText(document.documentElement.lang === 'es' ? (p.name_es || p.name) : p.name)}</h3><p>${safeText(p.description || t('landing.projectFallback'))}</p></div>
+      </article>`).join('');
+  };
+  fetch('/api/portfolio/projects').then((r) => r.ok ? r.json() : null).then((data) => {
+    const projects = data?.projects || [];
+    renderFeatured(projects);
+    if (projects[0]?.image) document.documentElement.style.setProperty('--hero-project-image', `url("${projects[0].image}")`);
+  }).catch(() => {});
+  fetch('/api/settings').then((r) => r.ok ? r.json() : null).then((data) => {
+    const value = Number(data?.lead_qualification?.minimum_construction_investment);
+    if (Number.isFinite(value) && value > 0) minimumInvestment = value;
+    const formatted = `$${minimumInvestment.toLocaleString('en-US')}+`;
+    story.querySelector('[data-min-investment]').textContent = formatted;
+    document.querySelectorAll('[data-hero-min-investment]').forEach((el) => { el.textContent = formatted; });
+  }).catch(() => {});
+  window.addEventListener('sfp:langchange', () => { renderStory(); renderFeatured(featuredProjects); });
+  document.querySelectorAll('.highlight-icon').forEach((el, index) => { el.textContent = ['01','02','03','04'][index] || '•'; el.classList.add('no-emoji'); });
+  document.querySelectorAll('[data-i18n="blog.review.btn"],[data-i18n="blog.review.google.btn"]').forEach((el) => { el.textContent = el.textContent.replace(/^[^A-Za-z]+/, ''); });
+
   /* ─── 1. SEAMLESS DUAL VIDEO LOOP & OVERLAY ─────────────────────────────── */
   const videoA = document.getElementById('video-A');
   const videoBg = document.querySelector('.video-bg');
@@ -463,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       // Basic validation
       const currentStepEl = document.querySelector(`.form-step[data-step="${currentStep}"]`);
-      const inputs = currentStepEl.querySelectorAll('input[required]');
+      const inputs = currentStepEl.querySelectorAll('input[required], select[required], textarea[required]');
       let valid = true;
       
       inputs.forEach(input => {
@@ -507,13 +581,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const submitBtn = contactForm.querySelector('[type="submit"]');
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '…'; }
+      const formError = document.getElementById('form-error');
+      if (formError) formError.style.display = 'none';
 
       // Collect all form fields
       const fd = new FormData(contactForm);
+      const params = new URLSearchParams(window.location.search);
+      const attribution = {
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        utm_content: params.get('utm_content') || '',
+        meta_campaign_id: params.get('campaign_id') || params.get('meta_campaign_id') || '',
+        meta_ad_set_id: params.get('adset_id') || params.get('ad_set_id') || params.get('meta_ad_set_id') || '',
+        meta_ad_id: params.get('ad_id') || params.get('meta_ad_id') || '',
+      };
+      const isMetaTraffic = ['meta', 'facebook', 'instagram', 'ig'].includes(attribution.utm_source.toLowerCase())
+        || Boolean(attribution.meta_campaign_id || attribution.meta_ad_set_id || attribution.meta_ad_id);
       const payload = {
         name:             (fd.get('name')     || '').trim(),
         email:            (fd.get('email')    || '').trim(),
-        phone:            (fd.get('phone')    || '').trim(),
+        phone:            '',
+        city:             (fd.get('city')     || '').trim(),
+        project_type:     (fd.get('project_type') || '').trim(),
+        project_goal:     (fd.get('message')  || '').trim(),
         zip_code:         (fd.get('zip')      || '').trim(),
         backyard_size:    (fd.get('size')     || '').trim(),
         budget_range:     (fd.get('budget')   || '').trim(),
@@ -521,7 +612,8 @@ document.addEventListener('DOMContentLoaded', () => {
         timeline:         (fd.get('timeline') || '').trim(),
         message:          (fd.get('message')  || '').trim(),
         language:         document.documentElement.lang || 'en',
-        source:           'contact_form',
+        source:           isMetaTraffic ? 'meta_ads' : 'contact_form',
+        attribution,
         tc_accepted:      true,
         tc_version:       '1.1',
         sms_consent:      fd.get('sms_consent') === 'on',
@@ -555,7 +647,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch (err) {
         console.warn('[Form] API error (non-blocking):', err.message);
-        // Continue to show success even if API unreachable (graceful degradation)
+        const errorEl = document.getElementById('form-error');
+        if (errorEl) {
+          errorEl.textContent = t('landing.formError');
+          errorEl.style.display = 'block';
+        }
+        return;
       } finally {
         if (submitBtn) { submitBtn.disabled = false; }
       }
@@ -592,9 +689,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Reset budget
         budgetOptions.forEach(o => o.classList.remove('selected'));
-        const defaultBudget = document.querySelector('.budget-option[data-value="40k-80k"]');
+         const defaultBudget = document.querySelector('.budget-option[data-value="30k-50k"]');
         if (defaultBudget) defaultBudget.classList.add('selected');
-        if (budgetInput) budgetInput.value = '40k-80k';
+         if (budgetInput) budgetInput.value = '30k-50k';
 
         // Reset catalog selection too — a fresh inquiry shouldn't inherit
         // the previous one's materials.

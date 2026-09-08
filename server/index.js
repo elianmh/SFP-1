@@ -160,7 +160,7 @@ app.get('/api/settings', async (_req, res) => {
   try {
     const result = await query(
       `SELECT key, value FROM site_settings WHERE key = ANY($1)`,
-      [['store_banner', 'theme', 'package_card_images', 'packages_hero_video']]
+      [['store_banner', 'theme', 'package_card_images', 'packages_hero_video', 'lead_qualification']]
     );
     const settings = {};
     result.rows.forEach(row => { settings[row.key] = row.value; });

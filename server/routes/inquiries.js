@@ -57,12 +57,18 @@ async function issueInquiryCode(inquiry) {
 router.post('/', async (req, res) => {
   const {
     name, email, phone,
-    zip_code, backyard_size, budget_range,
+    city, project_type, project_goal, zip_code, backyard_size, budget_range,
     package_interest, timeline, message,
     language = 'en', source = 'contact_form',
     selected_materials = [],
     sms_consent = false,
+    attribution = {},
   } = req.body;
+  const qualificationSources = new Set(['contact_form', 'meta_ads', 'landing_page']);
+  const isQualificationLead = qualificationSources.has(source);
+  const allowedProjectTypes = new Set(['custom_pergola', 'pergola_kitchen', 'patio_transformation', 'replacement_upgrade', 'not_sure']);
+  const allowedBudgets = new Set(['under-15k', '15k-30k', '30k-50k', '50k-plus']);
+  const allowedTimelines = new Set(['asap', '1-3months', '3-6months', 'planning']);
 
   // Only persist the small, safe subset of fields from each catalog item —
   // never trust arbitrary client JSON straight into the DB.
@@ -80,8 +86,37 @@ router.post('/', async (req, res) => {
   if (!name?.trim() || !email?.trim()) {
     return res.status(400).json({ error: 'Name and email are required.' });
   }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    return res.status(400).json({ error: 'Enter a valid email address.' });
+  }
+  if (isQualificationLead) {
+    if (!city?.trim() || !zip_code?.trim() || !project_goal?.trim()) {
+      return res.status(400).json({ error: 'City, ZIP code, and project goal are required.' });
+    }
+    if (!allowedProjectTypes.has(project_type)) {
+      return res.status(400).json({ error: 'Choose a valid project type.' });
+    }
+    if (!allowedBudgets.has(budget_range)) {
+      return res.status(400).json({ error: 'Choose a valid investment range.' });
+    }
+    if (!allowedTimelines.has(timeline)) {
+      return res.status(400).json({ error: 'Choose a valid project timeline.' });
+    }
+  }
 
   const emailLower = email.trim().toLowerCase();
+  const safeText = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) || null : null;
+  const attributionToStore = attribution && typeof attribution === 'object' && !Array.isArray(attribution)
+    ? {
+        utm_source: safeText(attribution.utm_source, 200),
+        utm_medium: safeText(attribution.utm_medium, 200),
+        utm_campaign: safeText(attribution.utm_campaign, 300),
+        utm_content: safeText(attribution.utm_content, 300),
+        meta_campaign_id: safeText(attribution.meta_campaign_id, 200),
+        meta_ad_set_id: safeText(attribution.meta_ad_set_id, 200),
+        meta_ad_id: safeText(attribution.meta_ad_id, 200),
+      }
+    : {};
 
   try {
     // Upsert contact
@@ -102,8 +137,12 @@ router.post('/', async (req, res) => {
       `INSERT INTO inquiries
          (contact_id, name, email, phone, zip_code, backyard_size,
           budget_range, package_interest, timeline, message, language, source,
-          selected_materials, sms_consent, sms_consent_at, verify_token)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14, CASE WHEN $14 THEN NOW() ELSE NULL END, $15)
+           selected_materials, sms_consent, sms_consent_at, verify_token, city,
+           project_type, project_goal,
+           utm_source, utm_medium, utm_campaign, utm_content,
+           meta_campaign_id, meta_ad_set_id, meta_ad_id)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14, CASE WHEN $14 THEN NOW() ELSE NULL END, $15,
+                $16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)
        RETURNING *`,
       [
         contactId, name.trim(), emailLower, phone?.trim() || null,
@@ -112,6 +151,16 @@ router.post('/', async (req, res) => {
         language, source, JSON.stringify(materialsToStore),
         sms_consent === true,
         randomBytes(24).toString('hex'),
+         safeText(city, 120),
+         safeText(project_type, 120),
+         safeText(project_goal, 4000),
+         attributionToStore.utm_source,
+         attributionToStore.utm_medium,
+         attributionToStore.utm_campaign,
+         attributionToStore.utm_content,
+         attributionToStore.meta_campaign_id,
+         attributionToStore.meta_ad_set_id,
+         attributionToStore.meta_ad_id,
       ]
     );
     const inquiry = inqRes.rows[0];

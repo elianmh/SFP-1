@@ -218,8 +218,10 @@
   <section class="scroll-scene scene-hero" id="hero">
     <div class="scene-content scene-content-hero">
       <div class="hero-brand">
-        <h1 class="hero-title" data-i18n="hero.title">Aluminum &amp; Metal Pergolas in Miami</h1>
-        <span class="hero-subtitle" data-i18n="hero.tagline">South Florida Patio &middot; Bioclimatic Architecture</span>
+         <h1 class="hero-title" data-i18n="hero.title">Design the patio everyone wants to gather in.</h1>
+         <span class="hero-subtitle" data-i18n="hero.tagline">Custom outdoor living · South Florida</span>
+         <p class="hero-positioning" data-i18n="hero.positioning">Custom aluminum pergolas and complete outdoor environments, designed around your home.</p>
+         <p class="hero-qualification"><span data-i18n="hero.qualification">For homeowners planning a custom outdoor project from</span> <strong data-hero-min-investment>$15,000+</strong></p>
       </div>
       <div class="hero-social">
         <a href="https://www.instagram.com/southfloridapatio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -231,7 +233,7 @@
       </div>
       <div class="scene-cta">
         <a href="#contact" class="btn btn-gold" data-i18n="hero.cta1">Request a Quote</a>
-        <a href="/packages.html" class="btn btn-outline" data-i18n="hero.cta2">View Packages</a>
+         <a href="#featured-projects" class="btn btn-outline" data-i18n="hero.cta2">View Our Projects</a>
       </div>
       <div class="hero-quicklinks">
         <a href="/catalogo.html" class="hero-quicklink hero-catalog-link" data-i18n="hero.catalogLink">Catalog</a>
@@ -465,12 +467,13 @@
       <div class="contact-card">
         <span class="section-label" data-i18n="contact.label">Get Started</span>
         <h2 class="section-title" data-i18n="contact.title">Let's Design Your Outdoor Space</h2>
+        <p class="contact-intro" data-i18n="landing.contactIntro">Tell us about your project and investment range. We will review whether the scope, location and next steps are a good fit.</p>
         <div class="form-progress">
           <span class="progress-dot active" data-step="1"></span>
           <span class="progress-dot" data-step="2"></span>
           <span class="progress-dot" data-step="3"></span>
         </div>
-        <form class="contact-form" id="contact-form" action="https://your-secure-webhook-url.com/api" method="POST">
+        <form class="contact-form" id="contact-form" action="/api/inquiries" method="POST">
           <!-- Etiquetas invisibles para el embudo de ventas (CRM / DB) -->
           <input type="hidden" name="source" value="landing_page" />
           <input type="hidden" name="campaign" value="organic_web" />
@@ -495,28 +498,44 @@
           <div class="form-step" data-step="2">
             <div class="form-row">
               <div class="form-field">
+                <label for="c-city" data-i18n="contact.step2.city">City</label>
+                <input type="text" id="c-city" name="city" autocomplete="address-level2" required />
+              </div>
+              <div class="form-field">
                 <label for="c-zip" data-i18n="contact.step2.zip">Property Zip Code</label>
                 <input type="text" id="c-zip" name="zip" required />
               </div>
+            </div>
+            <div class="form-field">
+              <label for="c-project-type" data-i18n="contact.step2.project_type">Project type</label>
+              <select id="c-project-type" name="project_type" required>
+                <option value="custom_pergola" data-i18n-opt="contact.project.custom">Custom pergola</option>
+                <option value="pergola_kitchen" data-i18n-opt="contact.project.kitchen">Pergola with outdoor kitchen or BBQ</option>
+                <option value="patio_transformation" data-i18n-opt="contact.project.transformation">Patio transformation</option>
+                <option value="replacement_upgrade" data-i18n-opt="contact.project.upgrade">Replacement or upgrade</option>
+                <option value="not_sure" data-i18n-opt="contact.project.unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-row">
               <div class="form-field">
                 <label for="c-size" data-i18n="contact.step2.size">Backyard Size</label>
                 <select id="c-size" name="size">
-                  <option value="small">Small (under 500 sq ft)</option>
-                  <option value="medium">Medium (500–1,000 sq ft)</option>
-                  <option value="large" selected>Large (1,000–2,000 sq ft)</option>
-                  <option value="estate">Estate (2,000+ sq ft)</option>
+                  <option value="small" data-i18n-opt="contact.size.small">Small (under 500 sq ft)</option>
+                  <option value="medium" data-i18n-opt="contact.size.medium">Medium (500–1,000 sq ft)</option>
+                  <option value="large" selected data-i18n-opt="contact.size.large">Large (1,000–2,000 sq ft)</option>
+                  <option value="estate" data-i18n-opt="contact.size.estate">Estate (2,000+ sq ft)</option>
                 </select>
               </div>
             </div>
             <div class="form-field">
               <label data-i18n="contact.step2.budget">Budget Range</label>
               <div class="budget-options">
-                <div class="budget-option" data-value="under-20k">Under $20K</div>
-                <div class="budget-option" data-value="20k-40k">$20K – $40K</div>
-                <div class="budget-option selected" data-value="40k-80k">$40K – $80K</div>
-                <div class="budget-option" data-value="80k-plus">$80K+</div>
+                <div class="budget-option" data-value="under-15k" data-i18n="contact.budget.under">Under $15K</div>
+                <div class="budget-option" data-value="15k-30k" data-i18n="contact.budget.15to30">$15K – $29,999</div>
+                <div class="budget-option selected" data-value="30k-50k" data-i18n="contact.budget.30to50">$30K – $49,999</div>
+                <div class="budget-option" data-value="50k-plus" data-i18n="contact.budget.50plus">$50K+</div>
               </div>
-              <input type="hidden" name="budget" value="40k-80k" id="c-budget" />
+               <input type="hidden" name="budget" value="30k-50k" id="c-budget" />
             </div>
             <div class="form-actions">
               <button type="button" class="btn btn-outline form-back" data-i18n="contact.back">Back</button>
@@ -537,16 +556,16 @@
               <div class="form-field">
                 <label for="c-timeline" data-i18n="contact.step3.timeline">Timeline</label>
                 <select id="c-timeline" name="timeline">
-                  <option value="asap">As soon as possible</option>
-                  <option value="1-3months" selected>1–3 months</option>
-                  <option value="3-6months">3–6 months</option>
-                  <option value="planning">Just planning</option>
+                  <option value="asap" data-i18n-opt="contact.timeline.asap">As soon as possible</option>
+                  <option value="1-3months" selected data-i18n-opt="contact.timeline.1to3">1–3 months</option>
+                  <option value="3-6months" data-i18n-opt="contact.timeline.3to6">3–6 months</option>
+                  <option value="planning" data-i18n-opt="contact.timeline.planning">Just planning</option>
                 </select>
               </div>
             </div>
             <div class="form-field">
-              <label for="c-message" data-i18n="contact.step3.message">Message</label>
-              <textarea id="c-message" name="message" rows="4"></textarea>
+              <label for="c-message" data-i18n="contact.step3.message">What do you want to accomplish with the space? (required)</label>
+              <textarea id="c-message" name="message" rows="4" required></textarea>
             </div>
             <div class="form-field">
               <label data-i18n="catalog.summary.label">Selected materials</label>
@@ -580,7 +599,12 @@
           <div class="form-success" id="form-success" style="display: none;">
             <h3 data-i18n="contact.success.title">Inquiry Sent!</h3>
             <p data-i18n="contact.success.text">We'll be in touch within 24 hours to discuss your project.</p>
+            <div class="form-success-actions">
+              <a href="tel:+17869053545" class="btn btn-outline" data-i18n="contact.success.call">Call to Schedule</a>
+              <a href="https://wa.me/17869053545?text=Hello%20South%20Florida%20Patio%2C%20I%20just%20submitted%20my%20project." target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-i18n="contact.success.whatsapp">Continue on WhatsApp</a>
+            </div>
           </div>
+          <p id="form-error" role="alert" style="display:none;color:#f1a38a;margin-top:18px;"></p>
         </form>
       </div>
     </div>
