@@ -186,9 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const progress = totalCinematicHeight > 0 ? clampedScroll / totalCinematicHeight : 0;
     
     if (videoOverlay) {
-      // Keep the video clean in every theme — no scroll-driven color wash
-      // that tints the footage with the theme's background color.
-      videoOverlay.style.background = 'transparent';
+      // Preserve a stable left-to-right contrast layer over bright footage.
+      videoOverlay.style.background = 'linear-gradient(105deg, rgba(17,47,43,.78), rgba(17,47,43,.24) 65%)';
     }
   }
 

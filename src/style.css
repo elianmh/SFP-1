@@ -2364,10 +2364,13 @@ body {
   color: var(--sfp-ink);
 }
 .video-bg { background: #17352f; }
-.video-bg .dual-video, .video-bg .video-overlay { display:none; }
+.video-bg .dual-video, .video-bg .video-overlay { display:block; }
+.video-bg .video-overlay {
+  background: linear-gradient(105deg, rgba(17,47,43,.78), rgba(17,47,43,.24) 65%);
+}
 .video-credit { display: none; }
 .video-bg::before {
-  content:""; position:absolute; inset:0; background: linear-gradient(105deg,rgba(17,47,43,.82),rgba(17,47,43,.2) 65%), var(--hero-project-image, url('/images/portfolio_pergola.webp')) center/cover;
+  content:""; position:absolute; inset:0; z-index:0; background: linear-gradient(105deg,rgba(17,47,43,.82),rgba(17,47,43,.2) 65%), var(--hero-project-image, url('/images/outdoor-kitchen-hero-poster.jpg')) center/cover;
   transform: scale(1.03); animation: hero-drift 18s ease-in-out infinite alternate;
 }
 @keyframes hero-drift { from { transform:scale(1.03); } to { transform:scale(1.08); } }
