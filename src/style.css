@@ -481,6 +481,12 @@ ul, ol { list-style: none; }
 
 .hero-brand {
   margin-bottom: 0;
+  padding: 20px 24px;
+  background: rgba(8, 24, 22, 0.28);
+  border-radius: 10px;
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
 .scene-content-hero .scene-cta {
@@ -1821,7 +1827,11 @@ ul, ol { list-style: none; }
   .scene-cta { flex-direction: column; width: 100%; }
   .scene-cta .btn { width: 100%; }
   .scene-content-hero { min-height: 78vh; padding-top: 66px; padding-bottom: 12px; }
-  .hero-brand { margin-bottom: 0; }
+  .hero-brand {
+    margin-bottom: 0;
+    padding: 16px 14px;
+    background: rgba(8, 24, 22, 0.34);
+  }
   .hero-title { font-size: clamp(1.15rem, 6.4vw, 1.5rem); letter-spacing: 1.5px; }
   .hero-subtitle { font-size: 10px; letter-spacing: 1.5px; }
   .hero-quicklinks { margin-top: 16px; margin-bottom: 24px; }
