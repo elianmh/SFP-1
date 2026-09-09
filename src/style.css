@@ -2399,7 +2399,7 @@ body {
 }
 .video-credit { display: none; }
 .video-bg::before {
-  content:""; position:absolute; inset:0; z-index:0; background: url('/images/water-ripples-hero-poster.jpg') center/cover;
+  content:""; position:absolute; inset:0; z-index:0; background: url('/images/water-ripples-clean-hero-poster.jpg') center/cover;
   transform: scale(1.03); animation: hero-drift 18s ease-in-out infinite alternate;
 }
 @keyframes hero-drift { from { transform:scale(1.03); } to { transform:scale(1.08); } }

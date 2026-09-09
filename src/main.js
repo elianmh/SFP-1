@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // copies of the hero clip before the visitor does anything. video-B is
   // created here, lazily, once video-A actually starts playing, and is
   // only used for the crossfade handoff.
-  if (videoA && videoBg) {
+  if (videoA && videoBg && !videoA.loop) {
     let activeVideo = videoA;
     let nextVideo = null;
     const crossfadeDuration = 1.0; // 1 second crossfade
