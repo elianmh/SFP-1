@@ -92,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
   fetch('/api/portfolio/projects').then((r) => r.ok ? r.json() : null).then((data) => {
     const projects = data?.projects || [];
     renderFeatured(projects);
-    if (projects[0]?.image) document.documentElement.style.setProperty('--hero-project-image', `url("${projects[0].image}")`);
   }).catch(() => {});
   fetch('/api/settings').then((r) => r.ok ? r.json() : null).then((data) => {
     const value = Number(data?.lead_qualification?.minimum_construction_investment);
