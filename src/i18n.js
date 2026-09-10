@@ -62,7 +62,7 @@ export const translations = {
 
     // Hero
     'hero.welcome': 'Welcome to',
-    'hero.title': 'Design the patio everyone wants to gather in.',
+    'hero.title': 'South Florida Patio',
     'hero.tagline': 'Custom outdoor living · South Florida',
     'hero.positioning': 'Custom aluminum pergolas and complete outdoor environments, designed around your home.',
     'hero.qualification': 'For homeowners planning a custom outdoor project from',
@@ -564,7 +564,7 @@ export const translations = {
 
     // Hero
     'hero.welcome': 'Bienvenido a',
-    'hero.title': 'Diseña el patio donde todos quieren reunirse.',
+    'hero.title': 'South Florida Patio',
     'hero.tagline': 'Espacios exteriores personalizados · Sur de Florida',
     'hero.positioning': 'Pérgolas de aluminio y espacios exteriores completos, diseñados alrededor de tu hogar.',
     'hero.qualification': 'Para propietarios que planifican un proyecto exterior personalizado desde',
