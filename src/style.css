@@ -747,14 +747,14 @@ ul, ol { list-style: none; }
   transform: translateX(130%);
 }
 
-/* Heritage theme: keep the hero video fully visible — no wash, no glow,
-   no backdrop chips on top of it. Just brighten the raw footage a bit. */
+/* Heritage theme: keep the hero video fully visible with its original
+   brightness, saturation and contrast. */
 [data-palette="heritage"] .video-overlay {
   background: transparent;
 }
 
 [data-palette="heritage"] .dual-video {
-  filter: brightness(1.25) saturate(1.1) contrast(1.03);
+  filter: none;
 }
 
 /* Heritage theme: the header keeps a dark translucent backdrop even though
