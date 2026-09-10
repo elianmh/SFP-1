@@ -121,7 +121,7 @@ export function renderFaqPage(template, faqs, lang = 'en') {
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
   html = html.replace(
-    /<script type="application\/ld\+json" id="faq-schema">\{\}<\/script>/,
+    '<!-- FAQ_SCHEMA -->',
     `<script type="application/ld+json" id="faq-schema">${schemaJson}</script>`
   );
 

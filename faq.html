@@ -43,7 +43,7 @@
   </noscript>
   <script src="/palette-loader.js"></script>
   <link rel="stylesheet" href="/src/style.css" />
-  <script type="application/ld+json" id="faq-schema">{}</script>
+  <!-- FAQ_SCHEMA -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -481,7 +481,14 @@ function injectSchema(faqs) {
       'acceptedAnswer': { '@type': 'Answer', 'text': f.answer }
     }))
   };
-  document.getElementById('faq-schema').textContent = JSON.stringify(schema);
+  let schemaEl = document.getElementById('faq-schema');
+  if (!schemaEl) {
+    schemaEl = document.createElement('script');
+    schemaEl.type = 'application/ld+json';
+    schemaEl.id = 'faq-schema';
+    document.head.appendChild(schemaEl);
+  }
+  schemaEl.textContent = JSON.stringify(schema);
 }
 
 document.getElementById('faq-search').addEventListener('input', function() {

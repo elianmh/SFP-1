@@ -226,14 +226,15 @@ function productSchema(p, lang) {
   const url = `${SITE}/store/${slugFor(p.id)}.html${lang === 'es' ? '?lang=es' : ''}`;
   const name = lang === 'es' ? (p.name_es || p.name_en) : p.name_en;
   const description = lang === 'es' ? (p.description_es || p.description_en) : p.description_en;
+  const numericPrice = Number(p.price);
   return {
-    '@context': 'https://schema.org/',
+    '@context': 'https://schema.org',
     '@type': 'Product',
     name,
     sku: p.id,
     description,
     url,
-    image: (p.images || []).map((img) => `${SITE}${img}`),
+    image: (p.images && p.images.length ? p.images : ['/og-image.png']).map((img) => `${SITE}${img}`),
     brand: { '@type': 'Brand', name: 'KoKoMo' },
     category: p.category,
     inLanguage: lang,
@@ -241,7 +242,7 @@ function productSchema(p, lang) {
       '@type': 'Offer',
       url,
       priceCurrency: 'USD',
-      price: p.price,
+      ...(Number.isFinite(numericPrice) ? { price: numericPrice } : {}),
       availability: availabilitySchema(p.status),
     },
   };
@@ -253,7 +254,7 @@ function breadcrumbSchema(p, lang, name) {
   const storeUrl = `${SITE}/store.html${langSuffix}`;
   const storeLabel = T[lang].breadcrumbStore;
   return {
-    '@context': 'https://schema.org/',
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: storeLabel, item: storeUrl },
@@ -319,9 +320,12 @@ export function renderProductPage(p, allProducts, lang = 'en', cssHref = '/src/s
   const name = lang === 'es' ? (p.name_es || p.name_en) : p.name_en;
   const description = lang === 'es' ? (p.description_es || p.description_en) : p.description_en;
   const title = `${name} | South Florida Patio Store`;
-  const metaDescription = description.length > 155
-    ? `${description.slice(0, 152)}...`
+  const expandedDescription = description.length < 120
+    ? `${description.replace(/[.\s]*$/, '.') } Shop premium outdoor kitchen components from South Florida Patio and request help planning your custom space.`
     : description;
+  const metaDescription = expandedDescription.length > 160
+    ? `${expandedDescription.slice(0, 157).trimEnd()}...`
+    : expandedDescription;
   const mainImage = (p.images && p.images[0]) ? p.images[0] : '/og-image.png';
   const schema = JSON.stringify(productSchema(p, lang));
   const breadcrumbLdJson = JSON.stringify(breadcrumbSchema(p, lang, name));

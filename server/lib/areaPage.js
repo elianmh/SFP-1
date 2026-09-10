@@ -228,12 +228,9 @@ function areaHubCollectionSchema(lang) {
     position: i + 1,
     url: `https://southfloridapatio.com/areas/${a.slug}.html${isEs ? '?lang=es' : ''}`,
     name: `${a.name}, FL`,
-    // Distance is structured data for search engines only — never rendered
-    // as visible on-page text (see TIER_COPY comment above for why).
     item: {
       '@type': 'City',
       name: `${a.name}, FL`,
-      geo: { '@type': 'GeoCoordinates', distanceFromMiamiStudioMiles: a.distanceMi },
     },
   }));
   const schema = {
@@ -312,8 +309,8 @@ export function renderAreaPage(area, lang = 'en', cssHref = '/src/style.css') {
     ? `Pérgolas de Aluminio y Metal, Cocinas Exteriores en ${area.name}, FL | South Florida Patio`
     : `Aluminum & Metal Pergolas, Outdoor Kitchens in ${area.name}, FL | South Florida Patio`;
   const description = isEs
-    ? `South Florida Patio diseña e instala pérgolas de aluminio personalizadas, cocinas exteriores modernas y gazebos para propietarios en ${area.name}, FL (código postal ${area.zip}) — a unas ${area.distanceMi} millas de nuestro estudio en Hialeah Gardens.`
-    : `South Florida Patio designs and installs custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for homeowners in ${area.name}, FL (zip ${area.zip}) — about ${area.distanceMi} miles from our Hialeah Gardens design studio.`;
+    ? `Diseñamos e instalamos pérgolas de aluminio y cocinas exteriores personalizadas en ${area.name}, FL. Solicita una evaluación de tu proyecto.`
+    : `Custom aluminum pergolas and outdoor kitchens designed and installed in ${area.name}, FL. Explore our work and request a tailored project evaluation.`;
   const schema = JSON.stringify(localBusinessSchema(area));
   const faqLdJson = JSON.stringify(faqSchema(area, lang));
   const blurb = isEs ? (area.blurb_es || area.blurb) : area.blurb;
@@ -433,8 +430,8 @@ export function renderAreaHubPage(lang = 'en', cssHref = '/src/style.css') {
     ? '\u00c1reas de Servicio | South Florida Patio \u2014 Pérgolas de Aluminio y Metal en Toda Florida'
     : 'Service Areas | South Florida Patio \u2014 Aluminum & Metal Pergolas Across Florida';
   const description = isEs
-    ? `South Florida Patio diseña y construye pérgolas de aluminio, cocinas exteriores modernas y gazebos en ${SERVICE_AREAS.length} ciudades de Florida, desde Miami hasta Tampa en ambas costas, incluyendo Orlando.`
-    : `South Florida Patio designs and builds custom aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos across ${SERVICE_AREAS.length} major Florida cities spanning both coasts from Miami to Tampa, including Orlando.`;
+    ? `Diseñamos pérgolas de aluminio y cocinas exteriores personalizadas en ${SERVICE_AREAS.length} ciudades de Florida. Encuentra el equipo que atiende tu zona.`
+    : `Custom aluminum pergolas and outdoor kitchens across ${SERVICE_AREAS.length} Florida cities. Find your service area and request a tailored project evaluation.`;
 
   const cards = SERVICE_AREAS.map((a) => `
         <a href="/areas/${a.slug}.html${isEs ? '?lang=es' : ''}" style="display:block; padding: 24px; border: 1px solid var(--color-border); border-radius: 12px; text-decoration: none; color: inherit;">

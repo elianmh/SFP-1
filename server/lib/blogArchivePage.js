@@ -47,10 +47,11 @@ const HEAD_CLOSE_RE = /<\/head>/;
 // machine-readable collection model instead of leaving crawlers to infer
 // the page's post links purely from raw HTML anchors.
 function collectionSchema(posts, lang) {
+  const langSuffix = lang === 'es' ? '?lang=es' : '';
   const itemListElement = posts.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    url: `https://southfloridapatio.com/blog/${p.slug}`,
+    url: `https://southfloridapatio.com/blog/${p.slug}${langSuffix}`,
     name: p.title,
   }));
   const schema = {
@@ -64,9 +65,10 @@ function collectionSchema(posts, lang) {
       itemListElement,
     },
   };
-  // JSON.stringify output cannot contain "</" that would prematurely close
-  // the <script> tag if a post title ever included it.
-  return JSON.stringify(schema).replace(/<\/script/gi, '<\\/script');
+  return JSON.stringify(schema)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 }
 
 export function renderBlogArchivePage(template, posts, lang = 'en') {

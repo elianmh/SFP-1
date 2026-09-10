@@ -33,6 +33,18 @@ function formatDate(dateStr, lang) {
   return d.toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
+function safeIsoDate(value, fallback = new Date(0).toISOString()) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? fallback : date.toISOString();
+}
+
+function safeJsonLd(value) {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 // Localized chrome strings for the article wrapper. Search engines and AI
 // crawlers use the document language, surrounding UI, and social metadata
 // to classify content — if a Spanish post's body text sits inside English
@@ -61,7 +73,13 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
   const strings     = STRINGS[lang] || STRINGS.en;
   const canonical   = `https://southfloridapatio.com/blog/${post.slug}`;
   const title       = `${post.title} | ${strings.titleSuffix}`;
-  const description = truncate(post.excerpt || post.content || '', 160);
+  const sourceDescription = truncate(post.excerpt || post.content || '', 500);
+  const expandedDescription = sourceDescription.length < 120
+    ? `${sourceDescription.replace(/[.\s]*$/, '.')} ${lang === 'es'
+      ? 'Descubre ideas, materiales y consejos para pérgolas, cocinas exteriores y patios personalizados de South Florida Patio en el sur de Florida.'
+      : 'Discover design ideas, materials and planning tips for custom pergolas, outdoor kitchens and patios from South Florida Patio in South Florida.'}`
+    : sourceDescription;
+  const description = truncate(expandedDescription, 160);
   const image       = absoluteUrl(post.cover_image);
   const publishedAt = post.published_at || post.created_at;
   const modifiedAt  = post.updated_at || publishedAt;
@@ -111,11 +129,13 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
 
   const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
   html = html.replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, '');
+  const publishedIso = safeIsoDate(publishedAt);
+  const modifiedIso = safeIsoDate(modifiedAt, publishedIso);
   const articleMeta = [
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:locale" content="${ogLocale}" />`,
-    `<meta property="article:published_time" content="${new Date(publishedAt).toISOString()}" />`,
-    `<meta property="article:modified_time" content="${new Date(modifiedAt).toISOString()}" />`,
+    `<meta property="article:published_time" content="${publishedIso}" />`,
+    `<meta property="article:modified_time" content="${modifiedIso}" />`,
     post.author_name ? `<meta property="article:author" content="${attrEsc(post.author_name)}" />` : '',
   ].filter(Boolean).join('\n  ');
 
@@ -126,8 +146,8 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
     headline: post.title,
     description,
     image,
-    datePublished: new Date(publishedAt).toISOString(),
-    dateModified: new Date(modifiedAt).toISOString(),
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
     author: { '@type': 'Person', name: authorName },
     publisher: {
       '@type': 'Organization',
@@ -138,7 +158,7 @@ export function renderBlogPostPage(template, post, reviews, lang = 'en') {
 
   html = html.replace(
     '</head>',
-    `  ${articleMeta}\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n</head>`
+    `  ${articleMeta}\n  <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>\n</head>`
   );
 
   // Replace the generic hero with a per-post hero (single, article-specific H1).

@@ -42,13 +42,13 @@ export const PAGE_META = {
     path: '/store.html',
     en: {
       title: 'Patio Shopping | Outdoor Kitchen Appliances & Grills | South Florida Patio',
-      description: 'Shop premium outdoor kitchen appliances, grills and accessories for aluminum pergolas and modern outdoor kitchens — curated by South Florida Patio, engineered for the Florida climate.',
+      description: 'Shop premium outdoor kitchen appliances, grills and accessories for custom patios and pergolas, curated by South Florida Patio for Florida homes.',
       ogTitle: 'Patio Shopping | South Florida Patio',
       ogDescription: 'Shop premium outdoor kitchen appliances, grills and accessories curated by South Florida Patio.',
     },
     es: {
       title: 'Catálogo de Patio | Electrodomésticos y Parrillas para Exterior | South Florida Patio',
-      description: 'Compra electrodomésticos, parrillas y accesorios premium para cocinas exteriores y pérgolas de aluminio — seleccionados por South Florida Patio, diseñados para el clima de Florida.',
+      description: 'Compra electrodomésticos, parrillas y accesorios premium para patios y pérgolas, seleccionados por South Florida Patio para hogares en Florida.',
       ogTitle: 'Catálogo de Patio | South Florida Patio',
       ogDescription: 'Compra electrodomésticos, parrillas y accesorios premium para exteriores, seleccionados por South Florida Patio.',
     },
@@ -98,13 +98,13 @@ export const PAGE_META = {
     path: '/blog.html',
     en: {
       title: 'Blog & Stories | South Florida Patio',
-      description: 'Outdoor living tips, project showcases and design inspiration from South Florida Patio — aluminum pergolas, metal pergolas, modern outdoor kitchens and gazebos for the Miami climate.',
+      description: 'Outdoor living tips, project showcases and design inspiration from South Florida Patio, including pergolas, kitchens and patios for Florida homes.',
       ogTitle: 'Blog & Stories | South Florida Patio',
       ogDescription: 'Outdoor living tips, project showcases and design inspiration from South Florida Patio.',
     },
     es: {
       title: 'Blog e Historias | South Florida Patio',
-      description: 'Tips de vida al aire libre, proyectos destacados e inspiración de diseño de South Florida Patio — pérgolas de aluminio, pérgolas metálicas, cocinas exteriores modernas y gazebos para el clima de Miami.',
+      description: 'Ideas, proyectos e inspiración de South Florida Patio para crear pérgolas, cocinas exteriores y patios personalizados en hogares de Florida.',
       ogTitle: 'Blog e Historias | South Florida Patio',
       ogDescription: 'Tips de vida al aire libre, proyectos destacados e inspiración de diseño de South Florida Patio.',
     },

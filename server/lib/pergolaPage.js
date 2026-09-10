@@ -78,10 +78,18 @@ function projectMarkup(page, allPages, lang) {
 
 export function renderPergolaDetailPage(template, page, allPages, lang) {
   const title = pageText(page, 'title', lang);
-  const description = pageText(page, 'description', lang)
+  const sourceDescription = pageText(page, 'description', lang)
     || (lang === 'es'
       ? `Explora el proyecto de pérgola ${title} de South Florida Patio.`
       : `Explore the ${title} pergola project by South Florida Patio.`);
+  const expandedDescription = sourceDescription.length < 120
+    ? `${sourceDescription.replace(/[.\s]*$/, '.')} ${lang === 'es'
+      ? 'Descubre ideas para tu espacio exterior y solicita una evaluación personalizada en Florida.'
+      : 'Discover ideas for your outdoor space and request a tailored project evaluation in Florida.'}`
+    : sourceDescription;
+  const description = expandedDescription.length > 160
+    ? `${expandedDescription.slice(0, 157).trimEnd()}...`
+    : expandedDescription;
   const canonical = pageUrl(page, lang);
   const enUrl = pageUrl(page, 'en');
   const esUrl = pageUrl(page, 'es');
