@@ -2399,7 +2399,7 @@ body {
 }
 .video-credit { display: none; }
 .video-bg::before {
-  content:""; position:absolute; inset:0; z-index:0; background: url('/images/water-ripples-clean-hero-poster.jpg') center/cover;
+  content:""; position:absolute; inset:0; z-index:0; background: url('/images/pool-clouds-hero-poster.jpg') center/cover;
   transform: scale(1.03); animation: hero-drift 18s ease-in-out infinite alternate;
 }
 @keyframes hero-drift { from { transform:scale(1.03); } to { transform:scale(1.08); } }
@@ -2414,17 +2414,18 @@ body {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  text-align:center;
 }
-.hero-title { max-width:none; font-size:clamp(2.2rem,4.4vw,4.2rem); line-height:1; letter-spacing:-.035em; text-transform:none; text-align:left; white-space:nowrap; }
-.hero-subtitle { text-align:left; color:#e9c09b; letter-spacing:.16em; }
-.scene-content-hero { align-items:flex-start; max-width:1180px; width:100%; }
-.hero-bottom-content { width:min(760px,100%); margin-top:auto; display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
-.hero-supporting-copy { width:min(540px,100%); padding:16px 18px; background:rgba(8,24,22,.27); border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.28); }
-.hero-actions-row { width:100%; display:flex; align-items:center; gap:18px; }
+.hero-title { max-width:none; font-size:clamp(2.2rem,4.4vw,4.2rem); line-height:1; letter-spacing:-.035em; text-transform:none; text-align:center; white-space:nowrap; }
+.hero-subtitle { text-align:center; color:#e9c09b; letter-spacing:.16em; }
+.scene-content-hero { align-items:center; max-width:1180px; width:100%; }
+.hero-bottom-content { width:min(780px,100%); margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.hero-supporting-copy { width:min(620px,100%); padding:16px 20px; background:rgba(8,24,22,.27); border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.28); text-align:center; }
+.hero-actions-row { width:100%; display:flex; align-items:center; justify-content:center; gap:20px; }
 .scene-content-hero .hero-social { justify-content:flex-start; margin:0; flex:0 0 auto; }
-.scene-content-hero .scene-cta { margin:0; padding:0; justify-content:flex-start; }
-.hero-positioning { color:rgba(255,255,255,.86); font:500 15px/1.5 var(--font-ui); letter-spacing:.01em; margin-top:22px; max-width:460px; text-align:left; }
-.hero-qualification { color:#e9c09b; font:600 12px/1.5 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; margin-top:12px; max-width:480px; text-align:left; }
+.scene-content-hero .scene-cta { margin:0; padding:0; justify-content:center; }
+.hero-positioning { color:rgba(255,255,255,.86); font:500 15px/1.5 var(--font-ui); letter-spacing:.01em; margin:20px auto 0; max-width:520px; text-align:center; }
+.hero-qualification { color:#e9c09b; font:600 12px/1.5 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; margin:12px auto 0; max-width:560px; text-align:center; }
 .hero-qualification strong { color:#fff; font-size:1.15em; }
 .scene-cta .btn-gold { background:var(--sfp-coral); color:#fff; }
 .scene-cta .btn-outline { border-color:rgba(255,255,255,.55); }
@@ -2484,7 +2485,7 @@ body {
   .hero-title { font-size:clamp(1.9rem,9vw,3rem); white-space:normal; }
   .hero-bottom-content { width:100%; gap:12px; }
   .hero-supporting-copy { width:100%; padding:14px; }
-  .hero-actions-row { align-items:stretch; flex-direction:column; gap:12px; }
+  .hero-actions-row { align-items:center; flex-direction:column; gap:12px; }
   .scene-content-hero .hero-social { order:2; }
   .scene-content-hero .scene-cta { width:100%; }
   .scene-content-hero { padding-left:24px; padding-right:24px; }
