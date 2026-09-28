@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, sceneObserverOptions);
 
-  document.querySelectorAll('.scene-content').forEach(content => {
+  document.querySelectorAll('.scene-content:not(.scene-content-hero)').forEach(content => {
     sceneObserver.observe(content);
   });
 

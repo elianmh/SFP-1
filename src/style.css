@@ -460,6 +460,13 @@ ul, ol { list-style: none; }
   transform: translateY(0);
 }
 
+/* Above-the-fold content must not wait for the JS scroll observer to load. */
+.scene-content.scene-content-hero {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* 5. Scene Typography */
 /* Hero brand wordmark — kept out of the visual center so the pergola/
    video behind it stays visible; the graphic logo now lives only in the
