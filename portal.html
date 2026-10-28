@@ -421,14 +421,14 @@ function renderOrders(container, list, compact) {
         </div>
         <div style="display:flex;align-items:center;gap:10px">
           ${statusPill(o.status)}
-          <span class="order-total">$${Number(o.total).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
+          <span class="order-total">${o.pricing_pending ? 'Consultar con la tienda' : '$'+Number(o.total).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
         </div>
       </div>
       ${!compact && Array.isArray(o.items) && o.items.length
         ? `<div class="order-items">${o.items.map(item=>`
             <div class="order-item-row">
-              <span>${esc(item.name)} ×${esc(item.qty||1)}</span>
-              <span style="color:var(--accent);font-family:monospace;font-weight:600">$${Number(item.price*(item.qty||1)).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
+              <span>${esc(item.name)} ×${esc(item.qty||1)}${item.dimensions ? `<small style="display:block">${esc(item.dimensions)}</small>` : ''}</span>
+              <span style="color:var(--accent);font-family:monospace;font-weight:600">${item.price == null ? 'Consultar con la tienda' : '$'+Number(item.price*(item.qty||1)).toLocaleString('en-US',{minimumFractionDigits:2})}</span>
             </div>`).join('')}</div>` : ''}
       ${o.notes ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:8px;font-style:italic">Note: ${esc(o.notes)}</div>` : ''}
     </div>`).join('');

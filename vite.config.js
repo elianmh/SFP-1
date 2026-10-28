@@ -74,6 +74,7 @@ export default defineConfig({
     },
   },
   build: {
+    manifest: true,
     rollupOptions: {
       input: {
         main:     'index.html',
@@ -84,6 +85,7 @@ export default defineConfig({
         login:    'login.html',
         admin:    'admin.html',
         furnitureAdmin: 'furniture-admin.html',
+        furnitureCart: 'src/furnitureCart.js',
         portal:   'portal.html',
         setup:    'setup.html',
         privacy:  'privacy.html',

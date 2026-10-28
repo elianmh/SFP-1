@@ -25,4 +25,4 @@
 - [Reduced-motion vs infinite marquees](reduced-motion-marquee.md) — blanket 0.01ms reduced-motion rule makes infinite carousels flash frantically; marquees need explicit duration overrides.
 - [Crawlable pergola project pages](crawlable-pergola-project-pages.md) — active pergolas use server-rendered clean detail URLs plus sitemap entries; catalog query strings are not their SEO canonical.
 - [Lead qualification range synchronization](lead-qualification-range-sync.md) — budget ranges must change in the form, server validation, CRM sync, and scoring function together.
-- [Furniture commerce rules](furniture-commerce-rules.md) — furniture is inquiry-only; preserve appliance shopping, hide supplier identity, and review flagged catalog imports before publication.
+- [Furniture commerce rules](furniture-commerce-rules.md) — shared furniture/appliance order requests; unknown furniture prices require store consultation and private manual pricing per order.

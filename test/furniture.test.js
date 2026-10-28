@@ -9,13 +9,15 @@ const product = { id: 'TEST-CHAIR', name: 'Teak Chair', name_es: 'Silla de teca'
 const request = { product_id: product.id, name: 'Test Customer', email: 'test@example.com', zip: '33018', message: '', quantity: 2, variant_index: 1, language: 'es' };
 
 test('furniture import preserves all rows, variants and review drafts without duplicate keys', () => {
-  assert.equal(seed.length, 962);
+  assert.equal(seed.length, 961);
   assert.equal(new Set(seed.map(p => p.id)).size, seed.length);
   assert.equal(seed.filter(p => p.published).length, 886);
-  assert.equal(seed.filter(p => !p.published).length, 76);
-  assert.equal(seed.reduce((count, p) => count + p.variants.length, 0) >= 963, true);
-  assert.equal(seed.find(p => p.id === 'SGE-18266W-P125').variants.length, 2);
+  assert.equal(seed.filter(p => !p.published).length, 75);
+  assert.equal(seed.reduce((count, p) => count + p.variants.length, 0), 1033);
+  assert.equal(seed.find(p => p.id === 'SGE-18266W-P125').variants.length, 1);
+  assert.equal(seed.find(p => p.id === 'SGE-18266W-P125-2').variants.length, 1);
   assert.ok(seed.find(p => p.id === 'SGA-21925B-P126-2'));
+  assert.ok(!seed.some(p => ['QuotationSheet', 'THEEND'].includes(p.id)));
   assert.ok(seed.every(p => !p.review_flags.length || !p.published));
   assert.ok(seed.filter(p => p.published).every(p => p.images.length));
   assert.ok(seed.every(p => p.images.every(path => path.startsWith('/public-objects/furniture/'))));
@@ -26,7 +28,8 @@ test('public furniture contract excludes price and private supplier metadata', (
   const html = renderFurnitureDetail(product);
   assert.match(html, /Contact Us to Order/);
   assert.match(html, /confirm pricing and availability/);
-  assert.doesNotMatch(html, /Add to Cart|add_to_cart|checkout|name="phone"/i);
+  assert.match(html, /data-furniture-add=/);
+  assert.doesNotMatch(html, /add_to_cart|name="phone"/i);
   assert.match(html, /name="variant_index"/);
   assert.match(html, /31½&quot;W × 25&quot;D/);
   assert.match(html, /&lt;script&gt;alert/);

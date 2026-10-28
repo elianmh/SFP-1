@@ -1,4 +1,12 @@
+import { readFileSync } from 'node:fs';
 const SITE = 'https://southfloridapatio.com';
+function furnitureCartModule() {
+  if (process.env.NODE_ENV !== 'production') return '/src/furnitureCart.js';
+  const manifest = JSON.parse(readFileSync(new URL('../../dist/.vite/manifest.json', import.meta.url), 'utf8'));
+  const file = manifest['src/furnitureCart.js']?.file;
+  if (!file) throw new Error('Furniture cart bundle is missing from the build manifest.');
+  return `/${file}`;
+}
 
 const TEXT = {
   en: {
@@ -169,6 +177,7 @@ function header(lang, current = 'furniture', languageHref = furniturePath(lang =
         ${link(lang === 'es' ? '/?lang=es#contact' : '/#contact', esc(t.contact))}
       </nav>
       <div class="furn-actions">
+        <button type="button" id="cart-btn" class="furn-cart-btn" aria-label="${lang === 'es' ? 'Abrir carrito' : 'Open cart'}">${lang === 'es' ? 'Carrito' : 'Cart'} (<span id="cart-count">0</span>)</button>
         <a class="furn-lang" href="${esc(languageHref)}" lang="${lang === 'en' ? 'es' : 'en'}" aria-label="${lang === 'en' ? 'Ver en español' : 'View in English'}">${esc(t.language)}</a>
         ${link('/login.html', esc(t.login))}
       </div>
@@ -226,6 +235,7 @@ function documentPage({ lang, title, description, canonical, image, body, schema
   <meta name="twitter:image" content="${esc(image)}">
   <link rel="stylesheet" href="/furniture.css">
   <script defer src="/furniture.js"></script>
+  <script type="module" src="${furnitureCartModule()}"></script>
   ${ld}
 </head>
 <body class="furniture-page">${body}</body>
@@ -260,6 +270,7 @@ function productCard(product, lang, index) {
       <h2 class="furn-card-title"><a href="${esc(url)}">${esc(name)}</a></h2>
       ${material ? `<p class="furn-card-material">${esc(material)}</p>` : ''}
       <a class="furn-card-link" href="${esc(url)}">${esc(t.explore)} <span aria-hidden="true">→</span></a>
+      <div class="furn-cart-action"><button type="button" class="furn-button" data-furniture-add="${esc(product.id)}">${lang === 'es' ? 'Agregar al carrito' : 'Add to cart'}</button><small>${lang === 'es' ? 'Precio: consultar con la tienda' : 'Price: consult with the store'}${product.variants?.length > 1 ? `<br><a href="${esc(url)}#furn-variant">${lang === 'es' ? 'Tamaño 1 seleccionado · Cambiar tamaño' : 'Size 1 selected · Change size'}</a>` : ''}</small><p data-cart-notice role="status"></p></div>
     </div>
   </article>`;
 }
@@ -425,8 +436,9 @@ export function renderFurnitureDetail(product, lang = 'en') {
             ${variants.length ? `<div class="furn-field"><label for="furn-variant">${esc(t.dimensions)}</label><select id="furn-variant" name="variant_index" required>${variants.map((variant, index) => `<option value="${index}" data-measurements="${esc(variantLabel(variant))}"${index === 0 ? ' selected' : ''}>${lang === 'es' ? 'Tamaño' : 'Size'} ${index + 1} — ${esc(variantLabel(variant).slice(0, 70) || (lang === 'es' ? 'Consultar medidas' : 'Ask for dimensions'))}</option>`).join('')}</select><p class="furn-measurements" data-variant-measurements>${esc(variantLabel(variants[0]))}</p></div>` : `<input type="hidden" name="variant_index" value="0" data-variant-hidden>`}
             <div class="furn-form-row">
               <div class="furn-field"><label for="furn-quantity">${esc(t.quantity)}</label><input id="furn-quantity" name="quantity" type="number" min="1" max="100" value="1" required></div>
-              <div class="furn-field"><label for="furn-name">${esc(t.name)}</label><input id="furn-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
             </div>
+            <div class="furn-cart-action"><button type="button" class="furn-button" data-furniture-add="${esc(product.id)}">${lang === 'es' ? 'Agregar al carrito' : 'Add to cart'}</button><small>${lang === 'es' ? 'Puede combinar varios muebles y appliances en un solo pedido. Precio: consultar con la tienda.' : 'Combine furniture and appliances in one order. Price: consult with the store.'}</small><p data-cart-notice role="status"></p></div>
+            <div class="furn-field"><label for="furn-name">${esc(t.name)}</label><input id="furn-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
             <div class="furn-field"><label for="furn-email">${esc(t.email)}</label><input id="furn-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
             <div class="furn-field"><label for="furn-zip">${esc(t.zip)}</label><input id="furn-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" required></div>
             <div class="furn-field"><label for="furn-message">${esc(t.message)}</label><textarea id="furn-message" name="message" maxlength="2000" placeholder="${esc(t.messagePlaceholder)}"></textarea></div>

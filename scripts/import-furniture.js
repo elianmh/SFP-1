@@ -1,12 +1,15 @@
 // Usage: node scripts/import-furniture.js attached_assets/catalog.zip
 // Images go to durable App Storage; only the private catalog manifest is committed.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { unzipSync } from 'fflate';
 import { createHash } from 'node:crypto';
 import { ObjectStorageService } from '../server/replit_integrations/object_storage/index.js';
 
 const archive = process.argv[2];
 if (!archive) throw new Error('Pass the furniture ZIP path.');
+const catalogPath = 'server/data/furniture-catalog.json';
+const correctionsPath = 'server/data/furniture-catalog-corrections.json';
+const previous = existsSync(catalogPath) ? JSON.parse(readFileSync(catalogPath, 'utf8')) : [];
 const entries = unzipSync(readFileSync(archive));
 const files = new Map();
 for (const [raw, bytes] of Object.entries(entries)) {
@@ -60,5 +63,26 @@ for (const [index, p] of source.entries()) {
   });
 }
 mkdirSync('server/data', { recursive: true });
-writeFileSync('server/data/furniture-catalog.json', JSON.stringify([...result.values()], null, 2) + '\n');
+const changes = [];
+const removed = [];
+for (const before of previous) {
+  const after = result.get(before.id);
+  if (!after) { removed.push({ id: before.id, before }); continue; }
+  const beforeFields = {};
+  const afterFields = {};
+  for (const field of Object.keys(after)) {
+    // Source-row renumbering after removing a placeholder is not an editorial reorder.
+    if (field === 'id' || field === 'sort_order' || JSON.stringify(before[field]) === JSON.stringify(after[field])) continue;
+    beforeFields[field] = before[field];
+    afterFields[field] = after[field];
+  }
+  if (Object.keys(afterFields).length) changes.push({ id: before.id, before: beforeFields, after: afterFields });
+}
+if (changes.length || removed.length) {
+  const revision = createHash('sha256').update(JSON.stringify([...result.values()])).digest('hex');
+  const corrections = existsSync(correctionsPath) ? JSON.parse(readFileSync(correctionsPath, 'utf8')) : [];
+  if (!corrections.some(c => c.revision === revision)) corrections.push({ revision, changes, removed });
+  writeFileSync(correctionsPath, JSON.stringify(corrections, null, 2) + '\n');
+}
+writeFileSync(catalogPath, JSON.stringify([...result.values()], null, 2) + '\n');
 console.log(JSON.stringify({ source: source.length, products: result.size, published: [...result.values()].filter(p => p.published).length, drafts: [...result.values()].filter(p => !p.published).length, photos: images.size }));

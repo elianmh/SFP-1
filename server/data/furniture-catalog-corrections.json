@@ -1,0 +1,77 @@
+[
+  {
+    "revision": "1d1e9351bd1edfa74bbfb4c35b115302d269b3a53813fecb8cd42f8583bed718",
+    "changes": [
+      {
+        "id": "SGE-18266W-P125",
+        "before": {
+          "variants": [
+            {
+              "medidas": "96\" Table: 96\"L x 40\"W x 30\"H Top Thickness: 2½\" Clearance Under Apron: 25¾\" Space Between Legs at Ends: 37\" Space Between Legs at Sides: 89½\""
+            },
+            {
+              "medidas": "108\" Table: 108\"L x 40\"W x 30\"H Top Thickness: 2½\" Clearance Under Apron: 25¾\" Space Between Legs at Ends: 37\" Space Between Legs at Sides: 101½\""
+            }
+          ]
+        },
+        "after": {
+          "variants": [
+            {
+              "medidas": "96\" Table: 96\"L x 40\"W x 30\"H Top Thickness: 2½\" Clearance Under Apron: 25¾\" Space Between Legs at Ends: 37\" Space Between Legs at Sides: 89½\""
+            }
+          ]
+        }
+      }
+    ],
+    "removed": [
+      {
+        "id": "QuotationSheet",
+        "before": {
+          "id": "QuotationSheet",
+          "name": "Teak Ottoman",
+          "name_es": "",
+          "original_name": "Teak Ottoman",
+          "category": "Ottomans",
+          "material": "",
+          "images": [],
+          "variants": [
+            {
+              "medidas": ""
+            }
+          ],
+          "published": false,
+          "supplier_code": "QuotationSheet",
+          "source_page": 1,
+          "review_flags": [
+            "sin foto"
+          ],
+          "sort_order": 0
+        }
+      },
+      {
+        "id": "THEEND",
+        "before": {
+          "id": "THEEND",
+          "name": "Teak Ottoman",
+          "name_es": "",
+          "original_name": "Teak Ottoman",
+          "category": "Ottomans",
+          "material": "Myanmar teak solid wood , with 15 cm cushion . with curtain",
+          "images": [],
+          "variants": [
+            {
+              "medidas": ""
+            }
+          ],
+          "published": false,
+          "supplier_code": "THEEND",
+          "source_page": 146,
+          "review_flags": [
+            "sin foto"
+          ],
+          "sort_order": 962
+        }
+      }
+    ]
+  }
+]

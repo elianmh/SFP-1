@@ -108,12 +108,14 @@ async function sendOrderEmail({ to, subject, html }) {
   }
 }
 
+const escapeOrderText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const orderTotalText = order => order.pricing_pending ? 'Consultar con la tienda / Consult with the store' : `$${Number(order.total).toFixed(2)}`;
 function formatItems(items) {
   return (items || [])
     .map((i) => `<tr>
-      <td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;">${i.name}</td>
+      <td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;">${escapeOrderText(i.name)}${i.dimensions ? `<br><small>${escapeOrderText(i.dimensions)}</small>` : ''}</td>
       <td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;text-align:center;">${i.qty || 1}</td>
-      <td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;text-align:right;">$${Number(i.price).toFixed(2)}</td>
+      <td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;text-align:right;">${i.price == null ? 'Consultar con la tienda' : '$'+Number(i.price).toFixed(2)}</td>
     </tr>`)
     .join('');
 }
@@ -136,10 +138,10 @@ export async function sendOrderConfirmationEmail(order) {
         </thead>
         <tbody>${formatItems(order.items)}</tbody>
       </table>
-      ${Number(order.tax_amount) > 0 ? `
+      ${!order.pricing_pending && Number(order.tax_amount) > 0 ? `
       <p style="color:#555;">Subtotal: $${Number(order.subtotal).toFixed(2)}</p>
       <p style="color:#555;">Tax: $${Number(order.tax_amount).toFixed(2)}</p>` : ''}
-      <p style="font-weight:bold;">Total: $${Number(order.total).toFixed(2)}</p>
+      <p style="font-weight:bold;">Total: ${orderTotalText(order)}</p>
       <p><strong>Shipping address:</strong><br>${(order.shipping_address || '').replace(/\n/g, '<br>')}</p>
       <p>Our team will review your request and follow up shortly to confirm details and payment. Reference: Order #${order.id}.</p>
       <p style="color:#888;font-size:12px;margin-top:24px;">The South Florida Patio · thesouthfloridapatio.com</p>
@@ -331,10 +333,10 @@ export async function sendOrderAdminNotification(order) {
         </thead>
         <tbody>${formatItems(order.items)}</tbody>
       </table>
-      ${Number(order.tax_amount) > 0 ? `
+      ${!order.pricing_pending && Number(order.tax_amount) > 0 ? `
       <p style="color:#555;">Subtotal: $${Number(order.subtotal).toFixed(2)}</p>
       <p style="color:#555;">Tax: $${Number(order.tax_amount).toFixed(2)}</p>` : ''}
-      <p style="font-weight:bold;">Total: $${Number(order.total).toFixed(2)}</p>
+      <p style="font-weight:bold;">Total: ${orderTotalText(order)}</p>
       <p>View and manage this order in the admin panel.</p>
     </div>
   `;

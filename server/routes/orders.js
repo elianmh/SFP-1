@@ -4,34 +4,62 @@ import { syncOrderToNotion } from '../integrations/notion.js';
 import { pushOrderToGHL } from '../integrations/ghl.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { sendOrderConfirmationEmail, sendOrderAdminNotification } from '../lib/email.js';
+import { resolveOrderItems } from '../lib/orderItems.js';
+import { calculateOrderPricing } from '../../src/orderPricing.js';
+import { addOrderPricingRoutes } from './orderPricing.js';
 
+function notifyCreatedOrder(order) {
+  return Promise.allSettled([
+    syncOrderToNotion(order).then(async pageId => {
+      if (pageId) await query('UPDATE orders SET notion_page_id=$1 WHERE id=$2', [pageId, order.id]);
+    }),
+    pushOrderToGHL(order).then(async ghlId => {
+      if (ghlId && typeof ghlId === 'string') {
+        await query('UPDATE orders SET ghl_contact_id=$1 WHERE id=$2', [ghlId, order.id]);
+        if (order.contact_id) await query('UPDATE contacts SET ghl_contact_id=$1 WHERE id=$2 AND ghl_contact_id IS NULL', [ghlId, order.contact_id]);
+      }
+    }),
+    sendOrderConfirmationEmail(order), sendOrderAdminNotification(order),
+  ]).then(results => results.forEach(r => { if (r.status === 'rejected') console.error('[Sync]', r.reason?.message); }));
+}
+
+export function createOrdersRouter({ notifyOrder = notifyCreatedOrder } = {}) {
 const router = Router();
+addOrderPricingRoutes(router);
 
 // ── POST /api/orders — submit an order ───────────────────
 router.post('/', async (req, res) => {
   const {
     customer_name, customer_email, customer_phone, shipping_address,
-    items, payment_method = 'pending',
+    items: submittedItems, payment_method = 'pending',
     tc_accepted = false, tc_version = '1.0',
     language = 'en', notes,
     tax_rate = 0, tax_amount = 0,
   } = req.body;
 
-  if (!items?.length) {
+  if (!Array.isArray(submittedItems) || !submittedItems.length || submittedItems.length > 100) {
     return res.status(400).json({ error: 'Order must contain at least one item.' });
   }
-  if (!customer_name?.trim() || !customer_email?.trim() || !shipping_address?.trim()) {
+  if (typeof customer_name !== 'string' || !customer_name.trim() || customer_name.length > 255
+    || typeof customer_email !== 'string' || customer_email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer_email.trim())
+    || typeof shipping_address !== 'string' || !shipping_address.trim() || shipping_address.length > 5000) {
     return res.status(400).json({ error: 'Name, email, and shipping address are required.' });
   }
-  if (!tc_accepted) {
+  if (tc_accepted !== true) {
     return res.status(400).json({ error: 'Terms & Conditions must be accepted.' });
   }
-
-  const subtotal   = items.reduce((sum, i) => sum + (Number(i.price) * (i.qty || 1)), 0);
-  const appliedTax = Number(tax_amount) || 0;
-  const total      = subtotal + appliedTax;
+  if (!['en', 'es'].includes(language) || typeof payment_method !== 'string' || payment_method.length > 20
+    || typeof tc_version !== 'string' || tc_version.length > 20
+    || (customer_phone != null && (typeof customer_phone !== 'string' || customer_phone.length > 50))
+    || (notes != null && (typeof notes !== 'string' || notes.length > 5000))) return res.status(400).json({ error: 'Invalid order details.' });
 
   try {
+    let items;
+    try { items = await resolveOrderItems(submittedItems, language); }
+    catch (err) { return res.status(400).json({ error: err.message }); }
+    const totals = calculateOrderPricing(items, Number(tax_rate) === 0.07 ? 0.07 : 0);
+    const { subtotal, total, pricing_pending } = totals;
+    const appliedTax = totals.tax_amount;
     // Upsert contact if email provided
     let contactId = null;
     if (customer_email) {
@@ -54,8 +82,8 @@ router.post('/', async (req, res) => {
       `INSERT INTO orders
          (contact_id, customer_name, customer_email, customer_phone, shipping_address,
           items, subtotal, total, payment_method, status,
-          tc_accepted, tc_version, tc_accepted_at, language, notes)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,NOW(),$13,$14)
+          tc_accepted, tc_version, tc_accepted_at, language, notes,pricing_pending,tax_rate,tax_amount)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,NOW(),$13,$14,$15,$16,$17)
        RETURNING *`,
       [
         contactId,
@@ -72,6 +100,7 @@ router.post('/', async (req, res) => {
         tc_version,
         language,
         notes?.trim() || null,
+        pricing_pending, totals.tax_rate, appliedTax,
       ]
     );
     const order = { ...orderRes.rows[0], tax_amount: appliedTax };
@@ -102,27 +131,14 @@ router.post('/', async (req, res) => {
     }
 
     // Fire-and-forget external syncs + confirmation emails
-    Promise.allSettled([
-      syncOrderToNotion(order).then(async (pageId) => {
-        if (pageId) await query('UPDATE orders SET notion_page_id=$1 WHERE id=$2', [pageId, order.id]);
-      }),
-      pushOrderToGHL(order).then(async (ghlId) => {
-        if (ghlId && typeof ghlId === 'string') {
-          await query('UPDATE orders SET ghl_contact_id=$1 WHERE id=$2', [ghlId, order.id]);
-          if (contactId) await query('UPDATE contacts SET ghl_contact_id=$1 WHERE id=$2 AND ghl_contact_id IS NULL', [ghlId, contactId]);
-        }
-      }),
-      sendOrderConfirmationEmail(order),
-      sendOrderAdminNotification(order),
-    ]).then((results) => {
-      results.forEach((r) => { if (r.status === 'rejected') console.error('[Sync]', r.reason?.message); });
-    });
+    notifyOrder(order).catch(err => console.error('[Order notification]', err.message));
 
     return res.status(201).json({
       success: true,
       id: order.id,
       status: order.status,
       total: order.total,
+      pricing_pending: order.pricing_pending,
       payment_method: order.payment_method,
       message: 'Order request received. We will reach out shortly to confirm details.',
     });
@@ -225,4 +241,6 @@ router.patch('/:id/unarchive', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-export default router;
+return router;
+}
+export default createOrdersRouter();

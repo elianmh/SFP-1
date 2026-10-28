@@ -75,7 +75,7 @@ export async function syncOrderToNotion(order) {
   }
   try {
     const itemsSummary = (order.items || [])
-      .map(i => `${i.name} x${i.qty || 1} ($${Number(i.price).toFixed(2)})`)
+      .map(i => `${i.name}${i.dimensions ? ' — '+i.dimensions : ''} x${i.qty || 1} (${i.price == null ? 'Consultar con la tienda' : '$'+Number(i.price).toFixed(2)})`)
       .join('\n');
 
     const data = await notionRequest('/v1/pages', {
@@ -86,7 +86,7 @@ export async function syncOrderToNotion(order) {
           Name:             { title:       [{ text: { content: order.customer_name || order.customer_email || '—' } }] },
           Email:            { email:       order.customer_email || null },
           Phone:            { phone_number: order.customer_phone || null },
-          Total:            { number:      Number(order.total) || 0 },
+          Total:            { number:      order.pricing_pending ? null : Number(order.total) || 0 },
           'Payment Method': { select:      { name: (order.payment_method || 'pending').toUpperCase() } },
           Status:           { select:      { name: capitalize(order.status || 'pending') } },
           Items:            { rich_text:   [{ text: { content: itemsSummary.substring(0, 2000) } }] },

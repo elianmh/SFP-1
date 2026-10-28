@@ -153,6 +153,8 @@ export async function pushOrderToGHL(order) {
     email:          order.customer_email,
     phone:          order.customer_phone,
     total:          order.total,
+    pricing_pending: !!order.pricing_pending,
+    total_label: order.pricing_pending ? 'Consultar con la tienda' : String(order.total),
     payment_method: order.payment_method,
     items:          order.items,
     language:       order.language,

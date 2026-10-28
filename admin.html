@@ -2683,7 +2683,7 @@ const loadClientDetail = loadSafe(async function(id) {
 
     <div class="detail-section-title">Payments &amp; Orders (${esc(data.orders.length)})</div>
     ${data.orders.length
-      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td style="font-family:monospace">$${Number(o.total).toLocaleString()}</td><td>${esc(o.status)}</td></tr>`).join('')}</tbody></table>`
+      ? `<table style="font-size:0.82rem"><thead><tr><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td style="font-family:monospace">${o.pricing_pending ? 'Consultar con la tienda' : '$'+Number(o.total).toLocaleString()}</td><td>${esc(o.status)}</td></tr>`).join('')}</tbody></table>`
       : '<p style="color:var(--muted);font-size:0.83rem">No orders yet.</p>'}
 
     <div class="detail-section-title">Inquiries (${esc(data.inquiries.length)})</div>
@@ -3045,8 +3045,9 @@ const loadOrders = loadSafe(async function() {
       <td style="color:var(--muted);font-size:0.78rem">#${esc(o.id)}</td>
       <td>${esc(o.customer_name||'—')}<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_email||'')}</span>${o.customer_phone ? `<br><span style="color:var(--muted);font-size:0.75rem">${esc(o.customer_phone)}</span>` : ''}</td>
       <td style="font-size:0.75rem;color:var(--muted);max-width:180px;white-space:pre-line">${esc(o.shipping_address||'—')}</td>
-      <td style="font-size:0.78rem;color:var(--muted)">${Array.isArray(o.items)?o.items.length:0} item(s)</td>
-      <td style="font-family:monospace;font-weight:600;color:var(--text)">$${Number(o.total||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
+      <td style="font-size:0.78rem;color:var(--muted)"><details><summary>${Array.isArray(o.items)?o.items.length:0} item(s)</summary>${(o.items||[]).map(i=>`<p>${esc(i.name)} × ${esc(i.qty)}<br>${esc(i.dimensions||'')}<br>${i.price == null ? 'Consultar con la tienda' : '$'+Number(i.price).toFixed(2)}</p>`).join('')}</details></td>
+      <td style="font-family:monospace;font-weight:600;color:var(--text)">${o.pricing_pending ? 'Consultar con la tienda' : '$'+Number(o.total||0).toLocaleString('en-US',{minimumFractionDigits:2})}
+        ${(o.items||[]).some(i=>i.type==='furniture') ? `<button type="button" data-order-pricing="${esc(JSON.stringify(o))}" style="display:block;margin-top:8px;padding:6px;cursor:pointer">${o.pricing_pending ? 'Asignar precios' : 'Editar precios'}</button>` : ''}</td>
       <td style="font-size:0.8rem">${esc(o.payment_method||'—')}</td>
       <td><span class="pill ${esc(statusClass[o.status]||'')}">${esc(o.status)}</span></td>
       <td style="color:var(--muted);font-size:0.78rem">${new Date(o.created_at).toLocaleDateString()}</td>
@@ -3070,6 +3071,7 @@ const loadOrders = loadSafe(async function() {
 
 document.getElementById('order-status-filter').addEventListener('change', loadOrders);
 document.getElementById('order-show-archived').addEventListener('change', loadOrders);
+window.addEventListener('order-pricing-updated', () => { toast('Precios guardados. Total recalculado.'); loadOrders(); });
 
 async function updateOrderStatus(id, status) {
   const r = await authFetch(`/api/admin/orders/${id}/status`, { method:'PATCH', body: JSON.stringify({status}) });
@@ -4103,5 +4105,6 @@ async function deletePergolaPage(id) {
 })();
 </script>
 <script src="/palette-admin.js"></script>
+<script type="module" src="/src/orderAdminPricing.js"></script>
 </body>
 </html>

@@ -1,26 +1,5 @@
 [
   {
-    "id": "QuotationSheet",
-    "name": "Teak Ottoman",
-    "name_es": "",
-    "original_name": "Teak Ottoman",
-    "category": "Ottomans",
-    "material": "",
-    "images": [],
-    "variants": [
-      {
-        "medidas": ""
-      }
-    ],
-    "published": false,
-    "supplier_code": "QuotationSheet",
-    "source_page": 1,
-    "review_flags": [
-      "sin foto"
-    ],
-    "sort_order": 0
-  },
-  {
     "id": "SG5-1234",
     "name": "Teak Lounge Chair",
     "name_es": "",
@@ -39,7 +18,7 @@
     "supplier_code": "SG5-1234",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 1
+    "sort_order": 0
   },
   {
     "id": "SG5-1235",
@@ -60,7 +39,7 @@
     "supplier_code": "SG5-1235",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 2
+    "sort_order": 1
   },
   {
     "id": "SG5-1236",
@@ -81,7 +60,7 @@
     "supplier_code": "SG5-1236",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 3
+    "sort_order": 2
   },
   {
     "id": "SG5-1237",
@@ -102,7 +81,7 @@
     "supplier_code": "SG5-1237",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 4
+    "sort_order": 3
   },
   {
     "id": "SG5-1238",
@@ -123,7 +102,7 @@
     "supplier_code": "SG5-1238",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 5
+    "sort_order": 4
   },
   {
     "id": "SG5-1239",
@@ -144,7 +123,7 @@
     "supplier_code": "SG5-1239",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 6
+    "sort_order": 5
   },
   {
     "id": "SG5-1240",
@@ -165,7 +144,7 @@
     "supplier_code": "SG5-1240",
     "source_page": 1,
     "review_flags": [],
-    "sort_order": 7
+    "sort_order": 6
   },
   {
     "id": "SG5-1241",
@@ -186,7 +165,7 @@
     "supplier_code": "SG5-1241",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 8
+    "sort_order": 7
   },
   {
     "id": "SG5-1242",
@@ -207,7 +186,7 @@
     "supplier_code": "SG5-1242",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 9
+    "sort_order": 8
   },
   {
     "id": "SG5-1243",
@@ -228,7 +207,7 @@
     "supplier_code": "SG5-1243",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 10
+    "sort_order": 9
   },
   {
     "id": "SG5-1244",
@@ -249,7 +228,7 @@
     "supplier_code": "SG5-1244",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 11
+    "sort_order": 10
   },
   {
     "id": "SG5-1245",
@@ -270,7 +249,7 @@
     "supplier_code": "SG5-1245",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 12
+    "sort_order": 11
   },
   {
     "id": "SG5-1246",
@@ -291,7 +270,7 @@
     "supplier_code": "SG5-1246",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 13
+    "sort_order": 12
   },
   {
     "id": "SG5-1247",
@@ -312,7 +291,7 @@
     "supplier_code": "SG5-1247",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 14
+    "sort_order": 13
   },
   {
     "id": "SG5-1248",
@@ -333,7 +312,7 @@
     "supplier_code": "SG5-1248",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 15
+    "sort_order": 14
   },
   {
     "id": "SG5-1249",
@@ -354,7 +333,7 @@
     "supplier_code": "SG5-1249",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 16
+    "sort_order": 15
   },
   {
     "id": "SG5-1250",
@@ -375,7 +354,7 @@
     "supplier_code": "SG5-1250",
     "source_page": 2,
     "review_flags": [],
-    "sort_order": 17
+    "sort_order": 16
   },
   {
     "id": "SG5-1251",
@@ -396,7 +375,7 @@
     "supplier_code": "SG5-1251",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 18
+    "sort_order": 17
   },
   {
     "id": "SG5-1252",
@@ -417,7 +396,7 @@
     "supplier_code": "SG5-1252",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 19
+    "sort_order": 18
   },
   {
     "id": "SG5-1253",
@@ -438,7 +417,7 @@
     "supplier_code": "SG5-1253",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 20
+    "sort_order": 19
   },
   {
     "id": "SG5-1254",
@@ -459,7 +438,7 @@
     "supplier_code": "SG5-1254",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 21
+    "sort_order": 20
   },
   {
     "id": "SG5-1255",
@@ -480,7 +459,7 @@
     "supplier_code": "SG5-1255",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 22
+    "sort_order": 21
   },
   {
     "id": "SG5-1256",
@@ -501,7 +480,7 @@
     "supplier_code": "SG5-1256",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 23
+    "sort_order": 22
   },
   {
     "id": "SG5-1257",
@@ -522,7 +501,7 @@
     "supplier_code": "SG5-1257",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 24
+    "sort_order": 23
   },
   {
     "id": "SG5-1258",
@@ -543,7 +522,7 @@
     "supplier_code": "SG5-1258",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 25
+    "sort_order": 24
   },
   {
     "id": "SG5-1259",
@@ -564,7 +543,7 @@
     "supplier_code": "SG5-1259",
     "source_page": 3,
     "review_flags": [],
-    "sort_order": 26
+    "sort_order": 25
   },
   {
     "id": "SG5-1260",
@@ -585,7 +564,7 @@
     "supplier_code": "SG5-1260",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 27
+    "sort_order": 26
   },
   {
     "id": "SG15-26080501",
@@ -606,7 +585,7 @@
     "supplier_code": "SG15-26080501",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 28
+    "sort_order": 27
   },
   {
     "id": "SG15-26080502",
@@ -627,7 +606,7 @@
     "supplier_code": "SG15-26080502",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 29
+    "sort_order": 28
   },
   {
     "id": "SG15-26080503",
@@ -648,7 +627,7 @@
     "supplier_code": "SG15-26080503",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 30
+    "sort_order": 29
   },
   {
     "id": "SG15-26080504",
@@ -669,7 +648,7 @@
     "supplier_code": "SG15-26080504",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 31
+    "sort_order": 30
   },
   {
     "id": "SG15-26080505",
@@ -690,7 +669,7 @@
     "supplier_code": "SG15-26080505",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 32
+    "sort_order": 31
   },
   {
     "id": "SG15-26080506",
@@ -711,7 +690,7 @@
     "supplier_code": "SG15-26080506",
     "source_page": 4,
     "review_flags": [],
-    "sort_order": 33
+    "sort_order": 32
   },
   {
     "id": "SG15-26080507",
@@ -732,7 +711,7 @@
     "supplier_code": "SG15-26080507",
     "source_page": 5,
     "review_flags": [],
-    "sort_order": 34
+    "sort_order": 33
   },
   {
     "id": "SG15-26080508",
@@ -753,7 +732,7 @@
     "supplier_code": "SG15-26080508",
     "source_page": 5,
     "review_flags": [],
-    "sort_order": 35
+    "sort_order": 34
   },
   {
     "id": "SG15-26080509",
@@ -774,7 +753,7 @@
     "supplier_code": "SG15-26080509",
     "source_page": 5,
     "review_flags": [],
-    "sort_order": 36
+    "sort_order": 35
   },
   {
     "id": "SG15-26080510",
@@ -795,7 +774,7 @@
     "supplier_code": "SG15-26080510",
     "source_page": 5,
     "review_flags": [],
-    "sort_order": 37
+    "sort_order": 36
   },
   {
     "id": "SG15-26080511",
@@ -816,7 +795,7 @@
     "supplier_code": "SG15-26080511",
     "source_page": 5,
     "review_flags": [],
-    "sort_order": 38
+    "sort_order": 37
   },
   {
     "id": "SG15-26080512",
@@ -837,7 +816,7 @@
     "supplier_code": "SG15-26080512",
     "source_page": 5,
     "review_flags": [],
-    "sort_order": 39
+    "sort_order": 38
   },
   {
     "id": "SG15-26080513",
@@ -858,7 +837,7 @@
     "supplier_code": "SG15-26080513",
     "source_page": 6,
     "review_flags": [],
-    "sort_order": 40
+    "sort_order": 39
   },
   {
     "id": "SG15-26080514",
@@ -879,7 +858,7 @@
     "supplier_code": "SG15-26080514",
     "source_page": 6,
     "review_flags": [],
-    "sort_order": 41
+    "sort_order": 40
   },
   {
     "id": "SG15-26080515",
@@ -900,7 +879,7 @@
     "supplier_code": "SG15-26080515",
     "source_page": 6,
     "review_flags": [],
-    "sort_order": 42
+    "sort_order": 41
   },
   {
     "id": "SG15-26080516",
@@ -921,7 +900,7 @@
     "supplier_code": "SG15-26080516",
     "source_page": 6,
     "review_flags": [],
-    "sort_order": 43
+    "sort_order": 42
   },
   {
     "id": "SG15-26080517",
@@ -942,7 +921,7 @@
     "supplier_code": "SG15-26080517",
     "source_page": 6,
     "review_flags": [],
-    "sort_order": 44
+    "sort_order": 43
   },
   {
     "id": "SG15-26080518",
@@ -963,7 +942,7 @@
     "supplier_code": "SG15-26080518",
     "source_page": 6,
     "review_flags": [],
-    "sort_order": 45
+    "sort_order": 44
   },
   {
     "id": "SG15-26080519",
@@ -984,7 +963,7 @@
     "supplier_code": "SG15-26080519",
     "source_page": 7,
     "review_flags": [],
-    "sort_order": 46
+    "sort_order": 45
   },
   {
     "id": "SG15-26080520",
@@ -1005,7 +984,7 @@
     "supplier_code": "SG15-26080520",
     "source_page": 7,
     "review_flags": [],
-    "sort_order": 47
+    "sort_order": 46
   },
   {
     "id": "SG15-26080521",
@@ -1026,7 +1005,7 @@
     "supplier_code": "SG15-26080521",
     "source_page": 7,
     "review_flags": [],
-    "sort_order": 48
+    "sort_order": 47
   },
   {
     "id": "SG15-26080522",
@@ -1047,7 +1026,7 @@
     "supplier_code": "SG15-26080522",
     "source_page": 7,
     "review_flags": [],
-    "sort_order": 49
+    "sort_order": 48
   },
   {
     "id": "SG15-26080523",
@@ -1068,7 +1047,7 @@
     "supplier_code": "SG15-26080523",
     "source_page": 7,
     "review_flags": [],
-    "sort_order": 50
+    "sort_order": 49
   },
   {
     "id": "SG15-26080524",
@@ -1089,7 +1068,7 @@
     "supplier_code": "SG15-26080524",
     "source_page": 7,
     "review_flags": [],
-    "sort_order": 51
+    "sort_order": 50
   },
   {
     "id": "SG15-26080525",
@@ -1110,7 +1089,7 @@
     "supplier_code": "SG15-26080525",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 52
+    "sort_order": 51
   },
   {
     "id": "SG18-84001A",
@@ -1131,7 +1110,7 @@
     "supplier_code": "SG18-84001A",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 53
+    "sort_order": 52
   },
   {
     "id": "SG18-84002A",
@@ -1152,7 +1131,7 @@
     "supplier_code": "SG18-84002A",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 54
+    "sort_order": 53
   },
   {
     "id": "SG18-84003A",
@@ -1173,7 +1152,7 @@
     "supplier_code": "SG18-84003A",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 55
+    "sort_order": 54
   },
   {
     "id": "SG18-84004A",
@@ -1195,7 +1174,7 @@
     "supplier_code": "SG18-84004A",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 56
+    "sort_order": 55
   },
   {
     "id": "SG18-84005A",
@@ -1217,7 +1196,7 @@
     "supplier_code": "SG18-84005A",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 57
+    "sort_order": 56
   },
   {
     "id": "SG18-84006A",
@@ -1239,7 +1218,7 @@
     "supplier_code": "SG18-84006A",
     "source_page": 8,
     "review_flags": [],
-    "sort_order": 58
+    "sort_order": 57
   },
   {
     "id": "SG18-84007A",
@@ -1260,7 +1239,7 @@
     "supplier_code": "SG18-84007A",
     "source_page": 9,
     "review_flags": [],
-    "sort_order": 59
+    "sort_order": 58
   },
   {
     "id": "SG18-84008A",
@@ -1281,7 +1260,7 @@
     "supplier_code": "SG18-84008A",
     "source_page": 9,
     "review_flags": [],
-    "sort_order": 60
+    "sort_order": 59
   },
   {
     "id": "SG18-84009A",
@@ -1302,7 +1281,7 @@
     "supplier_code": "SG18-84009A",
     "source_page": 9,
     "review_flags": [],
-    "sort_order": 61
+    "sort_order": 60
   },
   {
     "id": "SG18-84010A",
@@ -1323,7 +1302,7 @@
     "supplier_code": "SG18-84010A",
     "source_page": 9,
     "review_flags": [],
-    "sort_order": 62
+    "sort_order": 61
   },
   {
     "id": "SG18-84011A",
@@ -1344,7 +1323,7 @@
     "supplier_code": "SG18-84011A",
     "source_page": 9,
     "review_flags": [],
-    "sort_order": 63
+    "sort_order": 62
   },
   {
     "id": "SG18-84012A",
@@ -1365,7 +1344,7 @@
     "supplier_code": "SG18-84012A",
     "source_page": 9,
     "review_flags": [],
-    "sort_order": 64
+    "sort_order": 63
   },
   {
     "id": "SG18-84013A",
@@ -1386,7 +1365,7 @@
     "supplier_code": "SG18-84013A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 65
+    "sort_order": 64
   },
   {
     "id": "SG18-84014A",
@@ -1407,7 +1386,7 @@
     "supplier_code": "SG18-84014A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 66
+    "sort_order": 65
   },
   {
     "id": "SG18-84015A",
@@ -1428,7 +1407,7 @@
     "supplier_code": "SG18-84015A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 67
+    "sort_order": 66
   },
   {
     "id": "SG18-84016A",
@@ -1450,7 +1429,7 @@
     "supplier_code": "SG18-84016A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 68
+    "sort_order": 67
   },
   {
     "id": "SG18-84017A",
@@ -1472,7 +1451,7 @@
     "supplier_code": "SG18-84017A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 69
+    "sort_order": 68
   },
   {
     "id": "SG18-84018A",
@@ -1494,7 +1473,7 @@
     "supplier_code": "SG18-84018A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 70
+    "sort_order": 69
   },
   {
     "id": "SG18-84019A",
@@ -1516,7 +1495,7 @@
     "supplier_code": "SG18-84019A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 71
+    "sort_order": 70
   },
   {
     "id": "SG18-84020A",
@@ -1538,7 +1517,7 @@
     "supplier_code": "SG18-84020A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 72
+    "sort_order": 71
   },
   {
     "id": "SG18-84021A",
@@ -1560,7 +1539,7 @@
     "supplier_code": "SG18-84021A",
     "source_page": 10,
     "review_flags": [],
-    "sort_order": 73
+    "sort_order": 72
   },
   {
     "id": "SG18-84022A",
@@ -1582,7 +1561,7 @@
     "supplier_code": "SG18-84022A",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 74
+    "sort_order": 73
   },
   {
     "id": "SG18-84023A",
@@ -1604,7 +1583,7 @@
     "supplier_code": "SG18-84023A",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 75
+    "sort_order": 74
   },
   {
     "id": "SG18-84024A",
@@ -1626,7 +1605,7 @@
     "supplier_code": "SG18-84024A",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 76
+    "sort_order": 75
   },
   {
     "id": "SG18-84025A",
@@ -1648,7 +1627,7 @@
     "supplier_code": "SG18-84025A",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 77
+    "sort_order": 76
   },
   {
     "id": "SG18-84026A",
@@ -1669,7 +1648,7 @@
     "supplier_code": "SG18-84026A",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 78
+    "sort_order": 77
   },
   {
     "id": "SG18-84027A",
@@ -1690,7 +1669,7 @@
     "supplier_code": "SG18-84027A",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 79
+    "sort_order": 78
   },
   {
     "id": "SG8-GX4445",
@@ -1711,7 +1690,7 @@
     "supplier_code": "SG8-GX4445",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 80
+    "sort_order": 79
   },
   {
     "id": "SG8-GX4446",
@@ -1732,7 +1711,7 @@
     "supplier_code": "SG8-GX4446",
     "source_page": 11,
     "review_flags": [],
-    "sort_order": 81
+    "sort_order": 80
   },
   {
     "id": "SG8-GX4447",
@@ -1753,7 +1732,7 @@
     "supplier_code": "SG8-GX4447",
     "source_page": 12,
     "review_flags": [],
-    "sort_order": 82
+    "sort_order": 81
   },
   {
     "id": "SG8-GX4448",
@@ -1774,7 +1753,7 @@
     "supplier_code": "SG8-GX4448",
     "source_page": 12,
     "review_flags": [],
-    "sort_order": 83
+    "sort_order": 82
   },
   {
     "id": "SG8-GX4449",
@@ -1795,7 +1774,7 @@
     "supplier_code": "SG8-GX4449",
     "source_page": 12,
     "review_flags": [],
-    "sort_order": 84
+    "sort_order": 83
   },
   {
     "id": "SG8-GX4450",
@@ -1816,7 +1795,7 @@
     "supplier_code": "SG8-GX4450",
     "source_page": 12,
     "review_flags": [],
-    "sort_order": 85
+    "sort_order": 84
   },
   {
     "id": "SG8-GX4451",
@@ -1837,7 +1816,7 @@
     "supplier_code": "SG8-GX4451",
     "source_page": 12,
     "review_flags": [],
-    "sort_order": 86
+    "sort_order": 85
   },
   {
     "id": "SG8-GX4452",
@@ -1858,7 +1837,7 @@
     "supplier_code": "SG8-GX4452",
     "source_page": 12,
     "review_flags": [],
-    "sort_order": 87
+    "sort_order": 86
   },
   {
     "id": "SG8-GX4453",
@@ -1879,7 +1858,7 @@
     "supplier_code": "SG8-GX4453",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 88
+    "sort_order": 87
   },
   {
     "id": "SG8-GX4454",
@@ -1900,7 +1879,7 @@
     "supplier_code": "SG8-GX4454",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 89
+    "sort_order": 88
   },
   {
     "id": "SG8-GX4455",
@@ -1921,7 +1900,7 @@
     "supplier_code": "SG8-GX4455",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 90
+    "sort_order": 89
   },
   {
     "id": "SG8-GX4456",
@@ -1942,7 +1921,7 @@
     "supplier_code": "SG8-GX4456",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 91
+    "sort_order": 90
   },
   {
     "id": "SG8-GX4457",
@@ -1963,7 +1942,7 @@
     "supplier_code": "SG8-GX4457",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 92
+    "sort_order": 91
   },
   {
     "id": "SG8-GX4458",
@@ -1984,7 +1963,7 @@
     "supplier_code": "SG8-GX4458",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 93
+    "sort_order": 92
   },
   {
     "id": "SG8-GX4459",
@@ -2005,7 +1984,7 @@
     "supplier_code": "SG8-GX4459",
     "source_page": 13,
     "review_flags": [],
-    "sort_order": 94
+    "sort_order": 93
   },
   {
     "id": "SG8-GX4460",
@@ -2026,7 +2005,7 @@
     "supplier_code": "SG8-GX4460",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 95
+    "sort_order": 94
   },
   {
     "id": "SG8-GX4461",
@@ -2047,7 +2026,7 @@
     "supplier_code": "SG8-GX4461",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 96
+    "sort_order": 95
   },
   {
     "id": "SG8-GX4462",
@@ -2068,7 +2047,7 @@
     "supplier_code": "SG8-GX4462",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 97
+    "sort_order": 96
   },
   {
     "id": "SG8-GX4463",
@@ -2089,7 +2068,7 @@
     "supplier_code": "SG8-GX4463",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 98
+    "sort_order": 97
   },
   {
     "id": "SG8-GX4464",
@@ -2110,7 +2089,7 @@
     "supplier_code": "SG8-GX4464",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 99
+    "sort_order": 98
   },
   {
     "id": "SG8-GX4465",
@@ -2131,7 +2110,7 @@
     "supplier_code": "SG8-GX4465",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 100
+    "sort_order": 99
   },
   {
     "id": "SG8-GX4466",
@@ -2152,7 +2131,7 @@
     "supplier_code": "SG8-GX4466",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 101
+    "sort_order": 100
   },
   {
     "id": "SG8-GX4467",
@@ -2173,7 +2152,7 @@
     "supplier_code": "SG8-GX4467",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 102
+    "sort_order": 101
   },
   {
     "id": "SG8-GX4468",
@@ -2194,7 +2173,7 @@
     "supplier_code": "SG8-GX4468",
     "source_page": 14,
     "review_flags": [],
-    "sort_order": 103
+    "sort_order": 102
   },
   {
     "id": "SG8-GX4469",
@@ -2215,7 +2194,7 @@
     "supplier_code": "SG8-GX4469",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 104
+    "sort_order": 103
   },
   {
     "id": "SG7-36001A",
@@ -2236,7 +2215,7 @@
     "supplier_code": "SG7-36001A",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 105
+    "sort_order": 104
   },
   {
     "id": "SG7-36002A",
@@ -2257,7 +2236,7 @@
     "supplier_code": "SG7-36002A",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 106
+    "sort_order": 105
   },
   {
     "id": "SG7-36003A",
@@ -2278,7 +2257,7 @@
     "supplier_code": "SG7-36003A",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 107
+    "sort_order": 106
   },
   {
     "id": "SG7-36004A",
@@ -2299,7 +2278,7 @@
     "supplier_code": "SG7-36004A",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 108
+    "sort_order": 107
   },
   {
     "id": "SG7-36005A",
@@ -2320,7 +2299,7 @@
     "supplier_code": "SG7-36005A",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 109
+    "sort_order": 108
   },
   {
     "id": "SG7-36006A",
@@ -2341,7 +2320,7 @@
     "supplier_code": "SG7-36006A",
     "source_page": 15,
     "review_flags": [],
-    "sort_order": 110
+    "sort_order": 109
   },
   {
     "id": "SG7-36007A",
@@ -2362,7 +2341,7 @@
     "supplier_code": "SG7-36007A",
     "source_page": 16,
     "review_flags": [],
-    "sort_order": 111
+    "sort_order": 110
   },
   {
     "id": "SG7-36008A",
@@ -2383,7 +2362,7 @@
     "supplier_code": "SG7-36008A",
     "source_page": 16,
     "review_flags": [],
-    "sort_order": 112
+    "sort_order": 111
   },
   {
     "id": "SG7-36009A",
@@ -2404,7 +2383,7 @@
     "supplier_code": "SG7-36009A",
     "source_page": 16,
     "review_flags": [],
-    "sort_order": 113
+    "sort_order": 112
   },
   {
     "id": "SG7-36010A",
@@ -2425,7 +2404,7 @@
     "supplier_code": "SG7-36010A",
     "source_page": 16,
     "review_flags": [],
-    "sort_order": 114
+    "sort_order": 113
   },
   {
     "id": "SG7-36011A",
@@ -2446,7 +2425,7 @@
     "supplier_code": "SG7-36011A",
     "source_page": 16,
     "review_flags": [],
-    "sort_order": 115
+    "sort_order": 114
   },
   {
     "id": "SG7-36012A",
@@ -2468,7 +2447,7 @@
     "supplier_code": "SG7-36012A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 116
+    "sort_order": 115
   },
   {
     "id": "SG7-36013A",
@@ -2490,7 +2469,7 @@
     "supplier_code": "SG7-36013A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 117
+    "sort_order": 116
   },
   {
     "id": "SG7-36014A",
@@ -2512,7 +2491,7 @@
     "supplier_code": "SG7-36014A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 118
+    "sort_order": 117
   },
   {
     "id": "SG7-36015A",
@@ -2534,7 +2513,7 @@
     "supplier_code": "SG7-36015A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 119
+    "sort_order": 118
   },
   {
     "id": "SG7-36016A",
@@ -2555,7 +2534,7 @@
     "supplier_code": "SG7-36016A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 120
+    "sort_order": 119
   },
   {
     "id": "SG7-36017A",
@@ -2576,7 +2555,7 @@
     "supplier_code": "SG7-36017A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 121
+    "sort_order": 120
   },
   {
     "id": "SG7-36018A",
@@ -2597,7 +2576,7 @@
     "supplier_code": "SG7-36018A",
     "source_page": 17,
     "review_flags": [],
-    "sort_order": 122
+    "sort_order": 121
   },
   {
     "id": "SG7-36019A",
@@ -2618,7 +2597,7 @@
     "supplier_code": "SG7-36019A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 123
+    "sort_order": 122
   },
   {
     "id": "SG7-36020A",
@@ -2639,7 +2618,7 @@
     "supplier_code": "SG7-36020A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 124
+    "sort_order": 123
   },
   {
     "id": "SG7-36021A",
@@ -2660,7 +2639,7 @@
     "supplier_code": "SG7-36021A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 125
+    "sort_order": 124
   },
   {
     "id": "SG7-36022A",
@@ -2681,7 +2660,7 @@
     "supplier_code": "SG7-36022A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 126
+    "sort_order": 125
   },
   {
     "id": "SG7-36023A",
@@ -2702,7 +2681,7 @@
     "supplier_code": "SG7-36023A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 127
+    "sort_order": 126
   },
   {
     "id": "SG7-36024A",
@@ -2723,7 +2702,7 @@
     "supplier_code": "SG7-36024A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 128
+    "sort_order": 127
   },
   {
     "id": "SG7-36025A",
@@ -2744,7 +2723,7 @@
     "supplier_code": "SG7-36025A",
     "source_page": 18,
     "review_flags": [],
-    "sort_order": 129
+    "sort_order": 128
   },
   {
     "id": "SG7-36026A",
@@ -2765,7 +2744,7 @@
     "supplier_code": "SG7-36026A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 130
+    "sort_order": 129
   },
   {
     "id": "SG7-36027A",
@@ -2786,7 +2765,7 @@
     "supplier_code": "SG7-36027A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 131
+    "sort_order": 130
   },
   {
     "id": "SG7-36028A",
@@ -2807,7 +2786,7 @@
     "supplier_code": "SG7-36028A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 132
+    "sort_order": 131
   },
   {
     "id": "SG7-36029A",
@@ -2828,7 +2807,7 @@
     "supplier_code": "SG7-36029A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 133
+    "sort_order": 132
   },
   {
     "id": "SG7-36030A",
@@ -2849,7 +2828,7 @@
     "supplier_code": "SG7-36030A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 134
+    "sort_order": 133
   },
   {
     "id": "SG7-36031A",
@@ -2870,7 +2849,7 @@
     "supplier_code": "SG7-36031A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 135
+    "sort_order": 134
   },
   {
     "id": "SG7-36032A",
@@ -2891,7 +2870,7 @@
     "supplier_code": "SG7-36032A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 136
+    "sort_order": 135
   },
   {
     "id": "SG7-36033A",
@@ -2912,7 +2891,7 @@
     "supplier_code": "SG7-36033A",
     "source_page": 19,
     "review_flags": [],
-    "sort_order": 137
+    "sort_order": 136
   },
   {
     "id": "SG4-46010P",
@@ -2933,7 +2912,7 @@
     "supplier_code": "SG4-46010P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 138
+    "sort_order": 137
   },
   {
     "id": "SG4-46011P",
@@ -2954,7 +2933,7 @@
     "supplier_code": "SG4-46011P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 139
+    "sort_order": 138
   },
   {
     "id": "SG4-46012P",
@@ -2976,7 +2955,7 @@
     "supplier_code": "SG4-46012P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 140
+    "sort_order": 139
   },
   {
     "id": "SG4-46013P",
@@ -2998,7 +2977,7 @@
     "supplier_code": "SG4-46013P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 141
+    "sort_order": 140
   },
   {
     "id": "SG4-46014P",
@@ -3020,7 +2999,7 @@
     "supplier_code": "SG4-46014P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 142
+    "sort_order": 141
   },
   {
     "id": "SG4-46015P",
@@ -3042,7 +3021,7 @@
     "supplier_code": "SG4-46015P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 143
+    "sort_order": 142
   },
   {
     "id": "SG4-46016P",
@@ -3063,7 +3042,7 @@
     "supplier_code": "SG4-46016P",
     "source_page": 20,
     "review_flags": [],
-    "sort_order": 144
+    "sort_order": 143
   },
   {
     "id": "SG4-46017P",
@@ -3084,7 +3063,7 @@
     "supplier_code": "SG4-46017P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 145
+    "sort_order": 144
   },
   {
     "id": "SG4-46018P",
@@ -3105,7 +3084,7 @@
     "supplier_code": "SG4-46018P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 146
+    "sort_order": 145
   },
   {
     "id": "SG4-46019P",
@@ -3126,7 +3105,7 @@
     "supplier_code": "SG4-46019P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 147
+    "sort_order": 146
   },
   {
     "id": "SG4-46020P",
@@ -3147,7 +3126,7 @@
     "supplier_code": "SG4-46020P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 148
+    "sort_order": 147
   },
   {
     "id": "SG4-46021P",
@@ -3168,7 +3147,7 @@
     "supplier_code": "SG4-46021P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 149
+    "sort_order": 148
   },
   {
     "id": "SG4-46022P",
@@ -3189,7 +3168,7 @@
     "supplier_code": "SG4-46022P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 150
+    "sort_order": 149
   },
   {
     "id": "SG4-46023P",
@@ -3210,7 +3189,7 @@
     "supplier_code": "SG4-46023P",
     "source_page": 21,
     "review_flags": [],
-    "sort_order": 151
+    "sort_order": 150
   },
   {
     "id": "SG4-46024P",
@@ -3231,7 +3210,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 152
+    "sort_order": 151
   },
   {
     "id": "SG4-46025P",
@@ -3255,7 +3234,7 @@
     "supplier_code": "SG4-46025P",
     "source_page": 22,
     "review_flags": [],
-    "sort_order": 153
+    "sort_order": 152
   },
   {
     "id": "SG4-46027P",
@@ -3276,7 +3255,7 @@
     "supplier_code": "SG4-46027P",
     "source_page": 23,
     "review_flags": [],
-    "sort_order": 154
+    "sort_order": 153
   },
   {
     "id": "SG4-46028P",
@@ -3297,7 +3276,7 @@
     "supplier_code": "SG4-46028P",
     "source_page": 23,
     "review_flags": [],
-    "sort_order": 155
+    "sort_order": 154
   },
   {
     "id": "SG4-46029P",
@@ -3318,7 +3297,7 @@
     "supplier_code": "SG4-46029P",
     "source_page": 23,
     "review_flags": [],
-    "sort_order": 156
+    "sort_order": 155
   },
   {
     "id": "SG4-46030P",
@@ -3339,7 +3318,7 @@
     "supplier_code": "SG4-46030P",
     "source_page": 23,
     "review_flags": [],
-    "sort_order": 157
+    "sort_order": 156
   },
   {
     "id": "SG4-46031P",
@@ -3360,7 +3339,7 @@
     "supplier_code": "SG4-46031P",
     "source_page": 23,
     "review_flags": [],
-    "sort_order": 158
+    "sort_order": 157
   },
   {
     "id": "SG4-46032P",
@@ -3381,7 +3360,7 @@
     "supplier_code": "SG4-46032P",
     "source_page": 23,
     "review_flags": [],
-    "sort_order": 159
+    "sort_order": 158
   },
   {
     "id": "SG4-46033P",
@@ -3402,7 +3381,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 160
+    "sort_order": 159
   },
   {
     "id": "SG4-46034P",
@@ -3423,7 +3402,7 @@
     "supplier_code": "SG4-46034P",
     "source_page": 24,
     "review_flags": [],
-    "sort_order": 161
+    "sort_order": 160
   },
   {
     "id": "SG4-46035P",
@@ -3444,7 +3423,7 @@
     "supplier_code": "SG4-46035P",
     "source_page": 24,
     "review_flags": [],
-    "sort_order": 162
+    "sort_order": 161
   },
   {
     "id": "SG4-46036P",
@@ -3465,7 +3444,7 @@
     "supplier_code": "SG4-46036P",
     "source_page": 24,
     "review_flags": [],
-    "sort_order": 163
+    "sort_order": 162
   },
   {
     "id": "SINCODIGO-001",
@@ -3488,7 +3467,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 164
+    "sort_order": 163
   },
   {
     "id": "SINCODIGO-002",
@@ -3511,7 +3490,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 165
+    "sort_order": 164
   },
   {
     "id": "SINCODIGO-003",
@@ -3534,7 +3513,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 166
+    "sort_order": 165
   },
   {
     "id": "SINCODIGO-004",
@@ -3557,7 +3536,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 167
+    "sort_order": 166
   },
   {
     "id": "SINCODIGO-005",
@@ -3580,7 +3559,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 168
+    "sort_order": 167
   },
   {
     "id": "SINCODIGO-006",
@@ -3603,7 +3582,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 169
+    "sort_order": 168
   },
   {
     "id": "SINCODIGO-007",
@@ -3626,7 +3605,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 170
+    "sort_order": 169
   },
   {
     "id": "SINCODIGO-008",
@@ -3649,7 +3628,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 171
+    "sort_order": 170
   },
   {
     "id": "SINCODIGO-009",
@@ -3672,7 +3651,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 172
+    "sort_order": 171
   },
   {
     "id": "SINCODIGO-010",
@@ -3695,7 +3674,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 173
+    "sort_order": 172
   },
   {
     "id": "SINCODIGO-011",
@@ -3718,7 +3697,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 174
+    "sort_order": 173
   },
   {
     "id": "SINCODIGO-012",
@@ -3741,7 +3720,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 175
+    "sort_order": 174
   },
   {
     "id": "SINCODIGO-013",
@@ -3764,7 +3743,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 176
+    "sort_order": 175
   },
   {
     "id": "SINCODIGO-014",
@@ -3787,7 +3766,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 177
+    "sort_order": 176
   },
   {
     "id": "SINCODIGO-015",
@@ -3810,7 +3789,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 178
+    "sort_order": 177
   },
   {
     "id": "SINCODIGO-016",
@@ -3833,7 +3812,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 179
+    "sort_order": 178
   },
   {
     "id": "SINCODIGO-017",
@@ -3856,7 +3835,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 180
+    "sort_order": 179
   },
   {
     "id": "SINCODIGO-018",
@@ -3879,7 +3858,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 181
+    "sort_order": 180
   },
   {
     "id": "SINCODIGO-019",
@@ -3902,7 +3881,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 182
+    "sort_order": 181
   },
   {
     "id": "SINCODIGO-020",
@@ -3925,7 +3904,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 183
+    "sort_order": 182
   },
   {
     "id": "SG3-45877A",
@@ -3946,7 +3925,7 @@
     "supplier_code": "SG3-45877A",
     "source_page": 27,
     "review_flags": [],
-    "sort_order": 184
+    "sort_order": 183
   },
   {
     "id": "SG3-45878A",
@@ -3967,7 +3946,7 @@
     "supplier_code": "SG3-45878A",
     "source_page": 27,
     "review_flags": [],
-    "sort_order": 185
+    "sort_order": 184
   },
   {
     "id": "SG3-45879A",
@@ -3988,7 +3967,7 @@
     "supplier_code": "SG3-45879A",
     "source_page": 27,
     "review_flags": [],
-    "sort_order": 186
+    "sort_order": 185
   },
   {
     "id": "SG3-45880A",
@@ -4009,7 +3988,7 @@
     "supplier_code": "SG3-45880A",
     "source_page": 27,
     "review_flags": [],
-    "sort_order": 187
+    "sort_order": 186
   },
   {
     "id": "SG3-45881A",
@@ -4030,7 +4009,7 @@
     "supplier_code": "SG3-45881A",
     "source_page": 27,
     "review_flags": [],
-    "sort_order": 188
+    "sort_order": 187
   },
   {
     "id": "SG3-45882A",
@@ -4051,7 +4030,7 @@
     "supplier_code": "SG3-45882A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 189
+    "sort_order": 188
   },
   {
     "id": "SG3-45883A",
@@ -4072,7 +4051,7 @@
     "supplier_code": "SG3-45883A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 190
+    "sort_order": 189
   },
   {
     "id": "SG3-45884A",
@@ -4093,7 +4072,7 @@
     "supplier_code": "SG3-45884A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 191
+    "sort_order": 190
   },
   {
     "id": "SG3-45885A",
@@ -4114,7 +4093,7 @@
     "supplier_code": "SG3-45885A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 192
+    "sort_order": 191
   },
   {
     "id": "SG3-45886A",
@@ -4135,7 +4114,7 @@
     "supplier_code": "SG3-45886A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 193
+    "sort_order": 192
   },
   {
     "id": "SG3-45887A",
@@ -4156,7 +4135,7 @@
     "supplier_code": "SG3-45887A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 194
+    "sort_order": 193
   },
   {
     "id": "SG3-45888A",
@@ -4177,7 +4156,7 @@
     "supplier_code": "SG3-45888A",
     "source_page": 28,
     "review_flags": [],
-    "sort_order": 195
+    "sort_order": 194
   },
   {
     "id": "SG3-45889A",
@@ -4198,7 +4177,7 @@
     "supplier_code": "SG3-45889A",
     "source_page": 29,
     "review_flags": [],
-    "sort_order": 196
+    "sort_order": 195
   },
   {
     "id": "SG3-45890A",
@@ -4219,7 +4198,7 @@
     "supplier_code": "SG3-45890A",
     "source_page": 29,
     "review_flags": [],
-    "sort_order": 197
+    "sort_order": 196
   },
   {
     "id": "SG3-45891A",
@@ -4241,7 +4220,7 @@
     "supplier_code": "SG3-45891A",
     "source_page": 29,
     "review_flags": [],
-    "sort_order": 198
+    "sort_order": 197
   },
   {
     "id": "SG3-45892A",
@@ -4263,7 +4242,7 @@
     "supplier_code": "SG3-45892A",
     "source_page": 29,
     "review_flags": [],
-    "sort_order": 199
+    "sort_order": 198
   },
   {
     "id": "SG3-45893A",
@@ -4284,7 +4263,7 @@
     "supplier_code": "SG3-45893A",
     "source_page": 29,
     "review_flags": [],
-    "sort_order": 200
+    "sort_order": 199
   },
   {
     "id": "SG3-45894A",
@@ -4305,7 +4284,7 @@
     "supplier_code": "SG3-45894A",
     "source_page": 29,
     "review_flags": [],
-    "sort_order": 201
+    "sort_order": 200
   },
   {
     "id": "SG3-45895A",
@@ -4326,7 +4305,7 @@
     "supplier_code": "SG3-45895A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 202
+    "sort_order": 201
   },
   {
     "id": "SG3-45896A",
@@ -4347,7 +4326,7 @@
     "supplier_code": "SG3-45896A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 203
+    "sort_order": 202
   },
   {
     "id": "SG3-45897A",
@@ -4368,7 +4347,7 @@
     "supplier_code": "SG3-45897A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 204
+    "sort_order": 203
   },
   {
     "id": "SG3-45898A",
@@ -4389,7 +4368,7 @@
     "supplier_code": "SG3-45898A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 205
+    "sort_order": 204
   },
   {
     "id": "SG3-45899A",
@@ -4410,7 +4389,7 @@
     "supplier_code": "SG3-45899A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 206
+    "sort_order": 205
   },
   {
     "id": "SG3-45900A",
@@ -4431,7 +4410,7 @@
     "supplier_code": "SG3-45900A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 207
+    "sort_order": 206
   },
   {
     "id": "SG3-45901A",
@@ -4452,7 +4431,7 @@
     "supplier_code": "SG3-45901A",
     "source_page": 30,
     "review_flags": [],
-    "sort_order": 208
+    "sort_order": 207
   },
   {
     "id": "SG3-45902A",
@@ -4473,7 +4452,7 @@
     "supplier_code": "SG3-45902A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 209
+    "sort_order": 208
   },
   {
     "id": "SG3-45903A",
@@ -4494,7 +4473,7 @@
     "supplier_code": "SG3-45903A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 210
+    "sort_order": 209
   },
   {
     "id": "SG2-20301A",
@@ -4515,7 +4494,7 @@
     "supplier_code": "SG2-20301A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 211
+    "sort_order": 210
   },
   {
     "id": "SG2-20302A",
@@ -4536,7 +4515,7 @@
     "supplier_code": "SG2-20302A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 212
+    "sort_order": 211
   },
   {
     "id": "SG2-20303A",
@@ -4558,7 +4537,7 @@
     "supplier_code": "SG2-20303A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 213
+    "sort_order": 212
   },
   {
     "id": "SG2-20304A",
@@ -4580,7 +4559,7 @@
     "supplier_code": "SG2-20304A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 214
+    "sort_order": 213
   },
   {
     "id": "SG2-20305A",
@@ -4602,7 +4581,7 @@
     "supplier_code": "SG2-20305A",
     "source_page": 31,
     "review_flags": [],
-    "sort_order": 215
+    "sort_order": 214
   },
   {
     "id": "SG2-20306A",
@@ -4623,7 +4602,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 216
+    "sort_order": 215
   },
   {
     "id": "SG2-20307A",
@@ -4644,7 +4623,7 @@
     "supplier_code": "SG2-20307A",
     "source_page": 32,
     "review_flags": [],
-    "sort_order": 217
+    "sort_order": 216
   },
   {
     "id": "SG2-20308A",
@@ -4665,7 +4644,7 @@
     "supplier_code": "SG2-20308A",
     "source_page": 32,
     "review_flags": [],
-    "sort_order": 218
+    "sort_order": 217
   },
   {
     "id": "SG2-20309A",
@@ -4686,7 +4665,7 @@
     "supplier_code": "SG2-20309A",
     "source_page": 32,
     "review_flags": [],
-    "sort_order": 219
+    "sort_order": 218
   },
   {
     "id": "SG2-20310A",
@@ -4707,7 +4686,7 @@
     "supplier_code": "SG2-20310A",
     "source_page": 32,
     "review_flags": [],
-    "sort_order": 220
+    "sort_order": 219
   },
   {
     "id": "SG2-20311A",
@@ -4728,7 +4707,7 @@
     "supplier_code": "SG2-20311A",
     "source_page": 32,
     "review_flags": [],
-    "sort_order": 221
+    "sort_order": 220
   },
   {
     "id": "SG2-20312A",
@@ -4749,7 +4728,7 @@
     "supplier_code": "SG2-20312A",
     "source_page": 32,
     "review_flags": [],
-    "sort_order": 222
+    "sort_order": 221
   },
   {
     "id": "SG2-20313A",
@@ -4770,7 +4749,7 @@
     "supplier_code": "SG2-20313A",
     "source_page": 33,
     "review_flags": [],
-    "sort_order": 223
+    "sort_order": 222
   },
   {
     "id": "SG6-202599A",
@@ -4791,7 +4770,7 @@
     "supplier_code": "SG6-202599A",
     "source_page": 33,
     "review_flags": [],
-    "sort_order": 224
+    "sort_order": 223
   },
   {
     "id": "SG6-202600A",
@@ -4812,7 +4791,7 @@
     "supplier_code": "SG6-202600A",
     "source_page": 33,
     "review_flags": [],
-    "sort_order": 225
+    "sort_order": 224
   },
   {
     "id": "SG6-202601A",
@@ -4842,7 +4821,7 @@
     "supplier_code": "SG6-202601A",
     "source_page": 34,
     "review_flags": [],
-    "sort_order": 226
+    "sort_order": 225
   },
   {
     "id": "SG6-202602A",
@@ -4863,7 +4842,7 @@
     "supplier_code": "SG6-202602A",
     "source_page": 34,
     "review_flags": [],
-    "sort_order": 227
+    "sort_order": 226
   },
   {
     "id": "SG6-202603A",
@@ -4884,7 +4863,7 @@
     "supplier_code": "SG6-202603A",
     "source_page": 34,
     "review_flags": [],
-    "sort_order": 228
+    "sort_order": 227
   },
   {
     "id": "SG6-202604A",
@@ -4905,7 +4884,7 @@
     "supplier_code": "SG6-202604A",
     "source_page": 34,
     "review_flags": [],
-    "sort_order": 229
+    "sort_order": 228
   },
   {
     "id": "SG6-202605A",
@@ -4926,7 +4905,7 @@
     "supplier_code": "SG6-202605A",
     "source_page": 35,
     "review_flags": [],
-    "sort_order": 230
+    "sort_order": 229
   },
   {
     "id": "SG6-202606A",
@@ -4947,7 +4926,7 @@
     "supplier_code": "SG6-202606A",
     "source_page": 35,
     "review_flags": [],
-    "sort_order": 231
+    "sort_order": 230
   },
   {
     "id": "SG6-202607A",
@@ -4968,7 +4947,7 @@
     "supplier_code": "SG6-202607A",
     "source_page": 35,
     "review_flags": [],
-    "sort_order": 232
+    "sort_order": 231
   },
   {
     "id": "SG6-202608A",
@@ -4989,7 +4968,7 @@
     "supplier_code": "SG6-202608A",
     "source_page": 35,
     "review_flags": [],
-    "sort_order": 233
+    "sort_order": 232
   },
   {
     "id": "SG6-202609A",
@@ -5010,7 +4989,7 @@
     "supplier_code": "SG6-202609A",
     "source_page": 35,
     "review_flags": [],
-    "sort_order": 234
+    "sort_order": 233
   },
   {
     "id": "SG6-202610A",
@@ -5037,7 +5016,7 @@
     "supplier_code": "SG6-202610A",
     "source_page": 36,
     "review_flags": [],
-    "sort_order": 235
+    "sort_order": 234
   },
   {
     "id": "SG6-202611A",
@@ -5061,7 +5040,7 @@
     "supplier_code": "SG6-202611A",
     "source_page": 36,
     "review_flags": [],
-    "sort_order": 236
+    "sort_order": 235
   },
   {
     "id": "SG6-202612A",
@@ -5082,7 +5061,7 @@
     "supplier_code": "SG6-202612A",
     "source_page": 36,
     "review_flags": [],
-    "sort_order": 237
+    "sort_order": 236
   },
   {
     "id": "SG6-202613A",
@@ -5109,7 +5088,7 @@
     "supplier_code": "SG6-202613A",
     "source_page": 36,
     "review_flags": [],
-    "sort_order": 238
+    "sort_order": 237
   },
   {
     "id": "SINCODIGO-021",
@@ -5131,7 +5110,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 239
+    "sort_order": 238
   },
   {
     "id": "SG6-202614A",
@@ -5158,7 +5137,7 @@
     "supplier_code": "SG6-202614A",
     "source_page": 37,
     "review_flags": [],
-    "sort_order": 240
+    "sort_order": 239
   },
   {
     "id": "SG6-202615A",
@@ -5179,7 +5158,7 @@
     "supplier_code": "SG6-202615A",
     "source_page": 38,
     "review_flags": [],
-    "sort_order": 241
+    "sort_order": 240
   },
   {
     "id": "SG6-202616A",
@@ -5200,7 +5179,7 @@
     "supplier_code": "SG6-202616A",
     "source_page": 38,
     "review_flags": [],
-    "sort_order": 242
+    "sort_order": 241
   },
   {
     "id": "SGY-20213B",
@@ -5233,7 +5212,7 @@
     "supplier_code": "SGY-20213B",
     "source_page": 38,
     "review_flags": [],
-    "sort_order": 243
+    "sort_order": 242
   },
   {
     "id": "SGE-240201",
@@ -5254,7 +5233,7 @@
     "supplier_code": "SGE-240201",
     "source_page": 38,
     "review_flags": [],
-    "sort_order": 244
+    "sort_order": 243
   },
   {
     "id": "SGE-240202",
@@ -5275,7 +5254,7 @@
     "supplier_code": "SGE-240202",
     "source_page": 39,
     "review_flags": [],
-    "sort_order": 245
+    "sort_order": 244
   },
   {
     "id": "SGE-240203",
@@ -5297,7 +5276,7 @@
     "supplier_code": "SGE-240203",
     "source_page": 39,
     "review_flags": [],
-    "sort_order": 246
+    "sort_order": 245
   },
   {
     "id": "SGE-240204",
@@ -5319,7 +5298,7 @@
     "supplier_code": "SGE-240204",
     "source_page": 39,
     "review_flags": [],
-    "sort_order": 247
+    "sort_order": 246
   },
   {
     "id": "SGE-240205",
@@ -5341,7 +5320,7 @@
     "supplier_code": "SGE-240205",
     "source_page": 39,
     "review_flags": [],
-    "sort_order": 248
+    "sort_order": 247
   },
   {
     "id": "SGE-240206",
@@ -5363,7 +5342,7 @@
     "supplier_code": "SGE-240206",
     "source_page": 39,
     "review_flags": [],
-    "sort_order": 249
+    "sort_order": 248
   },
   {
     "id": "SGE-240207",
@@ -5384,7 +5363,7 @@
     "supplier_code": "SGE-240207",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 250
+    "sort_order": 249
   },
   {
     "id": "SGE-240208",
@@ -5405,7 +5384,7 @@
     "supplier_code": "SGE-240208",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 251
+    "sort_order": 250
   },
   {
     "id": "SGE-240209",
@@ -5426,7 +5405,7 @@
     "supplier_code": "SGE-240209",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 252
+    "sort_order": 251
   },
   {
     "id": "SGE-240210",
@@ -5447,7 +5426,7 @@
     "supplier_code": "SGE-240210",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 253
+    "sort_order": 252
   },
   {
     "id": "SGE-240211",
@@ -5468,7 +5447,7 @@
     "supplier_code": "SGE-240211",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 254
+    "sort_order": 253
   },
   {
     "id": "SGE-240212",
@@ -5495,7 +5474,7 @@
     "supplier_code": "SGE-240212",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 255
+    "sort_order": 254
   },
   {
     "id": "SGE-240213",
@@ -5519,7 +5498,7 @@
     "supplier_code": "SGE-240213",
     "source_page": 40,
     "review_flags": [],
-    "sort_order": 256
+    "sort_order": 255
   },
   {
     "id": "SGE-240214",
@@ -5540,7 +5519,7 @@
     "supplier_code": "SGE-240214",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 257
+    "sort_order": 256
   },
   {
     "id": "SGE-240215",
@@ -5562,7 +5541,7 @@
     "supplier_code": "SGE-240215",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 258
+    "sort_order": 257
   },
   {
     "id": "SGE-240216",
@@ -5584,7 +5563,7 @@
     "supplier_code": "SGE-240216",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 259
+    "sort_order": 258
   },
   {
     "id": "SGE-240217",
@@ -5606,7 +5585,7 @@
     "supplier_code": "SGE-240217",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 260
+    "sort_order": 259
   },
   {
     "id": "SGE-240218",
@@ -5627,7 +5606,7 @@
     "supplier_code": "SGE-240218",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 261
+    "sort_order": 260
   },
   {
     "id": "SGE-240219",
@@ -5648,7 +5627,7 @@
     "supplier_code": "SGE-240219",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 262
+    "sort_order": 261
   },
   {
     "id": "SGE-240220",
@@ -5669,7 +5648,7 @@
     "supplier_code": "SGE-240220",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 263
+    "sort_order": 262
   },
   {
     "id": "SGE-240221",
@@ -5690,7 +5669,7 @@
     "supplier_code": "SGE-240221",
     "source_page": 41,
     "review_flags": [],
-    "sort_order": 264
+    "sort_order": 263
   },
   {
     "id": "SGE-240222",
@@ -5711,7 +5690,7 @@
     "supplier_code": "SGE-240222",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 265
+    "sort_order": 264
   },
   {
     "id": "SGE-240223",
@@ -5732,7 +5711,7 @@
     "supplier_code": "SGE-240223",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 266
+    "sort_order": 265
   },
   {
     "id": "SGE-240224",
@@ -5753,7 +5732,7 @@
     "supplier_code": "SGE-240224",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 267
+    "sort_order": 266
   },
   {
     "id": "SGC-202431-1",
@@ -5774,7 +5753,7 @@
     "supplier_code": "SGC-202431-1",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 268
+    "sort_order": 267
   },
   {
     "id": "SGC-202431-2",
@@ -5795,7 +5774,7 @@
     "supplier_code": "SGC-202431-2",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 269
+    "sort_order": 268
   },
   {
     "id": "SGC-202431-3",
@@ -5816,7 +5795,7 @@
     "supplier_code": "SGC-202431-3",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 270
+    "sort_order": 269
   },
   {
     "id": "SGC-202431-4",
@@ -5837,7 +5816,7 @@
     "supplier_code": "SGC-202431-4",
     "source_page": 42,
     "review_flags": [],
-    "sort_order": 271
+    "sort_order": 270
   },
   {
     "id": "SGC-202431-5",
@@ -5858,7 +5837,7 @@
     "supplier_code": "SGC-202431-5",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 272
+    "sort_order": 271
   },
   {
     "id": "SGC-202431-6",
@@ -5879,7 +5858,7 @@
     "supplier_code": "SGC-202431-6",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 273
+    "sort_order": 272
   },
   {
     "id": "SGC-202431-7",
@@ -5900,7 +5879,7 @@
     "supplier_code": "SGC-202431-7",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 274
+    "sort_order": 273
   },
   {
     "id": "SGC-202431-8",
@@ -5921,7 +5900,7 @@
     "supplier_code": "SGC-202431-8",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 275
+    "sort_order": 274
   },
   {
     "id": "SGC-202431-9",
@@ -5942,7 +5921,7 @@
     "supplier_code": "SGC-202431-9",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 276
+    "sort_order": 275
   },
   {
     "id": "SGC-202431-10",
@@ -5963,7 +5942,7 @@
     "supplier_code": "SGC-202431-10",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 277
+    "sort_order": 276
   },
   {
     "id": "SGC-202431-11",
@@ -5984,7 +5963,7 @@
     "supplier_code": "SGC-202431-11",
     "source_page": 43,
     "review_flags": [],
-    "sort_order": 278
+    "sort_order": 277
   },
   {
     "id": "SGC-202431-12",
@@ -6005,7 +5984,7 @@
     "supplier_code": "SGC-202431-12",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 279
+    "sort_order": 278
   },
   {
     "id": "SGC-202431-13",
@@ -6026,7 +6005,7 @@
     "supplier_code": "SGC-202431-13",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 280
+    "sort_order": 279
   },
   {
     "id": "SGC-202431-14",
@@ -6047,7 +6026,7 @@
     "supplier_code": "SGC-202431-14",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 281
+    "sort_order": 280
   },
   {
     "id": "SGC-202431-15",
@@ -6068,7 +6047,7 @@
     "supplier_code": "SGC-202431-15",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 282
+    "sort_order": 281
   },
   {
     "id": "SGO-242701",
@@ -6089,7 +6068,7 @@
     "supplier_code": "SGO-242701",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 283
+    "sort_order": 282
   },
   {
     "id": "SGO-242702",
@@ -6110,7 +6089,7 @@
     "supplier_code": "SGO-242702",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 284
+    "sort_order": 283
   },
   {
     "id": "SGO-242703",
@@ -6131,7 +6110,7 @@
     "supplier_code": "SGO-242703",
     "source_page": 44,
     "review_flags": [],
-    "sort_order": 285
+    "sort_order": 284
   },
   {
     "id": "SGO-242704",
@@ -6152,7 +6131,7 @@
     "supplier_code": "SGO-242704",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 286
+    "sort_order": 285
   },
   {
     "id": "SGO-242705",
@@ -6173,7 +6152,7 @@
     "supplier_code": "SGO-242705",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 287
+    "sort_order": 286
   },
   {
     "id": "SGO-242706",
@@ -6194,7 +6173,7 @@
     "supplier_code": "SGO-242706",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 288
+    "sort_order": 287
   },
   {
     "id": "SGO-242707",
@@ -6215,7 +6194,7 @@
     "supplier_code": "SGO-242707",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 289
+    "sort_order": 288
   },
   {
     "id": "SGO-242708",
@@ -6236,7 +6215,7 @@
     "supplier_code": "SGO-242708",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 290
+    "sort_order": 289
   },
   {
     "id": "SGO-242709",
@@ -6257,7 +6236,7 @@
     "supplier_code": "SGO-242709",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 291
+    "sort_order": 290
   },
   {
     "id": "SGO-242710",
@@ -6278,7 +6257,7 @@
     "supplier_code": "SGO-242710",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 292
+    "sort_order": 291
   },
   {
     "id": "SGO-242711",
@@ -6299,7 +6278,7 @@
     "supplier_code": "SGO-242711",
     "source_page": 45,
     "review_flags": [],
-    "sort_order": 293
+    "sort_order": 292
   },
   {
     "id": "SGO-242712",
@@ -6320,7 +6299,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 294
+    "sort_order": 293
   },
   {
     "id": "SGO-242713",
@@ -6341,7 +6320,7 @@
     "supplier_code": "SGO-242713",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 295
+    "sort_order": 294
   },
   {
     "id": "SGO-242714",
@@ -6362,7 +6341,7 @@
     "supplier_code": "SGO-242714",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 296
+    "sort_order": 295
   },
   {
     "id": "SGO-242715",
@@ -6383,7 +6362,7 @@
     "supplier_code": "SGO-242715",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 297
+    "sort_order": 296
   },
   {
     "id": "SGO-242716",
@@ -6404,7 +6383,7 @@
     "supplier_code": "SGO-242716",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 298
+    "sort_order": 297
   },
   {
     "id": "SGO-242717",
@@ -6425,7 +6404,7 @@
     "supplier_code": "SGO-242717",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 299
+    "sort_order": 298
   },
   {
     "id": "SGO-242718",
@@ -6446,7 +6425,7 @@
     "supplier_code": "SGO-242718",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 300
+    "sort_order": 299
   },
   {
     "id": "SGO-242719",
@@ -6467,7 +6446,7 @@
     "supplier_code": "SGO-242719",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 301
+    "sort_order": 300
   },
   {
     "id": "SGO-242720",
@@ -6488,7 +6467,7 @@
     "supplier_code": "SGO-242720",
     "source_page": 46,
     "review_flags": [],
-    "sort_order": 302
+    "sort_order": 301
   },
   {
     "id": "SGY-2421K",
@@ -6509,7 +6488,7 @@
     "supplier_code": "SGY-2421K",
     "source_page": 47,
     "review_flags": [],
-    "sort_order": 303
+    "sort_order": 302
   },
   {
     "id": "SGY-2422K",
@@ -6530,7 +6509,7 @@
     "supplier_code": "SGY-2422K",
     "source_page": 47,
     "review_flags": [],
-    "sort_order": 304
+    "sort_order": 303
   },
   {
     "id": "SGY-2373K",
@@ -6552,7 +6531,7 @@
     "supplier_code": "SGY-2373K",
     "source_page": 47,
     "review_flags": [],
-    "sort_order": 305
+    "sort_order": 304
   },
   {
     "id": "SGY-2374K",
@@ -6573,7 +6552,7 @@
     "supplier_code": "SGY-2374K",
     "source_page": 47,
     "review_flags": [],
-    "sort_order": 306
+    "sort_order": 305
   },
   {
     "id": "SGY-2375K",
@@ -6594,7 +6573,7 @@
     "supplier_code": "SGY-2375K",
     "source_page": 47,
     "review_flags": [],
-    "sort_order": 307
+    "sort_order": 306
   },
   {
     "id": "SGY-2376K",
@@ -6618,7 +6597,7 @@
     "supplier_code": "SGY-2376K",
     "source_page": 47,
     "review_flags": [],
-    "sort_order": 308
+    "sort_order": 307
   },
   {
     "id": "SINCODIGO-022",
@@ -6640,7 +6619,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 309
+    "sort_order": 308
   },
   {
     "id": "SGY-2378K",
@@ -6661,7 +6640,7 @@
     "supplier_code": "SGY-2378K",
     "source_page": 48,
     "review_flags": [],
-    "sort_order": 310
+    "sort_order": 309
   },
   {
     "id": "SGY-2379K",
@@ -6682,7 +6661,7 @@
     "supplier_code": "SGY-2379K",
     "source_page": 48,
     "review_flags": [],
-    "sort_order": 311
+    "sort_order": 310
   },
   {
     "id": "SGY-2380K",
@@ -6703,7 +6682,7 @@
     "supplier_code": "SGY-2380K",
     "source_page": 48,
     "review_flags": [],
-    "sort_order": 312
+    "sort_order": 311
   },
   {
     "id": "SGY-2381K",
@@ -6724,7 +6703,7 @@
     "supplier_code": "SGY-2381K",
     "source_page": 48,
     "review_flags": [],
-    "sort_order": 313
+    "sort_order": 312
   },
   {
     "id": "SGY-2382K",
@@ -6746,7 +6725,7 @@
     "supplier_code": "SGY-2382K",
     "source_page": 48,
     "review_flags": [],
-    "sort_order": 314
+    "sort_order": 313
   },
   {
     "id": "SGY-2383K",
@@ -6768,7 +6747,7 @@
     "supplier_code": "SGY-2383K",
     "source_page": 49,
     "review_flags": [],
-    "sort_order": 315
+    "sort_order": 314
   },
   {
     "id": "SGY-2384K",
@@ -6790,7 +6769,7 @@
     "supplier_code": "SGY-2384K",
     "source_page": 49,
     "review_flags": [],
-    "sort_order": 316
+    "sort_order": 315
   },
   {
     "id": "SGH-24897",
@@ -6811,7 +6790,7 @@
     "supplier_code": "SGH-24897",
     "source_page": 49,
     "review_flags": [],
-    "sort_order": 317
+    "sort_order": 316
   },
   {
     "id": "SGH-24898",
@@ -6832,7 +6811,7 @@
     "supplier_code": "SGH-24898",
     "source_page": 49,
     "review_flags": [],
-    "sort_order": 318
+    "sort_order": 317
   },
   {
     "id": "SGH-24899",
@@ -6853,7 +6832,7 @@
     "supplier_code": "SGH-24899",
     "source_page": 49,
     "review_flags": [],
-    "sort_order": 319
+    "sort_order": 318
   },
   {
     "id": "SGH-24900",
@@ -6874,7 +6853,7 @@
     "supplier_code": "SGH-24900",
     "source_page": 50,
     "review_flags": [],
-    "sort_order": 320
+    "sort_order": 319
   },
   {
     "id": "SGH-24901",
@@ -6895,7 +6874,7 @@
     "supplier_code": "SGH-24901",
     "source_page": 50,
     "review_flags": [],
-    "sort_order": 321
+    "sort_order": 320
   },
   {
     "id": "SGH-24902",
@@ -6916,7 +6895,7 @@
     "supplier_code": "SGH-24902",
     "source_page": 50,
     "review_flags": [],
-    "sort_order": 322
+    "sort_order": 321
   },
   {
     "id": "SGH-24903",
@@ -6937,7 +6916,7 @@
     "supplier_code": "SGH-24903",
     "source_page": 50,
     "review_flags": [],
-    "sort_order": 323
+    "sort_order": 322
   },
   {
     "id": "SGH-24904",
@@ -6958,7 +6937,7 @@
     "supplier_code": "SGH-24904",
     "source_page": 50,
     "review_flags": [],
-    "sort_order": 324
+    "sort_order": 323
   },
   {
     "id": "SGH-24905",
@@ -6979,7 +6958,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 325
+    "sort_order": 324
   },
   {
     "id": "SGH-24906",
@@ -7000,7 +6979,7 @@
     "supplier_code": "SGH-24906",
     "source_page": 51,
     "review_flags": [],
-    "sort_order": 326
+    "sort_order": 325
   },
   {
     "id": "SGH-24907",
@@ -7021,7 +7000,7 @@
     "supplier_code": "SGH-24907",
     "source_page": 51,
     "review_flags": [],
-    "sort_order": 327
+    "sort_order": 326
   },
   {
     "id": "SGH-24908",
@@ -7042,7 +7021,7 @@
     "supplier_code": "SGH-24908",
     "source_page": 51,
     "review_flags": [],
-    "sort_order": 328
+    "sort_order": 327
   },
   {
     "id": "SGH-24909",
@@ -7063,7 +7042,7 @@
     "supplier_code": "SGH-24909",
     "source_page": 51,
     "review_flags": [],
-    "sort_order": 329
+    "sort_order": 328
   },
   {
     "id": "SGH-24910",
@@ -7084,7 +7063,7 @@
     "supplier_code": "SGH-24910",
     "source_page": 51,
     "review_flags": [],
-    "sort_order": 330
+    "sort_order": 329
   },
   {
     "id": "SGH-24911",
@@ -7105,7 +7084,7 @@
     "supplier_code": "SGH-24911",
     "source_page": 51,
     "review_flags": [],
-    "sort_order": 331
+    "sort_order": 330
   },
   {
     "id": "SGH-24912",
@@ -7126,7 +7105,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 332
+    "sort_order": 331
   },
   {
     "id": "SGH-24913",
@@ -7147,7 +7126,7 @@
     "supplier_code": "SGH-24913",
     "source_page": 52,
     "review_flags": [],
-    "sort_order": 333
+    "sort_order": 332
   },
   {
     "id": "SGH-24914",
@@ -7168,7 +7147,7 @@
     "supplier_code": "SGH-24914",
     "source_page": 52,
     "review_flags": [],
-    "sort_order": 334
+    "sort_order": 333
   },
   {
     "id": "SGH-24915",
@@ -7189,7 +7168,7 @@
     "supplier_code": "SGH-24915",
     "source_page": 52,
     "review_flags": [],
-    "sort_order": 335
+    "sort_order": 334
   },
   {
     "id": "SGH-24916",
@@ -7210,7 +7189,7 @@
     "supplier_code": "SGH-24916",
     "source_page": 52,
     "review_flags": [],
-    "sort_order": 336
+    "sort_order": 335
   },
   {
     "id": "SGH-24917",
@@ -7231,7 +7210,7 @@
     "supplier_code": "SGH-24917",
     "source_page": 52,
     "review_flags": [],
-    "sort_order": 337
+    "sort_order": 336
   },
   {
     "id": "SGB-240228A",
@@ -7252,7 +7231,7 @@
     "supplier_code": "SGB-240228A",
     "source_page": 53,
     "review_flags": [],
-    "sort_order": 338
+    "sort_order": 337
   },
   {
     "id": "SGB-240229A",
@@ -7273,7 +7252,7 @@
     "supplier_code": "SGB-240229A",
     "source_page": 53,
     "review_flags": [],
-    "sort_order": 339
+    "sort_order": 338
   },
   {
     "id": "SGB-240230A",
@@ -7294,7 +7273,7 @@
     "supplier_code": "SGB-240230A",
     "source_page": 53,
     "review_flags": [],
-    "sort_order": 340
+    "sort_order": 339
   },
   {
     "id": "SGB-240231A",
@@ -7315,7 +7294,7 @@
     "supplier_code": "SGB-240231A",
     "source_page": 53,
     "review_flags": [],
-    "sort_order": 341
+    "sort_order": 340
   },
   {
     "id": "SGB-240232A",
@@ -7336,7 +7315,7 @@
     "supplier_code": "SGB-240232A",
     "source_page": 53,
     "review_flags": [],
-    "sort_order": 342
+    "sort_order": 341
   },
   {
     "id": "SGB-240233A",
@@ -7357,7 +7336,7 @@
     "supplier_code": "SGB-240233A",
     "source_page": 53,
     "review_flags": [],
-    "sort_order": 343
+    "sort_order": 342
   },
   {
     "id": "SGB-240234A",
@@ -7378,7 +7357,7 @@
     "supplier_code": "SGB-240234A",
     "source_page": 54,
     "review_flags": [],
-    "sort_order": 344
+    "sort_order": 343
   },
   {
     "id": "SGB-240235A",
@@ -7399,7 +7378,7 @@
     "supplier_code": "SGB-240235A",
     "source_page": 54,
     "review_flags": [],
-    "sort_order": 345
+    "sort_order": 344
   },
   {
     "id": "SGB-240236A",
@@ -7420,7 +7399,7 @@
     "supplier_code": "SGB-240236A",
     "source_page": 54,
     "review_flags": [],
-    "sort_order": 346
+    "sort_order": 345
   },
   {
     "id": "SGB-240237A",
@@ -7442,7 +7421,7 @@
     "supplier_code": "SGB-240237A",
     "source_page": 54,
     "review_flags": [],
-    "sort_order": 347
+    "sort_order": 346
   },
   {
     "id": "SGB-240238A",
@@ -7464,7 +7443,7 @@
     "supplier_code": "SGB-240238A",
     "source_page": 54,
     "review_flags": [],
-    "sort_order": 348
+    "sort_order": 347
   },
   {
     "id": "SGB-240239A",
@@ -7486,7 +7465,7 @@
     "supplier_code": "SGB-240239A",
     "source_page": 54,
     "review_flags": [],
-    "sort_order": 349
+    "sort_order": 348
   },
   {
     "id": "SGB-240240A",
@@ -7507,7 +7486,7 @@
     "supplier_code": "SGB-240240A",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 350
+    "sort_order": 349
   },
   {
     "id": "SGE-240225",
@@ -7528,7 +7507,7 @@
     "supplier_code": "SGE-240225",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 351
+    "sort_order": 350
   },
   {
     "id": "SGE-240226",
@@ -7549,7 +7528,7 @@
     "supplier_code": "SGE-240226",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 352
+    "sort_order": 351
   },
   {
     "id": "SGE-240227",
@@ -7570,7 +7549,7 @@
     "supplier_code": "SGE-240227",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 353
+    "sort_order": 352
   },
   {
     "id": "SGE-240228",
@@ -7591,7 +7570,7 @@
     "supplier_code": "SGE-240228",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 354
+    "sort_order": 353
   },
   {
     "id": "SGE-240229",
@@ -7612,7 +7591,7 @@
     "supplier_code": "SGE-240229",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 355
+    "sort_order": 354
   },
   {
     "id": "SGE-240230",
@@ -7633,7 +7612,7 @@
     "supplier_code": "SGE-240230",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 356
+    "sort_order": 355
   },
   {
     "id": "SGE-240231",
@@ -7654,7 +7633,7 @@
     "supplier_code": "SGE-240231",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 357
+    "sort_order": 356
   },
   {
     "id": "SGE-240232",
@@ -7678,7 +7657,7 @@
     "supplier_code": "SGE-240232",
     "source_page": 55,
     "review_flags": [],
-    "sort_order": 358
+    "sort_order": 357
   },
   {
     "id": "SINCODIGO-023",
@@ -7700,7 +7679,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 359
+    "sort_order": 358
   },
   {
     "id": "SGE-240233",
@@ -7721,7 +7700,7 @@
     "supplier_code": "SGE-240233",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 360
+    "sort_order": 359
   },
   {
     "id": "SGE-240234",
@@ -7742,7 +7721,7 @@
     "supplier_code": "SGE-240234",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 361
+    "sort_order": 360
   },
   {
     "id": "SGE-240235",
@@ -7763,7 +7742,7 @@
     "supplier_code": "SGE-240235",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 362
+    "sort_order": 361
   },
   {
     "id": "SGE-240236",
@@ -7784,7 +7763,7 @@
     "supplier_code": "SGE-240236",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 363
+    "sort_order": 362
   },
   {
     "id": "SGE-240237",
@@ -7805,7 +7784,7 @@
     "supplier_code": "SGE-240237",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 364
+    "sort_order": 363
   },
   {
     "id": "SGE-240238",
@@ -7826,7 +7805,7 @@
     "supplier_code": "SGE-240238",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 365
+    "sort_order": 364
   },
   {
     "id": "SGE-240239",
@@ -7847,7 +7826,7 @@
     "supplier_code": "SGE-240239",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 366
+    "sort_order": 365
   },
   {
     "id": "SGE-240240",
@@ -7868,7 +7847,7 @@
     "supplier_code": "SGE-240240",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 367
+    "sort_order": 366
   },
   {
     "id": "SGE-240241",
@@ -7889,7 +7868,7 @@
     "supplier_code": "SGE-240241",
     "source_page": 56,
     "review_flags": [],
-    "sort_order": 368
+    "sort_order": 367
   },
   {
     "id": "SGE-240242",
@@ -7910,7 +7889,7 @@
     "supplier_code": "SGE-240242",
     "source_page": 57,
     "review_flags": [],
-    "sort_order": 369
+    "sort_order": 368
   },
   {
     "id": "SGL-24220",
@@ -7931,7 +7910,7 @@
     "supplier_code": "SGL-24220",
     "source_page": 57,
     "review_flags": [],
-    "sort_order": 370
+    "sort_order": 369
   },
   {
     "id": "SGL-24221",
@@ -7952,7 +7931,7 @@
     "supplier_code": "SGL-24221",
     "source_page": 57,
     "review_flags": [],
-    "sort_order": 371
+    "sort_order": 370
   },
   {
     "id": "SGL-24222",
@@ -7973,7 +7952,7 @@
     "supplier_code": "SGL-24222",
     "source_page": 57,
     "review_flags": [],
-    "sort_order": 372
+    "sort_order": 371
   },
   {
     "id": "SGL-24223",
@@ -7994,7 +7973,7 @@
     "supplier_code": "SGL-24223",
     "source_page": 57,
     "review_flags": [],
-    "sort_order": 373
+    "sort_order": 372
   },
   {
     "id": "SGL-24224",
@@ -8015,7 +7994,7 @@
     "supplier_code": "SGL-24224",
     "source_page": 57,
     "review_flags": [],
-    "sort_order": 374
+    "sort_order": 373
   },
   {
     "id": "SGL-24225",
@@ -8036,7 +8015,7 @@
     "supplier_code": "SGL-24225",
     "source_page": 58,
     "review_flags": [],
-    "sort_order": 375
+    "sort_order": 374
   },
   {
     "id": "SGL-24226",
@@ -8057,7 +8036,7 @@
     "supplier_code": "SGL-24226",
     "source_page": 58,
     "review_flags": [],
-    "sort_order": 376
+    "sort_order": 375
   },
   {
     "id": "SGL-24227",
@@ -8078,7 +8057,7 @@
     "supplier_code": "SGL-24227",
     "source_page": 58,
     "review_flags": [],
-    "sort_order": 377
+    "sort_order": 376
   },
   {
     "id": "SGL-24228",
@@ -8100,7 +8079,7 @@
     "supplier_code": "SGL-24228",
     "source_page": 58,
     "review_flags": [],
-    "sort_order": 378
+    "sort_order": 377
   },
   {
     "id": "SGL-24229",
@@ -8121,7 +8100,7 @@
     "supplier_code": "SGL-24229",
     "source_page": 58,
     "review_flags": [],
-    "sort_order": 379
+    "sort_order": 378
   },
   {
     "id": "SGL-24230",
@@ -8142,7 +8121,7 @@
     "supplier_code": "SGL-24230",
     "source_page": 58,
     "review_flags": [],
-    "sort_order": 380
+    "sort_order": 379
   },
   {
     "id": "SGF-24401",
@@ -8163,7 +8142,7 @@
     "supplier_code": "SGF-24401",
     "source_page": 59,
     "review_flags": [],
-    "sort_order": 381
+    "sort_order": 380
   },
   {
     "id": "SGF-24402",
@@ -8184,7 +8163,7 @@
     "supplier_code": "SGF-24402",
     "source_page": 59,
     "review_flags": [],
-    "sort_order": 382
+    "sort_order": 381
   },
   {
     "id": "SGF-24403",
@@ -8205,7 +8184,7 @@
     "supplier_code": "SGF-24403",
     "source_page": 59,
     "review_flags": [],
-    "sort_order": 383
+    "sort_order": 382
   },
   {
     "id": "SGF-24404",
@@ -8226,7 +8205,7 @@
     "supplier_code": "SGF-24404",
     "source_page": 59,
     "review_flags": [],
-    "sort_order": 384
+    "sort_order": 383
   },
   {
     "id": "SGF-24405",
@@ -8247,7 +8226,7 @@
     "supplier_code": "SGF-24405",
     "source_page": 59,
     "review_flags": [],
-    "sort_order": 385
+    "sort_order": 384
   },
   {
     "id": "SGF-24406",
@@ -8268,7 +8247,7 @@
     "supplier_code": "SGF-24406",
     "source_page": 59,
     "review_flags": [],
-    "sort_order": 386
+    "sort_order": 385
   },
   {
     "id": "SGF-24407",
@@ -8289,7 +8268,7 @@
     "supplier_code": "SGF-24407",
     "source_page": 60,
     "review_flags": [],
-    "sort_order": 387
+    "sort_order": 386
   },
   {
     "id": "SGF-24408",
@@ -8310,7 +8289,7 @@
     "supplier_code": "SGF-24408",
     "source_page": 60,
     "review_flags": [],
-    "sort_order": 388
+    "sort_order": 387
   },
   {
     "id": "SGF-24409",
@@ -8331,7 +8310,7 @@
     "supplier_code": "SGF-24409",
     "source_page": 60,
     "review_flags": [],
-    "sort_order": 389
+    "sort_order": 388
   },
   {
     "id": "SGD-240101",
@@ -8352,7 +8331,7 @@
     "supplier_code": "SGD-240101",
     "source_page": 60,
     "review_flags": [],
-    "sort_order": 390
+    "sort_order": 389
   },
   {
     "id": "SGD-240102",
@@ -8373,7 +8352,7 @@
     "supplier_code": "SGD-240102",
     "source_page": 60,
     "review_flags": [],
-    "sort_order": 391
+    "sort_order": 390
   },
   {
     "id": "SGD-240103",
@@ -8394,7 +8373,7 @@
     "supplier_code": "SGD-240103",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 392
+    "sort_order": 391
   },
   {
     "id": "SGD-240104",
@@ -8415,7 +8394,7 @@
     "supplier_code": "SGD-240104",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 393
+    "sort_order": 392
   },
   {
     "id": "SGD-240105",
@@ -8436,7 +8415,7 @@
     "supplier_code": "SGD-240105",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 394
+    "sort_order": 393
   },
   {
     "id": "SGD-240106",
@@ -8457,7 +8436,7 @@
     "supplier_code": "SGD-240106",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 395
+    "sort_order": 394
   },
   {
     "id": "SGD-240107",
@@ -8478,7 +8457,7 @@
     "supplier_code": "SGD-240107",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 396
+    "sort_order": 395
   },
   {
     "id": "SGD-240108",
@@ -8499,7 +8478,7 @@
     "supplier_code": "SGD-240108",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 397
+    "sort_order": 396
   },
   {
     "id": "SGD-240109",
@@ -8520,7 +8499,7 @@
     "supplier_code": "SGD-240109",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 398
+    "sort_order": 397
   },
   {
     "id": "SGD-240110",
@@ -8541,7 +8520,7 @@
     "supplier_code": "SGD-240110",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 399
+    "sort_order": 398
   },
   {
     "id": "SGD-240111",
@@ -8562,7 +8541,7 @@
     "supplier_code": "SGD-240111",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 400
+    "sort_order": 399
   },
   {
     "id": "SGD-240112",
@@ -8583,7 +8562,7 @@
     "supplier_code": "SGD-240112",
     "source_page": 61,
     "review_flags": [],
-    "sort_order": 401
+    "sort_order": 400
   },
   {
     "id": "SGD-240113",
@@ -8604,7 +8583,7 @@
     "supplier_code": "SGD-240113",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 402
+    "sort_order": 401
   },
   {
     "id": "SGD-240114",
@@ -8625,7 +8604,7 @@
     "supplier_code": "SGD-240114",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 403
+    "sort_order": 402
   },
   {
     "id": "SGD-240115",
@@ -8646,7 +8625,7 @@
     "supplier_code": "SGD-240115",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 404
+    "sort_order": 403
   },
   {
     "id": "SGD-240116",
@@ -8667,7 +8646,7 @@
     "supplier_code": "SGD-240116",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 405
+    "sort_order": 404
   },
   {
     "id": "SGD-240117",
@@ -8688,7 +8667,7 @@
     "supplier_code": "SGD-240117",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 406
+    "sort_order": 405
   },
   {
     "id": "SGD-240118",
@@ -8709,7 +8688,7 @@
     "supplier_code": "SGD-240118",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 407
+    "sort_order": 406
   },
   {
     "id": "SGD-240119",
@@ -8730,7 +8709,7 @@
     "supplier_code": "SGD-240119",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 408
+    "sort_order": 407
   },
   {
     "id": "SGD-240120",
@@ -8751,7 +8730,7 @@
     "supplier_code": "SGD-240120",
     "source_page": 62,
     "review_flags": [],
-    "sort_order": 409
+    "sort_order": 408
   },
   {
     "id": "SGV-240201",
@@ -8772,7 +8751,7 @@
     "supplier_code": "SGV-240201",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 410
+    "sort_order": 409
   },
   {
     "id": "SGV-240202",
@@ -8793,7 +8772,7 @@
     "supplier_code": "SGV-240202",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 411
+    "sort_order": 410
   },
   {
     "id": "SGV-240203",
@@ -8815,7 +8794,7 @@
     "supplier_code": "SGV-240203",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 412
+    "sort_order": 411
   },
   {
     "id": "SGV-240204",
@@ -8837,7 +8816,7 @@
     "supplier_code": "SGV-240204",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 413
+    "sort_order": 412
   },
   {
     "id": "SGV-240205",
@@ -8859,7 +8838,7 @@
     "supplier_code": "SGV-240205",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 414
+    "sort_order": 413
   },
   {
     "id": "SGV-240206",
@@ -8881,7 +8860,7 @@
     "supplier_code": "SGV-240206",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 415
+    "sort_order": 414
   },
   {
     "id": "SGV-240207",
@@ -8902,7 +8881,7 @@
     "supplier_code": "SGV-240207",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 416
+    "sort_order": 415
   },
   {
     "id": "SGV-240208",
@@ -8923,7 +8902,7 @@
     "supplier_code": "SGV-240208",
     "source_page": 63,
     "review_flags": [],
-    "sort_order": 417
+    "sort_order": 416
   },
   {
     "id": "SGV-240209",
@@ -8944,7 +8923,7 @@
     "supplier_code": "SGV-240209",
     "source_page": 64,
     "review_flags": [],
-    "sort_order": 418
+    "sort_order": 417
   },
   {
     "id": "SGO-23071",
@@ -8965,7 +8944,7 @@
     "supplier_code": "SGO-23071",
     "source_page": 64,
     "review_flags": [],
-    "sort_order": 419
+    "sort_order": 418
   },
   {
     "id": "SGO-23072",
@@ -8986,7 +8965,7 @@
     "supplier_code": "SGO-23072",
     "source_page": 64,
     "review_flags": [],
-    "sort_order": 420
+    "sort_order": 419
   },
   {
     "id": "SGO-23073",
@@ -9007,7 +8986,7 @@
     "supplier_code": "SGO-23073",
     "source_page": 64,
     "review_flags": [],
-    "sort_order": 421
+    "sort_order": 420
   },
   {
     "id": "SGO-23074",
@@ -9028,7 +9007,7 @@
     "supplier_code": "SGO-23074",
     "source_page": 64,
     "review_flags": [],
-    "sort_order": 422
+    "sort_order": 421
   },
   {
     "id": "SGO-23075",
@@ -9049,7 +9028,7 @@
     "supplier_code": "SGO-23075",
     "source_page": 65,
     "review_flags": [],
-    "sort_order": 423
+    "sort_order": 422
   },
   {
     "id": "SGO-23076",
@@ -9071,7 +9050,7 @@
     "supplier_code": "SGO-23076",
     "source_page": 65,
     "review_flags": [],
-    "sort_order": 424
+    "sort_order": 423
   },
   {
     "id": "SGO-23077",
@@ -9092,7 +9071,7 @@
     "supplier_code": "SGO-23077",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 425
+    "sort_order": 424
   },
   {
     "id": "SGO-23078",
@@ -9113,7 +9092,7 @@
     "supplier_code": "SGO-23078",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 426
+    "sort_order": 425
   },
   {
     "id": "SGC-230713-1",
@@ -9134,7 +9113,7 @@
     "supplier_code": "SGC-230713-1",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 427
+    "sort_order": 426
   },
   {
     "id": "SGC-230713-2",
@@ -9155,7 +9134,7 @@
     "supplier_code": "SGC-230713-2",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 428
+    "sort_order": 427
   },
   {
     "id": "SGC-230713-3",
@@ -9176,7 +9155,7 @@
     "supplier_code": "SGC-230713-3",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 429
+    "sort_order": 428
   },
   {
     "id": "SGC-230713-4",
@@ -9197,7 +9176,7 @@
     "supplier_code": "SGC-230713-4",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 430
+    "sort_order": 429
   },
   {
     "id": "SGC-230713-5",
@@ -9218,7 +9197,7 @@
     "supplier_code": "SGC-230713-5",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 431
+    "sort_order": 430
   },
   {
     "id": "SGC-230713-6",
@@ -9239,7 +9218,7 @@
     "supplier_code": "SGC-230713-6",
     "source_page": 66,
     "review_flags": [],
-    "sort_order": 432
+    "sort_order": 431
   },
   {
     "id": "SGC-230713-7",
@@ -9260,7 +9239,7 @@
     "supplier_code": "SGC-230713-7",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 433
+    "sort_order": 432
   },
   {
     "id": "SGC-230713-8",
@@ -9281,7 +9260,7 @@
     "supplier_code": "SGC-230713-8",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 434
+    "sort_order": 433
   },
   {
     "id": "SGC-230713-9",
@@ -9302,7 +9281,7 @@
     "supplier_code": "SGC-230713-9",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 435
+    "sort_order": 434
   },
   {
     "id": "SGC-230713-10",
@@ -9323,7 +9302,7 @@
     "supplier_code": "SGC-230713-10",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 436
+    "sort_order": 435
   },
   {
     "id": "SGC-230713-11",
@@ -9344,7 +9323,7 @@
     "supplier_code": "SGC-230713-11",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 437
+    "sort_order": 436
   },
   {
     "id": "SGC-230713-12",
@@ -9365,7 +9344,7 @@
     "supplier_code": "SGC-230713-12",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 438
+    "sort_order": 437
   },
   {
     "id": "SGC-230713-13",
@@ -9386,7 +9365,7 @@
     "supplier_code": "SGC-230713-13",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 439
+    "sort_order": 438
   },
   {
     "id": "SGC-230713-14",
@@ -9407,7 +9386,7 @@
     "supplier_code": "SGC-230713-14",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 440
+    "sort_order": 439
   },
   {
     "id": "SGC-230713-15",
@@ -9428,7 +9407,7 @@
     "supplier_code": "SGC-230713-15",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 441
+    "sort_order": 440
   },
   {
     "id": "SGC-230713-16",
@@ -9449,7 +9428,7 @@
     "supplier_code": "SGC-230713-16",
     "source_page": 67,
     "review_flags": [],
-    "sort_order": 442
+    "sort_order": 441
   },
   {
     "id": "SGC-230713-17",
@@ -9470,7 +9449,7 @@
     "supplier_code": "SGC-230713-17",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 443
+    "sort_order": 442
   },
   {
     "id": "SGC-230713-18",
@@ -9491,7 +9470,7 @@
     "supplier_code": "SGC-230713-18",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 444
+    "sort_order": 443
   },
   {
     "id": "SGC-230713-19",
@@ -9512,7 +9491,7 @@
     "supplier_code": "SGC-230713-19",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 445
+    "sort_order": 444
   },
   {
     "id": "SGC-230713-20",
@@ -9533,7 +9512,7 @@
     "supplier_code": "SGC-230713-20",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 446
+    "sort_order": 445
   },
   {
     "id": "SGC-230713-21",
@@ -9554,7 +9533,7 @@
     "supplier_code": "SGC-230713-21",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 447
+    "sort_order": 446
   },
   {
     "id": "SGY-2371K",
@@ -9575,7 +9554,7 @@
     "supplier_code": "SGY-2371K",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 448
+    "sort_order": 447
   },
   {
     "id": "SGY-2372K",
@@ -9596,7 +9575,7 @@
     "supplier_code": "SGY-2372K",
     "source_page": 68,
     "review_flags": [],
-    "sort_order": 449
+    "sort_order": 448
   },
   {
     "id": "SGY-2373K-P69",
@@ -9619,7 +9598,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 450
+    "sort_order": 449
   },
   {
     "id": "SGY-2374K-P69",
@@ -9642,7 +9621,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 451
+    "sort_order": 450
   },
   {
     "id": "SGY-2375K-P69",
@@ -9665,7 +9644,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 452
+    "sort_order": 451
   },
   {
     "id": "SGY-2376K-P69",
@@ -9688,7 +9667,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 453
+    "sort_order": 452
   },
   {
     "id": "SGY-2378K-P70",
@@ -9711,7 +9690,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 454
+    "sort_order": 453
   },
   {
     "id": "SGY-2379K-P70",
@@ -9734,7 +9713,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 455
+    "sort_order": 454
   },
   {
     "id": "SGY-2380K-P70",
@@ -9757,7 +9736,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 456
+    "sort_order": 455
   },
   {
     "id": "SGY-2381K-P70",
@@ -9780,7 +9759,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 457
+    "sort_order": 456
   },
   {
     "id": "SGY-2382K-P71",
@@ -9803,7 +9782,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 458
+    "sort_order": 457
   },
   {
     "id": "SGY-2383K-P71",
@@ -9826,7 +9805,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 459
+    "sort_order": 458
   },
   {
     "id": "SGY-2384K-P71",
@@ -9849,7 +9828,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 460
+    "sort_order": 459
   },
   {
     "id": "SGY-2385K",
@@ -9870,7 +9849,7 @@
     "supplier_code": "SGY-2385K",
     "source_page": 71,
     "review_flags": [],
-    "sort_order": 461
+    "sort_order": 460
   },
   {
     "id": "SGY-2386K",
@@ -9891,7 +9870,7 @@
     "supplier_code": "SGY-2386K",
     "source_page": 72,
     "review_flags": [],
-    "sort_order": 462
+    "sort_order": 461
   },
   {
     "id": "SGY-2387K",
@@ -9912,7 +9891,7 @@
     "supplier_code": "SGY-2387K",
     "source_page": 72,
     "review_flags": [],
-    "sort_order": 463
+    "sort_order": 462
   },
   {
     "id": "SGY-2388K",
@@ -9933,7 +9912,7 @@
     "supplier_code": "SGY-2388K",
     "source_page": 72,
     "review_flags": [],
-    "sort_order": 464
+    "sort_order": 463
   },
   {
     "id": "SGY-2389K",
@@ -9954,7 +9933,7 @@
     "supplier_code": "SGY-2389K",
     "source_page": 72,
     "review_flags": [],
-    "sort_order": 465
+    "sort_order": 464
   },
   {
     "id": "SGY-2390K",
@@ -9975,7 +9954,7 @@
     "supplier_code": "SGY-2390K",
     "source_page": 73,
     "review_flags": [],
-    "sort_order": 466
+    "sort_order": 465
   },
   {
     "id": "SGY-2391K",
@@ -9996,7 +9975,7 @@
     "supplier_code": "SGY-2391K",
     "source_page": 73,
     "review_flags": [],
-    "sort_order": 467
+    "sort_order": 466
   },
   {
     "id": "SGY-2392K",
@@ -10017,7 +9996,7 @@
     "supplier_code": "SGY-2392K",
     "source_page": 73,
     "review_flags": [],
-    "sort_order": 468
+    "sort_order": 467
   },
   {
     "id": "SGY-2393K",
@@ -10038,7 +10017,7 @@
     "supplier_code": "SGY-2393K",
     "source_page": 73,
     "review_flags": [],
-    "sort_order": 469
+    "sort_order": 468
   },
   {
     "id": "SGB-230714",
@@ -10059,7 +10038,7 @@
     "supplier_code": "SGB-230714",
     "source_page": 74,
     "review_flags": [],
-    "sort_order": 470
+    "sort_order": 469
   },
   {
     "id": "SGB-230715",
@@ -10080,7 +10059,7 @@
     "supplier_code": "SGB-230715",
     "source_page": 74,
     "review_flags": [],
-    "sort_order": 471
+    "sort_order": 470
   },
   {
     "id": "SGB-230716",
@@ -10101,7 +10080,7 @@
     "supplier_code": "SGB-230716",
     "source_page": 74,
     "review_flags": [],
-    "sort_order": 472
+    "sort_order": 471
   },
   {
     "id": "SGB-230717",
@@ -10122,7 +10101,7 @@
     "supplier_code": "SGB-230717",
     "source_page": 74,
     "review_flags": [],
-    "sort_order": 473
+    "sort_order": 472
   },
   {
     "id": "SGB-230718",
@@ -10143,7 +10122,7 @@
     "supplier_code": "SGB-230718",
     "source_page": 74,
     "review_flags": [],
-    "sort_order": 474
+    "sort_order": 473
   },
   {
     "id": "SGB-230719",
@@ -10165,7 +10144,7 @@
     "supplier_code": "SGB-230719",
     "source_page": 75,
     "review_flags": [],
-    "sort_order": 475
+    "sort_order": 474
   },
   {
     "id": "SGB-230720",
@@ -10187,7 +10166,7 @@
     "supplier_code": "SGB-230720",
     "source_page": 75,
     "review_flags": [],
-    "sort_order": 476
+    "sort_order": 475
   },
   {
     "id": "SGB-230721",
@@ -10208,7 +10187,7 @@
     "supplier_code": "SGB-230721",
     "source_page": 75,
     "review_flags": [],
-    "sort_order": 477
+    "sort_order": 476
   },
   {
     "id": "SGB-230722",
@@ -10229,7 +10208,7 @@
     "supplier_code": "SGB-230722",
     "source_page": 75,
     "review_flags": [],
-    "sort_order": 478
+    "sort_order": 477
   },
   {
     "id": "SGB-230723",
@@ -10250,7 +10229,7 @@
     "supplier_code": "SGB-230723",
     "source_page": 75,
     "review_flags": [],
-    "sort_order": 479
+    "sort_order": 478
   },
   {
     "id": "SGB-230724",
@@ -10271,7 +10250,7 @@
     "supplier_code": "SGB-230724",
     "source_page": 76,
     "review_flags": [],
-    "sort_order": 480
+    "sort_order": 479
   },
   {
     "id": "SGB-230725",
@@ -10292,7 +10271,7 @@
     "supplier_code": "SGB-230725",
     "source_page": 76,
     "review_flags": [],
-    "sort_order": 481
+    "sort_order": 480
   },
   {
     "id": "SGB-230726",
@@ -10313,7 +10292,7 @@
     "supplier_code": "SGB-230726",
     "source_page": 76,
     "review_flags": [],
-    "sort_order": 482
+    "sort_order": 481
   },
   {
     "id": "SGB-230727",
@@ -10335,7 +10314,7 @@
     "supplier_code": "SGB-230727",
     "source_page": 76,
     "review_flags": [],
-    "sort_order": 483
+    "sort_order": 482
   },
   {
     "id": "SGB-230728",
@@ -10357,7 +10336,7 @@
     "supplier_code": "SGB-230728",
     "source_page": 76,
     "review_flags": [],
-    "sort_order": 484
+    "sort_order": 483
   },
   {
     "id": "SGD-2301T",
@@ -10378,7 +10357,7 @@
     "supplier_code": "SGD-2301T",
     "source_page": 76,
     "review_flags": [],
-    "sort_order": 485
+    "sort_order": 484
   },
   {
     "id": "SGD-2302T",
@@ -10399,7 +10378,7 @@
     "supplier_code": "SGD-2302T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 486
+    "sort_order": 485
   },
   {
     "id": "SGD-2303T",
@@ -10420,7 +10399,7 @@
     "supplier_code": "SGD-2303T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 487
+    "sort_order": 486
   },
   {
     "id": "SGD-23031T",
@@ -10441,7 +10420,7 @@
     "supplier_code": "SGD-23031T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 488
+    "sort_order": 487
   },
   {
     "id": "SGD-23032T",
@@ -10462,7 +10441,7 @@
     "supplier_code": "SGD-23032T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 489
+    "sort_order": 488
   },
   {
     "id": "SGD-23033T",
@@ -10483,7 +10462,7 @@
     "supplier_code": "SGD-23033T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 490
+    "sort_order": 489
   },
   {
     "id": "SGD-2304T",
@@ -10504,7 +10483,7 @@
     "supplier_code": "SGD-2304T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 491
+    "sort_order": 490
   },
   {
     "id": "SGD-2305T",
@@ -10525,7 +10504,7 @@
     "supplier_code": "SGD-2305T",
     "source_page": 77,
     "review_flags": [],
-    "sort_order": 492
+    "sort_order": 491
   },
   {
     "id": "SGD-2306T",
@@ -10546,7 +10525,7 @@
     "supplier_code": "SGD-2306T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 493
+    "sort_order": 492
   },
   {
     "id": "SGD-23061T",
@@ -10567,7 +10546,7 @@
     "supplier_code": "SGD-23061T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 494
+    "sort_order": 493
   },
   {
     "id": "SGD-23062T",
@@ -10588,7 +10567,7 @@
     "supplier_code": "SGD-23062T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 495
+    "sort_order": 494
   },
   {
     "id": "SGD-2307T",
@@ -10609,7 +10588,7 @@
     "supplier_code": "SGD-2307T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 496
+    "sort_order": 495
   },
   {
     "id": "SGD-2308T",
@@ -10630,7 +10609,7 @@
     "supplier_code": "SGD-2308T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 497
+    "sort_order": 496
   },
   {
     "id": "SGD-23081T",
@@ -10651,7 +10630,7 @@
     "supplier_code": "SGD-23081T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 498
+    "sort_order": 497
   },
   {
     "id": "SGD-23082T",
@@ -10672,7 +10651,7 @@
     "supplier_code": "SGD-23082T",
     "source_page": 78,
     "review_flags": [],
-    "sort_order": 499
+    "sort_order": 498
   },
   {
     "id": "SGD-23083T",
@@ -10693,7 +10672,7 @@
     "supplier_code": "SGD-23083T",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 500
+    "sort_order": 499
   },
   {
     "id": "SGD-2309T",
@@ -10714,7 +10693,7 @@
     "supplier_code": "SGD-2309T",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 501
+    "sort_order": 500
   },
   {
     "id": "SGD-2310T",
@@ -10735,7 +10714,7 @@
     "supplier_code": "SGD-2310T",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 502
+    "sort_order": 501
   },
   {
     "id": "SGE-230508C",
@@ -10756,7 +10735,7 @@
     "supplier_code": "SGE-230508C",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 503
+    "sort_order": 502
   },
   {
     "id": "SGE-230509C",
@@ -10777,7 +10756,7 @@
     "supplier_code": "SGE-230509C",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 504
+    "sort_order": 503
   },
   {
     "id": "SGE-230506C",
@@ -10798,7 +10777,7 @@
     "supplier_code": "SGE-230506C",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 505
+    "sort_order": 504
   },
   {
     "id": "SGE-230507C",
@@ -10819,7 +10798,7 @@
     "supplier_code": "SGE-230507C",
     "source_page": 79,
     "review_flags": [],
-    "sort_order": 506
+    "sort_order": 505
   },
   {
     "id": "SGE-230505C",
@@ -10840,7 +10819,7 @@
     "supplier_code": "SGE-230505C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 507
+    "sort_order": 506
   },
   {
     "id": "SGE-230515C",
@@ -10861,7 +10840,7 @@
     "supplier_code": "SGE-230515C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 508
+    "sort_order": 507
   },
   {
     "id": "SGE-230516C",
@@ -10894,7 +10873,7 @@
     "supplier_code": "SGE-230516C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 509
+    "sort_order": 508
   },
   {
     "id": "SGE-230510C",
@@ -10915,7 +10894,7 @@
     "supplier_code": "SGE-230510C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 510
+    "sort_order": 509
   },
   {
     "id": "SGE-230511C",
@@ -10936,7 +10915,7 @@
     "supplier_code": "SGE-230511C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 511
+    "sort_order": 510
   },
   {
     "id": "SGE-230512C",
@@ -10957,7 +10936,7 @@
     "supplier_code": "SGE-230512C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 512
+    "sort_order": 511
   },
   {
     "id": "SGE-230513C",
@@ -10978,7 +10957,7 @@
     "supplier_code": "SGE-230513C",
     "source_page": 80,
     "review_flags": [],
-    "sort_order": 513
+    "sort_order": 512
   },
   {
     "id": "SGE-230514C",
@@ -10999,7 +10978,7 @@
     "supplier_code": "SGE-230514C",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 514
+    "sort_order": 513
   },
   {
     "id": "SGU-23110",
@@ -11020,7 +10999,7 @@
     "supplier_code": "SGU-23110",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 515
+    "sort_order": 514
   },
   {
     "id": "SGU-23111",
@@ -11041,7 +11020,7 @@
     "supplier_code": "SGU-23111",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 516
+    "sort_order": 515
   },
   {
     "id": "SGU-23112",
@@ -11068,7 +11047,7 @@
     "supplier_code": "SGU-23112",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 517
+    "sort_order": 516
   },
   {
     "id": "SGU-23115",
@@ -11089,7 +11068,7 @@
     "supplier_code": "SGU-23115",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 518
+    "sort_order": 517
   },
   {
     "id": "SGU-23116",
@@ -11110,7 +11089,7 @@
     "supplier_code": "SGU-23116",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 519
+    "sort_order": 518
   },
   {
     "id": "SGU-",
@@ -11134,7 +11113,7 @@
     "supplier_code": "SGU-",
     "source_page": 81,
     "review_flags": [],
-    "sort_order": 520
+    "sort_order": 519
   },
   {
     "id": "23117",
@@ -11158,7 +11137,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 521
+    "sort_order": 520
   },
   {
     "id": "SGU-23121",
@@ -11179,7 +11158,7 @@
     "supplier_code": "SGU-23121",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 522
+    "sort_order": 521
   },
   {
     "id": "SGU-23122",
@@ -11200,7 +11179,7 @@
     "supplier_code": "SGU-23122",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 523
+    "sort_order": 522
   },
   {
     "id": "SGK-7131S",
@@ -11221,7 +11200,7 @@
     "supplier_code": "SGK-7131S",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 524
+    "sort_order": 523
   },
   {
     "id": "SGK-7132S",
@@ -11242,7 +11221,7 @@
     "supplier_code": "SGK-7132S",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 525
+    "sort_order": 524
   },
   {
     "id": "SGK-7133S",
@@ -11263,7 +11242,7 @@
     "supplier_code": "SGK-7133S",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 526
+    "sort_order": 525
   },
   {
     "id": "SGK-7134S",
@@ -11284,7 +11263,7 @@
     "supplier_code": "SGK-7134S",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 527
+    "sort_order": 526
   },
   {
     "id": "SGK-7135S",
@@ -11305,7 +11284,7 @@
     "supplier_code": "SGK-7135S",
     "source_page": 82,
     "review_flags": [],
-    "sort_order": 528
+    "sort_order": 527
   },
   {
     "id": "SGK-7136S",
@@ -11328,7 +11307,7 @@
     "supplier_code": "SGK-7136S",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 529
+    "sort_order": 528
   },
   {
     "id": "SGK-7137C",
@@ -11351,7 +11330,7 @@
     "supplier_code": "SGK-7137C",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 530
+    "sort_order": 529
   },
   {
     "id": "SGK-7138S",
@@ -11374,7 +11353,7 @@
     "supplier_code": "SGK-7138S",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 531
+    "sort_order": 530
   },
   {
     "id": "SGK-7139B",
@@ -11395,7 +11374,7 @@
     "supplier_code": "SGK-7139B",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 532
+    "sort_order": 531
   },
   {
     "id": "SGK-7140B",
@@ -11416,7 +11395,7 @@
     "supplier_code": "SGK-7140B",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 533
+    "sort_order": 532
   },
   {
     "id": "SGK-7141B",
@@ -11437,7 +11416,7 @@
     "supplier_code": "SGK-7141B",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 534
+    "sort_order": 533
   },
   {
     "id": "SGK-7142B",
@@ -11458,7 +11437,7 @@
     "supplier_code": "SGK-7142B",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 535
+    "sort_order": 534
   },
   {
     "id": "SGK-7143B",
@@ -11479,7 +11458,7 @@
     "supplier_code": "SGK-7143B",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 536
+    "sort_order": 535
   },
   {
     "id": "SGK-7144S",
@@ -11500,7 +11479,7 @@
     "supplier_code": "SGK-7144S",
     "source_page": 83,
     "review_flags": [],
-    "sort_order": 537
+    "sort_order": 536
   },
   {
     "id": "SGK-7145S",
@@ -11521,7 +11500,7 @@
     "supplier_code": "SGK-7145S",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 538
+    "sort_order": 537
   },
   {
     "id": "SGA-15781B",
@@ -11542,7 +11521,7 @@
     "supplier_code": "SGA-15781B",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 539
+    "sort_order": 538
   },
   {
     "id": "SGA-15782B",
@@ -11563,7 +11542,7 @@
     "supplier_code": "SGA-15782B",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 540
+    "sort_order": 539
   },
   {
     "id": "SGA-15783B",
@@ -11585,7 +11564,7 @@
     "supplier_code": "SGA-15783B",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 541
+    "sort_order": 540
   },
   {
     "id": "SGA-15784B",
@@ -11607,7 +11586,7 @@
     "supplier_code": "SGA-15784B",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 542
+    "sort_order": 541
   },
   {
     "id": "SGA-15785B",
@@ -11629,7 +11608,7 @@
     "supplier_code": "SGA-15785B",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 543
+    "sort_order": 542
   },
   {
     "id": "SGA-15786B",
@@ -11651,7 +11630,7 @@
     "supplier_code": "SGA-15786B",
     "source_page": 84,
     "review_flags": [],
-    "sort_order": 544
+    "sort_order": 543
   },
   {
     "id": "SGA-15787B",
@@ -11672,7 +11651,7 @@
     "supplier_code": "SGA-15787B",
     "source_page": 85,
     "review_flags": [],
-    "sort_order": 545
+    "sort_order": 544
   },
   {
     "id": "SGA-15788B",
@@ -11693,7 +11672,7 @@
     "supplier_code": "SGA-15788B",
     "source_page": 85,
     "review_flags": [],
-    "sort_order": 546
+    "sort_order": 545
   },
   {
     "id": "SGA-15789B",
@@ -11714,7 +11693,7 @@
     "supplier_code": "SGA-15789B",
     "source_page": 85,
     "review_flags": [],
-    "sort_order": 547
+    "sort_order": 546
   },
   {
     "id": "SGA-15790B",
@@ -11735,7 +11714,7 @@
     "supplier_code": "SGA-15790B",
     "source_page": 85,
     "review_flags": [],
-    "sort_order": 548
+    "sort_order": 547
   },
   {
     "id": "SGA-15791B",
@@ -11756,7 +11735,7 @@
     "supplier_code": "SGA-15791B",
     "source_page": 85,
     "review_flags": [],
-    "sort_order": 549
+    "sort_order": 548
   },
   {
     "id": "SGA-15792B",
@@ -11777,7 +11756,7 @@
     "supplier_code": "SGA-15792B",
     "source_page": 85,
     "review_flags": [],
-    "sort_order": 550
+    "sort_order": 549
   },
   {
     "id": "SGA-15793B",
@@ -11798,7 +11777,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 551
+    "sort_order": 550
   },
   {
     "id": "SGA-15794B",
@@ -11819,7 +11798,7 @@
     "supplier_code": "SGA-15794B",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 552
+    "sort_order": 551
   },
   {
     "id": "SGA-15795B",
@@ -11840,7 +11819,7 @@
     "supplier_code": "SGA-15795B",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 553
+    "sort_order": 552
   },
   {
     "id": "SGA-15796B",
@@ -11861,7 +11840,7 @@
     "supplier_code": "SGA-15796B",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 554
+    "sort_order": 553
   },
   {
     "id": "SGA-15797B",
@@ -11882,7 +11861,7 @@
     "supplier_code": "SGA-15797B",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 555
+    "sort_order": 554
   },
   {
     "id": "SGA-15798B",
@@ -11903,7 +11882,7 @@
     "supplier_code": "SGA-15798B",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 556
+    "sort_order": 555
   },
   {
     "id": "SGF-4910",
@@ -11924,7 +11903,7 @@
     "supplier_code": "SGF-4910",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 557
+    "sort_order": 556
   },
   {
     "id": "SGF-4911",
@@ -11945,7 +11924,7 @@
     "supplier_code": "SGF-4911",
     "source_page": 86,
     "review_flags": [],
-    "sort_order": 558
+    "sort_order": 557
   },
   {
     "id": "SGF-4912",
@@ -11966,7 +11945,7 @@
     "supplier_code": "SGF-4912",
     "source_page": 87,
     "review_flags": [],
-    "sort_order": 559
+    "sort_order": 558
   },
   {
     "id": "SGF-4913",
@@ -11987,7 +11966,7 @@
     "supplier_code": "SGF-4913",
     "source_page": 87,
     "review_flags": [],
-    "sort_order": 560
+    "sort_order": 559
   },
   {
     "id": "SGF-4914",
@@ -12008,7 +11987,7 @@
     "supplier_code": "SGF-4914",
     "source_page": 87,
     "review_flags": [],
-    "sort_order": 561
+    "sort_order": 560
   },
   {
     "id": "SGF-4915",
@@ -12029,7 +12008,7 @@
     "supplier_code": "SGF-4915",
     "source_page": 87,
     "review_flags": [],
-    "sort_order": 562
+    "sort_order": 561
   },
   {
     "id": "SGF-4976",
@@ -12050,7 +12029,7 @@
     "supplier_code": "SGF-4976",
     "source_page": 87,
     "review_flags": [],
-    "sort_order": 563
+    "sort_order": 562
   },
   {
     "id": "SGA-83761A",
@@ -12071,7 +12050,7 @@
     "supplier_code": "SGA-83761A",
     "source_page": 87,
     "review_flags": [],
-    "sort_order": 564
+    "sort_order": 563
   },
   {
     "id": "SGA-83762A",
@@ -12092,7 +12071,7 @@
     "supplier_code": "SGA-83762A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 565
+    "sort_order": 564
   },
   {
     "id": "SGA-83763A",
@@ -12113,7 +12092,7 @@
     "supplier_code": "SGA-83763A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 566
+    "sort_order": 565
   },
   {
     "id": "SGA-83764A",
@@ -12134,7 +12113,7 @@
     "supplier_code": "SGA-83764A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 567
+    "sort_order": 566
   },
   {
     "id": "SGA-83765A",
@@ -12155,7 +12134,7 @@
     "supplier_code": "SGA-83765A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 568
+    "sort_order": 567
   },
   {
     "id": "SGA-83766A",
@@ -12176,7 +12155,7 @@
     "supplier_code": "SGA-83766A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 569
+    "sort_order": 568
   },
   {
     "id": "SGC-2022625A",
@@ -12197,7 +12176,7 @@
     "supplier_code": "SGC-2022625A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 570
+    "sort_order": 569
   },
   {
     "id": "SGC-2022626A",
@@ -12218,7 +12197,7 @@
     "supplier_code": "SGC-2022626A",
     "source_page": 88,
     "review_flags": [],
-    "sort_order": 571
+    "sort_order": 570
   },
   {
     "id": "SGC-2022627A",
@@ -12239,7 +12218,7 @@
     "supplier_code": "SGC-2022627A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 572
+    "sort_order": 571
   },
   {
     "id": "SGC-2022628A",
@@ -12260,7 +12239,7 @@
     "supplier_code": "SGC-2022628A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 573
+    "sort_order": 572
   },
   {
     "id": "SGC-2022629A",
@@ -12281,7 +12260,7 @@
     "supplier_code": "SGC-2022629A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 574
+    "sort_order": 573
   },
   {
     "id": "SGC-2022630A",
@@ -12302,7 +12281,7 @@
     "supplier_code": "SGC-2022630A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 575
+    "sort_order": 574
   },
   {
     "id": "SGC-2022631A",
@@ -12323,7 +12302,7 @@
     "supplier_code": "SGC-2022631A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 576
+    "sort_order": 575
   },
   {
     "id": "SGC-2022634A",
@@ -12344,7 +12323,7 @@
     "supplier_code": "SGC-2022634A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 577
+    "sort_order": 576
   },
   {
     "id": "SGC-2022635A",
@@ -12365,7 +12344,7 @@
     "supplier_code": "SGC-2022635A",
     "source_page": 89,
     "review_flags": [],
-    "sort_order": 578
+    "sort_order": 577
   },
   {
     "id": "SGC-2022636A",
@@ -12386,7 +12365,7 @@
     "supplier_code": "SGC-2022636A",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 579
+    "sort_order": 578
   },
   {
     "id": "SGE-18276W",
@@ -12407,7 +12386,7 @@
     "supplier_code": "SGE-18276W",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 580
+    "sort_order": 579
   },
   {
     "id": "SGE-18279W",
@@ -12428,7 +12407,7 @@
     "supplier_code": "SGE-18279W",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 581
+    "sort_order": 580
   },
   {
     "id": "SGE-18280W",
@@ -12449,7 +12428,7 @@
     "supplier_code": "SGE-18280W",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 582
+    "sort_order": 581
   },
   {
     "id": "SGE-18277W",
@@ -12470,7 +12449,7 @@
     "supplier_code": "SGE-18277W",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 583
+    "sort_order": 582
   },
   {
     "id": "SGA-21918A",
@@ -12491,7 +12470,7 @@
     "supplier_code": "SGA-21918A",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 584
+    "sort_order": 583
   },
   {
     "id": "SGA-21919A",
@@ -12512,7 +12491,7 @@
     "supplier_code": "SGA-21919A",
     "source_page": 90,
     "review_flags": [],
-    "sort_order": 585
+    "sort_order": 584
   },
   {
     "id": "SGA-21919A-1",
@@ -12533,7 +12512,7 @@
     "supplier_code": "SGA-21919A-1",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 586
+    "sort_order": 585
   },
   {
     "id": "SGA-21921S",
@@ -12554,7 +12533,7 @@
     "supplier_code": "SGA-21921S",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 587
+    "sort_order": 586
   },
   {
     "id": "SGA-21923S",
@@ -12581,7 +12560,7 @@
     "supplier_code": "SGA-21923S",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 588
+    "sort_order": 587
   },
   {
     "id": "SGA-21924S",
@@ -12602,7 +12581,7 @@
     "supplier_code": "SGA-21924S",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 589
+    "sort_order": 588
   },
   {
     "id": "SGB-220624A",
@@ -12623,7 +12602,7 @@
     "supplier_code": "SGB-220624A",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 590
+    "sort_order": 589
   },
   {
     "id": "SGB-220624B",
@@ -12644,7 +12623,7 @@
     "supplier_code": "SGB-220624B",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 591
+    "sort_order": 590
   },
   {
     "id": "SGB-220624C",
@@ -12665,7 +12644,7 @@
     "supplier_code": "SGB-220624C",
     "source_page": 91,
     "review_flags": [],
-    "sort_order": 592
+    "sort_order": 591
   },
   {
     "id": "SGB-220624D",
@@ -12686,7 +12665,7 @@
     "supplier_code": "SGB-220624D",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 593
+    "sort_order": 592
   },
   {
     "id": "SGB-220624E",
@@ -12707,7 +12686,7 @@
     "supplier_code": "SGB-220624E",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 594
+    "sort_order": 593
   },
   {
     "id": "SGB-220625E",
@@ -12728,7 +12707,7 @@
     "supplier_code": "SGB-220625E",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 595
+    "sort_order": 594
   },
   {
     "id": "SGB-220626E",
@@ -12749,7 +12728,7 @@
     "supplier_code": "SGB-220626E",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 596
+    "sort_order": 595
   },
   {
     "id": "SGZ-5408W",
@@ -12770,7 +12749,7 @@
     "supplier_code": "SGZ-5408W",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 597
+    "sort_order": 596
   },
   {
     "id": "sgz-5409W",
@@ -12791,7 +12770,7 @@
     "supplier_code": "sgz-5409W",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 598
+    "sort_order": 597
   },
   {
     "id": "SGC21025A",
@@ -12812,7 +12791,7 @@
     "supplier_code": "SGC21025A",
     "source_page": 92,
     "review_flags": [],
-    "sort_order": 599
+    "sort_order": 598
   },
   {
     "id": "SGC21026A",
@@ -12833,7 +12812,7 @@
     "supplier_code": "SGC21026A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 600
+    "sort_order": 599
   },
   {
     "id": "SGC21027A",
@@ -12854,7 +12833,7 @@
     "supplier_code": "SGC21027A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 601
+    "sort_order": 600
   },
   {
     "id": "SGC21028A",
@@ -12875,7 +12854,7 @@
     "supplier_code": "SGC21028A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 602
+    "sort_order": 601
   },
   {
     "id": "SGC21029A",
@@ -12896,7 +12875,7 @@
     "supplier_code": "SGC21029A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 603
+    "sort_order": 602
   },
   {
     "id": "SGC21030A",
@@ -12917,7 +12896,7 @@
     "supplier_code": "SGC21030A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 604
+    "sort_order": 603
   },
   {
     "id": "SGC21031A",
@@ -12938,7 +12917,7 @@
     "supplier_code": "SGC21031A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 605
+    "sort_order": 604
   },
   {
     "id": "SGC21032A",
@@ -12959,7 +12938,7 @@
     "supplier_code": "SGC21032A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 606
+    "sort_order": 605
   },
   {
     "id": "SGC21034A",
@@ -12980,7 +12959,7 @@
     "supplier_code": "SGC21034A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 607
+    "sort_order": 606
   },
   {
     "id": "SGC21035A",
@@ -13001,7 +12980,7 @@
     "supplier_code": "SGC21035A",
     "source_page": 93,
     "review_flags": [],
-    "sort_order": 608
+    "sort_order": 607
   },
   {
     "id": "SGC21036A",
@@ -13022,7 +13001,7 @@
     "supplier_code": "SGC21036A",
     "source_page": 94,
     "review_flags": [],
-    "sort_order": 609
+    "sort_order": 608
   },
   {
     "id": "SGC21037A",
@@ -13043,7 +13022,7 @@
     "supplier_code": "SGC21037A",
     "source_page": 94,
     "review_flags": [],
-    "sort_order": 610
+    "sort_order": 609
   },
   {
     "id": "SGE-22011",
@@ -13073,7 +13052,7 @@
     "supplier_code": "SGE-22011",
     "source_page": 94,
     "review_flags": [],
-    "sort_order": 611
+    "sort_order": 610
   },
   {
     "id": "SGE-22012A",
@@ -13094,7 +13073,7 @@
     "supplier_code": "SGE-22012A",
     "source_page": 94,
     "review_flags": [],
-    "sort_order": 612
+    "sort_order": 611
   },
   {
     "id": "SGE-22012A-1",
@@ -13115,7 +13094,7 @@
     "supplier_code": "SGE-22012A-1",
     "source_page": 94,
     "review_flags": [],
-    "sort_order": 613
+    "sort_order": 612
   },
   {
     "id": "SGE-22013",
@@ -13136,7 +13115,7 @@
     "supplier_code": "SGE-22013",
     "source_page": 94,
     "review_flags": [],
-    "sort_order": 614
+    "sort_order": 613
   },
   {
     "id": "SINCODIGO-024",
@@ -13158,7 +13137,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 615
+    "sort_order": 614
   },
   {
     "id": "SGE-22016",
@@ -13182,7 +13161,7 @@
     "supplier_code": "SGE-22016",
     "source_page": 95,
     "review_flags": [],
-    "sort_order": 616
+    "sort_order": 615
   },
   {
     "id": "SGE-22017",
@@ -13203,7 +13182,7 @@
     "supplier_code": "SGE-22017",
     "source_page": 95,
     "review_flags": [],
-    "sort_order": 617
+    "sort_order": 616
   },
   {
     "id": "SGE-2010301T",
@@ -13234,7 +13213,7 @@
     "supplier_code": "SGE-2010301T",
     "source_page": 95,
     "review_flags": [],
-    "sort_order": 618
+    "sort_order": 617
   },
   {
     "id": "SGE-2010302T",
@@ -13255,7 +13234,7 @@
     "supplier_code": "SGE-2010302T",
     "source_page": 95,
     "review_flags": [],
-    "sort_order": 619
+    "sort_order": 618
   },
   {
     "id": "SGE-2010303T",
@@ -13276,7 +13255,7 @@
     "supplier_code": "SGE-2010303T",
     "source_page": 95,
     "review_flags": [],
-    "sort_order": 620
+    "sort_order": 619
   },
   {
     "id": "SGE-2010304T",
@@ -13297,7 +13276,7 @@
     "supplier_code": "SGE-2010304T",
     "source_page": 96,
     "review_flags": [],
-    "sort_order": 621
+    "sort_order": 620
   },
   {
     "id": "SGE-2010306T",
@@ -13324,7 +13303,7 @@
     "supplier_code": "SGE-2010306T",
     "source_page": 96,
     "review_flags": [],
-    "sort_order": 622
+    "sort_order": 621
   },
   {
     "id": "SGE-2010307T",
@@ -13348,7 +13327,7 @@
     "supplier_code": "SGE-2010307T",
     "source_page": 96,
     "review_flags": [],
-    "sort_order": 623
+    "sort_order": 622
   },
   {
     "id": "SGE-2010309T",
@@ -13369,7 +13348,7 @@
     "supplier_code": "SGE-2010309T",
     "source_page": 96,
     "review_flags": [],
-    "sort_order": 624
+    "sort_order": 623
   },
   {
     "id": "SGE-2010310T",
@@ -13390,7 +13369,7 @@
     "supplier_code": "SGE-2010310T",
     "source_page": 96,
     "review_flags": [],
-    "sort_order": 625
+    "sort_order": 624
   },
   {
     "id": "SGL-21511A",
@@ -13421,7 +13400,7 @@
     "supplier_code": "SGL-21511A",
     "source_page": 96,
     "review_flags": [],
-    "sort_order": 626
+    "sort_order": 625
   },
   {
     "id": "SINCODIGO-025",
@@ -13443,7 +13422,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 627
+    "sort_order": 626
   },
   {
     "id": "SGL-21512A",
@@ -13464,7 +13443,7 @@
     "supplier_code": "SGL-21512A",
     "source_page": 97,
     "review_flags": [],
-    "sort_order": 628
+    "sort_order": 627
   },
   {
     "id": "SGL-21513A",
@@ -13485,7 +13464,7 @@
     "supplier_code": "SGL-21513A",
     "source_page": 97,
     "review_flags": [],
-    "sort_order": 629
+    "sort_order": 628
   },
   {
     "id": "SGL-21515A",
@@ -13513,7 +13492,7 @@
     "supplier_code": "SGL-21515A",
     "source_page": 97,
     "review_flags": [],
-    "sort_order": 630
+    "sort_order": 629
   },
   {
     "id": "SGL-21516A",
@@ -13534,7 +13513,7 @@
     "supplier_code": "SGL-21516A",
     "source_page": 97,
     "review_flags": [],
-    "sort_order": 631
+    "sort_order": 630
   },
   {
     "id": "SGL-22611A",
@@ -13555,7 +13534,7 @@
     "supplier_code": "SGL-22611A",
     "source_page": 97,
     "review_flags": [],
-    "sort_order": 632
+    "sort_order": 631
   },
   {
     "id": "SINCODIGO-026",
@@ -13578,7 +13557,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 633
+    "sort_order": 632
   },
   {
     "id": "SINCODIGO-027",
@@ -13600,7 +13579,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 634
+    "sort_order": 633
   },
   {
     "id": "SGL-22612B",
@@ -13621,7 +13600,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 635
+    "sort_order": 634
   },
   {
     "id": "SGL-22614B",
@@ -13642,7 +13621,7 @@
     "supplier_code": "SGL-22614B",
     "source_page": 98,
     "review_flags": [],
-    "sort_order": 636
+    "sort_order": 635
   },
   {
     "id": "SGL-22615B",
@@ -13663,7 +13642,7 @@
     "supplier_code": "SGL-22615B",
     "source_page": 98,
     "review_flags": [],
-    "sort_order": 637
+    "sort_order": 636
   },
   {
     "id": "SINCODIGO-028",
@@ -13685,7 +13664,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 638
+    "sort_order": 637
   },
   {
     "id": "SINCODIGO-029",
@@ -13707,7 +13686,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 639
+    "sort_order": 638
   },
   {
     "id": "SGL-22616B",
@@ -13728,7 +13707,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 640
+    "sort_order": 639
   },
   {
     "id": "SGK-220226A",
@@ -13749,7 +13728,7 @@
     "supplier_code": "SGK-220226A",
     "source_page": 98,
     "review_flags": [],
-    "sort_order": 641
+    "sort_order": 640
   },
   {
     "id": "SGK-220227B",
@@ -13770,7 +13749,7 @@
     "supplier_code": "SGK-220227B",
     "source_page": 98,
     "review_flags": [],
-    "sort_order": 642
+    "sort_order": 641
   },
   {
     "id": "SGK-220228B",
@@ -13791,7 +13770,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 643
+    "sort_order": 642
   },
   {
     "id": "SGK-220229S",
@@ -13812,7 +13791,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 644
+    "sort_order": 643
   },
   {
     "id": "SGK-220232B",
@@ -13833,7 +13812,7 @@
     "supplier_code": "SGK-220232B",
     "source_page": 98,
     "review_flags": [],
-    "sort_order": 645
+    "sort_order": 644
   },
   {
     "id": "SINCODIGO-030",
@@ -13856,7 +13835,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 646
+    "sort_order": 645
   },
   {
     "id": "SGM-202201",
@@ -13883,7 +13862,7 @@
     "supplier_code": "SGM-202201",
     "source_page": 99,
     "review_flags": [],
-    "sort_order": 647
+    "sort_order": 646
   },
   {
     "id": "SGM-202202",
@@ -13904,7 +13883,7 @@
     "supplier_code": "SGM-202202",
     "source_page": 99,
     "review_flags": [],
-    "sort_order": 648
+    "sort_order": 647
   },
   {
     "id": "SGM-202203",
@@ -13925,7 +13904,7 @@
     "supplier_code": "SGM-202203",
     "source_page": 99,
     "review_flags": [],
-    "sort_order": 649
+    "sort_order": 648
   },
   {
     "id": "SGM-202204",
@@ -13946,7 +13925,7 @@
     "supplier_code": "SGM-202204",
     "source_page": 99,
     "review_flags": [],
-    "sort_order": 650
+    "sort_order": 649
   },
   {
     "id": "SGM-202207",
@@ -13973,7 +13952,7 @@
     "supplier_code": "SGM-202207",
     "source_page": 99,
     "review_flags": [],
-    "sort_order": 651
+    "sort_order": 650
   },
   {
     "id": "SGM-202208",
@@ -13994,7 +13973,7 @@
     "supplier_code": "SGM-202208",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 652
+    "sort_order": 651
   },
   {
     "id": "SGM-202209",
@@ -14015,7 +13994,7 @@
     "supplier_code": "SGM-202209",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 653
+    "sort_order": 652
   },
   {
     "id": "SGM-202210",
@@ -14036,7 +14015,7 @@
     "supplier_code": "SGM-202210",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 654
+    "sort_order": 653
   },
   {
     "id": "SGM-202211",
@@ -14057,7 +14036,7 @@
     "supplier_code": "SGM-202211",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 655
+    "sort_order": 654
   },
   {
     "id": "SGM-202212",
@@ -14078,7 +14057,7 @@
     "supplier_code": "SGM-202212",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 656
+    "sort_order": 655
   },
   {
     "id": "SGS-21026A",
@@ -14099,7 +14078,7 @@
     "supplier_code": "SGS-21026A",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 657
+    "sort_order": 656
   },
   {
     "id": "SGS-21027A",
@@ -14120,7 +14099,7 @@
     "supplier_code": "SGS-21027A",
     "source_page": 100,
     "review_flags": [],
-    "sort_order": 658
+    "sort_order": 657
   },
   {
     "id": "SGS-21029A",
@@ -14144,7 +14123,7 @@
     "supplier_code": "SGS-21029A",
     "source_page": 101,
     "review_flags": [],
-    "sort_order": 659
+    "sort_order": 658
   },
   {
     "id": "SGQ-201501",
@@ -14168,7 +14147,7 @@
     "supplier_code": "SGQ-201501",
     "source_page": 101,
     "review_flags": [],
-    "sort_order": 660
+    "sort_order": 659
   },
   {
     "id": "SGQ-201502",
@@ -14189,7 +14168,7 @@
     "supplier_code": "SGQ-201502",
     "source_page": 101,
     "review_flags": [],
-    "sort_order": 661
+    "sort_order": 660
   },
   {
     "id": "SGQ-201503",
@@ -14212,7 +14191,7 @@
     "review_flags": [
       "categoría no detectada"
     ],
-    "sort_order": 662
+    "sort_order": 661
   },
   {
     "id": "SGQ-201506",
@@ -14233,7 +14212,7 @@
     "supplier_code": "SGQ-201506",
     "source_page": 101,
     "review_flags": [],
-    "sort_order": 663
+    "sort_order": 662
   },
   {
     "id": "SGQ-201507",
@@ -14254,7 +14233,7 @@
     "supplier_code": "SGQ-201507",
     "source_page": 101,
     "review_flags": [],
-    "sort_order": 664
+    "sort_order": 663
   },
   {
     "id": "SGQ-201508",
@@ -14278,7 +14257,7 @@
     "supplier_code": "SGQ-201508",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 665
+    "sort_order": 664
   },
   {
     "id": "SGQ-201509",
@@ -14299,7 +14278,7 @@
     "supplier_code": "SGQ-201509",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 666
+    "sort_order": 665
   },
   {
     "id": "SGQ-201510",
@@ -14320,7 +14299,7 @@
     "supplier_code": "SGQ-201510",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 667
+    "sort_order": 666
   },
   {
     "id": "SGQ-201514",
@@ -14341,7 +14320,7 @@
     "supplier_code": "SGQ-201514",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 668
+    "sort_order": 667
   },
   {
     "id": "SGQ-20058A",
@@ -14362,7 +14341,7 @@
     "supplier_code": "SGQ-20058A",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 669
+    "sort_order": 668
   },
   {
     "id": "SGQ-20059A",
@@ -14383,7 +14362,7 @@
     "supplier_code": "SGQ-20059A",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 670
+    "sort_order": 669
   },
   {
     "id": "SGQ-20060A",
@@ -14404,7 +14383,7 @@
     "supplier_code": "SGQ-20060A",
     "source_page": 102,
     "review_flags": [],
-    "sort_order": 671
+    "sort_order": 670
   },
   {
     "id": "SGQ-20061A",
@@ -14425,7 +14404,7 @@
     "supplier_code": "SGQ-20061A",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 672
+    "sort_order": 671
   },
   {
     "id": "SGQ-20064B",
@@ -14446,7 +14425,7 @@
     "supplier_code": "SGQ-20064B",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 673
+    "sort_order": 672
   },
   {
     "id": "SGQ-20065B",
@@ -14467,7 +14446,7 @@
     "supplier_code": "SGQ-20065B",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 674
+    "sort_order": 673
   },
   {
     "id": "SGQ-20062S",
@@ -14488,7 +14467,7 @@
     "supplier_code": "SGQ-20062S",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 675
+    "sort_order": 674
   },
   {
     "id": "SG-20001T",
@@ -14509,7 +14488,7 @@
     "supplier_code": "SG-20001T",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 676
+    "sort_order": 675
   },
   {
     "id": "SG-20002T",
@@ -14530,7 +14509,7 @@
     "supplier_code": "SG-20002T",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 677
+    "sort_order": 676
   },
   {
     "id": "SG-20003T",
@@ -14551,7 +14530,7 @@
     "supplier_code": "SG-20003T",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 678
+    "sort_order": 677
   },
   {
     "id": "SG-20004T",
@@ -14572,7 +14551,7 @@
     "supplier_code": "SG-20004T",
     "source_page": 103,
     "review_flags": [],
-    "sort_order": 679
+    "sort_order": 678
   },
   {
     "id": "SG-20005T",
@@ -14593,7 +14572,7 @@
     "supplier_code": "SG-20005T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 680
+    "sort_order": 679
   },
   {
     "id": "SG-20006T",
@@ -14614,7 +14593,7 @@
     "supplier_code": "SG-20006T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 681
+    "sort_order": 680
   },
   {
     "id": "SG-20007T",
@@ -14635,7 +14614,7 @@
     "supplier_code": "SG-20007T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 682
+    "sort_order": 681
   },
   {
     "id": "SG-20008T",
@@ -14656,7 +14635,7 @@
     "supplier_code": "SG-20008T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 683
+    "sort_order": 682
   },
   {
     "id": "SG-20009T",
@@ -14677,7 +14656,7 @@
     "supplier_code": "SG-20009T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 684
+    "sort_order": 683
   },
   {
     "id": "SG-20010T",
@@ -14698,7 +14677,7 @@
     "supplier_code": "SG-20010T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 685
+    "sort_order": 684
   },
   {
     "id": "SG-20011T",
@@ -14719,7 +14698,7 @@
     "supplier_code": "SG-20011T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 686
+    "sort_order": 685
   },
   {
     "id": "SG-20012T",
@@ -14740,7 +14719,7 @@
     "supplier_code": "SG-20012T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 687
+    "sort_order": 686
   },
   {
     "id": "SG-20016T",
@@ -14761,7 +14740,7 @@
     "supplier_code": "SG-20016T",
     "source_page": 104,
     "review_flags": [],
-    "sort_order": 688
+    "sort_order": 687
   },
   {
     "id": "SG-20017T",
@@ -14782,7 +14761,7 @@
     "supplier_code": "SG-20017T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 689
+    "sort_order": 688
   },
   {
     "id": "SG-20018T",
@@ -14803,7 +14782,7 @@
     "supplier_code": "SG-20018T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 690
+    "sort_order": 689
   },
   {
     "id": "SG-20019T",
@@ -14824,7 +14803,7 @@
     "supplier_code": "SG-20019T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 691
+    "sort_order": 690
   },
   {
     "id": "SG-20020T",
@@ -14845,7 +14824,7 @@
     "supplier_code": "SG-20020T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 692
+    "sort_order": 691
   },
   {
     "id": "SG-20021T",
@@ -14866,7 +14845,7 @@
     "supplier_code": "SG-20021T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 693
+    "sort_order": 692
   },
   {
     "id": "SG-20022T",
@@ -14887,7 +14866,7 @@
     "supplier_code": "SG-20022T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 694
+    "sort_order": 693
   },
   {
     "id": "SG-20023T",
@@ -14908,7 +14887,7 @@
     "supplier_code": "SG-20023T",
     "source_page": 105,
     "review_flags": [],
-    "sort_order": 695
+    "sort_order": 694
   },
   {
     "id": "SG-19008T",
@@ -14929,7 +14908,7 @@
     "supplier_code": "SG-19008T",
     "source_page": 106,
     "review_flags": [],
-    "sort_order": 696
+    "sort_order": 695
   },
   {
     "id": "SG-19022T",
@@ -14950,7 +14929,7 @@
     "supplier_code": "SG-19022T",
     "source_page": 106,
     "review_flags": [],
-    "sort_order": 697
+    "sort_order": 696
   },
   {
     "id": "SG-19019T",
@@ -14971,7 +14950,7 @@
     "supplier_code": "SG-19019T",
     "source_page": 106,
     "review_flags": [],
-    "sort_order": 698
+    "sort_order": 697
   },
   {
     "id": "SG-18033T",
@@ -14992,7 +14971,7 @@
     "supplier_code": "SG-18033T",
     "source_page": 106,
     "review_flags": [],
-    "sort_order": 699
+    "sort_order": 698
   },
   {
     "id": "SG-18032T",
@@ -15013,7 +14992,7 @@
     "supplier_code": "SG-18032T",
     "source_page": 106,
     "review_flags": [],
-    "sort_order": 700
+    "sort_order": 699
   },
   {
     "id": "SG-18031T",
@@ -15034,7 +15013,7 @@
     "supplier_code": "SG-18031T",
     "source_page": 106,
     "review_flags": [],
-    "sort_order": 701
+    "sort_order": 700
   },
   {
     "id": "SG-18034T",
@@ -15055,7 +15034,7 @@
     "supplier_code": "SG-18034T",
     "source_page": 107,
     "review_flags": [],
-    "sort_order": 702
+    "sort_order": 701
   },
   {
     "id": "SGE-18262W",
@@ -15076,7 +15055,7 @@
     "supplier_code": "SGE-18262W",
     "source_page": 107,
     "review_flags": [],
-    "sort_order": 703
+    "sort_order": 702
   },
   {
     "id": "SGE-18263W",
@@ -15097,7 +15076,7 @@
     "supplier_code": "SGE-18263W",
     "source_page": 107,
     "review_flags": [],
-    "sort_order": 704
+    "sort_order": 703
   },
   {
     "id": "SGE-18065W",
@@ -15136,7 +15115,7 @@
     "supplier_code": "SGE-18065W",
     "source_page": 107,
     "review_flags": [],
-    "sort_order": 705
+    "sort_order": 704
   },
   {
     "id": "SGE-",
@@ -15157,7 +15136,7 @@
     "supplier_code": "SGE-",
     "source_page": 107,
     "review_flags": [],
-    "sort_order": 706
+    "sort_order": 705
   },
   {
     "id": "18063W",
@@ -15178,7 +15157,7 @@
     "supplier_code": "18063W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 707
+    "sort_order": 706
   },
   {
     "id": "SGZ-20232W",
@@ -15199,7 +15178,7 @@
     "supplier_code": "SGZ-20232W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 708
+    "sort_order": 707
   },
   {
     "id": "SGZ-20233W",
@@ -15220,7 +15199,7 @@
     "supplier_code": "SGZ-20233W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 709
+    "sort_order": 708
   },
   {
     "id": "SGZ-20234W",
@@ -15241,7 +15220,7 @@
     "supplier_code": "SGZ-20234W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 710
+    "sort_order": 709
   },
   {
     "id": "SGZ-20235W",
@@ -15262,7 +15241,7 @@
     "supplier_code": "SGZ-20235W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 711
+    "sort_order": 710
   },
   {
     "id": "SGZ-20236W",
@@ -15283,7 +15262,7 @@
     "supplier_code": "SGZ-20236W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 712
+    "sort_order": 711
   },
   {
     "id": "SGZ-20237W",
@@ -15304,7 +15283,7 @@
     "supplier_code": "SGZ-20237W",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 713
+    "sort_order": 712
   },
   {
     "id": "SGZ-",
@@ -15325,7 +15304,7 @@
     "supplier_code": "SGZ-",
     "source_page": 108,
     "review_flags": [],
-    "sort_order": 714
+    "sort_order": 713
   },
   {
     "id": "20239W",
@@ -15346,7 +15325,7 @@
     "review_flags": [
       "sin foto"
     ],
-    "sort_order": 715
+    "sort_order": 714
   },
   {
     "id": "SGZ-20240W",
@@ -15367,7 +15346,7 @@
     "supplier_code": "SGZ-20240W",
     "source_page": 109,
     "review_flags": [],
-    "sort_order": 716
+    "sort_order": 715
   },
   {
     "id": "SGZ-20241W",
@@ -15388,7 +15367,7 @@
     "supplier_code": "SGZ-20241W",
     "source_page": 109,
     "review_flags": [],
-    "sort_order": 717
+    "sort_order": 716
   },
   {
     "id": "SGZ-20242W",
@@ -15409,7 +15388,7 @@
     "supplier_code": "SGZ-20242W",
     "source_page": 109,
     "review_flags": [],
-    "sort_order": 718
+    "sort_order": 717
   },
   {
     "id": "SGQ-19108A",
@@ -15430,7 +15409,7 @@
     "supplier_code": "SGQ-19108A",
     "source_page": 109,
     "review_flags": [],
-    "sort_order": 719
+    "sort_order": 718
   },
   {
     "id": "SGQ-19109A",
@@ -15451,7 +15430,7 @@
     "supplier_code": "SGQ-19109A",
     "source_page": 109,
     "review_flags": [],
-    "sort_order": 720
+    "sort_order": 719
   },
   {
     "id": "SGQ-19110A",
@@ -15472,7 +15451,7 @@
     "supplier_code": "SGQ-19110A",
     "source_page": 109,
     "review_flags": [],
-    "sort_order": 721
+    "sort_order": 720
   },
   {
     "id": "SGQ-19111A",
@@ -15493,7 +15472,7 @@
     "supplier_code": "SGQ-19111A",
     "source_page": 110,
     "review_flags": [],
-    "sort_order": 722
+    "sort_order": 721
   },
   {
     "id": "SGQ-19112A",
@@ -15514,7 +15493,7 @@
     "supplier_code": "SGQ-19112A",
     "source_page": 110,
     "review_flags": [],
-    "sort_order": 723
+    "sort_order": 722
   },
   {
     "id": "SGQ-19113A",
@@ -15535,7 +15514,7 @@
     "supplier_code": "SGQ-19113A",
     "source_page": 110,
     "review_flags": [],
-    "sort_order": 724
+    "sort_order": 723
   },
   {
     "id": "SGQ-19114A",
@@ -15556,7 +15535,7 @@
     "supplier_code": "SGQ-19114A",
     "source_page": 110,
     "review_flags": [],
-    "sort_order": 725
+    "sort_order": 724
   },
   {
     "id": "SGQ-19115A",
@@ -15577,7 +15556,7 @@
     "supplier_code": "SGQ-19115A",
     "source_page": 110,
     "review_flags": [],
-    "sort_order": 726
+    "sort_order": 725
   },
   {
     "id": "SGQ-19116A",
@@ -15598,7 +15577,7 @@
     "supplier_code": "SGQ-19116A",
     "source_page": 110,
     "review_flags": [],
-    "sort_order": 727
+    "sort_order": 726
   },
   {
     "id": "SGQ-19117A",
@@ -15619,7 +15598,7 @@
     "supplier_code": "SGQ-19117A",
     "source_page": 111,
     "review_flags": [],
-    "sort_order": 728
+    "sort_order": 727
   },
   {
     "id": "SGQ-19118C",
@@ -15640,7 +15619,7 @@
     "supplier_code": "SGQ-19118C",
     "source_page": 111,
     "review_flags": [],
-    "sort_order": 729
+    "sort_order": 728
   },
   {
     "id": "SGQ-19121A",
@@ -15661,7 +15640,7 @@
     "supplier_code": "SGQ-19121A",
     "source_page": 111,
     "review_flags": [],
-    "sort_order": 730
+    "sort_order": 729
   },
   {
     "id": "SGQ-19122A",
@@ -15682,7 +15661,7 @@
     "supplier_code": "SGQ-19122A",
     "source_page": 111,
     "review_flags": [],
-    "sort_order": 731
+    "sort_order": 730
   },
   {
     "id": "SGQ-19123A",
@@ -15703,7 +15682,7 @@
     "supplier_code": "SGQ-19123A",
     "source_page": 111,
     "review_flags": [],
-    "sort_order": 732
+    "sort_order": 731
   },
   {
     "id": "SGQ-19124A",
@@ -15724,7 +15703,7 @@
     "supplier_code": "SGQ-19124A",
     "source_page": 111,
     "review_flags": [],
-    "sort_order": 733
+    "sort_order": 732
   },
   {
     "id": "SGQ-19126B",
@@ -15745,7 +15724,7 @@
     "supplier_code": "SGQ-19126B",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 734
+    "sort_order": 733
   },
   {
     "id": "SGQ-19127B",
@@ -15766,7 +15745,7 @@
     "supplier_code": "SGQ-19127B",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 735
+    "sort_order": 734
   },
   {
     "id": "SGQ-19128B",
@@ -15787,7 +15766,7 @@
     "supplier_code": "SGQ-19128B",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 736
+    "sort_order": 735
   },
   {
     "id": "SGL-19054A",
@@ -15808,7 +15787,7 @@
     "supplier_code": "SGL-19054A",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 737
+    "sort_order": 736
   },
   {
     "id": "SGQ-19193A",
@@ -15829,7 +15808,7 @@
     "supplier_code": "SGQ-19193A",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 738
+    "sort_order": 737
   },
   {
     "id": "SGQ-19194A",
@@ -15850,7 +15829,7 @@
     "supplier_code": "SGQ-19194A",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 739
+    "sort_order": 738
   },
   {
     "id": "SGQ-19195A",
@@ -15871,7 +15850,7 @@
     "supplier_code": "SGQ-19195A",
     "source_page": 112,
     "review_flags": [],
-    "sort_order": 740
+    "sort_order": 739
   },
   {
     "id": "SGQ-19196A",
@@ -15892,7 +15871,7 @@
     "supplier_code": "SGQ-19196A",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 741
+    "sort_order": 740
   },
   {
     "id": "SGQ-19197S",
@@ -15913,7 +15892,7 @@
     "supplier_code": "SGQ-19197S",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 742
+    "sort_order": 741
   },
   {
     "id": "SGQ-19199S",
@@ -15934,7 +15913,7 @@
     "supplier_code": "SGQ-19199S",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 743
+    "sort_order": 742
   },
   {
     "id": "SGQ-19200S",
@@ -15955,7 +15934,7 @@
     "supplier_code": "SGQ-19200S",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 744
+    "sort_order": 743
   },
   {
     "id": "SGY-19118A",
@@ -15976,7 +15955,7 @@
     "supplier_code": "SGY-19118A",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 745
+    "sort_order": 744
   },
   {
     "id": "SGY-19119A",
@@ -15997,7 +15976,7 @@
     "supplier_code": "SGY-19119A",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 746
+    "sort_order": 745
   },
   {
     "id": "SGY-19120A",
@@ -16018,7 +15997,7 @@
     "supplier_code": "SGY-19120A",
     "source_page": 113,
     "review_flags": [],
-    "sort_order": 747
+    "sort_order": 746
   },
   {
     "id": "SGY-19123A",
@@ -16039,7 +16018,7 @@
     "supplier_code": "SGY-19123A",
     "source_page": 114,
     "review_flags": [],
-    "sort_order": 748
+    "sort_order": 747
   },
   {
     "id": "SGY-19124A",
@@ -16060,7 +16039,7 @@
     "supplier_code": "SGY-19124A",
     "source_page": 114,
     "review_flags": [],
-    "sort_order": 749
+    "sort_order": 748
   },
   {
     "id": "SGY-19125A",
@@ -16081,7 +16060,7 @@
     "supplier_code": "SGY-19125A",
     "source_page": 114,
     "review_flags": [],
-    "sort_order": 750
+    "sort_order": 749
   },
   {
     "id": "SGY-19122A",
@@ -16102,7 +16081,7 @@
     "supplier_code": "SGY-19122A",
     "source_page": 114,
     "review_flags": [],
-    "sort_order": 751
+    "sort_order": 750
   },
   {
     "id": "SGY-19168A",
@@ -16124,7 +16103,7 @@
     "supplier_code": "SGY-19168A",
     "source_page": 114,
     "review_flags": [],
-    "sort_order": 752
+    "sort_order": 751
   },
   {
     "id": "SGY-19169A",
@@ -16147,7 +16126,7 @@
     "supplier_code": "SGY-19169A",
     "source_page": 114,
     "review_flags": [],
-    "sort_order": 753
+    "sort_order": 752
   },
   {
     "id": "SGY-19170A",
@@ -16168,7 +16147,7 @@
     "supplier_code": "SGY-19170A",
     "source_page": 115,
     "review_flags": [],
-    "sort_order": 754
+    "sort_order": 753
   },
   {
     "id": "SGY-19171A",
@@ -16189,7 +16168,7 @@
     "supplier_code": "SGY-19171A",
     "source_page": 115,
     "review_flags": [],
-    "sort_order": 755
+    "sort_order": 754
   },
   {
     "id": "SGY-19173A",
@@ -16210,7 +16189,7 @@
     "supplier_code": "SGY-19173A",
     "source_page": 115,
     "review_flags": [],
-    "sort_order": 756
+    "sort_order": 755
   },
   {
     "id": "SGY-19174A",
@@ -16231,7 +16210,7 @@
     "supplier_code": "SGY-19174A",
     "source_page": 115,
     "review_flags": [],
-    "sort_order": 757
+    "sort_order": 756
   },
   {
     "id": "SGY-20123A",
@@ -16252,7 +16231,7 @@
     "supplier_code": "SGY-20123A",
     "source_page": 115,
     "review_flags": [],
-    "sort_order": 758
+    "sort_order": 757
   },
   {
     "id": "SGY-20124A",
@@ -16273,7 +16252,7 @@
     "supplier_code": "SGY-20124A",
     "source_page": 116,
     "review_flags": [],
-    "sort_order": 759
+    "sort_order": 758
   },
   {
     "id": "SGY-20125A",
@@ -16294,7 +16273,7 @@
     "supplier_code": "SGY-20125A",
     "source_page": 116,
     "review_flags": [],
-    "sort_order": 760
+    "sort_order": 759
   },
   {
     "id": "SGY-20126A",
@@ -16315,7 +16294,7 @@
     "supplier_code": "SGY-20126A",
     "source_page": 116,
     "review_flags": [],
-    "sort_order": 761
+    "sort_order": 760
   },
   {
     "id": "SGY-20127S",
@@ -16336,7 +16315,7 @@
     "supplier_code": "SGY-20127S",
     "source_page": 116,
     "review_flags": [],
-    "sort_order": 762
+    "sort_order": 761
   },
   {
     "id": "SGY-20132B",
@@ -16357,7 +16336,7 @@
     "supplier_code": "SGY-20132B",
     "source_page": 116,
     "review_flags": [],
-    "sort_order": 763
+    "sort_order": 762
   },
   {
     "id": "SGY-20133B",
@@ -16378,7 +16357,7 @@
     "supplier_code": "SGY-20133B",
     "source_page": 116,
     "review_flags": [],
-    "sort_order": 764
+    "sort_order": 763
   },
   {
     "id": "SGY-20134B",
@@ -16399,7 +16378,7 @@
     "supplier_code": "SGY-20134B",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 765
+    "sort_order": 764
   },
   {
     "id": "SGZ-16845W",
@@ -16420,7 +16399,7 @@
     "supplier_code": "SGZ-16845W",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 766
+    "sort_order": 765
   },
   {
     "id": "SGZ-16846W",
@@ -16441,7 +16420,7 @@
     "supplier_code": "SGZ-16846W",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 767
+    "sort_order": 766
   },
   {
     "id": "SGZ-16847W",
@@ -16462,7 +16441,7 @@
     "supplier_code": "SGZ-16847W",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 768
+    "sort_order": 767
   },
   {
     "id": "SGZ-192054W",
@@ -16483,7 +16462,7 @@
     "supplier_code": "SGZ-192054W",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 769
+    "sort_order": 768
   },
   {
     "id": "SGZ-192055W",
@@ -16504,7 +16483,7 @@
     "supplier_code": "SGZ-192055W",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 770
+    "sort_order": 769
   },
   {
     "id": "SGZ-191010W",
@@ -16525,7 +16504,7 @@
     "supplier_code": "SGZ-191010W",
     "source_page": 117,
     "review_flags": [],
-    "sort_order": 771
+    "sort_order": 770
   },
   {
     "id": "SGZ-191012W",
@@ -16546,7 +16525,7 @@
     "supplier_code": "SGZ-191012W",
     "source_page": 118,
     "review_flags": [],
-    "sort_order": 772
+    "sort_order": 771
   },
   {
     "id": "SGZ-191013W",
@@ -16567,7 +16546,7 @@
     "supplier_code": "SGZ-191013W",
     "source_page": 118,
     "review_flags": [],
-    "sort_order": 773
+    "sort_order": 772
   },
   {
     "id": "SGZ-191015W",
@@ -16588,7 +16567,7 @@
     "supplier_code": "SGZ-191015W",
     "source_page": 118,
     "review_flags": [],
-    "sort_order": 774
+    "sort_order": 773
   },
   {
     "id": "SGZ-16878W",
@@ -16609,7 +16588,7 @@
     "supplier_code": "SGZ-16878W",
     "source_page": 118,
     "review_flags": [],
-    "sort_order": 775
+    "sort_order": 774
   },
   {
     "id": "SGZ-16879W",
@@ -16630,7 +16609,7 @@
     "supplier_code": "SGZ-16879W",
     "source_page": 118,
     "review_flags": [],
-    "sort_order": 776
+    "sort_order": 775
   },
   {
     "id": "SGZ-16854W",
@@ -16653,7 +16632,7 @@
     "review_flags": [
       "categoría no detectada"
     ],
-    "sort_order": 777
+    "sort_order": 776
   },
   {
     "id": "SGZ-16854W-P118",
@@ -16676,7 +16655,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 778
+    "sort_order": 777
   },
   {
     "id": "SGZ-16852W",
@@ -16697,7 +16676,7 @@
     "supplier_code": "SGZ-16852W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 779
+    "sort_order": 778
   },
   {
     "id": "SGZ-190979W",
@@ -16718,7 +16697,7 @@
     "supplier_code": "SGZ-190979W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 780
+    "sort_order": 779
   },
   {
     "id": "SGZ-190980W",
@@ -16739,7 +16718,7 @@
     "supplier_code": "SGZ-190980W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 781
+    "sort_order": 780
   },
   {
     "id": "SGZ-190981W",
@@ -16760,7 +16739,7 @@
     "supplier_code": "SGZ-190981W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 782
+    "sort_order": 781
   },
   {
     "id": "SGZ-190982W",
@@ -16781,7 +16760,7 @@
     "supplier_code": "SGZ-190982W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 783
+    "sort_order": 782
   },
   {
     "id": "SGZ-190983W",
@@ -16802,7 +16781,7 @@
     "supplier_code": "SGZ-190983W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 784
+    "sort_order": 783
   },
   {
     "id": "SGZ-192072W",
@@ -16823,7 +16802,7 @@
     "supplier_code": "SGZ-192072W",
     "source_page": 119,
     "review_flags": [],
-    "sort_order": 785
+    "sort_order": 784
   },
   {
     "id": "SGZ-190969W",
@@ -16844,7 +16823,7 @@
     "supplier_code": "SGZ-190969W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 786
+    "sort_order": 785
   },
   {
     "id": "SGZ-192073W",
@@ -16865,7 +16844,7 @@
     "supplier_code": "SGZ-192073W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 787
+    "sort_order": 786
   },
   {
     "id": "SGZ-192074W",
@@ -16886,7 +16865,7 @@
     "supplier_code": "SGZ-192074W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 788
+    "sort_order": 787
   },
   {
     "id": "SGZ-70062W",
@@ -16907,7 +16886,7 @@
     "supplier_code": "SGZ-70062W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 789
+    "sort_order": 788
   },
   {
     "id": "SGZ-70063W",
@@ -16928,7 +16907,7 @@
     "supplier_code": "SGZ-70063W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 790
+    "sort_order": 789
   },
   {
     "id": "SGZ-70064W",
@@ -16949,7 +16928,7 @@
     "supplier_code": "SGZ-70064W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 791
+    "sort_order": 790
   },
   {
     "id": "SGZ-70065W",
@@ -16970,7 +16949,7 @@
     "supplier_code": "SGZ-70065W",
     "source_page": 120,
     "review_flags": [],
-    "sort_order": 792
+    "sort_order": 791
   },
   {
     "id": "SGZ-70066w",
@@ -16991,7 +16970,7 @@
     "supplier_code": "SGZ-70066w",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 793
+    "sort_order": 792
   },
   {
     "id": "SGZ-70068w",
@@ -17012,7 +16991,7 @@
     "supplier_code": "SGZ-70068w",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 794
+    "sort_order": 793
   },
   {
     "id": "SGZ-70069w",
@@ -17033,7 +17012,7 @@
     "supplier_code": "SGZ-70069w",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 795
+    "sort_order": 794
   },
   {
     "id": "SGZ-220624",
@@ -17054,7 +17033,7 @@
     "supplier_code": "SGZ-220624",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 796
+    "sort_order": 795
   },
   {
     "id": "SGZ-220625",
@@ -17075,7 +17054,7 @@
     "supplier_code": "SGZ-220625",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 797
+    "sort_order": 796
   },
   {
     "id": "SGZ-220626",
@@ -17096,7 +17075,7 @@
     "supplier_code": "SGZ-220626",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 798
+    "sort_order": 797
   },
   {
     "id": "SGZ-220627",
@@ -17117,7 +17096,7 @@
     "supplier_code": "SGZ-220627",
     "source_page": 121,
     "review_flags": [],
-    "sort_order": 799
+    "sort_order": 798
   },
   {
     "id": "SGZ-220628",
@@ -17138,7 +17117,7 @@
     "supplier_code": "SGZ-220628",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 800
+    "sort_order": 799
   },
   {
     "id": "SGZ-220631",
@@ -17159,7 +17138,7 @@
     "supplier_code": "SGZ-220631",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 801
+    "sort_order": 800
   },
   {
     "id": "SG-19002T",
@@ -17180,7 +17159,7 @@
     "supplier_code": "SG-19002T",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 802
+    "sort_order": 801
   },
   {
     "id": "SG-18019T",
@@ -17201,7 +17180,7 @@
     "supplier_code": "SG-18019T",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 803
+    "sort_order": 802
   },
   {
     "id": "SG-18007T",
@@ -17222,7 +17201,7 @@
     "supplier_code": "SG-18007T",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 804
+    "sort_order": 803
   },
   {
     "id": "TABLESETSERIES",
@@ -17243,7 +17222,7 @@
     "supplier_code": "TABLESETSERIES",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 805
+    "sort_order": 804
   },
   {
     "id": "SGA-83769A",
@@ -17264,7 +17243,7 @@
     "supplier_code": "SGA-83769A",
     "source_page": 122,
     "review_flags": [],
-    "sort_order": 806
+    "sort_order": 805
   },
   {
     "id": "SGA-83770A",
@@ -17285,7 +17264,7 @@
     "supplier_code": "SGA-83770A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 807
+    "sort_order": 806
   },
   {
     "id": "SGA-83771A",
@@ -17306,7 +17285,7 @@
     "supplier_code": "SGA-83771A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 808
+    "sort_order": 807
   },
   {
     "id": "SGA-83772A",
@@ -17327,7 +17306,7 @@
     "supplier_code": "SGA-83772A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 809
+    "sort_order": 808
   },
   {
     "id": "SGA-83773A",
@@ -17348,7 +17327,7 @@
     "supplier_code": "SGA-83773A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 810
+    "sort_order": 809
   },
   {
     "id": "SGA-83774A",
@@ -17369,7 +17348,7 @@
     "supplier_code": "SGA-83774A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 811
+    "sort_order": 810
   },
   {
     "id": "SGA-83775A",
@@ -17390,7 +17369,7 @@
     "supplier_code": "SGA-83775A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 812
+    "sort_order": 811
   },
   {
     "id": "SGC-2022637A",
@@ -17412,7 +17391,7 @@
     "supplier_code": "SGC-2022637A",
     "source_page": 123,
     "review_flags": [],
-    "sort_order": 813
+    "sort_order": 812
   },
   {
     "id": "SGC-2022638A",
@@ -17433,7 +17412,7 @@
     "supplier_code": "SGC-2022638A",
     "source_page": 124,
     "review_flags": [],
-    "sort_order": 814
+    "sort_order": 813
   },
   {
     "id": "SGC-2022639A",
@@ -17454,7 +17433,7 @@
     "supplier_code": "SGC-2022639A",
     "source_page": 124,
     "review_flags": [],
-    "sort_order": 815
+    "sort_order": 814
   },
   {
     "id": "SGC-2022640A",
@@ -17475,7 +17454,7 @@
     "supplier_code": "SGC-2022640A",
     "source_page": 124,
     "review_flags": [],
-    "sort_order": 816
+    "sort_order": 815
   },
   {
     "id": "SGC-2022641A",
@@ -17496,7 +17475,7 @@
     "supplier_code": "SGC-2022641A",
     "source_page": 124,
     "review_flags": [],
-    "sort_order": 817
+    "sort_order": 816
   },
   {
     "id": "SGC-2022642A",
@@ -17517,7 +17496,7 @@
     "supplier_code": "SGC-2022642A",
     "source_page": 124,
     "review_flags": [],
-    "sort_order": 818
+    "sort_order": 817
   },
   {
     "id": "SGE-18266W",
@@ -17538,7 +17517,7 @@
     "supplier_code": "SGE-18266W",
     "source_page": 124,
     "review_flags": [],
-    "sort_order": 819
+    "sort_order": 818
   },
   {
     "id": "SGE-18266W-P124",
@@ -17561,7 +17540,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 820
+    "sort_order": 819
   },
   {
     "id": "SGE-18266W-P125",
@@ -17576,7 +17555,27 @@
     "variants": [
       {
         "medidas": "96\" Table: 96\"L x 40\"W x 30\"H Top Thickness: 2½\" Clearance Under Apron: 25¾\" Space Between Legs at Ends: 37\" Space Between Legs at Sides: 89½\""
-      },
+      }
+    ],
+    "published": false,
+    "supplier_code": "SGE-18266W",
+    "source_page": 125,
+    "review_flags": [
+      "código repetido en el PDF"
+    ],
+    "sort_order": 820
+  },
+  {
+    "id": "SGE-18266W-P125-2",
+    "name": "Teak Dining Table",
+    "name_es": "",
+    "original_name": "Teak Dining Table",
+    "category": "Dining Tables",
+    "material": "Teak solid wood",
+    "images": [
+      "/public-objects/furniture/619cee90b1e8f330ae46de190984cdbc65091326a9522589162d2b4bbfa59394.jpg"
+    ],
+    "variants": [
       {
         "medidas": "108\" Table: 108\"L x 40\"W x 30\"H Top Thickness: 2½\" Clearance Under Apron: 25¾\" Space Between Legs at Ends: 37\" Space Between Legs at Sides: 101½\""
       }
@@ -17608,7 +17607,7 @@
     "supplier_code": "SGE-18268W",
     "source_page": 125,
     "review_flags": [],
-    "sort_order": 823
+    "sort_order": 822
   },
   {
     "id": "SGE-18281W",
@@ -17629,7 +17628,7 @@
     "supplier_code": "SGE-18281W",
     "source_page": 125,
     "review_flags": [],
-    "sort_order": 824
+    "sort_order": 823
   },
   {
     "id": "SGE-18267W",
@@ -17650,7 +17649,7 @@
     "supplier_code": "SGE-18267W",
     "source_page": 125,
     "review_flags": [],
-    "sort_order": 825
+    "sort_order": 824
   },
   {
     "id": "SG-20025T",
@@ -17671,7 +17670,7 @@
     "supplier_code": "SG-20025T",
     "source_page": 125,
     "review_flags": [],
-    "sort_order": 826
+    "sort_order": 825
   },
   {
     "id": "SG-20026T",
@@ -17692,7 +17691,7 @@
     "supplier_code": "SG-20026T",
     "source_page": 125,
     "review_flags": [],
-    "sort_order": 827
+    "sort_order": 826
   },
   {
     "id": "SG-20027T",
@@ -17713,7 +17712,7 @@
     "supplier_code": "SG-20027T",
     "source_page": 126,
     "review_flags": [],
-    "sort_order": 828
+    "sort_order": 827
   },
   {
     "id": "SG-20028T",
@@ -17734,7 +17733,7 @@
     "supplier_code": "SG-20028T",
     "source_page": 126,
     "review_flags": [],
-    "sort_order": 829
+    "sort_order": 828
   },
   {
     "id": "SG-20029T",
@@ -17755,7 +17754,7 @@
     "supplier_code": "SG-20029T",
     "source_page": 126,
     "review_flags": [],
-    "sort_order": 830
+    "sort_order": 829
   },
   {
     "id": "SG-20030T",
@@ -17776,7 +17775,7 @@
     "supplier_code": "SG-20030T",
     "source_page": 126,
     "review_flags": [],
-    "sort_order": 831
+    "sort_order": 830
   },
   {
     "id": "SGA-21925B",
@@ -17806,7 +17805,7 @@
     "supplier_code": "SGA-21925B",
     "source_page": 126,
     "review_flags": [],
-    "sort_order": 832
+    "sort_order": 831
   },
   {
     "id": "SGA-21925B-P126",
@@ -17829,7 +17828,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 833
+    "sort_order": 832
   },
   {
     "id": "SGA-21925B-P126-2",
@@ -17852,7 +17851,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 834
+    "sort_order": 833
   },
   {
     "id": "SGB-220629E",
@@ -17873,7 +17872,7 @@
     "supplier_code": "SGB-220629E",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 835
+    "sort_order": 834
   },
   {
     "id": "SGB-220630E",
@@ -17894,7 +17893,7 @@
     "supplier_code": "SGB-220630E",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 836
+    "sort_order": 835
   },
   {
     "id": "SGB-220631E",
@@ -17915,7 +17914,7 @@
     "supplier_code": "SGB-220631E",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 837
+    "sort_order": 836
   },
   {
     "id": "SGC21038A",
@@ -17937,7 +17936,7 @@
     "supplier_code": "SGC21038A",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 838
+    "sort_order": 837
   },
   {
     "id": "SGC21039A",
@@ -17959,7 +17958,7 @@
     "supplier_code": "SGC21039A",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 839
+    "sort_order": 838
   },
   {
     "id": "SGC21040A",
@@ -17981,7 +17980,7 @@
     "supplier_code": "SGC21040A",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 840
+    "sort_order": 839
   },
   {
     "id": "SGC21041A",
@@ -18002,7 +18001,7 @@
     "supplier_code": "SGC21041A",
     "source_page": 127,
     "review_flags": [],
-    "sort_order": 841
+    "sort_order": 840
   },
   {
     "id": "SGC21042A",
@@ -18023,7 +18022,7 @@
     "supplier_code": "SGC21042A",
     "source_page": 128,
     "review_flags": [],
-    "sort_order": 842
+    "sort_order": 841
   },
   {
     "id": "SGE-22018",
@@ -18054,7 +18053,7 @@
     "supplier_code": "SGE-22018",
     "source_page": 128,
     "review_flags": [],
-    "sort_order": 843
+    "sort_order": 842
   },
   {
     "id": "SGE-22019",
@@ -18075,7 +18074,7 @@
     "supplier_code": "SGE-22019",
     "source_page": 128,
     "review_flags": [],
-    "sort_order": 844
+    "sort_order": 843
   },
   {
     "id": "SGE-22019-A",
@@ -18096,7 +18095,7 @@
     "supplier_code": "SGE-22019-A",
     "source_page": 128,
     "review_flags": [],
-    "sort_order": 845
+    "sort_order": 844
   },
   {
     "id": "SGE-2010311T",
@@ -18126,7 +18125,7 @@
     "supplier_code": "SGE-2010311T",
     "source_page": 129,
     "review_flags": [],
-    "sort_order": 846
+    "sort_order": 845
   },
   {
     "id": "SGE-2010312T",
@@ -18147,7 +18146,7 @@
     "supplier_code": "SGE-2010312T",
     "source_page": 129,
     "review_flags": [],
-    "sort_order": 847
+    "sort_order": 846
   },
   {
     "id": "SGL-21517A",
@@ -18175,7 +18174,7 @@
     "supplier_code": "SGL-21517A",
     "source_page": 129,
     "review_flags": [],
-    "sort_order": 848
+    "sort_order": 847
   },
   {
     "id": "SINCODIGO-031",
@@ -18197,7 +18196,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 849
+    "sort_order": 848
   },
   {
     "id": "SGL-21517A-P130",
@@ -18220,7 +18219,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 850
+    "sort_order": 849
   },
   {
     "id": "SGL-21518A",
@@ -18241,7 +18240,7 @@
     "supplier_code": "SGL-21518A",
     "source_page": 130,
     "review_flags": [],
-    "sort_order": 851
+    "sort_order": 850
   },
   {
     "id": "SGK-2202233B",
@@ -18262,7 +18261,7 @@
     "supplier_code": "SGK-2202233B",
     "source_page": 130,
     "review_flags": [],
-    "sort_order": 852
+    "sort_order": 851
   },
   {
     "id": "SGK-220234B",
@@ -18283,7 +18282,7 @@
     "supplier_code": "SGK-220234B",
     "source_page": 130,
     "review_flags": [],
-    "sort_order": 853
+    "sort_order": 852
   },
   {
     "id": "SGM-202213",
@@ -18307,7 +18306,7 @@
     "supplier_code": "SGM-202213",
     "source_page": 130,
     "review_flags": [],
-    "sort_order": 854
+    "sort_order": 853
   },
   {
     "id": "SINCODIGO-032",
@@ -18329,7 +18328,7 @@
       "sin código de fábrica",
       "sin foto"
     ],
-    "sort_order": 855
+    "sort_order": 854
   },
   {
     "id": "SGM-202214",
@@ -18350,7 +18349,7 @@
     "supplier_code": "SGM-202214",
     "source_page": 131,
     "review_flags": [],
-    "sort_order": 856
+    "sort_order": 855
   },
   {
     "id": "SGM-202215",
@@ -18371,7 +18370,7 @@
     "supplier_code": "SGM-202215",
     "source_page": 131,
     "review_flags": [],
-    "sort_order": 857
+    "sort_order": 856
   },
   {
     "id": "SGQ-201511",
@@ -18398,7 +18397,7 @@
     "supplier_code": "SGQ-201511",
     "source_page": 131,
     "review_flags": [],
-    "sort_order": 858
+    "sort_order": 857
   },
   {
     "id": "SGQ-201512",
@@ -18419,7 +18418,7 @@
     "supplier_code": "SGQ-201512",
     "source_page": 132,
     "review_flags": [],
-    "sort_order": 859
+    "sort_order": 858
   },
   {
     "id": "SGQ-201513",
@@ -18440,7 +18439,7 @@
     "supplier_code": "SGQ-201513",
     "source_page": 132,
     "review_flags": [],
-    "sort_order": 860
+    "sort_order": 859
   },
   {
     "id": "SG-20031T",
@@ -18463,7 +18462,7 @@
     "review_flags": [
       "categoría no detectada"
     ],
-    "sort_order": 861
+    "sort_order": 860
   },
   {
     "id": "SG-20032T",
@@ -18484,7 +18483,7 @@
     "supplier_code": "SG-20032T",
     "source_page": 132,
     "review_flags": [],
-    "sort_order": 862
+    "sort_order": 861
   },
   {
     "id": "SG-20033T",
@@ -18507,7 +18506,7 @@
     "review_flags": [
       "categoría no detectada"
     ],
-    "sort_order": 863
+    "sort_order": 862
   },
   {
     "id": "SG-18002T",
@@ -18528,7 +18527,7 @@
     "supplier_code": "SG-18002T",
     "source_page": 132,
     "review_flags": [],
-    "sort_order": 864
+    "sort_order": 863
   },
   {
     "id": "SG-19026T",
@@ -18549,7 +18548,7 @@
     "supplier_code": "SG-19026T",
     "source_page": 132,
     "review_flags": [],
-    "sort_order": 865
+    "sort_order": 864
   },
   {
     "id": "SG-19025T",
@@ -18570,7 +18569,7 @@
     "supplier_code": "SG-19025T",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 866
+    "sort_order": 865
   },
   {
     "id": "SG--19072T",
@@ -18591,7 +18590,7 @@
     "supplier_code": "SG--19072T",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 867
+    "sort_order": 866
   },
   {
     "id": "SGQ-20066B",
@@ -18612,7 +18611,7 @@
     "supplier_code": "SGQ-20066B",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 868
+    "sort_order": 867
   },
   {
     "id": "SGQ-20067S",
@@ -18633,7 +18632,7 @@
     "supplier_code": "SGQ-20067S",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 869
+    "sort_order": 868
   },
   {
     "id": "SGQ-20068S",
@@ -18654,7 +18653,7 @@
     "supplier_code": "SGQ-20068S",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 870
+    "sort_order": 869
   },
   {
     "id": "SGQ-19201S",
@@ -18675,7 +18674,7 @@
     "supplier_code": "SGQ-19201S",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 871
+    "sort_order": 870
   },
   {
     "id": "SGQ-19202S",
@@ -18696,7 +18695,7 @@
     "supplier_code": "SGQ-19202S",
     "source_page": 133,
     "review_flags": [],
-    "sort_order": 872
+    "sort_order": 871
   },
   {
     "id": "SGQ-19203S",
@@ -18717,7 +18716,7 @@
     "supplier_code": "SGQ-19203S",
     "source_page": 134,
     "review_flags": [],
-    "sort_order": 873
+    "sort_order": 872
   },
   {
     "id": "SGQ-19125B",
@@ -18738,7 +18737,7 @@
     "supplier_code": "SGQ-19125B",
     "source_page": 134,
     "review_flags": [],
-    "sort_order": 874
+    "sort_order": 873
   },
   {
     "id": "SGQ-19129B",
@@ -18759,7 +18758,7 @@
     "supplier_code": "SGQ-19129B",
     "source_page": 134,
     "review_flags": [],
-    "sort_order": 875
+    "sort_order": 874
   },
   {
     "id": "SGY-19175A",
@@ -18781,7 +18780,7 @@
     "supplier_code": "SGY-19175A",
     "source_page": 134,
     "review_flags": [],
-    "sort_order": 876
+    "sort_order": 875
   },
   {
     "id": "SGY-19176A",
@@ -18804,7 +18803,7 @@
     "supplier_code": "SGY-19176A",
     "source_page": 134,
     "review_flags": [],
-    "sort_order": 877
+    "sort_order": 876
   },
   {
     "id": "SGY-19177A",
@@ -18828,7 +18827,7 @@
     "supplier_code": "SGY-19177A",
     "source_page": 134,
     "review_flags": [],
-    "sort_order": 878
+    "sort_order": 877
   },
   {
     "id": "SGY-19178A",
@@ -18849,7 +18848,7 @@
     "supplier_code": "SGY-19178A",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 879
+    "sort_order": 878
   },
   {
     "id": "SGZ-16949B",
@@ -18870,7 +18869,7 @@
     "supplier_code": "SGZ-16949B",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 880
+    "sort_order": 879
   },
   {
     "id": "SGZ-16849W",
@@ -18891,7 +18890,7 @@
     "supplier_code": "SGZ-16849W",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 881
+    "sort_order": 880
   },
   {
     "id": "SGZ-192079W",
@@ -18912,7 +18911,7 @@
     "supplier_code": "SGZ-192079W",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 882
+    "sort_order": 881
   },
   {
     "id": "SGZ-190987W",
@@ -18933,7 +18932,7 @@
     "supplier_code": "SGZ-190987W",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 883
+    "sort_order": 882
   },
   {
     "id": "SGZ-190988W",
@@ -18954,7 +18953,7 @@
     "supplier_code": "SGZ-190988W",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 884
+    "sort_order": 883
   },
   {
     "id": "SGZ-190989W",
@@ -18975,7 +18974,7 @@
     "supplier_code": "SGZ-190989W",
     "source_page": 135,
     "review_flags": [],
-    "sort_order": 885
+    "sort_order": 884
   },
   {
     "id": "SGZ-192078W",
@@ -18996,7 +18995,7 @@
     "supplier_code": "SGZ-192078W",
     "source_page": 136,
     "review_flags": [],
-    "sort_order": 886
+    "sort_order": 885
   },
   {
     "id": "SGZ-16852W-P136",
@@ -19019,7 +19018,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 887
+    "sort_order": 886
   },
   {
     "id": "SGY-19106S",
@@ -19040,7 +19039,7 @@
     "supplier_code": "SGY-19106S",
     "source_page": 136,
     "review_flags": [],
-    "sort_order": 888
+    "sort_order": 887
   },
   {
     "id": "SGZ-192076W",
@@ -19061,7 +19060,7 @@
     "supplier_code": "SGZ-192076W",
     "source_page": 136,
     "review_flags": [],
-    "sort_order": 889
+    "sort_order": 888
   },
   {
     "id": "SGZ-192077W",
@@ -19082,7 +19081,7 @@
     "supplier_code": "SGZ-192077W",
     "source_page": 136,
     "review_flags": [],
-    "sort_order": 890
+    "sort_order": 889
   },
   {
     "id": "SGZ-192056W",
@@ -19103,7 +19102,7 @@
     "supplier_code": "SGZ-192056W",
     "source_page": 136,
     "review_flags": [],
-    "sort_order": 891
+    "sort_order": 890
   },
   {
     "id": "SGZ-16849W-P136",
@@ -19126,7 +19125,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 892
+    "sort_order": 891
   },
   {
     "id": "SGZ-192056W-P137",
@@ -19149,7 +19148,7 @@
     "review_flags": [
       "código repetido en el PDF"
     ],
-    "sort_order": 893
+    "sort_order": 892
   },
   {
     "id": "SGZ-70070W",
@@ -19170,7 +19169,7 @@
     "supplier_code": "SGZ-70070W",
     "source_page": 137,
     "review_flags": [],
-    "sort_order": 894
+    "sort_order": 893
   },
   {
     "id": "SGZ-70071W",
@@ -19191,7 +19190,7 @@
     "supplier_code": "SGZ-70071W",
     "source_page": 137,
     "review_flags": [],
-    "sort_order": 895
+    "sort_order": 894
   },
   {
     "id": "SGZ-70072W",
@@ -19212,7 +19211,7 @@
     "supplier_code": "SGZ-70072W",
     "source_page": 137,
     "review_flags": [],
-    "sort_order": 896
+    "sort_order": 895
   },
   {
     "id": "SG-18027T",
@@ -19233,7 +19232,7 @@
     "supplier_code": "SG-18027T",
     "source_page": 137,
     "review_flags": [],
-    "sort_order": 897
+    "sort_order": 896
   },
   {
     "id": "SGZ-220632",
@@ -19254,7 +19253,7 @@
     "supplier_code": "SGZ-220632",
     "source_page": 137,
     "review_flags": [],
-    "sort_order": 898
+    "sort_order": 897
   },
   {
     "id": "SGZ-220633",
@@ -19275,7 +19274,7 @@
     "supplier_code": "SGZ-220633",
     "source_page": 138,
     "review_flags": [],
-    "sort_order": 899
+    "sort_order": 898
   },
   {
     "id": "SINCODIGO-033",
@@ -19298,7 +19297,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 900
+    "sort_order": 899
   },
   {
     "id": "SINCODIGO-034",
@@ -19321,7 +19320,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 901
+    "sort_order": 900
   },
   {
     "id": "SINCODIGO-035",
@@ -19344,7 +19343,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 902
+    "sort_order": 901
   },
   {
     "id": "SGC-15031W",
@@ -19365,7 +19364,7 @@
     "supplier_code": "SGC-15031W",
     "source_page": 138,
     "review_flags": [],
-    "sort_order": 903
+    "sort_order": 902
   },
   {
     "id": "SGC-15005W",
@@ -19386,7 +19385,7 @@
     "supplier_code": "SGC-15005W",
     "source_page": 138,
     "review_flags": [],
-    "sort_order": 904
+    "sort_order": 903
   },
   {
     "id": "SGW-15035T",
@@ -19407,7 +19406,7 @@
     "supplier_code": "SGW-15035T",
     "source_page": 138,
     "review_flags": [],
-    "sort_order": 905
+    "sort_order": 904
   },
   {
     "id": "SGC-15008W",
@@ -19428,7 +19427,7 @@
     "supplier_code": "SGC-15008W",
     "source_page": 139,
     "review_flags": [],
-    "sort_order": 906
+    "sort_order": 905
   },
   {
     "id": "SUNBEDSERIES",
@@ -19449,7 +19448,7 @@
     "supplier_code": "SUNBEDSERIES",
     "source_page": 139,
     "review_flags": [],
-    "sort_order": 907
+    "sort_order": 906
   },
   {
     "id": "SINCODIGO-036",
@@ -19472,7 +19471,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 908
+    "sort_order": 907
   },
   {
     "id": "SINCODIGO-037",
@@ -19495,7 +19494,7 @@
     "review_flags": [
       "sin código de fábrica"
     ],
-    "sort_order": 909
+    "sort_order": 908
   },
   {
     "id": "SGA-83767A",
@@ -19516,7 +19515,7 @@
     "supplier_code": "SGA-83767A",
     "source_page": 139,
     "review_flags": [],
-    "sort_order": 910
+    "sort_order": 909
   },
   {
     "id": "SGA-83768A",
@@ -19537,7 +19536,7 @@
     "supplier_code": "SGA-83768A",
     "source_page": 139,
     "review_flags": [],
-    "sort_order": 911
+    "sort_order": 910
   },
   {
     "id": "SGA-20539C",
@@ -19558,7 +19557,7 @@
     "supplier_code": "SGA-20539C",
     "source_page": 140,
     "review_flags": [],
-    "sort_order": 912
+    "sort_order": 911
   },
   {
     "id": "SGC-2022632A",
@@ -19579,7 +19578,7 @@
     "supplier_code": "SGC-2022632A",
     "source_page": 140,
     "review_flags": [],
-    "sort_order": 913
+    "sort_order": 912
   },
   {
     "id": "SGB-220627E",
@@ -19600,7 +19599,7 @@
     "supplier_code": "SGB-220627E",
     "source_page": 140,
     "review_flags": [],
-    "sort_order": 914
+    "sort_order": 913
   },
   {
     "id": "SGB-220628E",
@@ -19621,7 +19620,7 @@
     "supplier_code": "SGB-220628E",
     "source_page": 140,
     "review_flags": [],
-    "sort_order": 915
+    "sort_order": 914
   },
   {
     "id": "SGC-2022633A",
@@ -19642,7 +19641,7 @@
     "supplier_code": "SGC-2022633A",
     "source_page": 140,
     "review_flags": [],
-    "sort_order": 916
+    "sort_order": 915
   },
   {
     "id": "SGE-18264W",
@@ -19663,7 +19662,7 @@
     "supplier_code": "SGE-18264W",
     "source_page": 140,
     "review_flags": [],
-    "sort_order": 917
+    "sort_order": 916
   },
   {
     "id": "SGA-21922C",
@@ -19684,7 +19683,7 @@
     "supplier_code": "SGA-21922C",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 918
+    "sort_order": 917
   },
   {
     "id": "SGC21033A",
@@ -19705,7 +19704,7 @@
     "supplier_code": "SGC21033A",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 919
+    "sort_order": 918
   },
   {
     "id": "SGE-22015",
@@ -19726,7 +19725,7 @@
     "supplier_code": "SGE-22015",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 920
+    "sort_order": 919
   },
   {
     "id": "SGE-2010305T",
@@ -19747,7 +19746,7 @@
     "supplier_code": "SGE-2010305T",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 921
+    "sort_order": 920
   },
   {
     "id": "SGL-21514A",
@@ -19768,7 +19767,7 @@
     "supplier_code": "SGL-21514A",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 922
+    "sort_order": 921
   },
   {
     "id": "SGL-22613C",
@@ -19789,7 +19788,7 @@
     "supplier_code": "SGL-22613C",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 923
+    "sort_order": 922
   },
   {
     "id": "SGK-220230S",
@@ -19810,7 +19809,7 @@
     "supplier_code": "SGK-220230S",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 924
+    "sort_order": 923
   },
   {
     "id": "SGK-220231S",
@@ -19831,7 +19830,7 @@
     "supplier_code": "SGK-220231S",
     "source_page": 141,
     "review_flags": [],
-    "sort_order": 925
+    "sort_order": 924
   },
   {
     "id": "SGS-21028A",
@@ -19852,7 +19851,7 @@
     "supplier_code": "SGS-21028A",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 926
+    "sort_order": 925
   },
   {
     "id": "SGQ-201515",
@@ -19873,7 +19872,7 @@
     "supplier_code": "SGQ-201515",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 927
+    "sort_order": 926
   },
   {
     "id": "SGQ-20063C",
@@ -19894,7 +19893,7 @@
     "supplier_code": "SGQ-20063C",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 928
+    "sort_order": 927
   },
   {
     "id": "SGQ-201504",
@@ -19915,7 +19914,7 @@
     "supplier_code": "SGQ-201504",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 929
+    "sort_order": 928
   },
   {
     "id": "SGQ-201505",
@@ -19936,7 +19935,7 @@
     "supplier_code": "SGQ-201505",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 930
+    "sort_order": 929
   },
   {
     "id": "SGM-202205",
@@ -19957,7 +19956,7 @@
     "supplier_code": "SGM-202205",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 931
+    "sort_order": 930
   },
   {
     "id": "SGM-202206",
@@ -19978,7 +19977,7 @@
     "supplier_code": "SGM-202206",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 932
+    "sort_order": 931
   },
   {
     "id": "SG-20013T",
@@ -19999,7 +19998,7 @@
     "supplier_code": "SG-20013T",
     "source_page": 142,
     "review_flags": [],
-    "sort_order": 933
+    "sort_order": 932
   },
   {
     "id": "SG-20014T",
@@ -20020,7 +20019,7 @@
     "supplier_code": "SG-20014T",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 934
+    "sort_order": 933
   },
   {
     "id": "SG-20015T",
@@ -20041,7 +20040,7 @@
     "supplier_code": "SG-20015T",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 935
+    "sort_order": 934
   },
   {
     "id": "SG-19023T",
@@ -20062,7 +20061,7 @@
     "supplier_code": "SG-19023T",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 936
+    "sort_order": 935
   },
   {
     "id": "SGQ-19198C",
@@ -20083,7 +20082,7 @@
     "supplier_code": "SGQ-19198C",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 937
+    "sort_order": 936
   },
   {
     "id": "SGY-20128C",
@@ -20104,7 +20103,7 @@
     "supplier_code": "SGY-20128C",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 938
+    "sort_order": 937
   },
   {
     "id": "SGY-20129C",
@@ -20125,7 +20124,7 @@
     "supplier_code": "SGY-20129C",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 939
+    "sort_order": 938
   },
   {
     "id": "SGZ-16872W",
@@ -20146,7 +20145,7 @@
     "supplier_code": "SGZ-16872W",
     "source_page": 143,
     "review_flags": [],
-    "sort_order": 940
+    "sort_order": 939
   },
   {
     "id": "SGZ-16682W",
@@ -20167,7 +20166,7 @@
     "supplier_code": "SGZ-16682W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 941
+    "sort_order": 940
   },
   {
     "id": "SGZ-192020W",
@@ -20188,7 +20187,7 @@
     "supplier_code": "SGZ-192020W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 942
+    "sort_order": 941
   },
   {
     "id": "SGZ-16860W",
@@ -20209,7 +20208,7 @@
     "supplier_code": "SGZ-16860W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 943
+    "sort_order": 942
   },
   {
     "id": "SGZ-16861W",
@@ -20230,7 +20229,7 @@
     "supplier_code": "SGZ-16861W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 944
+    "sort_order": 943
   },
   {
     "id": "SGZ-1001W",
@@ -20251,7 +20250,7 @@
     "supplier_code": "SGZ-1001W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 945
+    "sort_order": 944
   },
   {
     "id": "SGZ-1000W",
@@ -20272,7 +20271,7 @@
     "supplier_code": "SGZ-1000W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 946
+    "sort_order": 945
   },
   {
     "id": "SGZ-16882W",
@@ -20293,7 +20292,7 @@
     "supplier_code": "SGZ-16882W",
     "source_page": 144,
     "review_flags": [],
-    "sort_order": 947
+    "sort_order": 946
   },
   {
     "id": "SG-18003C",
@@ -20314,7 +20313,7 @@
     "supplier_code": "SG-18003C",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 948
+    "sort_order": 947
   },
   {
     "id": "SGZ-192069W",
@@ -20335,7 +20334,7 @@
     "supplier_code": "SGZ-192069W",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 949
+    "sort_order": 948
   },
   {
     "id": "SGY-19121A",
@@ -20356,7 +20355,7 @@
     "supplier_code": "SGY-19121A",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 950
+    "sort_order": 949
   },
   {
     "id": "SGL-19055A",
@@ -20377,7 +20376,7 @@
     "supplier_code": "SGL-19055A",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 951
+    "sort_order": 950
   },
   {
     "id": "SGZ-190984W",
@@ -20398,7 +20397,7 @@
     "supplier_code": "SGZ-190984W",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 952
+    "sort_order": 951
   },
   {
     "id": "SGZ-190985W",
@@ -20419,7 +20418,7 @@
     "supplier_code": "SGZ-190985W",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 953
+    "sort_order": 952
   },
   {
     "id": "SGZ-192075A",
@@ -20440,7 +20439,7 @@
     "supplier_code": "SGZ-192075A",
     "source_page": 145,
     "review_flags": [],
-    "sort_order": 954
+    "sort_order": 953
   },
   {
     "id": "SGZ-70067w",
@@ -20461,7 +20460,7 @@
     "supplier_code": "SGZ-70067w",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 955
+    "sort_order": 954
   },
   {
     "id": "SGZ-20238W",
@@ -20482,7 +20481,7 @@
     "supplier_code": "SGZ-20238W",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 956
+    "sort_order": 955
   },
   {
     "id": "SGZ-220629",
@@ -20503,7 +20502,7 @@
     "supplier_code": "SGZ-220629",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 957
+    "sort_order": 956
   },
   {
     "id": "SGZ-220630",
@@ -20524,7 +20523,7 @@
     "supplier_code": "SGZ-220630",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 958
+    "sort_order": 957
   },
   {
     "id": "SGZ-16673W",
@@ -20545,7 +20544,7 @@
     "supplier_code": "SGZ-16673W",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 959
+    "sort_order": 958
   },
   {
     "id": "SG-19009T",
@@ -20566,7 +20565,7 @@
     "supplier_code": "SG-19009T",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 960
+    "sort_order": 959
   },
   {
     "id": "SG-19010T",
@@ -20587,27 +20586,6 @@
     "supplier_code": "SG-19010T",
     "source_page": 146,
     "review_flags": [],
-    "sort_order": 961
-  },
-  {
-    "id": "THEEND",
-    "name": "Teak Ottoman",
-    "name_es": "",
-    "original_name": "Teak Ottoman",
-    "category": "Ottomans",
-    "material": "Myanmar teak solid wood , with 15 cm cushion . with curtain",
-    "images": [],
-    "variants": [
-      {
-        "medidas": ""
-      }
-    ],
-    "published": false,
-    "supplier_code": "THEEND",
-    "source_page": 146,
-    "review_flags": [
-      "sin foto"
-    ],
-    "sort_order": 962
+    "sort_order": 960
   }
 ]

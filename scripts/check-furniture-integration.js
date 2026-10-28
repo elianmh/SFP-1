@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import pool from '../server/db.js';
 import { signToken } from '../server/middleware/auth.js';
-import { seedFurniture } from '../server/lib/furnitureCatalog.js';
+import { seedFurniture, applyFurnitureCorrections } from '../server/lib/furnitureCatalog.js';
 
 if (process.env.NODE_ENV === 'production' || !process.env.REPLIT_DEV_DOMAIN) throw new Error('Development only.');
 const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
@@ -57,6 +57,20 @@ try {
   assert.equal(saved.quantity, 3);
   assert.equal((await call(`/api/furniture/admin/requests/${requestId}`, { method: 'PATCH', body: { status: 'contacted' } })).status, 200);
   assert.equal((await pool.query('SELECT status FROM furniture_requests WHERE id=$1', [requestId])).rows[0].status, 'contacted');
+  const correction = {
+    revision: id,
+    changes: [{ id, before: { name: fixture.name, material: 'Teak', variants: fixture.variants }, after: { name: 'Corrected import name', material: 'Solid teak', variants: [{ medidas: 'Corrected size' }] } }],
+    removed: [],
+  };
+  assert.equal(await applyFurnitureCorrections(correction), true);
+  const corrected = (await call(`/api/furniture/${id}`)).data.product;
+  assert.equal(corrected.name, 'Edited test table', 'Corrections must preserve administrator edits');
+  assert.equal(corrected.material, 'Solid teak', 'Corrections must update unchanged source fields');
+  assert.equal(corrected.variants[0].medidas, 'Corrected size');
+  assert.equal((await pool.query('SELECT dimensions FROM furniture_requests WHERE id=$1', [requestId])).rows[0].dimensions, 'Large', 'Old inquiries retain the originally requested size');
+  await pool.query(`UPDATE furniture_products SET material='Teak' WHERE id=$1`, [id]);
+  assert.equal(await applyFurnitureCorrections(correction), false);
+  assert.equal((await call(`/api/furniture/${id}`)).data.product.material, 'Teak', 'Applied corrections never run again over later edits');
   await call(`/api/furniture/admin/products/${id}`, { method: 'PATCH', body: { published: false } });
   assert.equal((await call(`/api/furniture/${id}`)).status, 404);
   assert.equal((await call('/api/furniture/requests', { method: 'POST', body: payload })).status, 400);
@@ -64,10 +78,11 @@ try {
   assert.equal((await call('/api/furniture/admin/products')).status, 403);
   const applianceAfter = await pool.query('SELECT id,name_en,price,status FROM products ORDER BY id');
   assert.deepEqual(applianceAfter.rows, applianceBefore.rows);
-  console.log('PASS: authenticated editing, draft/publish rules, idempotent seed, inquiry persistence and exact size snapshots, request workflow, staff authorization, unchanged appliances.');
+  console.log('PASS: authenticated editing, draft/publish rules, idempotent seed/corrections, preserved edits and inquiry snapshots, request workflow, staff authorization, unchanged appliances.');
 } finally {
   await pool.query('DELETE FROM furniture_requests WHERE product_id=$1', [id]);
   await pool.query('DELETE FROM furniture_products WHERE id=$1', [id]);
   if (userId) await pool.query('DELETE FROM users WHERE id=$1', [userId]);
+  await pool.query('DELETE FROM furniture_import_corrections WHERE revision=$1', [id]);
   await pool.end();
 }

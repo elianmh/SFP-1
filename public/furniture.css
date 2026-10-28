@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
 :root {
+  --color-bg-secondary:#f7f4ef; --color-bg-primary:#fffdf9; --color-bg-card:#f7f4ef;
+  --color-border:#d9d2c5; --color-text-primary:#24231f; --color-text-secondary:#625f57;
+  --color-text-muted:#77746c; --color-gold:#876345; --radius-md:8px;
+  --font-heading:Georgia,serif; --font-mono:monospace;
   --f-cream: #f4f0e7;
   --f-paper: #fbf9f4;
   --f-sand: #e6dfd1;
@@ -12,6 +16,13 @@
   --f-display: "Playfair Display", Georgia, serif;
   --f-body: "DM Sans", sans-serif;
 }
+.furn-cart-btn { background:transparent; border:1px solid var(--f-rule); color:var(--f-ink); padding:10px; cursor:pointer; font:inherit; font-size:11px; }
+.furn-cart-action { margin-top:18px; }
+.furn-cart-action small { display:block; margin-top:9px; line-height:1.5; color:var(--f-muted); font-size:11px; }
+.furn-cart-action [role=status] { font-size:12px; }
+.furniture-page #cart-sidebar button,.furniture-page #checkout-modal button,.furniture-page #tc-modal button { cursor:pointer; }
+.furniture-page #cart-sidebar .btn,.furniture-page #checkout-modal .btn,.furniture-page #tc-modal .btn { display:block; padding:12px 20px; border:1px solid var(--f-rule); color:var(--f-ink); background:var(--f-paper); font:inherit; }
+.furniture-page #cart-sidebar .btn-gold,.furniture-page #checkout-modal .btn-gold,.furniture-page #tc-modal .btn-gold { background:var(--f-ink); color:white; }
 .furn-measurements { margin:8px 0 0; padding:14px; background:var(--f-sand); white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.65; }
 
 * { box-sizing: border-box; }

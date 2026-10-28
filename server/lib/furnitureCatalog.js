@@ -1,5 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { query } from '../db.js';
+import { query, getClient } from '../db.js';
 
 // Furniture is inquiry-only and deliberately independent of appliance products.
 export const PUBLIC_FURNITURE_FIELDS = 'id,name,name_es,category,description,description_es,material,images,variants,featured,updated_at';
@@ -29,6 +29,58 @@ export async function migrateFurniture() {
   `);
   const seedPath = new URL('../data/furniture-catalog.json', import.meta.url);
   if (existsSync(seedPath)) await seedFurniture(JSON.parse(readFileSync(seedPath, 'utf8')));
+  const correctionsPath = new URL('../data/furniture-catalog-corrections.json', import.meta.url);
+  if (existsSync(correctionsPath)) {
+    for (const correction of JSON.parse(readFileSync(correctionsPath, 'utf8'))) {
+      await applyFurnitureCorrections(correction);
+    }
+  }
+}
+
+const IMPORT_FIELD_TYPES = {
+  name: 'text', name_es: 'text', original_name: 'text', category: 'text',
+  material: 'text', images: 'jsonb', variants: 'jsonb', published: 'boolean',
+  supplier_code: 'text', source_page: 'integer', review_flags: 'jsonb', sort_order: 'integer',
+};
+
+export async function applyFurnitureCorrections(correction) {
+  const client = await getClient();
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(738219405)');
+    await client.query(`CREATE TABLE IF NOT EXISTS furniture_import_corrections (
+      revision TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`);
+    const applied = await client.query('SELECT revision FROM furniture_import_corrections WHERE revision=$1', [correction.revision]);
+    if (applied.rows.length) { await client.query('COMMIT'); return false; }
+    for (const change of correction.changes) {
+      const sets = [];
+      const params = [change.id];
+      for (const [field, after] of Object.entries(change.after)) {
+        const type = IMPORT_FIELD_TYPES[field];
+        if (!type || !(field in change.before)) throw new Error('Invalid furniture correction field.');
+        const encode = value => type === 'jsonb' ? JSON.stringify(value) : value;
+        params.push(encode(change.before[field]), encode(after));
+        // Three-way merge: replace the old imported value, not a later admin edit.
+        sets.push(`${field}=CASE WHEN ${field} IS NOT DISTINCT FROM $${params.length - 1}::${type} THEN $${params.length}::${type} ELSE ${field} END`);
+      }
+      if (sets.length) await client.query(`UPDATE furniture_products SET ${sets.join(',')},updated_at=NOW() WHERE id=$1`, params);
+    }
+    for (const removed of correction.removed) {
+      // Remove only unchanged source artifacts. Never delete an administrator's
+      // edits or a product with a saved inquiry; request snapshots remain intact.
+      await client.query(`DELETE FROM furniture_products p WHERE p.id=$1
+        AND to_jsonb(p) @> $2::jsonb
+        AND NOT EXISTS(SELECT 1 FROM furniture_requests r WHERE r.product_id=p.id)`,
+      [removed.id, JSON.stringify(removed.before)]);
+    }
+    await client.query('INSERT INTO furniture_import_corrections(revision) VALUES($1)', [correction.revision]);
+    await client.query('COMMIT');
+    return true;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally { client.release(); }
 }
 
 export async function seedFurniture(products) {

@@ -148,6 +148,10 @@ export async function runMigrations() {
   await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS archived BOOLEAN DEFAULT FALSE;`);
   await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS archived_reason TEXT;`);
   await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;`);
+  await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS pricing_pending BOOLEAN NOT NULL DEFAULT false;`);
+  await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS tax_rate DECIMAL(5,4) NOT NULL DEFAULT 0;`);
+  await query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS tax_amount DECIMAL(12,2) NOT NULL DEFAULT 0;`);
+  await query(`ALTER TABLE orders ALTER COLUMN total DROP NOT NULL;`);
 
   // ── tc_logs ───────────────────────────────────────────────
   await query(`

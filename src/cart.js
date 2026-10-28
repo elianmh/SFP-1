@@ -1,7 +1,18 @@
 import { t, getLang } from './i18n.js';
 import { jsPDF } from 'jspdf';
+import { calculateOrderPricing } from './orderPricing.js';
 
-let cart = JSON.parse(localStorage.getItem('sfp_cart')) || [];
+function readCart() {
+  try { const data = JSON.parse(localStorage.getItem('sfp_cart')); return Array.isArray(data) ? data : []; } catch { return []; }
+}
+let cart = readCart();
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cartLang = () => new URLSearchParams(location.search).get('lang') || getLang();
+const consultStore = () => cartLang() === 'es' ? 'Consultar con la tienda' : 'Consult with the store';
+const isFurniture = item => item.type === 'furniture';
+const hasFurniture = () => cart.some(isFurniture);
+const cartPricing = () => calculateOrderPricing(cart, FL_TAX_RATE);
+const lineKey = item => item.type === 'furniture' ? `furniture:${item.id}:${item.variant_index}` : `appliance:${item.id}`;
 
 // DOM Elements
 let cartModal;
@@ -14,12 +25,14 @@ function saveCart() {
 }
 
 export function initCart() {
+  if (document.getElementById('cart-sidebar')) return;
   injectCartHTML();
   updateCartUI();
 
   // Setup global add to cart function so inline onclicks work
   window.addToCart = (id, name, price, image = '') => {
-    const existing = cart.find(item => item.id === id);
+    cart = readCart();
+    const existing = cart.find(item => !isFurniture(item) && item.id === id);
     if (existing) {
       existing.qty += 1;
     } else {
@@ -39,6 +52,22 @@ export function initCart() {
       });
     }
   };
+  window.addFurnitureToCart = addFurnitureToCart;
+  window.addEventListener('storage', event => {
+    if (event.key === 'sfp_cart') { cart = readCart(); updateCartUI(); document.getElementById('checkout-modal').style.display = 'none'; }
+  });
+}
+
+export function addFurnitureToCart(product, variantIndex = 0, qty = 1) {
+  if (!Number.isInteger(qty) || qty < 1 || qty > 100 || !product.variants[variantIndex]) throw new Error('Select a valid size and quantity.');
+  cart = readCart();
+  const item = { id: product.id, type: 'furniture', name: cartLang() === 'es' && product.name_es ? product.name_es : product.name,
+    price: null, variant_index: variantIndex, dimensions: product.variants[variantIndex].medidas,
+    qty, image: product.images[0] || '' };
+  const existing = cart.find(row => lineKey(row) === lineKey(item));
+  if (existing && existing.qty + qty > 100) throw new Error('Maximum quantity per size is 100.');
+  if (existing) existing.qty += qty; else cart.push(item);
+  saveCart(); updateCartUI(); openCart();
 }
 
 function injectCartHTML() {
@@ -312,7 +341,7 @@ function injectCartHTML() {
     if (cart.length === 0) return;
     closeCart();
 
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const subtotal = cartPricing().subtotal;
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
     const tax      = subtotal * FL_TAX_RATE;
     const total    = subtotal + tax;
@@ -323,30 +352,30 @@ function injectCartHTML() {
     if (itemsList) {
       itemsList.innerHTML = cart.map(item => {
         const thumb = item.image
-          ? `<img class="co-item-thumb" src="${item.image}" alt="" />`
+          ? `<img class="co-item-thumb" src="${esc(item.image)}" alt="" />`
           : `<div class="co-item-thumb"></div>`;
-        const lineTotal = (item.price * item.qty).toFixed(2);
+        const lineTotal = isFurniture(item) ? consultStore() : `$${(item.price * item.qty).toFixed(2)}`;
         return `<div class="co-item-row">
           ${thumb}
           <div class="co-item-info">
-            <div class="co-item-name">${item.name}</div>
-            <div class="co-item-meta">Qty: ${item.qty} · $${item.price.toFixed(2)} each</div>
+            <div class="co-item-name">${esc(item.name)}</div>
+            <div class="co-item-meta">Qty: ${item.qty} · ${isFurniture(item) ? esc(item.dimensions) : `$${Number(item.price).toFixed(2)} each`}</div>
           </div>
-          <div class="co-item-price">$${lineTotal}</div>
+          <div class="co-item-price">${esc(lineTotal)}</div>
         </div>`;
       }).join('');
     }
 
     // Price rows — always show full breakdown
     if (el('checkout-item-count')) el('checkout-item-count').textContent = totalQty;
-    if (el('checkout-subtotal'))   el('checkout-subtotal').textContent   = `$${subtotal.toFixed(2)}`;
-    if (el('checkout-tax'))        el('checkout-tax').textContent        = `$${tax.toFixed(2)}`;
-    if (el('checkout-total'))      el('checkout-total').textContent      = `$${total.toFixed(2)}`;
+    if (el('checkout-subtotal'))   el('checkout-subtotal').textContent   = hasFurniture() ? consultStore() : `$${subtotal.toFixed(2)}`;
+    if (el('checkout-tax'))        el('checkout-tax').textContent        = hasFurniture() ? consultStore() : `$${tax.toFixed(2)}`;
+    if (el('checkout-total'))      el('checkout-total').textContent      = hasFurniture() ? consultStore() : `$${total.toFixed(2)}`;
 
     document.getElementById('checkout-modal').style.display = 'flex';
 
     // Meta Pixel — standard event: checkout started
-    if (window.fbq) {
+    if (window.fbq && !hasFurniture()) {
       window.fbq('track', 'InitiateCheckout', {
         content_ids: cart.map(i => String(i.id)),
         content_type: 'product',
@@ -382,6 +411,8 @@ function injectCartHTML() {
 }
 
 export function openCart() {
+  cart = readCart();
+  updateCartUI();
   cartModal.style.right = '0';
   document.getElementById('cart-overlay').style.display = 'block';
 }
@@ -404,25 +435,32 @@ function updateCartUI() {
     cartItemsContainer.innerHTML = `<p style="color: var(--color-text-muted); text-align: center; margin-top: 40px;" data-i18n="cart.empty">${t('cart.empty')}</p>`;
   } else {
     cart.forEach((item, index) => {
-      subtotal += item.price * item.qty;
+      subtotal += isFurniture(item) ? 0 : Number(item.price) * item.qty;
       count += item.qty;
       
       const itemEl = document.createElement('div');
       itemEl.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--color-border);';
       const thumb = item.image
-        ? `<img src="${item.image}" alt="" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; flex-shrink: 0;" />`
+        ? `<img src="${esc(item.image)}" alt="" style="width: 44px; height: 44px; object-fit: contain; border-radius: 6px; flex-shrink: 0;" />`
         : `<div style="width: 44px; height: 44px; border-radius: 6px; background: var(--color-bg-primary); flex-shrink: 0;"></div>`;
       itemEl.innerHTML = `
         <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
           ${thumb}
           <div style="min-width: 0;">
-            <h4 style="font-family: var(--font-heading); font-size: 14px;">${item.name}</h4>
-            <span style="font-family: var(--font-mono); color: var(--color-gold); font-size: 12px;">$${item.price.toFixed(2)} x ${item.qty}</span>
+            <h4 style="font-family: var(--font-heading); font-size: 14px;">${esc(item.name)}</h4>
+            ${isFurniture(item) ? `<small style="display:block;max-height:54px;overflow:auto;font-size:10px">${esc(item.dimensions)}</small>` : ''}
+            <span style="font-family: var(--font-mono); color: var(--color-gold); font-size: 12px;">${isFurniture(item) ? consultStore() : `$${Number(item.price).toFixed(2)}`} × ${item.qty}</span>
+            <label style="display:block;font-size:11px">${cartLang() === 'es' ? 'Cantidad' : 'Quantity'} <input aria-label="${cartLang() === 'es' ? 'Cantidad' : 'Quantity'}" data-cart-quantity="${index}" type="number" min="1" max="100" value="${item.qty}" style="width:65px;padding:4px"></label>
           </div>
         </div>
         <button onclick="window.removeFromCart(${index})" style="color: #d9534f; font-size: 1.2rem; flex-shrink: 0;">&times;</button>
       `;
       cartItemsContainer.appendChild(itemEl);
+      itemEl.querySelector('[data-cart-quantity]').addEventListener('change', event => {
+        const qty = Number(event.target.value);
+        if (!Number.isInteger(qty) || qty < 1 || qty > 100) { event.target.value = item.qty; return; }
+        item.qty = qty; saveCart(); updateCartUI();
+      });
     });
   }
 
@@ -431,7 +469,7 @@ function updateCartUI() {
   const tax        = subtotal * FL_TAX_RATE;
   const displayed  = includeTax ? subtotal + tax : subtotal;
 
-  cartTotalContainer.textContent = `$${displayed.toFixed(2)}`;
+  cartTotalContainer.textContent = hasFurniture() ? consultStore() : `$${displayed.toFixed(2)}`;
   if (cartCountBadge) cartCountBadge.textContent = count;
   
   // Re-apply translations for injected content if needed
@@ -475,15 +513,12 @@ async function submitOrderRequest() {
     customer_name:    name,
     customer_email:   email,
     shipping_address: address,
-    items:            cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty || 1 })),
-    subtotal:         parseFloat(orderSubtotal.toFixed(2)),
+    items:            cart.map(i => ({ id: i.id, type: i.type || 'appliance', variant_index: i.variant_index, qty: i.qty || 1 })),
     tax_rate:         FL_TAX_RATE,
-    tax_amount:       parseFloat(orderTax.toFixed(2)),
-    total_with_tax:   parseFloat(orderTotal.toFixed(2)),
     payment_method:   'request_order',
     tc_accepted:      true,
     tc_version:       '1.0',
-    language:         getLang(),
+    language:         cartLang(),
   };
 
   try {
@@ -502,7 +537,7 @@ async function submitOrderRequest() {
     alert(`Thanks, ${name}! Your order request (#${data.id}) has been received. We'll email you at ${email} to confirm details and payment.`);
 
     // Meta Pixel — standard event: purchase (order request confirmed)
-    if (window.fbq) {
+    if (window.fbq && !hasFurniture()) {
       window.fbq('track', 'Purchase', {
         content_ids: cart.map(i => String(i.id)),
         content_type: 'product',
@@ -621,10 +656,10 @@ async function downloadQuotePDF() {
       total += subtotal;
 
       doc.setFontSize(10);
-      doc.text(doc.splitTextToSize(item.name, 260), colName, y);
-      doc.text(`$${item.price.toFixed(2)}`, colPrice, y);
+      doc.text(doc.splitTextToSize(item.name + (isFurniture(item) ? ` · Size ${item.variant_index + 1}` : ''), 260), colName, y);
+      doc.text(isFurniture(item) ? 'Consultar' : `$${Number(item.price).toFixed(2)}`, colPrice, y);
       doc.text(`${item.qty}`, colQty, y);
-      doc.text(`$${subtotal.toFixed(2)}`, colSubtotal, y);
+      doc.text(isFurniture(item) ? 'Consultar' : `$${subtotal.toFixed(2)}`, colSubtotal, y);
 
       y += rowHeight;
     }
@@ -634,7 +669,7 @@ async function downloadQuotePDF() {
     y += 20;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text(`Total: $${total.toFixed(2)}`, colSubtotal - 40, y);
+    doc.text(hasFurniture() ? `Total: ${consultStore()}` : `Total: $${total.toFixed(2)}`, hasFurniture() ? marginX : colSubtotal - 40, y);
 
     y += 30;
     doc.setFont('helvetica', 'normal');
