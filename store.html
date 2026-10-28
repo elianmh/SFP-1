@@ -55,6 +55,11 @@
   <link rel="stylesheet" href="/src/style.css">
   
   <style>
+    .shopping-sections { display:flex; justify-content:center; gap:8px; margin:0 auto 28px; }
+    .shopping-sections a { padding:14px 28px; border:1px solid var(--color-gold); text-decoration:none; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--color-text-primary); }
+    .shopping-sections a[aria-current="page"] { background:var(--color-gold); color:#161d19; }
+    .shopping-sections a:hover { outline:2px solid var(--color-gold); outline-offset:3px; }
+    @media(max-width:480px) { .shopping-sections a { padding:13px 17px; font-size:.75rem; } }
     /* ── Store Banner ── */
     .store-banner {
       display: flex;
@@ -716,6 +721,10 @@
   <section class="section" style="padding-top: 150px; padding-bottom: 32px; text-align: center;">
     <div class="container">
       <div id="store-banner" class="store-banner" style="display:none;"></div>
+      <nav class="shopping-sections" aria-label="Patio Shopping">
+        <a href="/store.html" aria-current="page" data-i18n="store.appliances">Appliances</a>
+        <a href="/furniture" data-i18n="store.furniture">Furniture</a>
+      </nav>
       <h1 class="scene-title" data-i18n="store.pageTitle" style="font-size: 3.5rem; margin-bottom: 10px;">Outdoor Kitchen Appliances &amp; Grills</h1>
       <p style="color: var(--color-text-secondary); font-size: 1.1rem;" data-i18n="store.subtitle">Patio Shopping &middot; Exclusive High-Ticket Outdoor Appliances</p>
 

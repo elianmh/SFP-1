@@ -1,4 +1,5 @@
 import { query } from './db.js';
+import { migrateFurniture } from './lib/furnitureCatalog.js';
 
 export async function runMigrations() {
   console.log('[DB] Running schema migrations...');
@@ -1020,5 +1021,6 @@ export async function runMigrations() {
     ON CONFLICT (path) DO NOTHING;
   `);
 
+  await migrateFurniture();
   console.log('[DB] Migrations complete ✓');
 }

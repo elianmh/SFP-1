@@ -314,6 +314,8 @@ export const translations = {
     // Store Page
     'store.title': 'Patio Shopping',
     'store.pageTitle': 'Outdoor Kitchen Appliances &amp; Grills',
+    'store.appliances': 'Appliances',
+    'store.furniture': 'Furniture',
     'store.subtitle': 'Patio Shopping &middot; Exclusive High-Ticket Outdoor Appliances',
     'store.banner.default': 'This is a sample catalog. Online checkout is not live yet.',
 
@@ -816,6 +818,8 @@ export const translations = {
     // Store Page
     'store.title': 'Catálogo Exclusivo',
     'store.pageTitle': 'Electrodomésticos y Parrillas para Exterior',
+    'store.appliances': 'Electrodomésticos',
+    'store.furniture': 'Muebles',
     'store.subtitle': 'Catálogo Exclusivo &middot; Equipos Outdoor de Alta Gama',
     'store.banner.default': 'Este es un catálogo de muestra. La compra en línea aún no está activa.',
 

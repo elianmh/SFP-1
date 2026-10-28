@@ -12,6 +12,7 @@ export default defineConfig({
     host: '0.0.0.0',
     allowedHosts: true,
     proxy: {
+      '^/furniture(?:/|\\?|$)': { target: 'http://localhost:3001', changeOrigin: true },
       // /api/catalog.json is proxied through to the API server so it
       // always reflects the live product data in Postgres — the products
       // table is the source of truth, not the public/api/catalog.json file
@@ -82,6 +83,7 @@ export default defineConfig({
         faq:      'faq.html',
         login:    'login.html',
         admin:    'admin.html',
+        furnitureAdmin: 'furniture-admin.html',
         portal:   'portal.html',
         setup:    'setup.html',
         privacy:  'privacy.html',

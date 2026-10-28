@@ -15,6 +15,9 @@ import { renderPageWithLang } from './lib/pageSeo.js';
 import { renderStorePage } from './lib/storePage.js';
 import { renderProductPage } from './lib/productPage.js';
 import { renderPergolaDetailPage } from './lib/pergolaPage.js';
+import { renderFurnitureCatalog, renderFurnitureDetail } from './lib/furniturePage.js';
+import { listFurniture, getFurniture } from './lib/furnitureCatalog.js';
+import furnitureRoutes from './routes/furniture.js';
 import { renderBodyI18n } from './lib/bodyI18n.js';
 import { renderAreaPage, renderAreaHubPage } from './lib/areaPage.js';
 import { SERVICE_AREAS } from '../src/data/serviceAreas.js';
@@ -152,6 +155,7 @@ app.use('/api/chat',             chatRoutes);
 app.use('/api/blog',             blogRoutes);
 app.use('/api/faq',              faqRoutes);
 app.use('/api/catalog',          catalogRoutes);
+app.use('/api/furniture',        furnitureRoutes);
 app.use('/api/portfolio',        portfolioRoutes);
 app.use('/api/webhooks',         webhookRoutes);
 
@@ -571,9 +575,11 @@ app.get('/sitemap.xml', async (_req, res) => {
     // everything else is listed as a single language-neutral URL.
     const bilingualPages = [
       '/', '/packages.html', '/about.html', '/store.html', '/privacy.html', '/terms.html', '/financing.html', '/blog.html', '/faq.html',
-      '/areas.html', ...SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`),
+      '/areas.html', '/furniture', ...SERVICE_AREAS.map((a) => `/areas/${a.slug}.html`),
     ];
     const monolingualPages = [];
+    const furniturePages = await query('SELECT id FROM furniture_products WHERE published=true');
+    bilingualPages.push(...furniturePages.rows.map(p => `/furniture/${encodeURIComponent(p.id)}`));
     try {
       const products = await getCatalogProducts();
       // Product detail pages now serve a real, self-canonical Spanish
@@ -677,6 +683,18 @@ app.get('/store/:slug', async (req, res, next) => {
 // Must run before the static/catch-all fallback below, otherwise unmatched
 // /api/* requests would be served the homepage HTML with a 200 instead of
 // a proper JSON 404.
+app.get('/furniture', async (req, res, next) => {
+  try {
+    res.type('html').send(renderFurnitureCatalog(await listFurniture(req.query), req.query.lang === 'es' ? 'es' : 'en'));
+  } catch (err) { next(err); }
+});
+app.get('/furniture/:id', async (req, res, next) => {
+  try {
+    const product = await getFurniture(req.params.id);
+    if (!product) return res.status(404).type('html').send('<!doctype html><html><head><title>Furniture not found</title><meta name="robots" content="noindex"></head><body><h1>Furniture not found / Mueble no disponible</h1><a href="/furniture">Back to furniture / Volver a muebles</a></body></html>');
+    res.type('html').send(renderFurnitureDetail(product, req.query.lang === 'es' ? 'es' : 'en'));
+  } catch (err) { next(err); }
+});
 app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
 
 // ── Production: serve Vite dist ──────────────────────────

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Muebles · Administración | South Florida Patio</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/furniture-admin.css">
+</head>
+<body>
+  <header><a href="/admin.html">← Administración</a><strong>South Florida Patio</strong><a href="/furniture">Ver catálogo ↗</a></header>
+  <main>
+    <p class="eyebrow">PATIO SHOPPING · ADMINISTRACIÓN</p>
+    <h1>Muebles</h1>
+    <p>Catálogo independiente de Appliances, sin precios ni carrito. Las solicitudes llegan aquí.</p>
+    <p id="summary" role="status">Verificando acceso…</p>
+    <nav class="tabs"><button id="products-tab" aria-pressed="true">Productos</button><button id="requests-tab" aria-pressed="false">Solicitudes</button></nav>
+    <p id="notice" role="alert"></p>
+    <section id="products-panel">
+      <form id="filters" class="filters">
+        <label>Buscar por nombre o referencia<input type="search" name="q" placeholder="Buscar mueble…"></label>
+        <label>Estado<select name="status"><option value="">Todos</option><option value="published">Publicados</option><option value="draft">Borradores</option></select></label>
+        <label>Categoría<select name="category" id="category-filter"><option value="">Todas</option></select></label>
+        <button type="submit">Buscar</button>
+      </form>
+      <div id="product-list" class="product-list"></div>
+      <div id="product-pagination" class="pagination"></div>
+    </section>
+    <section id="requests-panel" hidden>
+      <label>Estado de solicitud<select id="request-status"><option value="">Todas</option><option value="new">Nuevas</option><option value="contacted">Contactadas</option><option value="closed">Cerradas</option></select></label>
+      <div id="request-list"></div>
+      <div id="request-pagination" class="pagination"></div>
+    </section>
+  </main>
+  <dialog id="editor">
+    <form id="edit-form">
+      <div class="dialog-heading"><h2>Editar mueble</h2><button type="button" id="close-editor" aria-label="Cerrar">×</button></div>
+      <p id="internal-info"></p><p id="review-flags" class="warning"></p>
+      <div id="edit-photos" class="photos"></div>
+      <label>Agregar foto (JPG, PNG o WebP, hasta 10 MB)<input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="columns">
+        <label>Nombre en inglés<input name="name" required maxlength="200"></label>
+        <label>Nombre en español<input name="name_es" maxlength="200"></label>
+      </div>
+      <label>Categoría<input name="category" required maxlength="200" list="category-options"></label><datalist id="category-options"></datalist>
+      <label>Materiales<textarea name="material" maxlength="5000"></textarea></label>
+      <div class="columns">
+        <label>Descripción en inglés<textarea name="description" maxlength="5000"></textarea></label>
+        <label>Descripción en español<textarea name="description_es" maxlength="5000"></textarea></label>
+      </div>
+      <div id="edit-variants"></div>
+      <div class="checks"><label><input name="published" type="checkbox"> Publicado</label><label><input name="featured" type="checkbox"> Destacado</label></div>
+      <p id="edit-notice" role="alert"></p>
+      <button type="submit" id="save-product">Guardar cambios</button>
+    </form>
+  </dialog>
+  <script type="module" src="/src/furnitureAdmin.js"></script>
+</body>
+</html>

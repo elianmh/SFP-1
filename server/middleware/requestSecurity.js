@@ -282,7 +282,7 @@ export function configureRequestSecurity(app) {
     namespace: 'public-inquiries',
     windowMs: 15 * 60 * 1000,
     limit: 12,
-    match: isPost('/inquiries'),
+    match: (req) => isPost('/inquiries')(req) || isPost('/furniture/requests')(req),
   }));
   app.use('/api', createIpLimiter({
     namespace: 'public-orders',
