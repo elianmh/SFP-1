@@ -73,3 +73,6 @@ GOOGLE_CALLBACK_URL = "https://southfloridapatio.com/api/auth/google/callback"
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 120000
+
+[objectStorage]
+defaultBucketID = "replit-objstore-752a5fda-0468-47a7-88b8-986f58e543a4"
