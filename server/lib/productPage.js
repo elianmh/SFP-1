@@ -7,7 +7,15 @@ import { BUSINESS } from '../../src/data/serviceAreas.js';
 import { buildSiteFooter } from './siteFooter.js';
 import { responsiveImageAttributes } from '../../src/responsiveImage.js';
 
+import { readFileSync } from 'node:fs';
 const SITE = 'https://southfloridapatio.com';
+function productEntryHref() {
+  if (process.env.NODE_ENV !== 'production') return '/src/productEntry.js';
+  const manifest = JSON.parse(readFileSync(new URL('../../dist/.vite/manifest.json', import.meta.url), 'utf8'));
+  const file = manifest['src/productEntry.js']?.file;
+  if (!file) throw new Error('Product page bundle is missing from the build manifest.');
+  return `/${file}`;
+}
 
 const escAttr = (s) => String(s)
   .replace(/&/g, '&amp;')
@@ -199,8 +207,7 @@ const header = (lang) => {
 
 const footer = (lang) => buildSiteFooter(lang);
 
-const scripts = () => `  <script type="module" src="/src/main.js"></script>
-  <script type="module" src="/src/cart.js"></script>
+const scripts = () => `  <script type="module" src="${productEntryHref()}"></script>
   <script>
     (function() {
       fetch('/api/track/pageview', {

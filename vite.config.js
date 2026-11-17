@@ -43,12 +43,9 @@ export default defineConfig({
        // Pergola project pages are rendered per request from Postgres so
        // each clean, crawlable project URL has real page content in dev too.
        '^/pergolas/[a-z0-9-]+(?:\\.html)?$': { target: 'http://localhost:3001', changeOrigin: true },
-      // Product detail pages (/store/<sku>.html) are static files on disk
-      // for English, but the API server renders the ?lang=es variant on
-      // the fly (server/lib/productPage.js) — proxy only requests that
-      // actually carry ?lang=es so untagged English requests keep being
-      // served directly from disk by Vite (fast path, no proxy hop).
-      '^/store/[a-z0-9-]+\\.html\\?lang=es$': { target: 'http://localhost:3001', changeOrigin: true },
+      // Both languages must use live catalog data: static English files can
+      // contain old prices, and newly added products have no file on disk.
+      '^/store/[a-z0-9-]+\\.html(?:\\?.*)?$': { target: 'http://localhost:3001', changeOrigin: true },
       // Bilingual "mostly-static" pages (home, packages, store, blog,
       // privacy, terms, faq) are also rendered per request by the API
       // server — it localizes the `<html lang>`, head metadata, AND body
@@ -86,6 +83,7 @@ export default defineConfig({
         admin:    'admin.html',
         furnitureAdmin: 'furniture-admin.html',
         furnitureCart: 'src/furnitureCart.js',
+        productEntry: 'src/productEntry.js',
         portal:   'portal.html',
         setup:    'setup.html',
         privacy:  'privacy.html',

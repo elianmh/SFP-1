@@ -1,5 +1,6 @@
 import { query } from './db.js';
 import { migrateFurniture } from './lib/furnitureCatalog.js';
+import { applyApplianceProductUpdates } from './lib/applianceProductUpdates.js';
 
 export async function runMigrations() {
   console.log('[DB] Running schema migrations...');
@@ -1026,5 +1027,6 @@ export async function runMigrations() {
   `);
 
   await migrateFurniture();
+  await applyApplianceProductUpdates();
   console.log('[DB] Migrations complete ✓');
 }

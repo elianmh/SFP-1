@@ -1,0 +1,70 @@
+[
+  {
+    "revision": "6bc054f72a873529f7d8e50084a5bd62ad7da8e14238394e5c2b0bdf8ebcc4f7",
+    "products": [
+      {
+        "id": "KO-PIZZAOVEN",
+        "name_en": "Kokomo 32\" Wood Fired Stainless Steel Pizza Oven",
+        "name_es": "Horno de pizza Kokomo de acero inoxidable de 32\" a leña",
+        "category": "Pizza Ovens",
+        "subcategory": "Wood-Fired Ovens",
+        "price": 1499,
+        "description_en": "All stainless steel wood-burning pizza oven with cart — use it freestanding or built-in.\n\nCompletely constructed of stainless steel • Wood burning — wood, lump charcoal, pellets and more • High-temperature ceramic bricks heat the entire cooking surface • Cart included (can also be used as a built-in) • Four-piece accessory kit included • Ash clean-out tray • Built-in temperature gauge • Lifetime warranty",
+        "description_es": "Horno de pizza a leña de acero inoxidable con carrito; puede usarse independiente o empotrado.\n\nConstrucción completamente en acero inoxidable • Funciona con leña, carbón vegetal y pellets • Ladrillos cerámicos de alta temperatura que calientan toda la superficie de cocción • Carrito incluido; también puede instalarse empotrado • Kit de cuatro accesorios incluido • Bandeja para retirar las cenizas • Indicador de temperatura integrado • Garantía de por vida",
+        "images": [
+          "/public-objects/products/ko-pizzaoven-49e6a1f2dd9f5b97df96331f-w901.webp",
+          "/public-objects/products/ko-pizzaoven-25068dd4d3cc77bc36fd7d07-w868.webp",
+          "/public-objects/products/ko-pizzaoven-417ef10c574380f5804876ae-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-7ed3662263cf81519cf6a64b-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-5ce3da6177aa9632e5e6e683-w1200.webp",
+          "/public-objects/products/ko-pizzaoven-95eeadee757570c7dc5c0c8f-w1067.webp",
+          "/public-objects/products/ko-pizzaoven-7380a083fb0ffc3bd712b68f-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-46645562b8e8ddb17b5e97a1-w1600.webp"
+        ],
+        "tags": [
+          "Kokomo"
+        ]
+      },
+      {
+        "id": "KO-LUX-ICE",
+        "name_en": "Kokomo LUX Outdoor Rated Ice Maker",
+        "name_es": "Máquina de hielo Kokomo LUX para exteriores",
+        "category": "Beverage",
+        "subcategory": "Ice Makers",
+        "price": 1999,
+        "description_en": "Outdoor-rated stainless steel ice maker built for your outdoor kitchen.\n\nOutdoor rated • Bin holds 20 lb of ice • Ice scoop included • Stainless steel construction",
+        "description_es": "Máquina de hielo de acero inoxidable, apta para exteriores y diseñada para su cocina al aire libre.\n\nApta para exteriores • Depósito con capacidad para 20 lb de hielo • Pala para hielo incluida • Construcción en acero inoxidable",
+        "images": [
+          "/public-objects/products/ko-lux-ice-f0b0a012b98ddfdb2bdf38ce-w958.webp",
+          "/public-objects/products/ko-lux-ice-02d1e46bbceaef500c7dce4b-w994.webp",
+          "/public-objects/products/ko-lux-ice-376819dac7efcfaaee672bf3-w990.webp",
+          "/public-objects/products/ko-lux-ice-b70e252445bd715ef35348ea-w1320.webp",
+          "/public-objects/products/ko-lux-ice-f1ceac7c08fad8df2dd7cc31-w1320.webp",
+          "/public-objects/products/ko-lux-ice-d3f605b16c8de7c71477d08d-w1151.webp",
+          "/public-objects/products/ko-lux-ice-66df3c1e92666670e4ca20df-w1320.webp"
+        ],
+        "tags": [
+          "Kokomo"
+        ]
+      },
+      {
+        "id": "KO-LUX-FRIDGE",
+        "name_en": "Kokomo Professional Luxury 24\" Outdoor Refrigerator",
+        "name_es": "Refrigerador de exterior Kokomo Professional Luxury de 24\"",
+        "category": "Beverage",
+        "subcategory": "Refrigeration",
+        "price": 1999,
+        "description_en": "24\" outdoor-rated 304 stainless steel refrigerator with digital thermostat.\n\nOutdoor rated • 304-grade stainless steel • 5.5 cu. ft. capacity • 23.8\" W x 23.6\" D x 34\" H • Reversible door and bar handle • Digital thermostat with display",
+        "description_es": "Refrigerador de exterior de 24\" en acero inoxidable de grado 304 con termostato digital.\n\nApto para exteriores • Acero inoxidable de grado 304 • Capacidad de 5.5 pies cúbicos • 23.8\" de ancho × 23.6\" de fondo × 34\" de alto • Puerta reversible y manija tipo barra • Termostato digital con pantalla",
+        "images": [
+          "/public-objects/products/ko-lux-fridge-f3c476d33f8767a93bb07406-w384.webp",
+          "/public-objects/products/ko-lux-fridge-ccfad0d9fad448ef94095553-w488.webp",
+          "/public-objects/products/ko-lux-fridge-319b66130b1a8b77c6af0251-w470.webp"
+        ],
+        "tags": [
+          "Kokomo"
+        ]
+      }
+    ]
+  }
+]
