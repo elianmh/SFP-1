@@ -371,5 +371,15 @@
         "new_price": 3311.25
       }
     ]
+  },
+  {
+    "revision": "owner-confirmed-ko-sink-20x20-price-99875",
+    "products": [],
+    "price_updates": [
+      {
+        "id": "KO-SINK",
+        "new_price": 998.75
+      }
+    ]
   }
 ]

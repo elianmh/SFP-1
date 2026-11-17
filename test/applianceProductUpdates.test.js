@@ -14,7 +14,7 @@ test('supplied appliances use their existing SKU and requested retail prices', (
   assert.ok(!products.some(p => p.id === 'KO-FRIDGE'), 'Do not change the other refrigerator model');
 });
 test('latest catalog package has ten unique SKUs and only confirmed price changes', () => {
-  const latest = updates.at(-1);
+  const latest = updates.find(update => update.products.length === 10);
   assert.equal(latest.products.length, 10);
   assert.equal(new Set(latest.products.map(p => p.id)).size, 10);
   assert.deepEqual(latest.products.map(p => [p.id,p.price]), [
@@ -29,6 +29,11 @@ test('latest catalog package has ten unique SKUs and only confirmed price change
     ['KO-21-KAMADO',1873.75], ['KO-30CKT-SNK',3311.25],
   ]);
   assert.ok(latest.products.every(p => !p.stripe_id && !p._source_url));
+});
+test('owner-confirmed sink correction updates only its price', () => {
+  const correction = updates.at(-1);
+  assert.deepEqual(correction.products, []);
+  assert.deepEqual(correction.price_updates, [{ id:'KO-SINK', new_price:998.75 }]);
 });
 test('new product pages have bilingual content, accurate prices and a cart bundle', () => {
   for (const p of products) {
