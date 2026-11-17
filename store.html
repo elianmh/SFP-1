@@ -316,29 +316,79 @@
     }
     .reset-filters:hover { color: var(--color-gold); }
 
-    /* ── Category pills ── */
+    /* ── Category navigation and submenus ── */
     .filters {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-    }
-    .filter-btn {
-      padding: 8px 18px;
+      align-items: stretch;
       border: 1px solid var(--color-border);
-      background: transparent;
-      color: var(--color-text-secondary);
-      border-radius: 20px;
-      font-family: var(--font-ui);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      border-bottom: 3px solid var(--color-gold);
+      border-radius: 6px;
+      background: #fff;
+      position: relative;
+      z-index: 20;
     }
-    .filter-btn:hover { border-color: rgba(223,183,108,0.4); color: var(--color-text-primary); }
-    .filter-btn.active {
-      border-color: var(--color-gold);
-      color: var(--color-gold);
-      background: rgba(223,183,108,0.07);
+    .category-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 14px 20px;
+      border: 0;
+      background: transparent;
+      color: #244337;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      list-style: none;
+      height: 100%;
+      text-align: center;
+    }
+    .category-tab::-webkit-details-marker { display: none; }
+    .category-tab:hover, .category-menu[open] > .category-tab { background: #f3efe5; }
+    .category-tab.active { background: #244337; color: #fff; }
+    .category-tab:focus-visible, .category-subtab:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: -3px;
+    }
+    .category-menu { position: relative; flex: 1 1 auto; }
+    .category-menu > .category-tab { width: 100%; }
+    .filters > button { flex: 1 1 auto; }
+    .category-submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 245px;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--color-gold);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.14);
+      text-align: left;
+    }
+    .category-subtab {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 3px;
+      background: none;
+      color: #244337;
+      font: 500 0.82rem/1.4 var(--font-ui);
+      text-align: left;
+      cursor: pointer;
+    }
+    .category-subtab:hover, .category-subtab.active { background: #f3efe5; }
+    @media (max-width: 700px) {
+      .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-tab { padding: 13px 10px; font-size: 0.78rem; }
+      .category-submenu { min-width: 0; width: min(280px, calc(100vw - 50px)); }
+      .category-menu:nth-child(2n) .category-submenu { left: auto; right: 0; }
     }
 
     /* ── Results count + empty state ── */
@@ -791,16 +841,7 @@
           </div>
         </div>
 
-        <!-- Category pills -->
-        <div class="filters" id="category-filters">
-          <button class="filter-btn active" data-cat="all" data-i18n="store.cat.all">All</button>
-          <button class="filter-btn" data-cat="Grills &amp; Griddles" data-i18n="store.cat.grills">Grills &amp; Griddles</button>
-          <button class="filter-btn" data-cat="Accessories" data-i18n="store.cat.accessories">Accessories</button>
-          <button class="filter-btn" data-cat="Drawers &amp; Doors" data-i18n="store.cat.drawers">Drawers &amp; Doors</button>
-          <button class="filter-btn" data-cat="Pizza Ovens" data-i18n="store.cat.pizza">Pizza Ovens</button>
-          <button class="filter-btn" data-cat="Beverage" data-i18n="store.cat.beverage">Refrigeration &amp; Ice</button>
-          <button class="filter-btn" data-status="new" data-i18n="store.cat.new">New Arrivals</button>
-        </div>
+        <nav class="filters" id="category-filters" aria-label="Appliance categories"></nav>
 
         <div class="results-meta" id="results-meta"></div>
       </div>
@@ -948,6 +989,7 @@
     import { langHref, t } from '/src/i18n.js';
     import { responsiveImageAttributes } from '/src/responsiveImage.js';
     import { initProductCardImages } from '/src/productCardImages.js';
+    import { initStoreCategoryNav, filterStoreCategories } from '/src/storeCategoryNav.js';
 
     initProductCardImages();
 
@@ -963,16 +1005,21 @@
       priceMin: null,
       priceMax: null,
     };
+    const categoryNav = initStoreCategoryNav(document.getElementById('category-filters'), selection => {
+      Object.assign(state, selection);
+      document.getElementById('subcat-select').value = state.subcat;
+      if (state.statusFilter) {
+        state.status = 'all';
+        document.getElementById('status-select').value = 'all';
+      }
+      render();
+    });
 
     // ── Fetch Catalog ──────────────────────────────────────
     async function loadCatalog() {
       const res = await fetch('/api/catalog.json');
       const data = await res.json();
       allProducts = data.products;
-      document.querySelectorAll('#category-filters [data-cat]').forEach(button => {
-        button.hidden = button.dataset.cat !== 'all' &&
-          !allProducts.some(product => product.category === button.dataset.cat);
-      });
       populateSubcats();
       render();
     }
@@ -1016,7 +1063,7 @@
     // ── Badge helper ──────────────────────────────────────
     function badgeHTML(p) {
       if (p.status === 'limited_stock') return `<span class="badge badge-limited">⚡ Limited</span>`;
-      if (p.status === 'new')           return `<span class="badge badge-new">✦ New</span>`;
+      if (p.status === 'new')           return `<span class="badge badge-new">NEW INVENTORY</span>`;
       if (p.status === 'coming_soon')   return `<span class="badge badge-soon">Próximamente</span>`;
       return '';
     }
@@ -1069,16 +1116,7 @@
 
     // ── Filter + Sort ─────────────────────────────────────
     function applyFilters() {
-      let list = [...allProducts];
-
-      // Category pill
-      if (state.category !== 'all') {
-        list = list.filter(p => p.category === state.category);
-      }
-      // Status pill override (New Arrivals pill)
-      if (state.statusFilter) {
-        list = list.filter(p => p.status === state.statusFilter);
-      }
+      let list = filterStoreCategories(allProducts, state);
       // Search
       if (state.search) {
         const q = state.search.toLowerCase();
@@ -1089,10 +1127,6 @@
           p.id.toLowerCase().includes(q) ||
           (p.tags || []).some(t => t.includes(q))
         );
-      }
-      // Subcat
-      if (state.subcat !== 'all') {
-        list = list.filter(p => p.subcategory === state.subcat);
       }
       // Status dropdown
       if (state.status !== 'all') {
@@ -1113,6 +1147,7 @@
 
     // ── Render ────────────────────────────────────────────
     function render() {
+      categoryNav.render(allProducts, state, document.documentElement.lang || 'en');
       const grid = document.getElementById('store-grid');
       const empty = document.getElementById('empty-state');
       const meta = document.getElementById('results-meta');
@@ -1125,7 +1160,9 @@
         meta.textContent = '';
       } else {
         empty.style.display = 'none';
-        meta.textContent = `${list.length} product${list.length !== 1 ? 's' : ''} found`;
+        meta.textContent = document.documentElement.lang === 'es'
+          ? `${list.length} producto${list.length !== 1 ? 's' : ''} encontrado${list.length !== 1 ? 's' : ''}`
+          : `${list.length} product${list.length !== 1 ? 's' : ''} found`;
       }
     }
 
@@ -1136,21 +1173,7 @@
       render();
     });
 
-    // Category pills
-    document.getElementById('category-filters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-      document.querySelectorAll('#category-filters .filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.category = btn.dataset.cat || 'all';
-      state.statusFilter = btn.dataset.status || null;
-      // Sync status dropdown if pill sets statusFilter
-      if (state.statusFilter) {
-        state.status = 'all'; // don't double-filter via dropdown
-        document.getElementById('status-select').value = 'all';
-      }
-      render();
-    });
+    window.addEventListener('sfp:langchange', render);
 
     // Detalles toggle — position: fixed, anchored to button via getBoundingClientRect
     const detallesBtn   = document.getElementById('detalles-btn');
@@ -1205,9 +1228,6 @@
       state.status = e.target.value;
       // clear pill status filter if using dropdown
       state.statusFilter = null;
-      document.querySelectorAll('#category-filters .filter-btn[data-status]').forEach(b => {
-        if (state.statusFilter === null) b.classList.remove('active');
-      });
       render();
     });
 
@@ -1235,7 +1255,6 @@
       document.getElementById('status-select').value = 'all';
       document.getElementById('price-min').value = '';
       document.getElementById('price-max').value = '';
-      document.querySelectorAll('#category-filters .filter-btn').forEach((b,i) => b.classList.toggle('active', i===0));
       render();
     });
 
@@ -1251,7 +1270,7 @@
     function statusLabel(status) {
       const map = {
         active:       { text: 'In Stock',     cls: 'badge-stock',   bg: 'rgba(255,255,255,0.06)', color: '#a8b5ab' },
-        new:          { text: '✦ New',        cls: 'badge-new',     bg: '#2C4A3E',                color: '#fff'    },
+        new:          { text: 'NEW INVENTORY', cls: 'badge-new',    bg: '#2C4A3E',                color: '#fff'    },
         limited_stock:{ text: '⚡ Limited',   cls: 'badge-limited', bg: '#B89860',                color: '#000'    },
         coming_soon:  { text: 'Próximamente', cls: 'badge-soon',    bg: '#333',                   color: '#aaa'    },
       };

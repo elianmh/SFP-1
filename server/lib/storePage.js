@@ -16,7 +16,7 @@ function esc(s) {
 
 function badgeHTML(p) {
   if (p.status === 'limited_stock') return `<span class="badge badge-limited">⚡ Limited</span>`;
-  if (p.status === 'new')           return `<span class="badge badge-new">✦ New</span>`;
+  if (p.status === 'new')           return `<span class="badge badge-new">NEW INVENTORY</span>`;
   if (p.status === 'coming_soon')   return `<span class="badge badge-soon">Próximamente</span>`;
   return '';
 }

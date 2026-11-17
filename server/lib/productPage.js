@@ -369,6 +369,7 @@ ${header(lang)}
         </div>
         <div>
           <span class="section-label">${p.category}</span>
+          ${p.status === 'new' ? '<span style="display:table;background:#2C4A3E;color:#fff;padding:6px 10px;border-radius:4px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;margin:12px 0;">NEW INVENTORY</span>' : ''}
           <h1 class="scene-title" style="font-size: 2.2rem; margin-bottom: 16px;">${escText(name)}</h1>
           <p style="font-family: var(--font-mono); font-size: 1.6rem; color: var(--color-gold); margin-bottom: 8px;">${price}</p>
           <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 20px;">${statusLabel} · ${t.sku}: ${p.id}</p>

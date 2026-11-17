@@ -1020,7 +1020,7 @@
         <div class="field"><label>Status</label>
           <select id="p-status">
             <option value="active">Active</option><option value="limited_stock">Limited Stock</option>
-            <option value="new">New</option><option value="coming_soon">Coming Soon</option>
+            <option value="new">New Inventory</option><option value="coming_soon">Coming Soon</option>
           </select>
         </div>
       </div>
@@ -1989,7 +1989,7 @@ function openProductModal(product=null) {
   f('p-name-es').value = product?.name_es || '';
   f('p-category').value = product?.category || '';
   f('p-price').value = product?.price || '';
-  f('p-status').value = product?.status || 'active';
+  f('p-status').value = product?.status || 'new';
   f('p-stripe').value = product?.stripe_id || '';
   f('p-subcat').value = product?.subcategory || '';
   f('p-desc-en').value = product?.description_en || '';

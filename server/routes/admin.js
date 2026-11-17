@@ -180,7 +180,7 @@ router.post('/products', async (req, res) => {
       RETURNING *`,
       [
         id, name_en, name_es || name_en, category, subcategory || null,
-        Number(price), stripe_id || null, status || 'active',
+        Number(price), stripe_id || null, status || 'new',
         badge_color || null, cart_action || 'add_to_cart',
         cleanTags, cleanCompat, description_en || '', description_es || description_en || '',
         JSON.stringify(cleanImages),
