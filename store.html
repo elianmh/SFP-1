@@ -127,9 +127,9 @@
       padding: 8px;
       transition: opacity 0.35s ease;
     }
-    .product-img-2 { opacity: 0; }
-    .product-card:hover .product-img-1 { opacity: 0; }
-    .product-card:hover .product-img-2 { opacity: 1; }
+    .product-img-2 { opacity: 0; background: #fff; }
+    /* Keep the first photo underneath, even while the next photo loads. */
+    .product-card:hover .product-img-2[data-ready="true"] { opacity: 1; }
     .product-meta {
       font-family: var(--font-ui);
       font-size: 0.72rem;
@@ -947,6 +947,9 @@
   <script type="module">
     import { langHref, t } from '/src/i18n.js';
     import { responsiveImageAttributes } from '/src/responsiveImage.js';
+    import { initProductCardImages } from '/src/productCardImages.js';
+
+    initProductCardImages();
 
     // ── State ──────────────────────────────────────────────
     let allProducts = [];
