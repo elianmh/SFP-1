@@ -66,5 +66,310 @@
         ]
       }
     ]
+  },
+  {
+    "revision": "1e6ee2584520ca4ba8d383a9117bc81f41a001654df470e0616aa4ba59fdb770",
+    "products": [
+      {
+        "id": "KO-PIZZAOVEN",
+        "name_en": "KoKoMo 32\" Wood Fired Pizza Oven",
+        "name_es": "Horno de Pizza de Leña KoKoMo 32\"",
+        "category": "Accessories",
+        "subcategory": "Specialty Grills",
+        "price": 1873.75,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "pizza-oven",
+          "wood-fired",
+          "stainless-steel",
+          "cart",
+          "built-in"
+        ],
+        "compatible_with": [],
+        "description_en": "Restaurant-style pizza at home. The KoKoMo 32\" Wood Fired Pizza Oven is built entirely of stainless steel with high-temperature ceramic bricks that heat the whole cooking surface. Burns wood, lump charcoal, pellets and more. Includes a cart (or install it built-in), a four-piece accessory kit, ash clean-out tray and built-in temperature gauge. Lifetime warranty.",
+        "description_es": "Pizza estilo restaurante en casa. El Horno de Pizza de Leña KoKoMo 32\" está hecho completamente de acero inoxidable con ladrillos cerámicos de alta temperatura que calientan toda la superficie. Funciona con leña, carbón, pellets y más. Incluye carrito (o se puede empotrar), kit de 4 accesorios, bandeja para cenizas y termómetro integrado. Garantía de por vida.",
+        "images": [
+          "/public-objects/products/ko-pizzaoven-49e6a1f2dd9f5b97df96331f-w901.webp",
+          "/public-objects/products/ko-pizzaoven-25068dd4d3cc77bc36fd7d07-w868.webp",
+          "/public-objects/products/ko-pizzaoven-417ef10c574380f5804876ae-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-7ed3662263cf81519cf6a64b-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-5ce3da6177aa9632e5e6e683-w1200.webp",
+          "/public-objects/products/ko-pizzaoven-95eeadee757570c7dc5c0c8f-w1067.webp",
+          "/public-objects/products/ko-pizzaoven-7380a083fb0ffc3bd712b68f-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-46645562b8e8ddb17b5e97a1-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-66eb13094b61feab368fa674-w900.webp",
+          "/public-objects/products/ko-pizzaoven-e001785ce2584eb277093cd1-w1600.webp",
+          "/public-objects/products/ko-pizzaoven-8cfd30ab9d03d24af0dbd8f6-w1600.webp"
+        ]
+      },
+      {
+        "id": "KO-LUX-ICE",
+        "name_en": "KoKoMo LUX Outdoor Rated Ice Maker",
+        "name_es": "Máquina de Hielo LUX KoKoMo para Exterior",
+        "category": "Drawers & Doors",
+        "subcategory": "Refrigeration",
+        "price": 2498.75,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "ice-maker",
+          "outdoor-rated",
+          "stainless-steel",
+          "luxury"
+        ],
+        "compatible_with": [
+          "KO-LUX-FRIDGE",
+          "KO-LUX-KEG"
+        ],
+        "description_en": "Outdoor-rated stainless steel ice maker built for the outdoor kitchen. The bin holds up to 20 lb of ice and an ice scoop is included — fresh ice right where you entertain.",
+        "description_es": "Máquina de hielo de acero inoxidable apta para exterior, diseñada para la cocina outdoor. El depósito guarda hasta 20 lb de hielo e incluye pala — hielo fresco justo donde recibes a tus invitados.",
+        "images": [
+          "/public-objects/products/ko-lux-ice-f0b0a012b98ddfdb2bdf38ce-w958.webp",
+          "/public-objects/products/ko-lux-ice-02d1e46bbceaef500c7dce4b-w994.webp",
+          "/public-objects/products/ko-lux-ice-376819dac7efcfaaee672bf3-w990.webp",
+          "/public-objects/products/ko-lux-ice-b70e252445bd715ef35348ea-w1320.webp",
+          "/public-objects/products/ko-lux-ice-f1ceac7c08fad8df2dd7cc31-w1320.webp",
+          "/public-objects/products/ko-lux-ice-d3f605b16c8de7c71477d08d-w1151.webp",
+          "/public-objects/products/ko-lux-ice-66df3c1e92666670e4ca20df-w1320.webp"
+        ]
+      },
+      {
+        "id": "KO-GRDL32",
+        "name_en": "KoKoMo Full Size Griddle Insert",
+        "name_es": "Plancha Completa KoKoMo (Inserto)",
+        "category": "Accessories",
+        "subcategory": "Cooking Inserts",
+        "price": 1248.75,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "griddle",
+          "insert",
+          "stainless-steel"
+        ],
+        "compatible_with": [
+          "KO-ELITE-4BG",
+          "KO-PRO-4BG",
+          "KO-PRO-5BG",
+          "KO-BAK5BG"
+        ],
+        "description_en": "Convert your KoKoMo grill into a full flat-top griddle. Heavy-duty, full stainless steel construction with integrated drip tray. Compatible with 4 and 5 burner models.",
+        "description_es": "Convierte tu parrilla KoKoMo en una plancha completa. Construcción robusta en acero inoxidable con bandeja de goteo integrada. Compatible con modelos de 4 y 5 quemadores.",
+        "images": [
+          "/public-objects/products/ko-grdl32-d846a45af7c157f130c93856-w1320.webp",
+          "/public-objects/products/ko-grdl32-762975bc1808eb913f65571d-w1320.webp",
+          "/public-objects/products/ko-grdl32-b0344bb95750f96a58e70d60-w1320.webp",
+          "/public-objects/products/ko-grdl32-783c78328fc551f81ebe4c7d-w1320.webp"
+        ]
+      },
+      {
+        "id": "KO-SF-INST",
+        "name_en": "KoKoMo Steamer / Fryer Insert",
+        "name_es": "Inserto Vaporera / Freidora KoKoMo",
+        "category": "Accessories",
+        "subcategory": "Cooking Inserts",
+        "price": 623.75,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "steamer",
+          "fryer",
+          "insert",
+          "stainless-steel"
+        ],
+        "compatible_with": [
+          "KO-ELITE-4BG",
+          "KO-PRO-4BG",
+          "KO-PRO-5BG",
+          "KO-BAK5BG"
+        ],
+        "description_en": "Turn your grill into a steamer, boiler or fryer. Stainless steel lid, fry basket and steaming insert included.",
+        "description_es": "Convierte tu parrilla en vaporera, olla o freidora. Incluye tapa de acero inoxidable, canasta para freír e inserto para vapor.",
+        "images": [
+          "/public-objects/products/ko-sf-inst-995e64acef4ecfcfe8f59829-w1320.webp",
+          "/public-objects/products/ko-sf-inst-6ef158b5c08e991a2f634616-w1320.webp",
+          "/public-objects/products/ko-sf-inst-51d119e851980a35047066a4-w1320.webp",
+          "/public-objects/products/ko-sf-inst-53216ae74decd8d267dbddcb-w1320.webp",
+          "/public-objects/products/ko-sf-inst-3b3f2ec414b119b3796332a9-w1320.webp",
+          "/public-objects/products/ko-sf-inst-520f8ac9cc0d03af6f5177d5-w1320.webp"
+        ]
+      },
+      {
+        "id": "KO-OVEN-INST",
+        "name_en": "KoKoMo Pizza Oven Insert",
+        "name_es": "Inserto Horno de Pizza KoKoMo",
+        "category": "Accessories",
+        "subcategory": "Cooking Inserts",
+        "price": 686.25,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "pizza",
+          "insert",
+          "stainless-steel"
+        ],
+        "compatible_with": [
+          "KO-ELITE-4BG",
+          "KO-PRO-4BG",
+          "KO-PRO-5BG",
+          "KO-BAK5BG"
+        ],
+        "description_en": "Convert your grill into a pizza oven. 304 stainless steel with built-in temperature gauge; pizza peel and gloves included. Compatible with 4 and 5 burner models. Lifetime warranty.",
+        "description_es": "Convierte tu parrilla en horno de pizza. Acero inoxidable 304 con termómetro integrado; incluye pala para pizza y guantes. Compatible con modelos de 4 y 5 quemadores. Garantía de por vida.",
+        "images": [
+          "/public-objects/products/ko-oven-inst-f4091b16dca9fbd1bfd5f13a-w1320.webp",
+          "/public-objects/products/ko-oven-inst-4d3758c5521dda3849528f0d-w1320.webp",
+          "/public-objects/products/ko-oven-inst-28e1cb2ce9dee445ddb46cf7-w1320.webp",
+          "/public-objects/products/ko-oven-inst-0f48bdc9cd28a634af096da2-w1320.webp",
+          "/public-objects/products/ko-oven-inst-9c6502c8b1a9cd080bb4f28c-w1165.webp"
+        ]
+      },
+      {
+        "id": "KO-DBL-FRIDGE",
+        "name_en": "KoKoMo Double Door Outdoor Refrigerator Kit",
+        "name_es": "Kit de Refrigerador Doble Puerta KoKoMo para Exterior",
+        "category": "Drawers & Doors",
+        "subcategory": "Refrigeration",
+        "price": 2970,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "refrigerator",
+          "double-door",
+          "outdoor-rated"
+        ],
+        "compatible_with": [
+          "KO-FRIDGE",
+          "KO-FDS-L",
+          "KO-FDS-R"
+        ],
+        "description_en": "Extra cold storage for larger outdoor kitchens. Kit includes 2 outdoor-rated KoKoMo refrigerators with 2 fridge door sleeves.",
+        "description_es": "Más espacio refrigerado para cocinas outdoor grandes. El kit incluye 2 refrigeradores KoKoMo aptos para exterior y 2 marcos (sleeves) de puerta.",
+        "images": [
+          "/public-objects/products/ko-dbl-fridge-97b004b202587e4ed75dd7cb-w1600.webp",
+          "/public-objects/products/ko-dbl-fridge-7b60cdfbb9616d1a07f7688f-w1358.webp"
+        ]
+      },
+      {
+        "id": "KO-SPD-RL",
+        "name_en": "KoKoMo Spice Rack / Speed Rail",
+        "name_es": "Especiero / Speed Rail KoKoMo",
+        "category": "Accessories",
+        "subcategory": "Kitchen Add-ons",
+        "price": 149,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "speed-rail",
+          "spice-rack",
+          "bar",
+          "stainless-steel"
+        ],
+        "compatible_with": [
+          "KO-30CKT-SNK"
+        ],
+        "description_en": "21 1/4\" stainless steel speed rail that holds up to 5 quart or liter bottles — keep spirits, mixers or BBQ seasonings within arm's reach. Durable 22-gauge stainless steel for outdoor kitchens, BBQ islands and home bars.",
+        "description_es": "Speed rail de acero inoxidable de 21 1/4\" con capacidad para 5 botellas de cuarto o litro — licores, mezcladores o condimentos de BBQ siempre a la mano. Acero inoxidable calibre 22, ideal para cocinas outdoor, islas BBQ y bares.",
+        "images": [
+          "/public-objects/products/ko-spd-rl-3e429c93d5dc1880952c9cd7-w916.webp",
+          "/public-objects/products/ko-spd-rl-9684e7a59c9799f24145ca57-w1600.webp"
+        ]
+      },
+      {
+        "id": "KO-KAMADO-CVR",
+        "name_en": "KoKoMo 21\" Kamado Cover",
+        "name_es": "Cubierta para Kamado KoKoMo 21\"",
+        "category": "Accessories",
+        "subcategory": "Covers",
+        "price": 89,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "cover",
+          "kamado"
+        ],
+        "compatible_with": [
+          "KO-21-KAMADO"
+        ],
+        "description_en": "Protective cover for the KoKoMo 21\" Kamado ceramic charcoal grill.",
+        "description_es": "Cubierta protectora para el Kamado cerámico de carbón KoKoMo de 21\".",
+        "images": [
+          "/public-objects/products/ko-kamado-cvr-a1cbffa52f57d5007f37cccb-w1600.webp"
+        ]
+      },
+      {
+        "id": "KO-PIZZA-STONE",
+        "name_en": "KoKoMo 14\" Kamado Pizza Stone",
+        "name_es": "Piedra para Pizza KoKoMo 14\" para Kamado",
+        "category": "Accessories",
+        "subcategory": "Cooking Inserts",
+        "price": 89,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "pizza-stone",
+          "kamado",
+          "ceramic"
+        ],
+        "compatible_with": [
+          "KO-21-KAMADO"
+        ],
+        "description_en": "Ceramic pizza stone insert that turns your Kamado charcoal grill into a wood-fired-style pizza oven with consistent heat retention.",
+        "description_es": "Piedra cerámica para pizza que convierte tu Kamado de carbón en un horno estilo leña con retención de calor uniforme.",
+        "images": [
+          "/public-objects/products/ko-pizza-stone-89605a914039e68e1821ab9d-w1600.webp"
+        ]
+      },
+      {
+        "id": "KO-WARM-RACK",
+        "name_en": "KoKoMo Grill Warming Rack",
+        "name_es": "Rejilla Calentadora KoKoMo",
+        "category": "Accessories",
+        "subcategory": "Cooking Inserts",
+        "price": 149,
+        "status": "new",
+        "badge_color": "#B89860",
+        "tags": [
+          "warming-rack",
+          "replacement"
+        ],
+        "compatible_with": [
+          "KO-BAK-3BG",
+          "KO-BAK5BG",
+          "KO-PRO-4BG",
+          "KO-PRO-5BG"
+        ],
+        "description_en": "Replacement warming rack for KoKoMo 3, 4 and 5 burner grills (Pro or Classic series).",
+        "description_es": "Rejilla calentadora de reemplazo para parrillas KoKoMo de 3, 4 y 5 quemadores (serie Pro o Classic).",
+        "images": [
+          "/public-objects/products/ko-warm-rack-52ecb11af0f3d60fdbbfbf4f-w1024.webp",
+          "/public-objects/products/ko-warm-rack-2b56b4b62a2fd7d41b036abe-w1024.webp",
+          "/public-objects/products/ko-warm-rack-2b56b4b62a2fd7d41b036abe-w1024.webp"
+        ]
+      }
+    ],
+    "price_updates": [
+      {
+        "id": "KO-LUX-FRIDGE",
+        "new_price": 2998.75
+      },
+      {
+        "id": "KO-LUX-KEG",
+        "new_price": 3599.99
+      },
+      {
+        "id": "KO-CHAR32",
+        "new_price": 3118.75
+      },
+      {
+        "id": "KO-21-KAMADO",
+        "new_price": 1873.75
+      },
+      {
+        "id": "KO-30CKT-SNK",
+        "new_price": 3311.25
+      }
+    ]
   }
 ]

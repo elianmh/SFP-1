@@ -966,6 +966,10 @@
       const res = await fetch('/api/catalog.json');
       const data = await res.json();
       allProducts = data.products;
+      document.querySelectorAll('#category-filters [data-cat]').forEach(button => {
+        button.hidden = button.dataset.cat !== 'all' &&
+          !allProducts.some(product => product.category === button.dataset.cat);
+      });
       populateSubcats();
       render();
     }
